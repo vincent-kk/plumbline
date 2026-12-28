@@ -7,7 +7,11 @@ interface Target {
   readonly webSocketDebuggerUrl: string;
 }
 
-const LIMIT_MS = 5000;
+/**
+ * How long a page may take to answer. That of VS Code is always there and answers once it moves again: with a thousand files it
+ * stood still for four seconds on one Mac of GitHub, and did not answer within five on a slower one. A webview can be gone.
+ */
+const LIMIT_MS = { webview: 15_000, window: 90_000 } as const;
 /** What the addresses of the pages begin with. */
 const ADDRESSES = {
   webview: 'vscode-webview://',
@@ -35,6 +39,7 @@ const ask = (
   address: string,
   method: string,
   params: object,
+  limitMs: number,
 ): Promise<unknown> =>
   new Promise((resolve) => {
     const socket = new WebSocket(address);
@@ -43,11 +48,12 @@ const ask = (
       socket.close();
       resolve(value);
     };
-    const timer = setTimeout(end, LIMIT_MS);
+    const timer = setTimeout(end, limitMs);
     socket.onopen = () =>
       socket.send(JSON.stringify({ id: 1, method, params }));
     socket.onmessage = ({ data }) => end(JSON.parse(String(data)).result);
     socket.onerror = () => end();
+    socket.onclose = () => end();
   });
 
 /**
@@ -65,6 +71,8 @@ export async function askPages(
     url.startsWith(ADDRESSES[kind]),
   );
   return Promise.all(
-    pages.map((page) => ask(page.webSocketDebuggerUrl, method, params)),
+    pages.map((page) =>
+      ask(page.webSocketDebuggerUrl, method, params, LIMIT_MS[kind]),
+    ),
   );
 }

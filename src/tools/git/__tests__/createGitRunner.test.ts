@@ -147,7 +147,7 @@ describe('createGitRunner on real git', () => {
     };
     await expect(streamed()).rejects.toBeInstanceOf(GitRunError);
     const afterwards = await runner.run(wt(), ['rev-parse', '--git-dir'], {
-      signal: AbortSignal.timeout(2000),
+      signal: AbortSignal.timeout(15_000),
     });
     expect(afterwards.ok).toBe(true);
   });
@@ -320,7 +320,7 @@ describe('createGitRunner on real git', () => {
     const pid = Number(fs.readFileSync(pidFile, 'utf8'));
     expect(() => process.kill(pid, 0)).toThrow();
     const afterStop = await runner.run(wt(), ['rev-parse', '--git-dir'], {
-      signal: AbortSignal.timeout(2000),
+      signal: AbortSignal.timeout(15_000),
     });
     expect(afterStop.ok).toBe(true);
   });

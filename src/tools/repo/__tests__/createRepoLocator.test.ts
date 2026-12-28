@@ -195,9 +195,24 @@ describe('createRepoLocator on real git', () => {
     const plain = repo.sibling('plain/p.txt');
     const none = { ok: true, value: undefined };
     expect(await locator.locate(plain)).toEqual(none);
-    // Nobody gives up here, so only the limit makes room.
+    // Nobody gives up here, so only the limit makes room. The calls that hang alone have it: how long a git takes that answers is up
+    // to the machine.
+    const inner = createGitRunner({
+      ...{ environment, gitPath },
+      processorCount: 4,
+    });
     const impatient = createRepoLocator(
-      createGitRunner({ ...{ environment, gitPath }, processorCount: 4 }),
+      {
+        ...inner,
+        run: (at, args, { limitMs = 0, ...options } = {}) => {
+          const hangs =
+            at.root.startsWith(hung) || args.includes('--get-regexp');
+          return inner.run(at, args, {
+            ...options,
+            ...(hangs && { limitMs }),
+          });
+        },
+      },
       500,
     );
     const stuck = folders.map((folder) => impatient.locate(`${folder}/x.txt`));

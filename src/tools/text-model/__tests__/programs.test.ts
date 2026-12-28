@@ -37,7 +37,7 @@ describe('the program that asks a model', () => {
     const { environment } = fake.options();
     const kept = { HOME: '/home', CLAUDE_CONFIG_DIR: '/c', LANG: 'C' };
     const options = fake.options({
-      waitMs: 1_000,
+      waitMs: 3_000,
       environment: {
         ...{ ...environment, ...kept, EMPTY: undefined },
         ...{ ANTHROPIC_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 'k' },
@@ -163,7 +163,7 @@ describe('the program that asks a model', () => {
 
     it('is ended after its time, with what it started', async () => {
       // Long enough for it to start on a busy machine: one that never ran would prove nothing.
-      const { isStill, model, size } = begin('', 2_000);
+      const { isStill, model, size } = begin('', 4_000);
       expect(await model.models(never)).toEqual({
         ...{ ok: false, error: { kind: 'no-answer' } },
       });

@@ -1,0 +1,156 @@
+/** What the listeners of an element are called with. */
+type Heard = (event: object) => void;
+
+/**
+ * An element as far as the page needs one, which a test without a browser can press, scroll and read. It has no size but
+ * the height that a test gives it, and no style counts.
+ */
+export class FakeElement {
+  className = '';
+  readonly style: Record<string, unknown> = { setProperty: () => undefined };
+  readonly dataset = {};
+  hidden = false;
+  disabled = false;
+  scrollTop = 0;
+  clientHeight = 0;
+  readonly offsetTop = 0;
+  id = '';
+  tabIndex = 0;
+  readonly clientWidth = 0;
+  readonly offsetWidth = 0;
+  readonly isConnected = false;
+  textContent = '';
+  /** What is written in it, as in a field. */
+  value = '';
+  private children: (FakeElement | string)[] = [];
+  private parent: FakeElement | undefined;
+  private readonly attributes = new Map<string, string>();
+  private readonly heard = new Map<string, Heard[]>();
+
+  /** @param tag - Its name, such as `dialog`. */
+  constructor(private readonly tag = 'div') {}
+
+  readonly classList = {
+    add: (name: string) => this.classList.toggle(name, true),
+    contains: (name: string) => this.className.split(' ').includes(name),
+    toggle: (name: string, isOn = !this.classList.contains(name)) => {
+      const others = this.className.split(' ').filter((one) => one !== name);
+      this.className = [...others, ...(isOn ? [name] : [])].join(' ');
+    },
+  };
+
+  append(...added: (FakeElement | string)[]): void {
+    added.forEach((one) => {
+      if (one instanceof FakeElement) {
+        one.parent = this;
+      }
+    });
+    this.children.push(...added);
+  }
+  prepend(...added: (FakeElement | string)[]): void {
+    this.append(...added);
+  }
+  replaceChildren(...added: (FakeElement | string)[]): void {
+    this.children = [];
+    this.append(...added);
+  }
+  replaceWith(next: FakeElement): void {
+    const { parent } = this;
+    if (parent !== undefined) {
+      parent.children[parent.children.indexOf(this)] = next;
+      next.parent = parent;
+    }
+  }
+  remove(): void {
+    const { parent } = this;
+    if (parent !== undefined) {
+      parent.children = parent.children.filter((one) => one !== this);
+      this.parent = undefined;
+    }
+  }
+  /** Every element below it, itself first. */
+  all(): FakeElement[] {
+    const below = this.children.filter((one) => one instanceof FakeElement);
+    return [this, ...below.flatMap((one) => one.all())];
+  }
+  /** @param selector - One class or the name of a tag; anything else is not here. */
+  private isOf(selector: string): boolean {
+    const [, name] = /^\.([\w-]+)$/.exec(selector) ?? [];
+    return name === undefined
+      ? this.tag === selector
+      : this.classList.contains(name);
+  }
+  querySelector(selector: string): FakeElement | null {
+    const [, ...below] = this.all();
+    return below.find((one) => one.isOf(selector)) ?? null;
+  }
+  closest(selector: string): FakeElement | null {
+    return this.isOf(selector)
+      ? this
+      : (this.parent?.closest(selector) ?? null);
+  }
+  getAttribute(name: string): string | null {
+    return this.attributes.get(name) ?? null;
+  }
+  setAttribute(name: string, value: string): void {
+    this.attributes.set(name, value);
+  }
+  removeAttribute(name: string): void {
+    this.attributes.delete(name);
+  }
+  addEventListener(name: string, hears: Heard): void {
+    this.heard.set(name, [...(this.heard.get(name) ?? []), hears]);
+  }
+  contains(other: FakeElement | null): boolean {
+    return other !== null && this.all().includes(other);
+  }
+  /** Nothing is painted. */
+  getContext(): null {
+    return null;
+  }
+  focus(): void {}
+  select(): void {}
+  setSelectionRange(): void {}
+  showModal(): void {}
+  close(): void {
+    this.heard.get('close')?.forEach((hears) => hears({}));
+  }
+  /** Scrolls it, as a user does. */
+  scrollTo(top: number): void {
+    this.scrollTop = top;
+    this.heard.get('scroll')?.forEach((hears) => hears({}));
+  }
+  press(): void {
+    this.heard.get('click')?.forEach((hears) => hears({}));
+  }
+  /** Has it hear a press twice on something in it. */
+  pressTwice(target: FakeElement): void {
+    this.heard.get('dblclick')?.forEach((hears) => hears({ target }));
+  }
+}
+
+/** What the page takes from the browser around it, for `vi.stubGlobal`. */
+export const FAKE_BROWSER = {
+  document: {
+    createElement: (tag: string) => new FakeElement(tag),
+    addEventListener: () => undefined,
+    activeElement: null,
+    documentElement: new FakeElement(),
+  },
+  window: {
+    setTimeout: (what: () => void, ms: number) => setTimeout(what, ms),
+    clearTimeout: (timer?: ReturnType<typeof setTimeout>) =>
+      clearTimeout(timer),
+    addEventListener: () => undefined,
+  },
+  Element: FakeElement,
+  /** No field here grows with its text. */
+  HTMLTextAreaElement: class {},
+  /** No theme names a color. */
+  getComputedStyle: () => ({ getPropertyValue: () => '' }),
+  Highlight: Set,
+  CSS: { highlights: new Map() },
+  ResizeObserver: class {
+    observe(): void {}
+  },
+};

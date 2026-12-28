@@ -82,6 +82,6 @@ describe('all the changes of a file that are told', () => {
       }
       expect(several).toBeGreaterThan(300);
     },
-    60_000,
+    180_000,
   );
 });

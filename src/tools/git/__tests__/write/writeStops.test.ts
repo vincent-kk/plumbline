@@ -37,9 +37,7 @@ describe('the stop of a write', () => {
   const stopped = async (call: WriteCall, by: 'cancel' | 'force') => {
     const stop = new AbortController();
     const ended = testWriter().write(repository, call, { [by]: stop.signal });
-    await expect
-      .poll(() => fs.existsSync(started), { timeout: 5000 })
-      .toBe(true);
+    await expect.poll(() => fs.existsSync(started)).toBe(true);
     stop.abort();
     return ended;
   };
@@ -117,9 +115,7 @@ describe('the stop of a write', () => {
       const stop = new AbortController();
       const { write } = testWriter({}, { gitPath });
       const ended = write(repository, merge, { force: stop.signal });
-      await expect
-        .poll(() => fs.existsSync(started), { timeout: 5000 })
-        .toBe(true);
+      await expect.poll(() => fs.existsSync(started)).toBe(true);
       stop.abort();
       expect(await ended).toMatchObject({ kind: 'exited', exitCode: 0 });
     },
@@ -136,9 +132,7 @@ describe('the stop of a write', () => {
       const stop = new AbortController();
       const { write } = testWriter({}, { gitPath });
       const ended = write(repository, merge, { force: stop.signal });
-      await expect
-        .poll(() => fs.existsSync(started), { timeout: 5000 })
-        .toBe(true);
+      await expect.poll(() => fs.existsSync(started)).toBe(true);
       // Busy while git ends, just before the stop looks at the group for the second time.
       const cell = new Int32Array(new SharedArrayBuffer(4));
       setTimeout(() => Atomics.wait(cell, 0, 0, 800), 25);
@@ -162,14 +156,12 @@ describe('the stop of a write', () => {
     const stop = new AbortController();
     const { write } = testWriter({}, { gitPath });
     const ended = write(repository, merge, { force: stop.signal });
-    await expect
-      .poll(() => fs.existsSync(started), { timeout: 5000 })
-      .toBe(true);
+    await expect.poll(() => fs.existsSync(started)).toBe(true);
     // Between the end of git and the time its output may stay open.
     await new Promise((done) => setTimeout(done, 60));
     stop.abort();
     expect(await ended).toMatchObject({ kind: 'exited', exitCode: 3 });
-    await expect.poll(() => fs.existsSync(late), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => fs.existsSync(late)).toBe(true);
   });
 
   it('that came after git had ended leaves that alone also where its output is a pipe', async () => {
@@ -183,14 +175,12 @@ describe('the stop of a write', () => {
     const { write } = testWriter({}, { gitPath });
     const fetch = { form: 'fetch', remote: 'o' } as const;
     const ended = write(repository, fetch, { cancel: stop.signal });
-    await expect
-      .poll(() => fs.existsSync(started), { timeout: 5000 })
-      .toBe(true);
+    await expect.poll(() => fs.existsSync(started)).toBe(true);
     // The program that it left holds the pipe for longer than the call waits for that.
     await new Promise((done) => setTimeout(done, 100));
     stop.abort();
     expect(await ended).toMatchObject({ kind: 'exited', exitCode: 3 });
-    await expect.poll(() => fs.existsSync(late), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => fs.existsSync(late)).toBe(true);
   });
 
   it('that came before the start changes nothing', async () => {

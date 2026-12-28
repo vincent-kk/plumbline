@@ -36,7 +36,7 @@ it('tells of the frames and of the messages, alone and while the graph is read a
   expect(reading).toMatch(/kind=state count=3 /);
   expect(reading).toMatch(/kind=place count=1 /);
   expect(about('GRAPH_PAGE_SUMMARY')).toHaveLength(2);
-}, 60_000);
+}, 180_000);
 
 it('tells how a repository opens, and changes nothing in it', async (context) => {
   const repository = TestRepository.create();
@@ -62,7 +62,7 @@ it('tells how a repository opens, and changes nothing in it', async (context) =>
   } finally {
     repository.dispose();
   }
-}, 60_000);
+}, 180_000);
 
 it('refuses a row that is not there, and a folder without the page', async () => {
   const below = await run('--commits', '10', '--row', '10');

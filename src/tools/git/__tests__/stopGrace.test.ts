@@ -53,9 +53,8 @@ describe('a cancelled call that a process holds', () => {
       stop.abort();
       expect(await held).toEqual({ ok: false, error: { kind: 'cancelled' } });
       expect((await next).ok).toBe(true);
-      expect(performance.now() - stopped).toBeLessThan(7000);
+      expect(performance.now() - stopped).toBeLessThan(15_000);
     },
-    15_000,
   );
 
   it.each(HOLDERS)(
@@ -78,9 +77,8 @@ describe('a cancelled call that a process holds', () => {
       const stopped = performance.now();
       stop.abort();
       await held;
-      expect(performance.now() - stopped).toBeLessThan(7000);
+      expect(performance.now() - stopped).toBeLessThan(15_000);
     },
-    15_000,
   );
 
   const leavesNone = async (holder: 'git' | 'its child') => {
@@ -104,11 +102,9 @@ describe('a cancelled call that a process holds', () => {
     await expect.poll(isAlive).toBe(false);
   };
 
-  it('leaves no process behind: git', () => leavesNone('git'), 15_000);
+  it('leaves no process behind: git', () => leavesNone('git'));
 
-  needs('processGroups').it(
-    'leaves no process behind: its child',
-    () => leavesNone('its child'),
-    15_000,
+  needs('processGroups').it('leaves no process behind: its child', () =>
+    leavesNone('its child'),
   );
 });

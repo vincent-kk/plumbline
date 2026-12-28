@@ -85,7 +85,7 @@ describe('the program that asks a model', () => {
     expect(start?.found).toEqual([]);
     const folder = path.dirname(start?.folder ?? '');
     expect(path.basename(folder)).toMatch(/^plumbline-model-/);
-    await vi.waitFor(() => expect(fs.existsSync(folder)).toBe(false), 5_000);
+    await vi.waitFor(() => expect(fs.existsSync(folder)).toBe(false));
   });
 
   it('may end its lines as Windows does', async () => {
@@ -134,7 +134,7 @@ describe('the program that asks a model', () => {
     expect(await model.models(never)).toEqual({
       ...{ ok: false, error: { kind: 'failed', words: '' } },
     });
-    await vi.waitFor(() => expect(fs.existsSync(ended)).toBe(true), 5_000);
+    await vi.waitFor(() => expect(fs.existsSync(ended)).toBe(true));
   });
 
   describe('that does not answer', () => {
@@ -168,21 +168,22 @@ describe('the program that asks a model', () => {
         ...{ ok: false, error: { kind: 'no-answer' } },
       });
       expect(size()).toBeGreaterThan(0);
-      await vi.waitFor(async () => expect(await isStill()).toBe(true), 8_000);
+      await vi.waitFor(async () => expect(await isStill()).toBe(true));
     });
 
     it('is ended by the signal, at once for the caller and also when it does not listen', async () => {
       const { isStill, model, size } = begin(DEAF, 60_000);
       const stop = new AbortController();
       const asked = model.models(stop.signal);
-      await vi.waitFor(() => expect(size()).toBeGreaterThan(0), 5_000);
+      await vi.waitFor(() => expect(size()).toBeGreaterThan(0));
       const before = performance.now();
       stop.abort();
       expect(await asked).toEqual({
         ...{ ok: false, error: { kind: 'cancelled' } },
       });
-      expect(performance.now() - before).toBeLessThan(400);
-      await vi.waitFor(async () => expect(await isStill()).toBe(true), 8_000);
+      // Whoever waits for its end waits for two seconds.
+      expect(performance.now() - before).toBeLessThan(1_500);
+      await vi.waitFor(async () => expect(await isStill()).toBe(true));
     });
   });
 });

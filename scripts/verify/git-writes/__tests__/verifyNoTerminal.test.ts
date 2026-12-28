@@ -12,6 +12,6 @@ describe('writes started from a terminal', () => {
       );
       expect(stdout).toContain('NO_WRITE_WAITS cases=4');
     },
-    70_000,
+    180_000,
   );
 });

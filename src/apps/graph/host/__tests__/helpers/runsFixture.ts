@@ -77,9 +77,7 @@ export async function runsFixture(repository: TestRepository) {
     return answer?.kind === 'refused' ? answer.reason : answer?.kind;
   };
   const ended = async () => {
-    await expect
-      .poll(() => last('run-ended'), { timeout: 10_000 })
-      .toBeDefined();
+    await expect.poll(() => last('run-ended')).toBeDefined();
     return last('run-ended');
   };
   return {

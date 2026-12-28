@@ -1,5 +1,6 @@
 import * as path from 'node:path';
 import { defineConfig } from 'vitest/config';
+import { TEST_LIMITS } from './scripts/test-limits/limits';
 import { createFailureReport } from './scripts/test-report/createFailureReport';
 import { createLeftOutReport } from './scripts/test-report/createLeftOutReport';
 import tsconfig from './tsconfig.json';
@@ -27,9 +28,9 @@ export default defineConfig({
       createFailureReport('out/failed-tests'),
       createLeftOutReport((line) => console.log(line)),
     ],
-    // Many tests start real git processes, which a busy machine delays. A request that must
-    // not hang fails within the time limit, since a request itself gives up after 30 s.
-    testTimeout: 20_000,
-    expect: { poll: { timeout: 10_000 } },
+    // Many tests start real git processes, which a busy machine delays.
+    testTimeout: TEST_LIMITS.test,
+    expect: { poll: { timeout: TEST_LIMITS.wait } },
+    setupFiles: ['scripts/test-limits/setUpWaits.ts'],
   },
 });

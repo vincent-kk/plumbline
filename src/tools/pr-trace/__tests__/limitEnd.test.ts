@@ -37,7 +37,7 @@ describe('a commit on the screen at the limit', () => {
     await pass(1200);
     expect(fixture.asked).toHaveLength(1);
     fixture.state.now += 1;
-    await expect.poll(() => trace()?.number, { timeout: 5000 }).toBe(12);
+    await expect.poll(() => trace()?.number).toBe(12);
     expect(trace()?.limitedUntil).toBeUndefined();
     await pass(1200);
     expect(fixture.asked).toHaveLength(2);

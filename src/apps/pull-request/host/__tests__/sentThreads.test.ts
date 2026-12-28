@@ -225,7 +225,7 @@ describe('a comment that was sent while the conversations were read', () => {
       expect(wrong.slice(0, 5)).toEqual([]);
       expect(count).toBeGreaterThan(50);
     },
-    60_000,
+    180_000,
   );
 
   it('is one of several, each of which is shown once, also in other words', () => {

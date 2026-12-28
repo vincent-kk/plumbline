@@ -97,7 +97,7 @@ describe('a pull', () => {
         expect(answer.kind === 'done', shape).toBe(theirs.code === 0);
       }
     },
-    60_000,
+    180_000,
   );
 
   it('tells which setting decides about a rebase', async () => {

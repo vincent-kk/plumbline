@@ -161,7 +161,7 @@ describe('a page of the graph', () => {
     page.graph.setVisible(false);
     page.host.called();
     void page.say('run', run);
-    await expect.poll(page.graph.runs, { timeout: 10_000 }).toBe(0);
+    await expect.poll(page.graph.runs).toBe(0);
     one.write('b.txt', '1');
     page.graph.workChanged();
     await page.host.quiet();
@@ -207,7 +207,7 @@ describe('a page of the graph', () => {
     const run = await switchTo('refs/heads/side');
     void page.say('run', run);
     page.graph.close();
-    await expect.poll(page.graph.runs, { timeout: 10_000 }).toBe(0);
+    await expect.poll(page.graph.runs).toBe(0);
     expect(page.host.watches.size).toBe(0);
     // This one is never seen.
     page.said.length = 0;

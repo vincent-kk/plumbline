@@ -214,7 +214,7 @@ describe('a change in a language that is known by its marks', () => {
       }
       expect(told).toBeGreaterThan(300);
     },
-    60_000,
+    180_000,
   );
 
   it('loses whole lines of comments only in a text without them', () => {

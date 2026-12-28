@@ -259,6 +259,6 @@ describe('calls without a user action', () => {
         ).sort(),
       );
     },
-    30_000,
+    180_000,
   );
 });

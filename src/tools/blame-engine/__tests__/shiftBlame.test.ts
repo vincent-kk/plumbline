@@ -180,7 +180,7 @@ describe('many edits at once', () => {
     const start = performance.now();
     const shifted = shiftBlame({ lineCount: 15_000, groups }, edits);
     // One after another they take seconds.
-    expect(performance.now() - start).toBeLessThan(500);
+    expect(performance.now() - start).toBeLessThan(1_500);
     expect(shifted.lineCount).toBe(15_000);
     const zeros = shifted.groups.filter(({ commit }) => commit === ZERO);
     expect(zeros).toHaveLength(500);

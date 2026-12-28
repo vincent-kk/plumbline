@@ -120,7 +120,7 @@ describe('a rewrite', () => {
       }
       expect(done).toBeGreaterThan(0);
     },
-    60_000,
+    180_000,
   );
 });
 

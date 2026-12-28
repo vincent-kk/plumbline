@@ -81,8 +81,8 @@ export function createGraphPage({ page, post }: GraphPageNeeds): GraphPage {
     onVisible: say,
     onWidths: (widths) => {
       if (facts.opened !== undefined) {
-        const { author, commit, date, pull } = facts.opened.columns;
-        const columns = { author, commit, date, pull, ...widths };
+        const { author, commit, date } = facts.opened.columns;
+        const columns = { author, commit, date, ...widths };
         facts.keepColumns(columns);
         say({ kind: 'columns', columns });
       }
@@ -150,7 +150,6 @@ export function createGraphPage({ page, post }: GraphPageNeeds): GraphPage {
     hasDragged: picking.hasDragged,
     onPick: picking.pick,
     isCommand: ({ ctrlKey, metaKey }) => (isMac ? metaKey : ctrlKey),
-    onPull: (row) => menus.openPull(model.factsOf(row).id),
     labelsOf: (row) => model.factsOf(row).labels,
     onSwitch: ({ kind, ref, remote: at = '' }) => {
       if (kind === 'local') {
@@ -292,7 +291,8 @@ export function createGraphPage({ page, post }: GraphPageNeeds): GraphPage {
       draw(message);
       refreshing.read(message.state.reading);
     },
-    ...{ texts: draw, changes: draw, pulls: draw },
+    ...{ texts: draw, changes: draw },
+    'pull-request': menus.takePull,
     // The page finds what is picked by its ids.
     selection: () => undefined,
     ...{ preview: desk.take, step: desk.take, undo: desk.take },
@@ -322,6 +322,7 @@ export function createGraphPage({ page, post }: GraphPageNeeds): GraphPage {
     refused: ({ reason, request }) => {
       desk.drop(request);
       details.drop(request);
+      menus.drop(request);
       search.drop(request);
       refreshing.drop(request);
       if (facts.drop(request)) {

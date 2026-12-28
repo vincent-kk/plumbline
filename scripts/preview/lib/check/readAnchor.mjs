@@ -359,13 +359,12 @@ export async function readAnchor(page, anchor) {
             ? 'cut'
             : 'whole';
         return [
-          ...['date', 'author', 'id', 'pr'].map((name) => {
+          ...['date', 'author', 'id'].map((name) => {
             const at = `:scope > .${name}`;
             const head = document.querySelector('.head').querySelector(at);
             return `${name} ${Math.round(left(row?.querySelector(at)) - left(head))}`;
           }),
           `dates ${howAre('.row > .date')}`,
-          `pull requests ${howAre('.row > .pr')}`,
         ].join(', ');
       })) ?? ''
     );
@@ -393,7 +392,7 @@ export async function readAnchor(page, anchor) {
       (await frame?.evaluate(() => {
         const row = document.querySelector('.row:has(.id)');
         const cells = [...row.children];
-        const names = ['graph', 'titles', 'date', 'author', 'id', 'pull'];
+        const names = ['graph', 'titles', 'date', 'author', 'id'];
         const { right } = row.getBoundingClientRect();
         const end = Math.max(
           ...cells.map((one) => one.getBoundingClientRect().right),
@@ -403,6 +402,21 @@ export async function readAnchor(page, anchor) {
           `left over ${Math.round(right - end)}`,
         ].join(', ');
       })) ?? ''
+    );
+  }
+  if (anchor === 'graph-menu') {
+    // The entries of the open menu, each with why it is dimmed.
+    const frame = await findDrawnFrame(page, 'main#graph');
+    return (
+      (await frame?.evaluate(() =>
+        [...document.querySelectorAll('.menu button')]
+          .map((button) => {
+            const name = button.querySelector('.name').textContent;
+            const isDimmed = button.getAttribute('aria-disabled') === 'true';
+            return isDimmed ? `${name} (${button.title})` : name;
+          })
+          .join('\n'),
+      )) ?? ''
     );
   }
   if (anchor === 'graph-labels') {

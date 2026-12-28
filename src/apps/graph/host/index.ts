@@ -6,6 +6,7 @@ export type {
   HostAnswer,
   HostMessage,
   HostRefusal,
+  KnownPull,
   ListedFile,
   SeekEnd,
 } from './types/hostMessage';

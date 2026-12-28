@@ -148,6 +148,7 @@ describe('the menu of a row', () => {
       items.forEach((item) => {
         if (item !== 'line') {
           item.onPress?.();
+          item.follows?.(() => undefined);
           press(item.opens?.() ?? []);
         }
       });
@@ -156,7 +157,7 @@ describe('the menu of a row', () => {
       ask: (_, { commit }) => hear(commit),
       copy: (text) => (numberOf(text) < 0 ? undefined : hear(text)),
       compare: { nameOf, onCompare: hear, onMark: hear, marked: idOf(9) },
-      onPull: hear,
+      pull: { follow: (id) => (hear(id), () => {}), lookUp() {}, open: hear },
       onMove: () => chosen.commits.forEach(hear),
       onSquash: () => chosen.commits.forEach(hear),
     });

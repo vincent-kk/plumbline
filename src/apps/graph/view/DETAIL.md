@@ -21,14 +21,12 @@ The cards `gv-3` to `gv-17`.
 - The row of the uncommitted changes is no commit of the data. It stands above the first one and leads
   to `HEAD`, whose number is known only once a piece names it, so a number that no commit has stands for
   `HEAD` until then and afterwards.
-- The date, the author, the commit and the pull request stand at the right edge, and the titles take all the room that they
+- The date, the author and the commit stand at the right edge, and the titles take all the room that they
   leave: names of branches stand before a title, and with a width of its own the column would cut both beside empty room.
-- The pull request has a column of its own and looks the same in every row, also where one brought in many commits. Beside
-  the title it was read as a part of that, and pushed the title aside when GitHub answered. The title is the one of git: a
-  number at its end can be that of another pull request. Only a merge has the title of its own, once that is known, since
-  its own words name nothing but a number and a branch; that of another one than it names, as in a fork, stays out. The
-  column stays in a narrow tab, in which the others go. Its name is `State`, for the icon in it, so the title of the number
-  and what a screen reader hears say that it is a pull request.
+- No row tells of a pull request. GitHub would be asked about each row that comes into sight, the answers come late, and those of one
+  branch are the same number many times. The details of a commit tell of its own, and its menu opens the page.
+- The title of a row is the one of git, also that of a merge, which GitHub writes without a word of what it brought: another one
+  would come late and change under the eyes, and would not be what a search looks into.
 - A column is made wider by the edge at its left, which takes room of the titles, down to `LEAST_TITLE_WIDTH`. A light line
   in the head shows each edge that can be moved, and no other. A window that is too narrow shows less of the titles and
   keeps the width that the user chose for a wider one.
@@ -148,8 +146,6 @@ The cards `gv-3` to `gv-17`.
   a theme are gray. Its letters have the theme's color for the ground or for texts, whichever can be read, or else black
   or white. Of the others only the ground and the border have the color: a letter in it could not be read in every theme,
   and in high contrast the border alone has it.
-- The color of a pull request's state is on its icon alone. Where most rows have one, a colored number in each draws
-  the eye before the titles do, which is what a graph is read by.
 - One button at most is filled, the one that is recommended. The border of the others is the theme's own for them: with
   that of the filled one, `Cancel` would stand out as much as what it cancels.
 - What takes away, disables or makes anew something that can have the focus does it by `keepFocus`. A focus that
@@ -205,8 +201,7 @@ The cards `gv-3` to `gv-17`.
 - The results of other words go after `FOUND_STALE_MS` (150 ms), since most answers come before that and the number
   would blink at every letter. The words stay in the field for another repository and are looked for there.
 - What a search found is painted in the letters themselves, with the colors of the editor's own find. A mark beside the
-  row alone leaves open whether its title, its author, its id or a branch was meant. The words of a merge that a row does
-  not show, since it has the title of the pull request, cannot be painted; the mark beside the row stays for them.
+  row alone leaves open whether its title, its author, its id or a branch was meant.
 - The letters are painted by ranges and not by elements, so that no cell of a row is made anew at a search.
 - The first search in a large repository reads the titles that are not known yet, and only then an icon turns in the box; later ones end before it could. A pattern that takes too long is told from one that finds nothing.
 - A text claims only what its answer proves. That nothing was changed is not said of an operation that may have
@@ -264,8 +259,16 @@ The cards `gv-3` to `gv-17`.
 - A menu has everything at once, in groups with a line between them. What is hard to take back needs no hiding: its name
   ends in `…`, and it asks first. Only the references of a commit have menus of their own, for these are about something else.
   A copy says of what it is, as `Copy Tag Name`, since the menus of a tag, a branch and a commit look alike.
-- What opens the page of a pull request has the icon of every press that opens a page of GitHub (`src/extension/DETAIL.md`). The number in the
-  row opens it too and keeps the icon of the state, which it is there to tell.
+- What opens the page of a pull request has the icon of every press that opens a page of GitHub (`src/extension/DETAIL.md`).
+- The menu of a commit has one entry for its pull request, whatever is known of it, and it is there from the beginning. GitHub is asked
+  when the menu is drawn, and the answer is written into the same button (`follows`): an entry that came or went would put another one
+  under the pointer just before the press, and a button made anew would lose the focus.
+  - A number with a page can be opened at once, also while nobody has confirmed it, as in a code lens. When GitHub names another one,
+    the entry says that. A press opens the page of the number that was seen, so the number goes to the host with it.
+  - An entry that opens nothing is dimmed and says why in its title. `Look Up Pull Request` stands in its place while the
+    user wants to be asked first; the menu stays open for the answer.
+  - Each answer carries the number of the request that followed the commit. One that comes late is for a menu that is closed, and must not
+    be read in that of another commit.
 - Two commits are compared from their menus, first one and then the other, so that keys can do it too. The
   first is remembered by its id, and only until the page opens another repository.
 - Which columns are shown is the choice of the user and which rows is that of the view, so a column is hidden
@@ -304,14 +307,13 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 ### AC-graph-view-words — what a row says
 
-- The current branch comes first; a branch and the same one of a remote are one label; a merge has the
-  title of its pull request once that is known, and every other commit that of git, whatever number it ends with; a date has its year and its hour; how many references are
+- The current branch comes first; a branch and the same one of a remote are one label; every title is that of git, also of
+  a merge; a date has its year and its hour; how many references are
   named by the room of the titles.
 
 ### AC-graph-view-loaded — a graph as it is told
 
-- Rows of the page and of the host; the row of the changes that comes and goes; texts and pull requests
-  that stay with their commit in the next graph; the old graph until the new one is placed.
+- Rows of the page and of the host; the row of the changes that comes and goes; texts that stay with their commit in the next graph; the old graph until the new one is placed.
 
 ### AC-graph-view-arranging — picking and moving commits
 
@@ -376,6 +378,11 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 - Behind, ahead, both with a setting and without one, and gone on the remote; a cancel of the pull; a switch that git refuses; a pull that is
   not chosen; one question where text is not saved.
+
+### AC-graph-view-menu-pull — the pull request in the menu of a commit, over the real host
+
+- GitHub is asked about no row, and about one commit when its menu opens; a late answer in the same button; the page of the number that was
+  seen; each reason; a press that looks it up; nothing of another commit; nothing followed once the menu is closed.
 
 ### AC-graph-view-answering — when a question can be agreed to
 

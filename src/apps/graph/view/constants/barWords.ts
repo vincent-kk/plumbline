@@ -53,7 +53,6 @@ export const BAR_WORDS = {
     date: 'Date Column',
     author: 'Author Column',
     commit: 'Commit Column',
-    pull: 'State Column',
   },
   orders: {
     date: 'Order by Commit Date',

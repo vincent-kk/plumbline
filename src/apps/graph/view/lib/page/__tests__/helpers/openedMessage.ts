@@ -12,8 +12,7 @@ export const openedMessage = (): HostMessage => ({
     ...{ order: 'date', firstParentOnly: false, hidesTags: false },
     ...{ hidesStashes: false, onlyBranches: [], hiddenRemotes: [] },
   },
-  columns: { date: true, author: true, commit: true, pull: true },
+  columns: { date: true, author: true, commit: true },
   filesView: { isList: false, isCompact: true },
   limits: LIMITS,
-  looksUpPulls: false,
 });

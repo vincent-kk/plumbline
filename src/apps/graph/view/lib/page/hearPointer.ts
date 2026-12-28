@@ -15,7 +15,6 @@ export interface PointerNeeds {
   /** Whether the release is that of a drag, which is no press. */
   readonly hasDragged: () => boolean;
   readonly onToggle: (row: number) => void;
-  readonly onPull: (row: number) => void;
   /** Opens the menu of a row, or of one of its references. */
   readonly onMenu: (
     row: number,
@@ -30,8 +29,7 @@ const within = (target: EventTarget | null, selector: string) =>
 
 /**
  * Hears the pointer on the rows: a press picks and opens, with Shift it picks up to the row and with
- * Command one more, on the number of a pull request it opens that, twice on a branch it switches to it,
- * and the right button opens the menu.
+ * Command one more, twice on a branch it switches to it, and the right button opens the menu.
  */
 export function hearPointer(
   { root, rowOf }: Pick<RowList, 'root' | 'rowOf'>,
@@ -73,8 +71,6 @@ export function hearPointer(
     if (ref?.classList.contains('more')) {
       const { bottom: y, left: x } = ref.getBoundingClientRect();
       needs.onMenu(row, undefined, { x, y });
-    } else if (within(target, '.pull') !== null) {
-      needs.onPull(row);
     } else if (ref === null) {
       onPick(row, 'alone');
       needs.onToggle(row);

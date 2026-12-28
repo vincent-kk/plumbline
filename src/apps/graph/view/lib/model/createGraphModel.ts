@@ -2,7 +2,7 @@ import type { GraphChanges, GraphRefs } from '@apps/graph/data';
 import type { GraphState, HostMessage } from '@apps/graph/host';
 import { ROW_FLAG } from '@apps/graph/data/constants/rowFlag';
 import type { RefLabel } from '../../types/refLabel';
-import type { RowFacts, RowPull, RowWords } from '../../types/row';
+import type { RowFacts, RowWords } from '../../types/row';
 import { refLabels } from '../labels/refLabels';
 import { createLoadedGraph, type LoadedGraph } from './createLoadedGraph';
 
@@ -38,8 +38,7 @@ const headOf = (refs: GraphRefs | undefined) =>
 
 /** Creates the model without a graph. It draws nothing and says nothing to the host. */
 export function createGraphModel(): GraphModel {
-  const words = new Map<string, Omit<RowWords, 'pull'>>();
-  const pulls = new Map<string, RowPull>();
+  const words = new Map<string, RowWords>();
   const states = new Map<number, GraphState>();
   let labels: ReadonlyMap<string, readonly RefLabel[]> = new Map();
   let refs: GraphRefs | undefined;
@@ -62,39 +61,26 @@ export function createGraphModel(): GraphModel {
     return now?.setChanges(kept, changes) ?? false;
   };
   /**
-   * Keeps something of the rows of a graph by the ids of their commits.
-   * @param put - Keeps it, and tells whether it is something else than before.
+   * Keeps what rows say, from one on, by the ids of their commits.
    * @returns The rows to write again. The same is told often, and a row takes a while to write.
    */
-  const keep = (
-    graph: number,
-    rows: readonly number[],
-    put: (id: string, at: number) => boolean,
-  ): Change => {
-    const of = graphOf(graph);
-    const changed = rows.flatMap((hostRow, at) => {
-      const row = of?.pageRow(hostRow) ?? 0;
-      const id = of?.placed.idOf(row) ?? '';
-      return id !== '' && put(id, at) ? [row] : [];
-    });
-    return { texts: of === shown ? changed : [] };
-  };
-  /** Keeps what rows say, from one on. */
   const learn = (
     graph: number,
     first: number,
     texts: Extract<HostMessage, { kind: 'texts' }>['texts'],
   ): Change => {
-    const rows = texts.map((_, at) => first + at);
-    return keep(graph, rows, (id, at) => {
-      const text = texts[at];
-      if (text === undefined || words.has(id)) {
-        return false;
+    const of = graphOf(graph);
+    const changed = texts.flatMap((text, at) => {
+      const row = of?.pageRow(first + at) ?? 0;
+      const id = of?.placed.idOf(row) ?? '';
+      if (id === '' || words.has(id)) {
+        return [];
       }
       const { author, authorTime: authoredAt, title: subject } = text;
       words.set(id, { author, authoredAt, subject });
-      return true;
+      return [row];
     });
+    return { texts: of === shown ? changed : [] };
   };
   const addRows = ({
     graph,
@@ -134,10 +120,9 @@ export function createGraphModel(): GraphModel {
     },
     factsOf: (row) => {
       const id = shown?.placed.idOf(row) ?? '';
-      const [said, pull] = [words.get(id), pulls.get(id)];
       return {
         id,
-        words: said && { ...said, ...(pull && { pull }) },
+        words: words.get(id),
         labels: labels.get(id) ?? [],
         isMerge: ((shown?.placed.flagsOf(row) ?? 0) & ROW_FLAG.merge) > 0,
         isCurrent: row === shown?.placed.headRow,
@@ -147,7 +132,7 @@ export function createGraphModel(): GraphModel {
     take: (message) => {
       switch (message.kind) {
         case 'opened':
-          [words, pulls, states].forEach((kept) => kept.clear());
+          [words, states].forEach((kept) => kept.clear());
           [shown, coming, refs] = [undefined, undefined, undefined];
           [changes, labels] = [NO_CHANGES, new Map()];
           return {};
@@ -181,28 +166,6 @@ export function createGraphModel(): GraphModel {
           return {};
         case 'texts':
           return learn(message.graph, message.first, message.texts);
-        case 'pulls': {
-          const rows = message.pulls.map(({ row }) => row);
-          return keep(message.graph, rows, (id, at) => {
-            const { grade, number, state, title } = message.pulls[at] ?? {};
-            const before = pulls.get(id);
-            if (number === undefined) {
-              return pulls.delete(id);
-            }
-            pulls.set(id, {
-              number,
-              ...(state && { state }),
-              ...(title !== undefined && { title }),
-              ...(grade && { grade }),
-            });
-            return (
-              before?.number !== number ||
-              before.state !== state ||
-              before.title !== title ||
-              before.grade !== grade
-            );
-          });
-        }
         default:
           return {};
       }

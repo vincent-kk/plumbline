@@ -40,15 +40,23 @@ export interface RowTexts {
   readonly texts: readonly RowText[];
 }
 
-/** The pull request of a row, as far as it is known. */
-export interface RowPull {
-  readonly row: number;
-  readonly number?: number;
-  readonly title?: string;
-  readonly state?: 'open' | 'closed' | 'merged';
-  /** How sure its number is, while its state is not known. */
-  readonly grade?: NonNullable<PullTrace['grade']>;
-}
+/** What is known of the pull request of a commit whose menu is open. */
+export type KnownPull =
+  /** One whose page can be opened, also while nobody has confirmed its number. */
+  | { readonly kind: 'number'; readonly number: number }
+  | { readonly kind: 'none' }
+  /** The answer is on its way. */
+  | { readonly kind: 'waiting' }
+  /** GitHub is asked only when the user presses. */
+  | { readonly kind: 'unasked' }
+  /** Nobody can tell. Without a circumstance it was git that failed. */
+  | ({ readonly kind: 'unknown' } & Pick<
+      PullTrace,
+      'circumstance' | 'host' | 'limitedUntil'
+    > & {
+        /** Where the sign-in for the host came from. */
+        readonly authSource?: 'gh' | 'vscode';
+      });
 
 /** A file in a list. */
 export interface ListedFile extends Pick<
@@ -205,8 +213,6 @@ export type HostMessage =
       readonly columns: GraphColumns;
       readonly filesView: FilesView;
       readonly limits: typeof LIMITS;
-      /** Whether pull requests are looked up without a press; a setting of the user. */
-      readonly looksUpPulls: boolean;
     }
   /** The window has other repositories now; the page goes on with the one that it shows. */
   | {
@@ -320,11 +326,8 @@ export type HostMessage =
       readonly kind: 'changes';
       readonly changes: GraphChanges;
     }
-  | {
-      readonly kind: 'pulls';
-      readonly graph: number;
-      readonly pulls: readonly RowPull[];
-    }
+  /** What is known of the pull request of the commit that `follow-pull` named. It comes again, for the same request, when something else is known. */
+  | (Answered & { readonly kind: 'pull-request'; readonly pull: KnownPull })
   | (Answered & {
       readonly kind: 'details';
       /** Names what is told here in later messages. */

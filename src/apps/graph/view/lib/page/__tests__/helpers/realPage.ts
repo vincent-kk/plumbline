@@ -68,6 +68,21 @@ export async function realPage(repository: TestRepository) {
     asked: () => dialog()?.text(),
     title: () => dialog()?.querySelector('h2')?.text(),
     field: () => dialog()?.querySelector('.field')?.querySelector('input'),
+    /** Scrolls the list. */
+    scrollTo: async (top: number) => {
+      scroller.scrollTo(top);
+      await settle();
+    },
+    /** Opens the menu of the row that says this. */
+    openMenu: async (words: string) => {
+      const rows = scroller
+        .all()
+        .filter((one) => one.classList.contains('row'));
+      scroller.pressRight(found(words, rows));
+      await settle();
+    },
+    /** The buttons of the open menu; the same elements as long as it is open. */
+    menu: () => root.querySelector('.menu')?.querySelectorAll('button') ?? [],
     /** Presses twice on the name of a reference. */
     switchTo: async (name: string) => {
       const labels = scroller

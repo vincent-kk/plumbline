@@ -11,7 +11,7 @@ import { window as fakeWindow } from '@tests/helpers/fakeVscode';
 import { needs } from '@tests/helpers/needs';
 import { TestRepository } from '@tests/helpers/testRepository';
 import type { HostChoice } from '../app/graph/host/createGraphHost';
-import { bothPages, type Page } from './helpers/bothPages';
+import { bothPages, NUMBER, type Page } from './helpers/bothPages';
 
 vi.mock('vscode', () => import('@tests/helpers/fakeVscode'));
 
@@ -94,6 +94,10 @@ const switching = (page: Page) => begin(page, SWITCH, 'step');
 const comparing = { more: () => ({ rows: [2, 0] }) };
 const ROW = { more: () => ({ row: 0 }) };
 
+const following = {
+  before: (page: Page) => page.say('follow-pull', ROW.more()),
+};
+
 const CASES: { readonly [K in PageMessage['kind']]: Case } = {
   ready: {},
   'choose-repository': { more: () => ({ place: 0 }) },
@@ -107,7 +111,7 @@ const CASES: { readonly [K in PageMessage['kind']]: Case } = {
   },
   columns: {
     more: () => ({
-      columns: { date: true, author: false, commit: true, pull: true },
+      columns: { date: true, author: false, commit: true },
     }),
   },
   'files-view': { more: () => ({ isList: true }) },
@@ -132,7 +136,16 @@ const CASES: { readonly [K in PageMessage['kind']]: Case } = {
       name: 'openCommit',
     }),
   },
-  'open-pull': ROW,
+  'follow-pull': ROW,
+  'leave-pull': following,
+  'look-up-pull': {
+    ...following,
+    more: (page) => ({ follow: page.last('pull-request')?.request }),
+  },
+  'open-pull': {
+    ...following,
+    more: () => ({ ...ROW.more(), number: NUMBER }),
+  },
   search: {
     more: () => ({
       search: { text: 'c', isCaseSensitive: false, isPattern: false },

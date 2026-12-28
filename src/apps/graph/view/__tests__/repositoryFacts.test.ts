@@ -15,9 +15,9 @@ const OPENED: Extract<HostMessage, { kind: 'opened' }> = {
     ...{ hidesTags: false, hidesStashes: false, onlyBranches: [] },
     ...{ hiddenRemotes: [], order: 'date', firstParentOnly: false },
   },
-  ...{ limits: LIMITS, looksUpPulls: false },
+  ...{ limits: LIMITS },
   filesView: { isList: false, isCompact: true },
-  columns: { date: true, author: true, commit: true, pull: true },
+  columns: { date: true, author: true, commit: true },
 };
 
 describe('what is known of the repository', () => {

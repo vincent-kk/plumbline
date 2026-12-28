@@ -18,7 +18,6 @@ export class FakeElement {
   tabIndex = 0;
   readonly clientWidth = 0;
   readonly offsetWidth = 0;
-  readonly isConnected = false;
   textContent = '';
   /** What is written in it, as in a field. */
   value = '';
@@ -83,9 +82,19 @@ export class FakeElement {
       ? this.tag === selector
       : this.classList.contains(name);
   }
-  querySelector(selector: string): FakeElement | null {
+  querySelectorAll(selector: string): FakeElement[] {
     const [, ...below] = this.all();
-    return below.find((one) => one.isOf(selector)) ?? null;
+    return below.filter((one) => one.isOf(selector));
+  }
+  querySelector(selector: string): FakeElement | null {
+    return this.querySelectorAll(selector)[0] ?? null;
+  }
+  /** Whether it is in another one, since no test has a document. */
+  get isConnected(): boolean {
+    return this.parent !== undefined;
+  }
+  getBoundingClientRect(): object {
+    return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
   }
   closest(selector: string): FakeElement | null {
     return this.isOf(selector)
@@ -126,6 +135,11 @@ export class FakeElement {
   press(): void {
     this.heard.get('click')?.forEach((hears) => hears({}));
   }
+  /** Has it hear the right button on something in it. */
+  pressRight(target: FakeElement): void {
+    const event = { target, clientX: 0, clientY: 0, preventDefault: () => {} };
+    this.heard.get('contextmenu')?.forEach((hears) => hears(event));
+  }
   /** Has it hear that the user chose something else in it. */
   change(): void {
     this.heard.get('change')?.forEach((hears) => hears({}));
@@ -150,6 +164,7 @@ export const FAKE_BROWSER = {
   document: {
     createElement: (tag: string) => new FakeElement(tag),
     addEventListener: () => undefined,
+    removeEventListener: () => undefined,
     activeElement: null,
     documentElement: new FakeElement(),
   },
@@ -158,7 +173,10 @@ export const FAKE_BROWSER = {
     clearTimeout: (timer?: ReturnType<typeof setTimeout>) =>
       clearTimeout(timer),
     addEventListener: () => undefined,
+    removeEventListener: () => undefined,
   },
+  innerWidth: 1000,
+  innerHeight: 1000,
   Element: FakeElement,
   /** No field here grows with its text. */
   HTMLTextAreaElement: class {},

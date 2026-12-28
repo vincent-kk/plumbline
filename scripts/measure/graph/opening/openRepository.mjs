@@ -1,6 +1,6 @@
 // The host of the graph over a real repository, which is only read. measureOpening.mjs bundles it for Node and puts the
-// parts of the measured checkout in the place of `measured:*`. What VS Code has is left out. The pull requests are looked
-// up as in the product, since that calls git too, but GitHub is made up and knows none.
+// parts of the measured checkout in the place of `measured:*`. What VS Code has is left out. GitHub is made up and
+// knows no pull request; the opening of a graph asks about none.
 import * as path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { createCommitInfoReader } from 'measured:commits';

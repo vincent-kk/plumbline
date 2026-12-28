@@ -12,10 +12,7 @@ import { element } from '@tools/page-kit/elements';
 import { addGrip } from './parts/addGrip';
 
 /** The widths that are kept for the user. That of the graph follows its lanes, and the titles take what is left. */
-export type ColumnWidths = Pick<
-  GraphColumns,
-  'dateWidth' | 'authorWidth' | 'pullWidth'
->;
+export type ColumnWidths = Pick<GraphColumns, 'dateWidth' | 'authorWidth'>;
 
 /** What the names of the columns tell. */
 export interface ColumnsNeeds {
@@ -51,13 +48,11 @@ export function createColumns({ onGraph, onWidths }: ColumnsNeeds): Columns {
   const title = element('span', {}, words.description);
   const date = element('span', { class: 'date' }, words.date);
   const author = element('span', { class: 'author' }, words.author);
-  const pull = element('span', { class: 'pr' }, words.pull);
   const root = element(
     'div',
     { class: 'head line' },
     ...[graph, title, date, author],
     element('span', { class: 'id' }, words.commit),
-    pull,
   );
 
   let lanes = 1;
@@ -85,15 +80,13 @@ export function createColumns({ onGraph, onWidths }: ColumnsNeeds): Columns {
   });
 
   let widths: ColumnWidths = {};
-  const showWidths = ({ authorWidth, dateWidth, pullWidth }: ColumnWidths) => {
+  const showWidths = ({ authorWidth, dateWidth }: ColumnWidths) => {
     widths = {
       ...(dateWidth !== undefined && { dateWidth }),
       ...(authorWidth !== undefined && { authorWidth }),
-      ...(pullWidth !== undefined && { pullWidth }),
     };
     setWidth('--date', dateWidth);
     setWidth('--author', authorWidth);
-    setWidth('--pull', pullWidth);
   };
   /** Lets a column take room of the titles, down to the least that these need. */
   const addEdge = (cell: HTMLElement, name: keyof ColumnWidths) => {
@@ -114,7 +107,6 @@ export function createColumns({ onGraph, onWidths }: ColumnsNeeds): Columns {
   };
   addEdge(date, 'dateWidth');
   addEdge(author, 'authorWidth');
-  addEdge(pull, 'pullWidth');
   return {
     ...{ root, title, showWidths },
     fitLanes: (count) => {

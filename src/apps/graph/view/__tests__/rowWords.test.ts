@@ -4,9 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { labelRoom } from '../lib/labels/labelRoom';
 import { refLabels } from '../lib/labels/refLabels';
 import { changesText } from '../lib/words/changesText';
-import { rowTitle } from '../lib/words/rowTitle';
 import { spokenRow } from '../lib/words/spokenRow';
-import type { RowPull, RowWords } from '../types/row';
 
 const AT = 'a'.repeat(40);
 const OTHER = 'b'.repeat(40);
@@ -26,11 +24,6 @@ const labelsOf = (more: Partial<GraphRefs>, commit = AT) =>
   }).get(commit) ?? [];
 const namesOf = (...given: Parameters<typeof labelsOf>) =>
   labelsOf(...given).map(({ kind, name }) => `${kind} ${name}`);
-
-const words = (subject: string, pull?: Partial<RowPull>): RowWords => ({
-  ...{ subject, author: 'Ann Example', authoredAt: 0 },
-  ...(pull && { pull: { number: 7, state: 'merged', ...pull } }),
-});
 
 describe('the references of a row', () => {
   it('begin with the current branch', () => {
@@ -79,38 +72,14 @@ describe('the references of a row', () => {
   });
 });
 
-describe('the title of a row', () => {
-  it('is that of git, with the number of any pull request', () => {
-    expect(rowTitle(words('Fix it (#763)', { number: 716 }))).toBe(
-      'Fix it (#763)',
-    );
-    expect(rowTitle(words('Fix it (#7)', {}))).toBe('Fix it (#7)');
-    expect(rowTitle(words('Fix it (#7)'))).toBe('Fix it (#7)');
-  });
-
-  it('is that of the pull request for a merge, once it is known', () => {
-    const merge = 'Merge pull request #7 from o/branch';
-    expect(rowTitle(words(merge, { title: 'Measure doors' }))).toBe(
-      'Measure doors',
-    );
-    expect(rowTitle(words(merge, {}))).toBe(merge);
-    // As in a fork, whose own numbers are others.
-    const fork = 'Merge pull request #12 from o/branch';
-    const other = { number: 900, title: 'Measure doors' };
-    expect(rowTitle(words(fork, other))).toBe(fork);
-    expect(rowTitle(words('Own words', { title: 'Measure doors' }))).toBe(
-      'Own words',
-    );
-  });
-});
-
 describe('what is said of a row', () => {
-  it('names the references, the pull request, the title, the author and the id', () => {
+  it('names the references, the title as git has it, the author and the id', () => {
     const labels = labelsOf({ branches: [local('main')] });
     const facts = { id: AT, labels, isMerge: false, isCurrent: true };
-    const spoken = spokenRow({ ...facts, words: words('Fix it (#7)', {}) });
-    expect(spoken).toMatch(
-      /^Current branch .main., Pull request #7, merged, Fix it \(#7\), Ann Example, aaaaaaa$/,
+    const subject = 'Merge pull request #7 from o/branch';
+    const words = { subject, author: 'Ann Example', authoredAt: 0 };
+    expect(spokenRow({ ...facts, words })).toMatch(
+      /^Current branch .main., Merge pull request #7 from o\/branch, Ann Example, aaaaaaa$/,
     );
     expect(spokenRow({ ...facts, words: undefined })).toMatch(
       /^Current branch .main., aaaaaaa$/,

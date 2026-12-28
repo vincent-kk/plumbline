@@ -1,5 +1,4 @@
-import type { RowPull } from '@apps/graph/view/types/row';
-import type { MadeUpRepository } from './madeUpRepository';
+import type { MadeUpPull, MadeUpRepository } from './madeUpRepository';
 
 /** What `scripts/measure/graph/collectGraph.ts` writes. */
 export interface CollectedGraph {
@@ -42,7 +41,7 @@ export function realRepository({
         },
       ]
     : [];
-  const pulls = new Map<string, RowPull>();
+  const pulls = new Map<string, MadeUpPull>();
   commits.forEach(([commit, , , , subject]) => {
     const [, number] = SQUASHED.exec(subject) ?? [];
     if (number !== undefined) {

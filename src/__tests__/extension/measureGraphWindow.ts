@@ -8,8 +8,6 @@ import { open, pause } from './windowHelpers';
 
 /** The rows of a screen. */
 const ROWS = 40;
-/** The numbers of pull requests come one after the other, and nothing tells of the last one. */
-const PULLS_MS = 4_000;
 /** The places that are gone to, as parts of the graph. */
 const PLACES = [0.5, 0.9, 0.2];
 /** In pixels per second: a hand that turns a wheel, and one that swipes on. */
@@ -139,7 +137,6 @@ async function measureOpening(
     const first = Math.floor(Math.max(0, rows - ROWS) * part);
     jumps.push(await goTo(page, titled, first));
   }
-  await pause(PULLS_MS);
   const changes = await until('what is not committed', () =>
     page.last('changes'),
   );
@@ -152,9 +149,8 @@ async function measureOpening(
   measure(
     `GRAPH_OPENING round=${round} rows=${rows} pageReadyMs=${at('ready')} openedMs=${at('opened')} refsMs=${at('refs')} rowsMs=${at('rows')} titlesMs=${withRows === undefined ? at('texts') : at('rows')} allRowsMs=${Math.round(wholeMs)}`,
   );
-  // Of the first round no answer is known but what the repository itself tells; later ones find those of the first.
   measure(
-    `GRAPH_LATER round=${round} pullAnswers=${round === 1 ? 'new' : 'known'} pullsMs=${at('pulls')} changesMs=${at('changes')} changesRow=${count > 0 ? 'yes' : 'no'} jumpMs=${jumps.join(',')}`,
+    `GRAPH_LATER round=${round} changesMs=${at('changes')} changesRow=${count > 0 ? 'yes' : 'no'} jumpMs=${jumps.join(',')}`,
   );
   return page;
 }

@@ -6,18 +6,13 @@ import type { RepoWorktree } from '@tools/repo';
 /**
  * Opens the page of a commit's pull request in the browser. The state of an open one is asked for again, as after
  * a press in a hover.
- * @returns Whether one is known.
  */
 export async function openPull(
-  pullRequests: Pick<PullRequests, 'get' | 'reopened'>,
+  pullRequests: Pick<PullRequests, 'reopened'>,
   worktree: RepoWorktree,
   commit: Sha,
-): Promise<boolean> {
-  const { url } = pullRequests.get(worktree, commit) ?? {};
-  if (url === undefined) {
-    return false;
-  }
+  url: string,
+): Promise<void> {
   await vscode.env.openExternal(vscode.Uri.parse(url, true));
   pullRequests.reopened(worktree, commit);
-  return true;
 }

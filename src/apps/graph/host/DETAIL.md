@@ -121,13 +121,13 @@
 - When git fails while a graph is read again, the page keeps the whole graph of before, or gets it back when
   it went on to the new one: the first rows of now would take the place of all others. It is read again when
   the page is seen again.
-- Every commit has its pull request in its row, those of a merged branch too, and all are told alike. It is the one that the hover
-  names beside the author.
-- While the page hides the column of the pull requests, GitHub is asked about no row, since nobody would see the answer.
-  What is stored is told all the same: a merge has the title of its pull request. The details of a commit ask as ever.
-- GitHub is asked about one group of rows after the other, and about none before the last group has an end:
-  the answers come one by one, and each would else cost a request. A commit that failed stays among those that
-  are asked for, behind the others, since the tracer tries again only what a view shows when a limit ends.
+- GitHub is asked about no row that is only in sight: a scroll would ask about thousands. It is asked about a commit whose details are
+  open, and about the one whose menu is open (`follow-pull`), unless it has answered or the user wants to press for it.
+- What a menu is told follows the rule of the code lenses (`knownPullOf`): a number with a page counts as known, also one that only
+  the local history names, and GitHub is asked about that all the same. While the user wants to press for it, a menu offers to look up whatever could not be told
+  before, and says why only after its own press: nothing else would ask again. One that was closed without a merge brought no commit, so it is none.
+- The pages of all numbers that were told of the last menu are remembered until the next one. The page closes a menu before it says what
+  was pressed in it, and another number can be known by then.
 - The pull requests come from the tracer of the lenses itself, not from a second one, so that no commit is
   asked about twice and the requests to a server are counted together.
 - A search reads all texts that are not known yet. They are kept when the search
@@ -229,11 +229,10 @@ Each group is bound by one test file through its `filid:contract` marker.
   read, and when the page was made anew meanwhile; `HEAD` in the first rows of a
   new page, but for one that is made anew while another graph is read; the titles at the top as soon as all rows are there.
 
-### AC-graph-host-pulls — the pull requests of the rows
+### AC-graph-host-pulls — the pull request of the commit whose menu is open
 
-- What is known at once and only once, again for a page made anew; the others after the rows rest, a few at a
-  time and when these have an end; those that failed last, and again; stored answers for all; none for a stash, none looked up when the user wants that or hides their column, and nothing
-  while no row is shown. All commits that one brought in are told alike.
+- What is known at once, and again only when that is something else; of the last menu alone, and nothing once it is closed; the page of each
+  number that was told; what every trace comes to, with and without a question to GitHub that nobody pressed for.
 
 ### AC-graph-host-asked — what an operation is asked with
 
@@ -314,8 +313,8 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 ### AC-graph-host-choices — what the user chose
 
-- Filters for each of the last fifty repositories, columns for all; whatever else is stored counts for nothing. Stored columns
-  that lack the one of the pull requests are kept, and that one is shown.
+- Filters for each of the last fifty repositories, columns for all; whatever else is stored counts for nothing, as a column that is
+  no more; the others beside it are kept.
 
 ### AC-graph-host-shared — one tracer for the lenses and the graph
 

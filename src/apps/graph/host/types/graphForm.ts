@@ -16,12 +16,9 @@ export interface GraphColumns {
   readonly date: boolean;
   readonly author: boolean;
   readonly commit: boolean;
-  /** Of the pull requests. While it is hidden, GitHub is asked about no row. */
-  readonly pull: boolean;
   /** The widths that the user chose, in pixels; missing for the first one. */
   readonly dateWidth?: number;
   readonly authorWidth?: number;
-  readonly pullWidth?: number;
 }
 
 /** What else decides which rows there are, for the opened view only. */

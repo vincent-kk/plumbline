@@ -40,8 +40,8 @@ const MESSAGES: {
   columns: {
     ...{ ...SAID, kind: 'columns' },
     columns: {
-      ...{ date: true, author: false, commit: true, pull: true },
-      ...{ dateWidth: 180, authorWidth: 90, pullWidth: 70 },
+      ...{ date: true, author: false, commit: true },
+      ...{ dateWidth: 180, authorWidth: 90 },
     },
   },
   'files-view': { ...SAID, kind: 'files-view', isList: true },
@@ -58,7 +58,10 @@ const MESSAGES: {
     ...{ ...SAID, kind: 'piece-act' },
     ...{ details: 1, name: 'reviewPull', at: 0 },
   },
-  'open-pull': { ...OF_GRAPH, kind: 'open-pull', row: 5 },
+  'follow-pull': { ...OF_GRAPH, kind: 'follow-pull', row: 5 },
+  'leave-pull': { ...SAID, kind: 'leave-pull' },
+  'look-up-pull': { ...SAID, kind: 'look-up-pull', follow: 2 },
+  'open-pull': { ...OF_GRAPH, kind: 'open-pull', row: 5, number: 7 },
   search: {
     ...{ ...SAID, kind: 'search' },
     search: { text: 'fix', isCaseSensitive: false, isPattern: true },
@@ -130,7 +133,6 @@ const MAY_LACK = new Set([
   ...['message', 'at', 'switchesToIt', 'force'],
   ...['alsoOnRemote', 'setsUpstream', 'way', 'alwaysMakesCommit'],
   ...['includesUntracked', 'dropsIt', 'dateWidth', 'authorWidth', 'output'],
-  'pullWidth',
 ]);
 const REMOTE_MAY_LACK = ['fetch', 'push-branch'];
 

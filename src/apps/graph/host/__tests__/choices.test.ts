@@ -35,10 +35,11 @@ describe('what the user chose about graphs', () => {
   it('is what a new one begins with when something else was stored', () => {
     const { choices, stored } = setUp();
     expect(choices.columns()).toEqual(FIRST_COLUMNS);
-    // Stored before there was a column of pull requests.
-    const before = { date: true, author: false, commit: true, dateWidth: 180 };
+    // A version before this one had a column of pull requests.
+    const own = { date: true, author: false, commit: true, dateWidth: 180 };
+    const before = { ...own, pull: false, pullWidth: 90 };
     stored.set('plumbline.graph.columns', before);
-    expect(choices.columns()).toEqual({ ...before, pull: true });
+    expect(choices.columns()).toEqual(own);
     choices.keepColumns({ ...FIRST_COLUMNS, date: false });
     expect(choices.columns()).toEqual({ ...FIRST_COLUMNS, date: false });
     const wide = { ...FIRST_COLUMNS, dateWidth: 180, authorWidth: 90 };

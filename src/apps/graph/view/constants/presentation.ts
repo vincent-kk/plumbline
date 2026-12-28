@@ -7,12 +7,10 @@ export const GRAPH_WORDS = {
     date: 'Date',
     author: 'Author',
     commit: 'Commit',
-    pull: 'State',
   },
   graphWidth: 'Width of the graph',
   dateWidth: 'Width of the dates',
   authorWidth: 'Width of the authors',
-  pullWidth: 'Width of the states',
   changes: {
     title: 'Uncommitted changes',
     /** Each after its number. */
@@ -20,5 +18,4 @@ export const GRAPH_WORDS = {
     changed: 'changed',
     untracked: 'not tracked',
   },
-  pull: 'Pull request',
 } as const;

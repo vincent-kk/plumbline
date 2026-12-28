@@ -4,7 +4,6 @@ import * as vscode from 'vscode';
 import { testRunner } from '@tests/helpers/countingRunner';
 import { TestRepository } from '@tests/helpers/testRepository';
 import { FIRST_COLUMNS, FIRST_FILTERS, FIRST_FORM } from '../constants/choices';
-import { POLICY } from '../constants/policy';
 import { addCommits } from './helpers/addCommits';
 import { pageFixture } from './helpers/pageFixture';
 
@@ -34,9 +33,6 @@ describe('what is done for a message', () => {
   const branches = () =>
     page.last('refs')?.refs.branches.map(({ name }) => name);
   const remote = () => page.last('refs')?.refs.remoteBranches.length;
-  /** The commits that GitHub is asked about now. */
-  const watched = () =>
-    page.host.pulls.calls.findLast(([name]) => name === 'watch')?.slice(2);
 
   it('is a graph by other filters and another form', async () => {
     const filters = { ...FIRST_FILTERS, hidesRemote: true };
@@ -65,7 +61,7 @@ describe('what is done for a message', () => {
     expect(page.last('form')).toMatchObject({ filters: FIRST_FILTERS, form });
   });
 
-  it('is the texts and the pull requests of the rows on the screen', async () => {
+  it('is the texts of the rows on the screen', async () => {
     // They come behind the rows, before the page says what it shows.
     await page.ready();
     expect(page.last('texts')).toMatchObject({ first: 0 });
@@ -73,25 +69,12 @@ describe('what is done for a message', () => {
     page.said.length = 0;
     expect(await page.say('visible', { first: 3, last: 9 })).toBe('done');
     expect(page.last('texts')).toBeUndefined();
-    await expect.poll(watched).toEqual(ids.slice(3, 10));
     // A screen is often higher than the rest of the graph.
-    await page.say('visible', { first: 38, last: 80 });
-    await expect.poll(watched).toEqual(ids.slice(38));
-  });
-
-  it('is a question to GitHub about the rows only while their column is shown', async () => {
-    await page.say('visible', { first: 3, last: 9 });
-    await expect.poll(watched).toEqual(ids.slice(3, 10));
-    await page.say('columns', { columns: { ...FIRST_COLUMNS, pull: false } });
-    await expect.poll(watched).toEqual([]);
-    await page.say('columns', { columns: FIRST_COLUMNS });
-    await expect.poll(watched).toEqual(ids.slice(3, 10));
-    // Another width asks nobody anything.
-    const before = page.host.pulls.calls.length;
-    const wide = { ...FIRST_COLUMNS, pullWidth: 120 };
-    await page.say('columns', { columns: wide });
-    await new Promise((done) => setTimeout(done, POLICY.lookUpDelayMs + 100));
-    expect(page.host.pulls.calls).toHaveLength(before);
+    expect(await page.say('visible', { first: 38, last: 80 })).toBe('done');
+    const columns = { ...FIRST_COLUMNS, dateWidth: 120 };
+    expect(await page.say('columns', { columns })).toBe('done');
+    // GitHub is asked about none of them.
+    expect(page.host.pulls.calls).toEqual([]);
   });
 
   it('is another graph only once the first commit on the screen is in it', async () => {
@@ -114,12 +97,14 @@ describe('what is done for a message', () => {
     const kinds = {
       visible: { first: 0, last: 1 },
       ...{ select: { rows: [0] }, details: { row: 0 } },
-      ...{ compare: { rows: [1, 0] }, 'open-pull': { row: 0 } },
+      ...{ compare: { rows: [1, 0] }, 'follow-pull': { row: 0 } },
+      'open-pull': { row: 0, number: 7 },
     };
     const beyond = {
       visible: { first: 40, last: 41 },
       ...{ select: { rows: [0, 40] }, details: { row: 40 } },
-      ...{ compare: { rows: [40, 0] }, 'open-pull': { row: 40 } },
+      ...{ compare: { rows: [40, 0] }, 'follow-pull': { row: 40 } },
+      'open-pull': { row: 40, number: 7 },
     };
     for (const [kind, more] of Object.entries(kinds)) {
       expect([kind, await page.say(kind, { ...more, graph: 900 })]).toEqual([
@@ -153,14 +138,27 @@ describe('what is done for a message', () => {
     expect(await page.say('file', file)).toBe('not-shown');
   });
 
-  it('is what the number of a pull request does in a hover', async () => {
+  it('is the pull request of the commit whose menu is open, and its page', async () => {
     const open = vi.spyOn(vscode.env, 'openExternal');
-    expect(await page.say('open-pull', { row: 3 })).toBe('not-shown');
+    expect(await page.say('open-pull', { row: 3, number: 7 })).toBe(
+      'not-shown',
+    );
     const url = 'https://github.com/o/r/pull/7';
     const [commit = ''] = ids.slice(3);
     const trace = { isStored: true, grade: 'open', number: 7, url } as const;
     page.host.pulls.traces.set(commit, trace);
-    expect(await page.say('open-pull', { row: 3 })).toBe('done');
+    expect(await page.say('follow-pull', { row: 3 })).toBe('pull-request');
+    const { pull, request: follow } = page.last('pull-request') ?? {};
+    expect(pull).toEqual({ kind: 'number', number: 7 });
+    expect(await page.say('look-up-pull', { follow })).toBe('done');
+    expect(page.host.pulls.calls).toContainEqual(['ask', commit]);
+    expect(await page.say('leave-pull')).toBe('done');
+    expect(await page.say('look-up-pull', { follow })).toBe('not-shown');
+    // The menu is closed before the page says what was pressed in it.
+    expect(await page.say('open-pull', { row: 3, number: 7 })).toBe('done');
+    expect(await page.say('open-pull', { row: 3, number: 8 })).toBe(
+      'not-shown',
+    );
     expect(open.mock.calls.map(([uri]) => String(uri))).toEqual([url]);
     expect(page.host.pulls.calls).toContainEqual(['reopened', commit]);
   });

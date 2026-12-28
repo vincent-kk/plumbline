@@ -14,7 +14,7 @@ export const FIRST_FORM: GraphForm = {
 
 /** The columns until the user hides one. */
 export const FIRST_COLUMNS: GraphColumns = {
-  ...{ date: true, author: true, commit: true, pull: true },
+  ...{ date: true, author: true, commit: true },
 };
 
 /** Repositories whose filters are kept, the last ones used; a policy value. */

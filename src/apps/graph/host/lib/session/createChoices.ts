@@ -45,12 +45,8 @@ export function createChoices(store: Pick<Memento, 'get' | 'update'>): Choices {
       const all = [...others, [repository, filters] as const];
       void store.update(KEY.filters, all.slice(-FILTERS_KEPT));
     },
-    columns: () => {
-      const { pull } = FIRST_COLUMNS;
-      // What was stored without a column of the pull requests is still a choice about the others.
-      const stored = { pull, ...store.get<object>(KEY.columns) };
-      return FORM_READERS.columns(stored)?.value ?? FIRST_COLUMNS;
-    },
+    columns: () =>
+      FORM_READERS.columns(store.get(KEY.columns))?.value ?? FIRST_COLUMNS,
     keepColumns: (columns) => void store.update(KEY.columns, columns),
   };
 }

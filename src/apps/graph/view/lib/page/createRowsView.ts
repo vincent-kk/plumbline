@@ -162,12 +162,11 @@ export function createRowsView({
   const root = element('div', { class: 'list' }, head, scroller);
   return {
     ...{ head, root },
-    showColumns: ({ author, commit, date, pull, ...widths }) => {
+    showColumns: ({ author, commit, date, ...widths }) => {
       columns.showWidths(widths);
       root.classList.toggle('no-author', !author);
       root.classList.toggle('no-commit', !commit);
       root.classList.toggle('no-date', !date);
-      root.classList.toggle('no-pull', !pull);
     },
     list,
     redraw: () => {

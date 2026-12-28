@@ -1,5 +1,6 @@
-import type { MenuItem } from '../../types/menuItem';
-import { element, icon } from '@tools/page-kit/elements';
+import type { MenuEntry, MenuItem } from '../../types/menuItem';
+import { element } from '@tools/page-kit/elements';
+import { dressEntry } from './parts/dressEntry';
 import type { Point } from '@apps/graph/view/types/point';
 
 /**
@@ -20,8 +21,12 @@ export function openMenu(
     label: 'Actions',
   });
   menu.tabIndex = -1;
+  /** End what the entries follow. */
+  const ends: (() => void)[] = [];
+  const endFollowing = () => ends.splice(0).forEach((end) => end());
   const close = () => {
     if (menu.isConnected) {
+      endFollowing();
       menu.remove();
       document.removeEventListener('pointerdown', closeOutside, true);
       window.removeEventListener('blur', close);
@@ -36,56 +41,47 @@ export function openMenu(
   let goBack: (() => void) | undefined;
   const buttons = () => [...menu.querySelectorAll('button')];
   const fill = (given: readonly MenuItem[], back?: () => void) => {
+    endFollowing();
     goBack = back;
+    /** @returns What a press does, by what the entry is by then. */
+    const pressing = (now: () => MenuEntry) => () => {
+      const { label, onPress, opens, stays, why } = now();
+      if (why !== undefined) {
+        return;
+      }
+      if (opens !== undefined) {
+        const again = () => fill(given, back);
+        const first: MenuItem = {
+          ...{ label, icon: 'arrow-left', onPress: again, stays: true },
+        };
+        fill([first, 'line', ...opens()], again);
+        buttons()[1]?.focus();
+        return;
+      }
+      if (stays !== true) {
+        close();
+      }
+      onPress?.();
+    };
     menu.replaceChildren(
       ...given.map((item) => {
         if (item === 'line') {
           return element('hr', {});
         }
-        const { isNote, isOn, label, onPress, opens, why } = item;
-        if (isNote) {
-          return element('p', { class: 'note' }, label);
+        if (item.isNote) {
+          return element('p', { class: 'note' }, item.label);
         }
-        const name = isOn === true ? 'check' : item.icon;
-        const made = element(
-          'button',
-          {
-            role: isOn === undefined ? 'menuitem' : 'menuitemcheckbox',
-            ...(why !== undefined && { title: why }),
-            onPress: () => {
-              if (why !== undefined) {
-                return;
-              }
-              if (opens !== undefined) {
-                const again = () => fill(given, back);
-                const first: MenuItem = {
-                  ...{ label, icon: 'arrow-left', onPress: again, stays: true },
-                };
-                fill([first, 'line', ...opens()], again);
-                buttons()[1]?.focus();
-                return;
-              }
-              if (item.stays !== true) {
-                close();
-              }
-              onPress?.();
-            },
-          },
-          name === undefined
-            ? element('span', { class: 'codicon' })
-            : icon(name),
-          element('span', { class: 'name' }, label),
-          ...(opens === undefined ? [] : [icon('chevron-right')]),
-        );
-        if (why !== undefined) {
-          made.setAttribute('aria-disabled', 'true');
-        }
-        if (isOn !== undefined) {
-          made.setAttribute('aria-checked', String(isOn));
-        }
-        if (opens !== undefined) {
-          made.setAttribute('aria-haspopup', 'menu');
-        }
+        let entry = item;
+        const made = element('button', {
+          role: item.isOn === undefined ? 'menuitem' : 'menuitemcheckbox',
+          onPress: pressing(() => entry),
+        });
+        dressEntry(made, item);
+        const end = item.follows?.((next) => {
+          entry = next;
+          dressEntry(made, next);
+        });
+        ends.push(...(end ? [end] : []));
         return made;
       }),
     );

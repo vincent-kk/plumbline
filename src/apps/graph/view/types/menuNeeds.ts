@@ -35,8 +35,6 @@ export interface MenuRow {
   readonly id: string;
   /** Missing until it was read. */
   readonly subject?: string;
-  /** The number of its pull request, once that is known. */
-  readonly pull?: number;
   readonly labels: readonly RefLabel[];
   readonly isOwn: boolean;
   readonly isStash: boolean;

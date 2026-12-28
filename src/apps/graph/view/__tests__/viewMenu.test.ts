@@ -5,7 +5,7 @@ import { viewMenu } from '../lib/operations/menus/viewMenu';
 import type { MenuItem } from '../types/menuItem';
 
 const COLUMNS: GraphColumns = {
-  ...{ date: true, author: false, commit: true, pull: true },
+  ...{ date: true, author: false, commit: true },
   dateWidth: 180,
 };
 const FORM: GraphForm = {
@@ -24,7 +24,7 @@ describe('the menu of the view', () => {
   it('shows what is on, one order among them', () => {
     const on = items.filter(({ isOn }) => isOn).map(({ label }) => label);
     expect(on).toEqual([
-      ...['Date Column', 'Commit Column', 'State Column'],
+      ...['Date Column', 'Commit Column'],
       ...['Order by Commit Date', 'Hide Tags'],
     ]);
   });
@@ -44,7 +44,6 @@ describe('the menu of the view', () => {
       { ...COLUMNS, date: false },
       { ...COLUMNS, author: true },
       { ...COLUMNS, commit: false },
-      { ...COLUMNS, pull: false },
       { order: 'date' },
       { order: 'author-date' },
       { order: 'topology' },

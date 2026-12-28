@@ -25,7 +25,7 @@ export interface Page {
 }
 
 /** The pull request of the newest commit. */
-const NUMBER = 7;
+export const NUMBER = 7;
 
 /** Opens a repository with the host of the product. */
 async function realPage(repository: TestRepository): Promise<Page> {

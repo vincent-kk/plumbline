@@ -165,7 +165,7 @@ while [ -e '${spoken}' ] && [ ! -e '${gone}' ]; do sleep 0.05; done`;
       hook(repository, 'post-checkout', 'sleep 1.5 &');
       await write(repository, { form: 'switch', name: 'side' });
       expect(open()).toBe(before + 2);
-      await expect.poll(open, { timeout: 5000 }).toBe(before);
+      await expect.poll(open).toBe(before);
     },
   );
 

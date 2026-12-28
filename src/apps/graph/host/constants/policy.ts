@@ -7,10 +7,6 @@ export const POLICY = {
   workRestTimes: 5,
   /** The shortest rest between two of them, in milliseconds. */
   workRestMinMs: 500,
-  /** Milliseconds without a scroll before the pull requests of the rows are looked up. */
-  lookUpDelayMs: 300,
-  /** Commits whose pull requests GitHub is asked about at once; more follow as these are answered. */
-  lookUpsMax: 25,
   /** Rows whose texts are read as soon as all rows of a graph are there. */
   textsFirst: 10_000,
   /** Rows whose texts are read at once further down. */

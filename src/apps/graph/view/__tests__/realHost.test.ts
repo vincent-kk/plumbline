@@ -94,7 +94,7 @@ describe('a choice on the page', () => {
       entries().find((one) => one.label === label)?.isOn;
     const { form: first } = opened();
     const all = entries().map(({ label }) => label);
-    const [orders, parts] = [all.slice(4, 7), all.slice(7)];
+    const [orders, parts] = [all.slice(3, 6), all.slice(6)];
     expect([orders.length, parts.length]).toEqual([3, 3]);
     const order = orders.find(isOn) ?? '';
     for (const label of [...orders.toReversed(), ...parts]) {

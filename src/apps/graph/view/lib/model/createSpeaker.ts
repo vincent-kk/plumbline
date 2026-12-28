@@ -8,7 +8,7 @@ interface Sent {
 
 /** What the page says without a press. */
 const BY_ITSELF: readonly PageMessage['kind'][] = [
-  ...(['visible', 'select', 'notify'] as const),
+  ...(['visible', 'select', 'notify', 'follow-pull', 'leave-pull'] as const),
 ];
 
 /** @param post - Sends a message, as VS Code's `postMessage` does. */

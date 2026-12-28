@@ -291,7 +291,7 @@ describe('several operations', () => {
           ...{ request: 1, error: 'Why' },
         }),
     ],
-    ['its message is refused', ({ operations }) => operations.drop(1)],
+    ['its message is refused', ({ operations }) => operations.drop(1, 'x')],
     ['another one takes its place', ({ start }) => start('fetch')],
     ...(
       [
@@ -348,7 +348,7 @@ describe('several operations', () => {
     operations.reset();
     answer('switch-branch', SAFE, { request: 1 });
     start('switch-branch');
-    operations.drop(2);
+    operations.drop(2, 'x');
     answer('switch-branch', SAFE, { request: 2 });
     expect(said.map(({ kind }) => kind)).toEqual(['preview', 'preview']);
   });

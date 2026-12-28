@@ -1,10 +1,9 @@
-import type { RowPull } from '@apps/graph/view/types/row';
-import type { MadeUpRepository } from './madeUpRepository';
+import type { MadeUpPull, MadeUpRepository } from './madeUpRepository';
 import { broughtIn } from './broughtIn';
 
 /** The pull request that a commit came in by, as GitHub answers for each. */
-export interface ContainingPull extends RowPull {
-  /** That of the commit it ended with, as long as its own is not known. */
+export interface ContainingPull extends MadeUpPull {
+  /** Its title, or that of the commit it ended with. */
   readonly knownAs: string;
 }
 

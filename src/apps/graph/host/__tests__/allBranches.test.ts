@@ -112,6 +112,16 @@ describe('the branches that the page can choose from', () => {
     expect(await listed()).toBeUndefined();
   });
 
+  it('tell which of them another worktree has', async () => {
+    const other = repository.sibling('other');
+    repository.run(['worktree', 'add', '-q', other, 'side']);
+    await show();
+    const [one] = told();
+    expect(one?.branches.map(({ otherWorktree }) => otherWorktree)).toEqual([
+      ...[undefined, other, undefined, undefined],
+    ]);
+  });
+
   it('name no present one while HEAD is on a commit', async () => {
     repository.run(['checkout', '-q', '--detach']);
     await show();

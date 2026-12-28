@@ -56,7 +56,8 @@ cherry-pick, revert, reset and stash from there. Pick several commits to squash 
 the last squash or move back, until the branch moves on or the window closes. `Show in Graph` leads there from a line, a hover or a history.
 
 The graph runs your own `git` and repeats what it says. It asks first, except for a fetch, a switch to a local branch, taking
-back a squash or a move, and `Pull` and `Push` of its bar when there is nothing to choose. A push cannot be taken back.
+back a squash or a move, `Pull` and `Push` of its bar when there is nothing to choose, and a switch to the remote branch that you are on
+already, which pulls. A push cannot be taken back.
 [What the graph leaves to git](docs/graph-and-git.md) tells what can be lost, as in a terminal.
 
 ## Review a pull request
@@ -125,20 +126,20 @@ They are in the command palette, under `Plumbline`. Those about a line or a file
 
 Search for `plumbline` in the settings of VS Code. The ones you may want first:
 
-| Setting                                     | Default        | What it does                                                                                                                                                 |
-| ------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `plumbline.codeLens.enabled`                | on             | Shows who changed a function, a class or a type last, and when, above it                                                                                     |
-| `plumbline.fileBlame.style`                 | `bands`        | `bandsAndCommits` shows the age, the author's picture and the title of each commit left of the code with the heatmap                                         |
-| `plumbline.fileBlame.titleWidth`            | 32             | How many letters of a commit's title have room beside the code, from 20 to 80. Wider titles move the code further to the right                               |
-| `plumbline.files.viewMode`                  | `tree`         | `list` shows changed files one below the other                                                                                                               |
-| `plumbline.blame.useIgnoreRevsFile`         | on             | Passes over the commits listed in `.git-blame-ignore-revs`, such as those that only formatted                                                                |
-| `plumbline.pullRequest.lookUpAutomatically` | on             | Asks GitHub for the pull requests of the commits on the screen. Off, it asks about a commit only when you press; `Plumbline Review` still asks for its lists |
-| `plumbline.pullRequest.filters`             | three filters  | The filters above the files of a pull request; add your own by name                                                                                          |
-| `plumbline.pullRequest.commentSyntax`       | nine languages | How comments are written in each language; add yours by name                                                                                                 |
-| `plumbline.hover.showAuthorPicture`         | on             | Shows the pictures of authors, from GitHub or your Enterprise server                                                                                         |
-| `plumbline.commitMessage.model`             | the usual one  | The model that writes: `opus` or `astra` is always the newest one, `opus-5.5` that version                                                                   |
-| `plumbline.commitMessage.namesOnly`         | a list         | Files of which only the name is sent for a commit message, such as `.env`                                                                                    |
-| `plumbline.cache.maxSizeMb`                 | 512            | About how much disk space, in MB, the cache may take                                                                                                         |
+| Setting                                     | Default        | What it does                                                                                                                                               |
+| ------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plumbline.codeLens.enabled`                | on             | Shows who changed a function, a class or a type last, and when, above it                                                                                   |
+| `plumbline.fileBlame.style`                 | `bands`        | `bandsAndCommits` shows the age, the author's picture and the title of each commit left of the code with the heatmap                                       |
+| `plumbline.fileBlame.titleWidth`            | 32             | How many letters of a commit's title have room beside the code, from 20 to 80. Wider titles move the code further to the right                             |
+| `plumbline.files.viewMode`                  | `tree`         | `list` shows changed files one below the other                                                                                                             |
+| `plumbline.blame.useIgnoreRevsFile`         | on             | Passes over the commits listed in `.git-blame-ignore-revs`, such as those that only formatted                                                              |
+| `plumbline.pullRequest.lookUpAutomatically` | on             | Asks GitHub for the pull requests of the commits you look at. Off, it asks about a commit only when you press; `Plumbline Review` still asks for its lists |
+| `plumbline.pullRequest.filters`             | three filters  | The filters above the files of a pull request; add your own by name                                                                                        |
+| `plumbline.pullRequest.commentSyntax`       | nine languages | How comments are written in each language; add yours by name                                                                                               |
+| `plumbline.hover.showAuthorPicture`         | on             | Shows the pictures of authors, from GitHub or your Enterprise server                                                                                       |
+| `plumbline.commitMessage.model`             | the usual one  | The model that writes: `opus` or `astra` is always the newest one, `opus-5.5` that version                                                                 |
+| `plumbline.commitMessage.namesOnly`         | a list         | Files of which only the name is sent for a commit message, such as `.env`                                                                                  |
+| `plumbline.cache.maxSizeMb`                 | 512            | About how much disk space, in MB, the cache may take                                                                                                       |
 
 The color `plumbline.accent`, in `workbench.colorCustomizations`, marks where you are in a review, and that there is something
 to pull or push in the graph.
@@ -148,9 +149,9 @@ to pull or push in the graph.
 **Plumbline sends no usage data.** This is what leaves your computer:
 
 - GitHub, or the Enterprise server that you named, is asked for the pull requests of the commits on your screen, by itself and
-  with your own sign-in. It gets the name of the repository, ids of commits and numbers of pull requests, but no code. Turn
-  off `plumbline.pullRequest.lookUpAutomatically`, and it is asked about a commit only when you press. Pictures of authors are loaded
-  without your sign-in.
+  with your own sign-in; of the graph, only for a commit that you open or whose menu you open. It gets the name of the repository,
+  ids of commits and numbers of pull requests, but no code. Turn off `plumbline.pullRequest.lookUpAutomatically`, and it is asked
+  about a commit only when you press. Pictures of authors are loaded without your sign-in.
 - Your review goes there when you press `Send to GitHub`.
 - Your changes with the lines around them, new files, the texts of the last ten commits and what stands in the message box go
   to Anthropic or OpenAI, whichever you chose, only when you press `Write Commit Message`. Look at what you are about to commit first:

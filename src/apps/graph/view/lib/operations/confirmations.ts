@@ -1,10 +1,10 @@
 import type { OperationName, Operations } from '@apps/graph/actions';
-import type { PageChoices } from '@apps/graph/host';
-import type { AskedInputs } from '../../types/asked';
+import type { AskedChoices, AskedInputs } from '../../types/asked';
 import type { NameOf } from '../../types/nameOf';
 import type { Confirmation } from '../../types/confirmation';
 import { named } from '../words/named';
 import { quoted } from '../words/quoted';
+import { namesakeSwitch } from './parts/namesakeSwitch';
 import { pullWays } from './parts/pullWays';
 import { onRemote } from './parts/onRemote';
 import { squashedPlace } from './parts/squashedPlace';
@@ -28,7 +28,7 @@ export interface Given<N extends OperationName> {
   readonly input: Operations[N]['input'];
   readonly facts: Operations[N]['facts'];
   /** What the user chose before the facts were read, such as beside a name. */
-  readonly choice: PageChoices[N];
+  readonly choice: AskedChoices[N];
   readonly nameOf: NameOf;
   /** The remote has the branch no more that a push goes to. */
   readonly isGoneThere?: boolean;
@@ -47,12 +47,11 @@ const RESET_WAYS = [
 export const CONFIRMATIONS: {
   readonly [N in OperationName]: (
     given: Given<N>,
-  ) => Confirmation<AskedInputs[N], PageChoices[N]>;
+  ) => Confirmation<AskedInputs[N], AskedChoices[N]>;
 } = {
-  'switch-branch': ({ input }) => ({
-    title: `Switch to ${named(input.branch)}?`,
-    changes: [],
-    options: [],
+  'switch-branch': ({ asked: { namesake }, input }) => ({
+    title: `Switch to ${named(input.branch)}${namesake ? '' : '?'}`,
+    ...(namesake ? namesakeSwitch(namesake) : { changes: [], options: [] }),
     action: 'Switch',
   }),
   'track-branch': ({ input }) => ({
@@ -258,7 +257,7 @@ export const CONFIRMATIONS: {
       options: [],
       ways: RESET_WAYS.map(([mode, label]) => ({
         ...{ label, isNow: mode === input.mode },
-        input: { ...asked, mode },
+        to: { operation: 'reset', input: { ...asked, mode } },
       })),
       ...{ action: 'Reset', isHard },
     };

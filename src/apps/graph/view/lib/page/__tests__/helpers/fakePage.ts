@@ -11,6 +11,7 @@ export class FakeElement {
   readonly dataset = {};
   hidden = false;
   disabled = false;
+  readOnly = false;
   scrollTop = 0;
   clientHeight = 0;
   readonly offsetTop = 0;
@@ -18,10 +19,11 @@ export class FakeElement {
   tabIndex = 0;
   readonly clientWidth = 0;
   readonly offsetWidth = 0;
-  readonly isConnected = false;
   textContent = '';
   /** What is written in it, as in a field. */
   value = '';
+  /** Whether it is ticked, as a box. */
+  checked = false;
   private children: (FakeElement | string)[] = [];
   private parent: FakeElement | undefined;
   private readonly attributes = new Map<string, string>();
@@ -33,6 +35,7 @@ export class FakeElement {
   readonly classList = {
     add: (name: string) => this.classList.toggle(name, true),
     contains: (name: string) => this.className.split(' ').includes(name),
+    remove: (name: string) => this.classList.toggle(name, false),
     toggle: (name: string, isOn = !this.classList.contains(name)) => {
       const others = this.className.split(' ').filter((one) => one !== name);
       this.className = [...others, ...(isOn ? [name] : [])].join(' ');
@@ -80,9 +83,19 @@ export class FakeElement {
       ? this.tag === selector
       : this.classList.contains(name);
   }
-  querySelector(selector: string): FakeElement | null {
+  querySelectorAll(selector: string): FakeElement[] {
     const [, ...below] = this.all();
-    return below.find((one) => one.isOf(selector)) ?? null;
+    return below.filter((one) => one.isOf(selector));
+  }
+  querySelector(selector: string): FakeElement | null {
+    return this.querySelectorAll(selector)[0] ?? null;
+  }
+  /** Whether it is in another one, since no test has a document. */
+  get isConnected(): boolean {
+    return this.parent !== undefined;
+  }
+  getBoundingClientRect(): object {
+    return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
   }
   closest(selector: string): FakeElement | null {
     return this.isOf(selector)
@@ -123,6 +136,37 @@ export class FakeElement {
   press(): void {
     this.heard.get('click')?.forEach((hears) => hears({}));
   }
+  /** Has it hear the right button on something in it. */
+  pressRight(target: FakeElement): void {
+    const event = { target, clientX: 0, clientY: 0, preventDefault: () => {} };
+    this.heard.get('contextmenu')?.forEach((hears) => hears(event));
+  }
+  /**
+   * Has it hear a key or a press on something in it.
+   * @returns Whether that was held back, so that a browser would do nothing more.
+   */
+  isHeld(name: 'keydown' | 'click', target: FakeElement, key = ''): boolean {
+    let isHeld = false;
+    const preventDefault = () => {
+      isHeld = true;
+    };
+    const event = { target, key, preventDefault, stopPropagation: () => {} };
+    this.heard.get(name)?.forEach((hears) => hears(event));
+    return isHeld;
+  }
+  /** Has it hear that the user chose something else in it. */
+  change(): void {
+    this.heard.get('change')?.forEach((hears) => hears({}));
+  }
+  /** All that is written in it and below it. */
+  text(): string {
+    return (
+      this.textContent +
+      this.children
+        .map((one) => (typeof one === 'string' ? one : one.text()))
+        .join('')
+    );
+  }
   /** Has it hear a press twice on something in it. */
   pressTwice(target: FakeElement): void {
     this.heard.get('dblclick')?.forEach((hears) => hears({ target }));
@@ -134,6 +178,7 @@ export const FAKE_BROWSER = {
   document: {
     createElement: (tag: string) => new FakeElement(tag),
     addEventListener: () => undefined,
+    removeEventListener: () => undefined,
     activeElement: null,
     documentElement: new FakeElement(),
   },
@@ -142,7 +187,10 @@ export const FAKE_BROWSER = {
     clearTimeout: (timer?: ReturnType<typeof setTimeout>) =>
       clearTimeout(timer),
     addEventListener: () => undefined,
+    removeEventListener: () => undefined,
   },
+  innerWidth: 1000,
+  innerHeight: 1000,
   Element: FakeElement,
   /** No field here grows with its text. */
   HTMLTextAreaElement: class {},

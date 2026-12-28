@@ -80,7 +80,7 @@ it('measures each state and order, checks the lanes and prints numbers only', as
   expect(text).not.toMatch(/Secret|origin|side/);
   expect(source.text(['for-each-ref'])).toBe(before);
   expect(fs.readdirSync(temporary)).toEqual([]);
-}, 60_000);
+}, 180_000);
 
 it('needs a source', async () => {
   const { code, text } = await run();

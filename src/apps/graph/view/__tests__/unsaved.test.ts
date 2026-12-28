@@ -60,6 +60,17 @@ describe('text that is not saved in an editor', () => {
     expect([asked.length, last()?.kind]).toEqual([2, 'preview']);
   });
 
+  it('is told again in the second question of an operation, whose facts have changed', () => {
+    const { answer, asked, start } = operatingFixture();
+    start('push-stash');
+    answer('push-stash', {}, { unsaved: UNSAVED });
+    asked[0]?.agree([], 'Later');
+    const changes = { changed: 9, untracked: 0, conflicted: 0 };
+    answer('push-stash', { changes }, { unsaved: UNSAVED });
+    expect(asked).toHaveLength(2);
+    expect(asked[1]?.question.changes.join()).toContain('src/a.ts');
+  });
+
   it('has a switch ask, which else is done without a question', () => {
     const { answer, asked, last, start } = operatingFixture();
     start('switch-branch');

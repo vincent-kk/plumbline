@@ -128,13 +128,9 @@ describe('a graph as it is told', () => {
   it('keeps what a commit says for the next graph', () => {
     const { model } = heard(heardRefs(0), ...heardRows(1, LINE));
     expect(model.take(texts(1, 1, 'One', 'Two'))).toEqual({ texts: [1, 2] });
-    model.take({ kind: 'pulls', graph: 1, pulls: [{ row: 1, number: 5 }] });
     // The rows are the same commits one place further down.
     model.take(changes(1));
-    expect(model.factsOf(2).words).toMatchObject({
-      subject: 'One',
-      pull: { number: 5 },
-    });
+    expect(model.factsOf(2).words?.subject).toBe('One');
     heardRows(2, LINE).forEach(model.take);
     model.take({ kind: 'place', graph: 2 });
     expect(model.factsOf(2).words?.subject).toBe('One');
@@ -147,22 +143,8 @@ describe('a graph as it is told', () => {
       texts(1, 0, 'A'),
     );
     expect(model.take(texts(1, 0, 'A', 'B'))).toEqual({ texts: [1] });
-    const pull = (state?: 'open' | 'merged'): HostMessage => ({
-      ...{ kind: 'pulls', graph: 1 },
-      pulls: [{ row: 0, number: 5, ...(state && { state }) }],
-    });
-    const rows = [pull(), pull(), pull('open'), pull('merged')].map(model.take);
-    expect(rows.map((one) => one.texts)).toEqual([[0], [], [0], [0]]);
-    const graded = (grade: 'open' | 'unconfirmed'): HostMessage => ({
-      ...{ kind: 'pulls', graph: 1 },
-      pulls: [{ row: 0, number: 5, grade }],
-    });
-    model.take(graded('open'));
-    expect(model.take(graded('unconfirmed'))).toEqual({ texts: [0] });
-    expect(model.factsOf(0).words?.pull?.grade).toBe('unconfirmed');
-    const none: HostMessage = { kind: 'pulls', graph: 1, pulls: [{ row: 0 }] };
-    expect(model.take(none)).toEqual({ texts: [0] });
-    expect(model.factsOf(0).words?.pull).toBeUndefined();
+    // What was read once stays.
+    expect(model.take(texts(1, 0, 'A', 'B'))).toEqual({ texts: [] });
   });
 
   it('forgets everything with another repository', () => {
@@ -187,9 +169,9 @@ describe('a graph as it is told', () => {
     model.take({
       ...{ kind: 'opened', token: 't', repositories: ['r'], place: 0, filters },
       form: { ...none, order: 'date', firstParentOnly: false },
-      ...{ limits: LIMITS, looksUpPulls: false },
+      ...{ limits: LIMITS },
       filesView: { isList: false, isCompact: true },
-      columns: { date: true, author: true, commit: true, pull: true },
+      columns: { date: true, author: true, commit: true },
     });
     expect([model.shown, model.refs, model.changes.changed]).toEqual([
       undefined,

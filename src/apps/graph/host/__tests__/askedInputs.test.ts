@@ -124,6 +124,20 @@ describe('what the page asks an operation with', () => {
     ]).toEqual(['stale-graph', { branch: 'main' }]);
   });
 
+  it('can be a local branch that the filters hide only for a switch', () => {
+    const ref = 'refs/heads/hidden';
+    const listed = [
+      { ref, name: 'hidden' },
+      { ref: side, name: 'side', remote: 'o' },
+    ];
+    const hiding = createFinder({ graph, listed, refs, remotes: [] }, 5);
+    expect([
+      make('switch-branch', { ref }, hiding),
+      make('switch-branch', { ref: side }, hiding),
+      make('delete-branch', { ref }, hiding),
+    ]).toEqual([{ branch: 'hidden' }, 'not-shown', 'not-shown']);
+  });
+
   it('is refused when the page was not told of it', () => {
     const none = createFinder({ refs, remotes: [] }, 5);
     expect([

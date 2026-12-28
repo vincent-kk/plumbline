@@ -42,7 +42,7 @@ export const FORM_READERS: {
     ...{ onlyBranches: FIELD.refs, hiddenRemotes: FIELD.refs },
   }),
   columns: shape<GraphColumns>({
-    ...{ date: flag, author: flag, commit: flag, pull: flag },
-    ...{ dateWidth: pixels, authorWidth: pixels, pullWidth: pixels },
+    ...{ date: flag, author: flag, commit: flag },
+    ...{ dateWidth: pixels, authorWidth: pixels },
   }),
 };

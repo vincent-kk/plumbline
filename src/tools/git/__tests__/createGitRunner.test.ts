@@ -267,7 +267,8 @@ describe('createGitRunner on real git', () => {
     setTimeout(() => controller.abort(), 100);
     expect(await running).toEqual({ ok: false, error: { kind: 'cancelled' } });
     expect(await queued).toEqual({ ok: false, error: { kind: 'cancelled' } });
-    expect(Date.now() - started).toBeLessThan(2000);
+    // One that does not listen is ended by force after five seconds.
+    expect(Date.now() - started).toBeLessThan(4_000);
   });
 
   it('streams output and throws GitRunError after the last chunk of a failed call', async () => {

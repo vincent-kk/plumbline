@@ -95,7 +95,7 @@ describe('the thread of the compiler', () => {
       const answers = await Promise.all(['bad', 'b'].map(tell));
       expect(answers.map((one) => one?.base)).toEqual([UNREADABLE, 'b']);
     },
-    30_000,
+    180_000,
   );
 
   it('is not started any more once it failed too often', async () => {

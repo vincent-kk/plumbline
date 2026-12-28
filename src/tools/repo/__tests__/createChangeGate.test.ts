@@ -322,7 +322,8 @@ describe('a gate for changes', () => {
       expect(await settle()).toEqual([['other', { ...NONE, refs: true }]]);
       const began = performance.now();
       await release(true);
-      expect(performance.now() - began).toBeLessThan(100);
+      // The next look by itself is three seconds away.
+      expect(performance.now() - began).toBeLessThan(1_500);
       expect(heard.splice(0)).toEqual([
         ['r', { ...BOTH, shallow: true }],
         ['r', 'index'],

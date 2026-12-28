@@ -221,9 +221,10 @@ describe('the authors whom a view lists', () => {
   });
 
   it('are asked for by no second request once the user has turned them off', async () => {
-    const authors = 'abcdefghijklmnopqrstuvwxyz0123';
+    // Made once: git starts slowly on Windows, and thirty commits for each round took half of the time a test has.
+    const made = here.commit('abcdefghijklmnopqrstuvwxyz0123');
     for (const off of [{ mails: undefined }, { mayAsk: false }]) {
-      const window = here.setUp(here.commit(authors));
+      const window = here.setUp(made);
       const { list, pictures, quiet, requests, state } = window;
       const { mails } = state;
       window.hold();

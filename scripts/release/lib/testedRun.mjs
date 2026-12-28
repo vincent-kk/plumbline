@@ -1,6 +1,11 @@
+/** What the names of the jobs with the tests begin with, one for each system that users have. */
+const TESTS = ['ubuntu', 'macos', 'windows'].map(
+  (system) => `Tests on ${system}`,
+);
+
 /**
- * Judges a run of the checks for the commit of a release. One that left out the tests, as for a commit with nothing but documents,
- * says nothing of the code.
+ * Judges a run of the checks for the commit of a release. One that left out the tests of a system, as for a commit with
+ * nothing but documents or for a pull request, says nothing of the code there.
  * @param {{ conclusion: string, jobs: readonly { name: string, conclusion: string }[] }} run
  * @returns Why it is not enough, and nothing when it is.
  */
@@ -11,10 +16,13 @@ export function testedRun({ conclusion, jobs }) {
     );
     return `The checks did not pass: ${failed.map(({ name }) => name).join(', ') || conclusion}.`;
   }
-  const hasTests = ['Tests ', 'Window tests '].every((kind) =>
-    jobs.some(
-      (job) => job.name.startsWith(kind) && job.conclusion === 'success',
-    ),
+  const missing = TESTS.filter(
+    (name) =>
+      !jobs.some(
+        (job) => job.name.startsWith(name) && job.conclusion === 'success',
+      ),
   );
-  return hasTests ? undefined : 'The checks left out the tests.';
+  return missing.length === 0
+    ? undefined
+    : `The checks left out: ${missing.join(', ')}.`;
 }

@@ -12,7 +12,7 @@ What the code does not tell. How to set up and run is in [docs/development.md](d
 
 ## Commands
 
-- `pnpm run verify`: all that a commit has to pass.
+- `pnpm run verify`: all that a push has to pass. GitHub runs only the essential tests, so nothing else runs the others.
 - `pnpm run preview:check --scene "<part of a title>"`: draws scenes in a hidden browser and checks them, after a change of looks.
 - `pnpm run test:extension`: hidden windows of the real VS Code. It refuses to start in the sandbox of an agent; run it outside.
 - `pnpm run changeset:add` asks questions, so write the file in `.changeset/` by hand: one for each change that a user notices, in the same commit.

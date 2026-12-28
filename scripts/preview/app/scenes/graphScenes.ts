@@ -1,5 +1,5 @@
 import { SHOWN_FIGURE, SHOWN_SAMPLE } from '../world/pictures';
-import type { GraphChanges } from '@apps/graph/data';
+import type { GraphChanges, GraphRefs } from '@apps/graph/data';
 import type { GraphCase } from '../graph/graphCase';
 import { busyRepository } from '../graph/data/busyRepository';
 import type { MadeUpRepository } from '../graph/data/madeUpRepository';
@@ -15,8 +15,8 @@ const NEWEST = 'Test doors that stand open';
 const SECOND = 'Tell a door from a wall by its hinges';
 const PUSHED = 'Measure doors as well as walls';
 const LAST_KEPT = 'Tell the tools which version of the compiler to use';
-/** The title of a pull request, which its merge has in the graph. */
-const PHOTO = 'Measure a wall from a photo';
+/** A merge as git has it, whose pull request has the title `Measure a wall from a photo`. */
+const PHOTO = 'Merge pull request #27 from example/feature/camera';
 const COMPARE_PUSHED = 'Compare with 0b6d48b “Measure doors as well as walls”';
 const LONG_NAME =
   'feature/measure-the-lean-of-every-door-and-window-in-the-building-before-winter';
@@ -67,32 +67,6 @@ const widths = (
 const usualWith =
   (more: Partial<MadeUpRepository>) =>
   (now: number): MadeUpRepository => ({ ...usualRepository(now), ...more });
-/** The usual one before GitHub was asked for the titles. */
-const withoutTitles = (now: number): MadeUpRepository => {
-  const usual = usualRepository(now);
-  const pulls = [...usual.pulls].map(
-    ([commit, { number, state }]) => [commit, { number, state }] as const,
-  );
-  return { ...usual, pulls: new Map(pulls) };
-};
-/** One whose pull requests are read from the merges alone, as before GitHub has answered. */
-const withoutStates = (now: number): MadeUpRepository => {
-  const usual = usualRepository(now);
-  const pulls = [...usual.pulls].map(
-    ([commit, { number }]) =>
-      [commit, { number, grade: 'unconfirmed' }] as const,
-  );
-  return { ...usual, pulls: new Map(pulls) };
-};
-/** One whose pull requests have numbers of five digits. */
-const withLongNumbers = (now: number): MadeUpRepository => {
-  const usual = usualRepository(now);
-  const pulls = [...usual.pulls].map(
-    ([commit, pull]) =>
-      [commit, { ...pull, number: 88_800 + pull.number }] as const,
-  );
-  return { ...usual, pulls: new Map(pulls) };
-};
 /** One whose newest commit is held beside its title, where a release in the same row is a click on that row. */
 const withShortTitle = (now: number): MadeUpRepository => {
   const usual = usualRepository(now);
@@ -159,16 +133,6 @@ const REAL: readonly Scene[] = HAS_REAL_GRAPH
 
 const REPOSITORIES: readonly Scene[] = [
   graph('a usual repository', PHOTO),
-  graph(
-    'titles of pull requests not known yet',
-    'from example/feature/camera',
-    {
-      repository: withoutTitles,
-    },
-  ),
-  graph('states of pull requests not known yet', '#27', {
-    repository: withoutStates,
-  }),
   graph('many branches', 'main', {
     repository: (now) =>
       busyRepository(
@@ -300,28 +264,10 @@ const STATES: readonly Scene[] = [
     ...graph('each name of a column stands above its texts', '', {}),
     expect: {
       anchor: 'graph-columns',
-      text: 'date 0, author 0, id 0, pr 0, dates whole',
+      text: 'date 0, author 0, id 0, dates whole',
     },
   },
-  {
-    ...graph('pull requests with long numbers', '', {
-      repository: withLongNumbers,
-    }),
-    expect: { anchor: 'graph-columns', text: 'pull requests whole' },
-  },
-  {
-    ...graph('the pull requests are hidden', '', {
-      presses: ['View Options', 'State Column'],
-    }),
-    expect: { anchor: 'graph', text: '#27', isAbsent: true },
-  },
-  graph('a merge keeps its title without the pull requests', PHOTO, {
-    presses: ['View Options', 'State Column'],
-  }),
-  widths(
-    'as they are at first',
-    'date 172, author 130, id 72, pull 80, left over 0',
-  ),
+  widths('as they are at first', 'date 172, author 130, id 72, left over 0'),
   widths('the dates take room of the titles', 'date 272, author 130, id 72', [
     'drag Width of the dates by -100',
   ]),
@@ -331,13 +277,9 @@ const STATES: readonly Scene[] = [
   widths('the authors take room of the titles', 'date 172, author 180', [
     'drag Width of the authors by -50',
   ]),
-  widths('the pull requests take room of the titles', 'id 72, pull 130', [
-    'drag Width of the states by -50',
-  ]),
-  widths('all columns are hidden', 'date 0, author 0, id 0, pull 0', [
+  widths('all columns are hidden', 'date 0, author 0, id 0', [
     ...['View Options', 'Date Column', 'View Options', 'Author Column'],
     ...['View Options', 'Commit Column'],
-    ...['View Options', 'State Column'],
   ]),
   widths('an arrow moves an edge', 'date 286, author 130', [
     ...['drag Width of the dates by -100', 'key ArrowLeft'],
@@ -358,13 +300,72 @@ const STATES: readonly Scene[] = [
     ...graph('a long name in a narrow column', '', {
       ...{ isNarrow: true, repository: crowded },
     }),
-    expect: { anchor: 'graph-room', text: 'before-winter: cut, title 114' },
+    expect: { anchor: 'graph-room', text: 'before-winter: cut, title 146' },
   },
 ];
 
 /** Writes the name of a branch with one character more than the host takes. */
 const TOO_LONG_NAME = [
   ...[`menu of ${NEWEST}`, 'Create Branch…', `type ${'x'.repeat(251)}`],
+];
+
+const REPORT_MENU = 'menu of Write a report';
+/** The menu of a commit, whose entries the check reads with why they are dimmed. */
+const menuOf = (
+  title: string,
+  text: string,
+  { presses = [], ...given }: Partial<GraphCase> = {},
+): Scene => ({
+  ...graph(title, '', { ...given, presses: [REPORT_MENU, ...presses] }),
+  expect: { anchor: 'graph-menu', text },
+});
+const MENU_PULLS: readonly Scene[] = [
+  menuOf('a menu opens the pull request', 'Open Pull Request #21\nCopy'),
+  menuOf(
+    'a menu waits for the pull request',
+    'Open Pull Request (Looking up on GitHub)\nCopy Commit ID',
+    { isSlow: true },
+  ),
+  // Nothing below it moves, or a press would do something else than was read.
+  menuOf(
+    'the pull request comes into an open menu',
+    'Open Pull Request #21\nCopy Commit ID',
+    {
+      isSlow: true,
+      presses: [
+        'place of Copy Commit ID',
+        'told answer',
+        'place of Copy Commit ID',
+      ],
+    },
+  ),
+  menuOf(
+    'a menu tells of no pull request',
+    'No pull request (No pull request)',
+    {
+      pull: { kind: 'none' },
+    },
+  ),
+  menuOf(
+    'a menu tells that a sign-in is needed',
+    'Open Pull Request (Sign-in needed · github.com)',
+    {
+      pull: {
+        ...{ kind: 'unknown', circumstance: 'auth-required' },
+        host: 'github.com',
+      },
+    },
+  ),
+  menuOf(
+    'a menu asks GitHub only when it is pressed',
+    'Look Up Pull Request\nCopy Commit ID',
+    { pull: { kind: 'unasked' } },
+  ),
+  menuOf(
+    'a pull request was looked up from a menu',
+    'Open Pull Request #21\nCopy Commit ID',
+    { pull: { kind: 'unasked' }, presses: ['Look Up Pull Request'] },
+  ),
 ];
 
 const PICKED: readonly Scene[] = [
@@ -387,9 +388,6 @@ const PICKED: readonly Scene[] = [
   // Its row has another number by then, which the user is told.
   noted('a commit is pressed while others come', 'Please press once more', {
     presses: ['press Write a report while told reload +2'],
-  }),
-  graph('a commit is pressed while its pull request comes', '#21 merged', {
-    presses: ['press Write a report while told pulls'],
   }),
   graph('a button of the details is pressed while they come', '#21 merged', {
     presses: [
@@ -1349,7 +1347,9 @@ const CONFIRMED: readonly Scene[] = [
     presses: [
       `menu of ${PUSHED}`,
       'Reset “feature/doors” to Here…',
-      'Discard changes',
+      // By the keys through all ways. A press on the one that is on changes nothing, but waits until it was read.
+      ...['Keep all, staged', 'Keep all, staged', 'key ArrowRight'],
+      ...['Keep all, not staged', 'key ArrowRight'],
     ],
   }),
 ];
@@ -1373,6 +1373,114 @@ const NAMED: readonly Scene[] = [
   graph('a remote branch is named here', 'Creates a branch here', {
     presses: ['menu of origin/experiment/spirit-level', 'Switch…'],
   }),
+];
+
+/** The usual one with `origin/try/ladders` beside the local branch of that name, which is like this besides. */
+const besideLadders =
+  (more: Partial<GraphRefs['branches'][number]> = {}) =>
+  (now: number): MadeUpRepository => {
+    const usual = usualRepository(now);
+    const { branches, remoteBranches } = usual.refs;
+    const { at: committedAt = 0, commit = '' } =
+      usual.commits.find(
+        ({ subject }) => subject === 'Name the wall in every message',
+      ) ?? {};
+    const name = 'try/ladders';
+    const there = { ref: LADDERS_THERE, name, remote: 'origin' };
+    return {
+      ...usual,
+      refs: {
+        ...usual.refs,
+        branches: branches.map((one) =>
+          one.name === name ? { ...one, ...more } : one,
+        ),
+        remoteBranches: [...remoteBranches, { ...there, commit, committedAt }],
+      },
+    };
+  };
+const LADDERS_THERE = 'refs/remotes/origin/try/ladders';
+const TO_LADDERS = ['menu of origin/try/ladders', 'Switch…'];
+const TO_MAIN = ['menu of origin/main', 'Switch…'];
+/** The present branch and the one of its name on the remote have parted, and it follows that no more. */
+const partedFromItsName = (now: number): MadeUpRepository => {
+  const usual = following(
+    'feature/doors',
+    'Name the wall in every message',
+  )(now);
+  const branches = usual.refs.branches.map(({ upstream, ...one }) =>
+    one.name === 'feature/doors' || upstream === undefined
+      ? one
+      : { ...one, upstream },
+  );
+  return { ...usual, refs: { ...usual.refs, branches } };
+};
+
+const HERE_ALREADY: readonly Scene[] = [
+  graph(
+    'a remote branch is here already',
+    'You have this branch already. It follows “origin/main”',
+    { presses: TO_MAIN },
+  ),
+  graph(
+    'a remote branch is here already and a text is not saved',
+    'Not saved in this repository',
+    { presses: TO_MAIN, unsaved: ['src/measure/wall.ts'] },
+  ),
+  {
+    ...graph('a switch and a pull were done', '', {
+      presses: [...TO_MAIN, 'Switch'],
+    }),
+    expect: { anchor: 'graph-tools', text: 'Pull: check' },
+  },
+  graph(
+    'a pull after a switch is asked about when both sides have commits',
+    'Pull “origin/try/ladders” into “try/ladders”?',
+    {
+      repository: besideLadders({ upstream: { ref: LADDERS_THERE } }),
+      presses: [...TO_LADDERS, 'Switch'],
+    },
+  ),
+  graph(
+    'a remote branch is here already and does not follow it',
+    'It does not follow “origin/try/ladders”, so nothing is pulled',
+    { repository: besideLadders(), presses: TO_LADDERS },
+  ),
+  graph(
+    'a remote branch gets another name here',
+    'You have “try/ladders” already',
+    {
+      repository: besideLadders(),
+      presses: [...TO_LADDERS, 'Create a branch with another name'],
+    },
+  ),
+  graph('the way that was taken is refused', 'It does not exist any more', {
+    repository: besideLadders(),
+    presses: [
+      ...[
+        ...TO_LADDERS,
+        'Create a branch with another name',
+        'Name',
+        'type mine',
+      ],
+      ...['told branch -try/ladders', 'Use the branch you have'],
+    ],
+  }),
+  graph(
+    'a remote branch is in another worktree',
+    'so it cannot be switched to here',
+    {
+      repository: besideLadders({ otherWorktree: '/work/plumb-ladders' }),
+      presses: TO_LADDERS,
+    },
+  ),
+  graph(
+    'a remote branch has the name of the present one, which does not follow it',
+    'You are on “feature/doors” already',
+    {
+      repository: partedFromItsName,
+      presses: ['menu of origin/feature/doors', 'Switch…'],
+    },
+  ),
 ];
 
 const REFUSED: readonly Scene[] = [
@@ -1589,6 +1697,7 @@ export const GRAPH_SCENES: readonly Scene[] = [
   ...REPOSITORIES,
   ...REAL,
   ...STATES,
+  ...MENU_PULLS,
   ...PICKED,
   ...ARRANGED,
   ...PICKS,
@@ -1600,6 +1709,7 @@ export const GRAPH_SCENES: readonly Scene[] = [
   ...CHOOSING_BRANCHES,
   ...CONFIRMED,
   ...NAMED,
+  ...HERE_ALREADY,
   ...REFUSED,
   ...WAITING,
   ...ENDED,

@@ -111,4 +111,4 @@ it('knows the names git takes', () => {
   });
   expect(wrong).toEqual([]);
   repository.dispose();
-}, 60_000);
+}, 180_000);

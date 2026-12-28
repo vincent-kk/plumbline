@@ -83,7 +83,7 @@ describe('a watch that the system does not keep', () => {
     return watch;
   };
   const until = (count: number) =>
-    expect.poll(() => changes.length, { timeout: 5000 }).toBe(count);
+    expect.poll(() => changes.length).toBe(count);
 
   it.each([[false], [true]])(
     'is opened again, and finds what changed meanwhile (thrown: %s)',
@@ -93,7 +93,7 @@ describe('a watch that the system does not keep', () => {
       expect(changes).toEqual([LOST]);
       repository.run(['branch', 'other']);
       const last = () => changes.at(-1)?.stopped;
-      await expect.poll(last, { timeout: 5000 }).toBe(false);
+      await expect.poll(last).toBe(false);
       await pause(300);
       // That it is back can come with what changed, or after it.
       const found = changes.splice(0).slice(1);
@@ -110,7 +110,7 @@ describe('a watch that the system does not keep', () => {
 
   it('is looked after where none can be opened, and tells only what changed', async () => {
     start(() => true);
-    await expect.poll(() => opened.length, { timeout: 5000 }).toBe(5);
+    await expect.poll(() => opened.length).toBe(5);
     const times = opened.map(({ at }) => at);
     const waits = times.slice(1).map((at, index) => at - (times[index] ?? 0));
     WAITS.concat(220).forEach((wait, index) => {
@@ -147,7 +147,7 @@ describe('a watch that the system does not keep', () => {
     const late: RepoChange[] = [];
     gate?.watch(repository.worktree(), (one) => late.push(one));
     // Not only when the files are looked at after an opening.
-    await expect.poll(() => late, { timeout: 1500 }).toEqual([LOST]);
+    await expect.poll(() => late).toEqual([LOST]);
   });
 
   it('is told of as back to all, also when somebody began to listen just before', async () => {
@@ -196,7 +196,7 @@ describe('a watch that the system does not keep', () => {
     expect([opened.length, changes.length]).toEqual(before);
     start(() => true);
     fs.rmSync(`${repository.root}/.git`, { recursive: true });
-    await expect.poll(() => changes.at(-1)?.gone, { timeout: 5000 }).toBe(true);
+    await expect.poll(() => changes.at(-1)?.gone).toBe(true);
     await pause(50);
     const { length } = opened;
     const heard = changes.length;

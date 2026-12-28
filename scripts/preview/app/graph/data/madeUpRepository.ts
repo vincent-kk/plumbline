@@ -1,6 +1,5 @@
 import type { GraphChanges } from '@apps/graph/data/types/graphChanges';
 import type { GraphRefs } from '@apps/graph/data/types/graphRefs';
-import type { RowPull } from '@apps/graph/view/types/row';
 import type { Distance } from '../types';
 
 /** A made-up commit. */
@@ -25,6 +24,14 @@ export interface MadeUpCommit {
   readonly otherPull?: { readonly number: number; readonly title: string };
 }
 
+/** A pull request, as GitHub tells of it. */
+export interface MadeUpPull {
+  readonly number: number;
+  readonly state: 'open' | 'merged' | 'closed';
+  /** That of the commit it ended with, unless it has its own. */
+  readonly title?: string;
+}
+
 /** A made-up repository. */
 export interface MadeUpRepository {
   readonly name: string;
@@ -32,7 +39,7 @@ export interface MadeUpRepository {
   readonly commits: readonly MadeUpCommit[];
   readonly refs: GraphRefs;
   readonly changes: GraphChanges;
-  readonly pulls: ReadonlyMap<string, RowPull>;
+  readonly pulls: ReadonlyMap<string, MadeUpPull>;
   readonly distance?: Distance;
   /** The whole name of what the present branch follows, once its remote has that no more. */
   readonly goneUpstream?: string;

@@ -49,7 +49,7 @@ describe('a page of the graph', () => {
     expect(page.said[0]).toEqual({
       ...{ kind: 'opened', token: expect.any(String), place: 0 },
       key: expect.stringMatching(/^[0-9a-f]{64}$/),
-      ...{ repositories: names, limits: LIMITS, looksUpPulls: true },
+      ...{ repositories: names, limits: LIMITS },
       filesView: { isList: false, isCompact: true },
       ...{ filters: FIRST_FILTERS, form: FIRST_FORM, columns: FIRST_COLUMNS },
     });
@@ -115,7 +115,6 @@ describe('a page of the graph', () => {
         'opened',
         'own',
         'place',
-        'pulls',
         'refs',
         'rows',
         'state',
@@ -162,7 +161,7 @@ describe('a page of the graph', () => {
     page.graph.setVisible(false);
     page.host.called();
     void page.say('run', run);
-    await expect.poll(page.graph.runs, { timeout: 10_000 }).toBe(0);
+    await expect.poll(page.graph.runs).toBe(0);
     one.write('b.txt', '1');
     page.graph.workChanged();
     await page.host.quiet();
@@ -181,8 +180,9 @@ describe('a page of the graph', () => {
     const { calls } = page.host.pulls;
     const search = { text: 'commit', isCaseSensitive: false, isPattern: false };
     await page.say('visible', { first: 0, last: 2 });
+    await page.say('follow-pull', { row: 1 });
     void page.say('details', { row: 1 });
-    await expect.poll(() => calls.map(([name]) => name)).toContain('watch');
+    expect(calls.map(([name]) => name)).toContain('watch');
     void page.say('search', { search });
     await expect.poll(() => page.last('found')?.state).toBe('done');
     page.graph.setVisible(false);
@@ -191,8 +191,10 @@ describe('a page of the graph', () => {
     page.host.called();
     page.said.length = 0;
     page.graph.setVisible(true);
-    await expect.poll(() => calls.at(-1)?.[0]).toBe('watch');
-    expect(page.host.commitPieces.calls.at(-1)?.[0]).toBe('open');
+    const lastPiece = () => page.host.commitPieces.calls.at(-1)?.[0];
+    await expect.poll(lastPiece).toBe('open');
+    // A menu is closed by then.
+    expect(calls.at(-1)?.[0]).toBe('unwatch');
     // The rows are few, so their texts are known.
     expect(page.host.called()).not.toContain('log');
     expect(page.last('found')?.rows).toHaveLength(3);
@@ -205,7 +207,7 @@ describe('a page of the graph', () => {
     const run = await switchTo('refs/heads/side');
     void page.say('run', run);
     page.graph.close();
-    await expect.poll(page.graph.runs, { timeout: 10_000 }).toBe(0);
+    await expect.poll(page.graph.runs).toBe(0);
     expect(page.host.watches.size).toBe(0);
     // This one is never seen.
     page.said.length = 0;

@@ -1,6 +1,7 @@
 // filid:contract AC-graph-view-menus
 import type { OperationName } from '@apps/graph/actions';
 import { describe, expect, it } from 'vitest';
+import type { KnownPull } from '@apps/graph/host';
 import { PULL_TEXT } from '@tools/pull-words';
 import { changesMenu } from '../lib/operations/menus/changesMenu';
 import { commitMenu } from '../lib/operations/menus/commitMenu';
@@ -31,10 +32,19 @@ const NEEDS = {
     void asked.push([operation, target]),
   copy: (text: string) => void copied.push(text),
 };
-const opened: string[] = [];
+const opened: [string, number][] = [];
+/** Tells of the pull request of the last menu that was drawn. */
+let tellPull: (pull: KnownPull) => void = () => undefined;
 const EXTRAS = {
   extra: [{ label: 'Compare' }],
-  onPull: (id: string) => void opened.push(id),
+  pull: {
+    follow: (_: string, show: typeof tellPull) => {
+      tellPull = show;
+      return () => undefined;
+    },
+    lookUp: () => undefined,
+    open: (id: string, number: number) => void opened.push([id, number]),
+  },
 };
 const named = (items: readonly MenuItem[]) =>
   items.flatMap((item) => (item === 'line' ? [] : [item.label]));
@@ -162,7 +172,7 @@ describe('the menu of a commit', () => {
 
   it('has everything at once, in groups of which none is empty', () => {
     const first = [{ label: 'Move Up…' }];
-    const own = { isOwn: true, pull: 7, subject: 'One', labels: [SIDE] };
+    const own = { isOwn: true, subject: 'One', labels: [SIDE] };
     const items = commitMenu(row(own), 'origin', first, NEEDS, EXTRAS);
     expect(divided(items)).toEqual([
       ...['Move Up…', '-'],
@@ -170,7 +180,7 @@ describe('the menu of a commit', () => {
       ...['Revert…', 'Drop Commit…', 'Reset main to Here…', '-'],
       ...['Compare', '-'],
       ...[
-        'Open Pull Request #7',
+        'Open Pull Request',
         'Copy Commit ID',
         'Copy Commit Title',
         '-',
@@ -178,15 +188,22 @@ describe('the menu of a commit', () => {
       ],
     ]);
     const opening = items.find(
-      (one) => one !== 'line' && one.label === 'Open Pull Request #7',
+      (one) => one !== 'line' && one.label === 'Open Pull Request',
     );
-    expect(opening).toMatchObject({ icon: PULL_TEXT.open.icon });
-    press(items, 'Open Pull Request #7');
-    expect(opened).toEqual([idAt(3)]);
+    expect(opening).toMatchObject({
+      ...{ icon: PULL_TEXT.open.icon, why: 'Looking up on GitHub' },
+    });
+    const shown: MenuItem[] = [];
+    if (opening !== undefined && opening !== 'line') {
+      opening.follows?.((next) => shown.push(next));
+    }
+    tellPull({ kind: 'number', number: 7 });
+    press(shown, 'Open Pull Request #7');
+    expect(opened).toEqual([[idAt(3), 7]]);
     expect(divided(commitMenu(row(), 'origin', [], NEEDS, EXTRAS))).toEqual([
       ...['Check Out Commit…', 'Create Branch…', 'Create Tag…', '-'],
       ...['Cherry-Pick…', 'Revert…', 'Reset main to Here…', '-'],
-      ...['Compare', '-', 'Copy Commit ID'],
+      ...['Compare', '-', 'Open Pull Request', 'Copy Commit ID'],
     ]);
   });
 
@@ -201,6 +218,8 @@ describe('the menu of a commit', () => {
     );
     expect(items).toHaveLength(refMenu(stash, idAt(3), 'origin', NEEDS).length);
     expect(named(items)).not.toContain('Copy Commit ID');
+    expect(named(items)).not.toContain('Open Pull Request');
+    expect(named(changesMenu(NEEDS))).not.toContain('Open Pull Request');
   });
 
   it('is about what is not committed on the row above', () => {

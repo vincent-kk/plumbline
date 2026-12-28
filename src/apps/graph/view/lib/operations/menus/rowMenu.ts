@@ -5,7 +5,7 @@ import type { RefLabel } from '@apps/graph/view/types/refLabel';
 import type { GraphModel } from '../../model/createGraphModel';
 import type { Chosen } from '../../model/chosenAt';
 import { changesMenu } from './changesMenu';
-import { commitMenu } from './commitMenu';
+import { commitMenu, type CommitExtras } from './commitMenu';
 import { compareItems } from './compareItems';
 import { movingItems, type MovingNeeds } from './movingItems';
 import { refMenu } from './refMenu';
@@ -15,8 +15,7 @@ export interface RowMenuNeeds extends MenuNeeds, MovingNeeds {
   readonly compare: CompareNeeds;
   /** The remote that a tag goes to; empty without one. */
   readonly remote: string;
-  /** Opens the pull request of a commit. */
-  readonly onPull: (id: string) => void;
+  readonly pull: CommitExtras['pull'];
 }
 
 /**
@@ -44,13 +43,12 @@ export function rowMenu(
     {
       ...{ id, labels },
       ...(words && { subject: words.subject }),
-      ...(words?.pull && { pull: words.pull.number }),
       isOwn: shown.own.includes(row),
       isStash: (shown.placed.flagsOf(row) & ROW_FLAG.stash) > 0,
     },
     needs.remote,
     moving,
     needs,
-    { extra: compareItems(id, needs.compare), onPull: needs.onPull },
+    { extra: compareItems(id, needs.compare), pull: needs.pull },
   );
 }

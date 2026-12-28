@@ -77,7 +77,13 @@ export const MESSAGE_READERS: {
     },
     at: optional(place),
   }),
-  'open-pull': shape({ ...OF_GRAPH, kind: oneOf('open-pull'), row }),
+  'follow-pull': shape({ ...OF_GRAPH, kind: oneOf('follow-pull'), row }),
+  'leave-pull': shape(plain('leave-pull')),
+  'look-up-pull': shape({ ...plain('look-up-pull'), follow: given }),
+  'open-pull': shape({
+    ...{ ...OF_GRAPH, kind: oneOf('open-pull') },
+    ...{ row, number: given },
+  }),
   search: shape({
     ...plain('search'),
     search: shape<Search>({

@@ -72,7 +72,7 @@ export const pause = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
 /** How long a check waits. One Windows of GitHub can be twice as slow as another one, and took 16 s to show 1,000 files. */
-export const WAIT_MS = 45_000;
+export const WAIT_MS = 120_000;
 
 /** Reads again and again until it is right or `WAIT_MS` are over, and gives what was read last. */
 export async function readUntil<T>(

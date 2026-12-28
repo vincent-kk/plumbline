@@ -52,6 +52,8 @@ export type Anchor =
   | 'graph-columns'
   /** How wide each column of its rows is, and the room that none takes. */
   | 'graph-widths'
+  /** The entries of the open menu, each with why it is dimmed. */
+  | 'graph-menu'
   | 'graph-tools'
   /** Each name of a reference with whether it has the color of the dot in its row. */
   | 'graph-labels'

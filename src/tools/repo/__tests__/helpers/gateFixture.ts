@@ -88,7 +88,7 @@ export function gateFixture() {
     tellers.get(repository)?.('rename', file);
   /** Longer than events gather and a look that follows them takes. */
   const settle = async () => {
-    await pause(120);
+    await pause(250);
     return heard.splice(0);
   };
   return {

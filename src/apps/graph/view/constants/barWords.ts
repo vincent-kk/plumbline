@@ -53,7 +53,6 @@ export const BAR_WORDS = {
     date: 'Date Column',
     author: 'Author Column',
     commit: 'Commit Column',
-    pull: 'State Column',
   },
   orders: {
     date: 'Order by Commit Date',
@@ -106,6 +105,9 @@ export const BAR_WORDS = {
   openFileBefore: 'Open File Before This Commit',
   copyPath: 'Copy Path',
   fileGone: 'The file is not among the changed ones any more',
+  /** Of a pull that the user agreed to together with a switch. */
+  notPulled:
+    'Switched, but did not pull, since you began something else meanwhile. Press Pull to do it',
   gone: 'The commit is not in the graph any more',
   someGone: 'Some of the picked commits are not in the graph any more',
   dragLost: 'The graph changed while you dragged. Please drag once more',

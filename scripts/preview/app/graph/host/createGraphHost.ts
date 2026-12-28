@@ -11,6 +11,7 @@ import type {
   GraphFilters,
   GraphForm,
   HostMessage,
+  KnownPull,
   PageMessage,
 } from '@apps/graph/host';
 import { LIMITS } from '@apps/graph/host/constants/limits';
@@ -53,11 +54,13 @@ export interface HostChoice {
   readonly ending?: Ending | 'runs' | 'runs-locally';
   /** The graph is another one by the time of the first press. */
   readonly isStale?: true;
+  /** What is known of the pull request of every commit until it is looked up. */
+  readonly pull?: KnownPull;
   /** Files whose text in an editor is not saved. */
   readonly unsaved?: readonly string[];
   /** The names of the other repositories of the window. */
   readonly others?: readonly string[];
-  /** Details, comparisons, a choice of what is shown, the end of a search and that of `Refresh` are told only when the check has them told. */
+  /** Details, comparisons, the pull request of a menu, a choice of what is shown, the end of a search and that of `Refresh` are told only when the check has them told. */
   readonly isSlow?: true;
   /** The rows of the first piece, after which the graph is shown; the very first one goes on to `HEAD`. */
   readonly firstRows?: number;
@@ -74,7 +77,7 @@ export interface GraphHost {
    * in another program, `own` and `piece` when these come again, `picture` and `figure` when the author gets one of them, `opened` when another repository is shown
    * that has the same commits, `other run` when one that began elsewhere is refused; `answer` gives what
    * `isSlow` held back, and `refusal` refuses that, `branch +name` and `branch -name` that a branch came or went, with ` and ` between two at once, `origin/name parts` and `origin/name meets` that a branch of the remote moved to another commit
-   * than the local one or to that, and `detached` that no branch is checked out, `pushed` that no commit is ahead any more, `pulls` that every pull request was closed, `fewer files`, `many files`, `no files` and `files of another` lists of files. `seek` goes to the commit with
+   * than the local one or to that, and `detached` that no branch is checked out, `pushed` that no commit is ahead any more, `fewer files`, `many files`, `no files` and `files of another` lists of files. `seek` goes to the commit with
    * the title after it: one that the filters hide, or `nothing`, which no clone has; `seek later` names one whose row never comes, and
    * `open at` with a title tells all of it anew for that commit, as for one of another repository.
    */
@@ -127,6 +130,8 @@ export function createGraphHost(
   let before: MadeUpRepository | undefined;
   let rows: readonly MadeUpCommit[] = [];
   let pulls: ReturnType<typeof pullsByCommit> = new Map();
+  /** The commit whose menu is open. */
+  let followed = '';
   let graph = 0;
   let count = 0;
   let previewed: Asked | undefined;
@@ -217,6 +222,10 @@ export function createGraphHost(
           ...('remote' in one && { remote: one.remote }),
           ...('upstream' in one &&
             one.upstream && { upstream: one.upstream.ref }),
+          ...('otherWorktree' in one &&
+            one.otherWorktree !== undefined && {
+              otherWorktree: one.otherWorktree,
+            }),
         })),
       }),
       ...changed({ kind: 'changes', changes }),
@@ -271,8 +280,8 @@ export function createGraphHost(
     ...(isShown && { place }),
     repositories: isShown ? [repository.name, ...others] : [],
     ...(repository.unfound && { unfound: 'killed' }),
-    ...{ limits: LIMITS, looksUpPulls: false },
-    columns: { date: true, author: true, commit: true, pull: true },
+    limits: LIMITS,
+    columns: { date: true, author: true, commit: true },
     filesView,
   });
   /** Tells everything to a page that knows nothing. */
@@ -394,16 +403,6 @@ export function createGraphHost(
         { kind: 'files', details, files: { files: all, total: all.length } },
       ];
     }
-    if (what === 'pulls') {
-      return visible(0, rows.length).flatMap((one) =>
-        one.kind === 'pulls'
-          ? {
-              ...one,
-              pulls: one.pulls.map((pull) => ({ ...pull, state: 'closed' })),
-            }
-          : [],
-      );
-    }
     if (what === 'other run') {
       const { facts, input } = PREVIEWS.fetch(
         { operation: 'fetch', commit: '' },
@@ -434,19 +433,16 @@ export function createGraphHost(
   };
   const visible = (from: number, last: number): readonly HostMessage[] => {
     const begin = Math.max(0, from - LIMITS.textMargin);
-    const seen = rows.slice(begin, last + 1 + LIMITS.textMargin);
-    const told = seen.flatMap(({ commit }, at) => {
-      const { knownAs, ...pull } = pulls.get(commit) ?? {};
-      return knownAs === undefined ? [] : [{ ...pull, row: begin + at }];
-    });
-    return [
-      ...textsOf(begin, begin + seen.length).map(
-        (run) => ({ kind: 'texts', graph, ...run }) as const,
-      ),
-      ...(told.length > 0
-        ? [{ kind: 'pulls', graph, pulls: told } as const]
-        : []),
-    ];
+    return textsOf(begin, last + 1 + LIMITS.textMargin).map(
+      (run) => ({ kind: 'texts', graph, ...run }) as const,
+    );
+  };
+  /** Tells of the pull request of the commit whose menu is open, as GitHub does. */
+  const pullTold = (request: number): HostMessage => {
+    const { number } = pulls.get(followed) ?? {};
+    const pull: KnownPull =
+      number === undefined ? { kind: 'none' } : { kind: 'number', number };
+    return { kind: 'pull-request', request, pull };
   };
   const preview = <N extends OperationName>(
     operation: N,
@@ -584,6 +580,20 @@ export function createGraphHost(
           { kind: 'files', details: request, ...(files && { files }) },
         ] satisfies HostMessage[];
       }
+      case 'follow-pull': {
+        const { request, row } = message;
+        if (message.graph !== graph) {
+          return [{ kind: 'refused', request, reason: 'stale-graph' }];
+        }
+        followed = rows[row]?.commit ?? '';
+        const told = pullTold(request);
+        return [choice.pull ? { ...told, pull: choice.pull } : told];
+      }
+      case 'look-up-pull':
+        return [
+          done,
+          ...(choice.pull === undefined ? [] : [pullTold(message.follow)]),
+        ];
       case 'compare': {
         const { request, rows: compared } = message;
         const found = rows[compared[1]];
@@ -650,10 +660,17 @@ export function createGraphHost(
         held = [...held, ...answers];
         return [];
       }
-      if (!isSlow || !(isSearch || kind === 'details' || kind === 'compare')) {
+      const isFollowing = kind === 'follow-pull';
+      if (
+        !isSlow ||
+        !(isSearch || isFollowing || kind === 'details' || kind === 'compare')
+      ) {
         return answers;
       }
       held = answers;
+      if (isFollowing) {
+        return answers.map((one) => ({ ...one, pull: { kind: 'waiting' } }));
+      }
       // Every search says so until they are read.
       return isSearch && !hasTitles
         ? answers.map((one) => ({ ...one, ...{ state: 'reading', rows: [] } }))

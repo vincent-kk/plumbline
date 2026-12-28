@@ -3,7 +3,14 @@
 The graph runs `git` and repeats what it says. A fetch, a switch to a local branch and taking back a squash or a move run
 at once. So do `Pull` and `Push` of the bar when there is nothing to choose. A push asks when the branch is new on the remote or
 was deleted there, when the remote has commits that it lacks, and when it follows another place than `git push` would go to. A pull asks when both
-sides have commits and no setting says how to join them. In a menu both always ask, as does every other operation.
+sides have commits and no setting says how to join them. In a menu both always ask, as does every other operation but
+the `Switch…` that is told of next.
+
+A switch to a branch of a remote goes to your local branch of the same name when you have one. When that follows the remote
+branch, you are asked once, and `Pull after the switch` does the same as `Pull` of the bar. When you are on it
+already, the pull begins at once, from a menu too. When it does not follow the remote branch, nothing is pulled, and you choose between
+it and a branch with another name. Only the other name is left when you are on that branch, or when another worktree has yours checked
+out, whatever it follows. The pull after a switch is left out without a word when you close the tab before the switch has ended.
 
 A pull from a branch that was deleted on its remote says so, and offers to remove the name of that branch here, which runs at
 once too. A question can tell how many files have uncommitted changes, that a branch is not merged, or that commits are on the

@@ -6,6 +6,7 @@ import type { RefLabel } from '@apps/graph/view/types/refLabel';
 import { BAR_WORDS } from '@apps/graph/view/constants/barWords';
 import type { Chosen } from '../../model/chosenAt';
 import type { GraphModel } from '../../model/createGraphModel';
+import { createMenuPull, type MenuPull } from '../../model/createMenuPull';
 import { defaultRemote } from '../../model/defaultRemote';
 import type { MovingNeeds } from '../../operations/menus/movingItems';
 import { rowMenu, type RowMenuNeeds } from '../../operations/menus/rowMenu';
@@ -34,11 +35,13 @@ export interface MenusNeeds extends Pick<RowMenuNeeds, 'ask' | 'copy'> {
 
 /** The menus of the page, of which one is open at a time. */
 export interface Menus {
+  /** Hears of the pull request of the commit whose menu is open. */
+  readonly takePull: MenuPull['take'];
+  /** Hears that the host refused a message. */
+  drop(request: number): void;
   openAt(items: readonly MenuItem[], point: Point, onLeave?: () => void): void;
   /** Opens the menu of a row, or of one of its references. */
   showRow(row: number, label: RefLabel | undefined, point: Point): void;
-  /** Opens the pull request of a commit. */
-  openPull(id: string): void;
   /** Closes what is open, and forgets the commit that was marked, as for another repository. */
   forget(): void;
 }
@@ -50,20 +53,12 @@ export function createMenus(page: HTMLElement, needs: MenusNeeds): Menus {
   /** The id of the commit that another one can be compared with. */
   let marked: string | undefined;
   const openAt: Menus['openAt'] = (items, point, onLeave = needs.onLeave) => {
+    close();
     close = openMenu(page, items, point, onLeave);
   };
-  const openPull = (id: string) => {
-    const { shown } = model;
-    const row = shown?.rowOf(id);
-    if (shown !== undefined && row !== undefined) {
-      const { graph, hostRow } = shown;
-      needs.say({ kind: 'open-pull', graph, row: hostRow(row) });
-    } else {
-      hint(BAR_WORDS.gone);
-    }
-  };
+  const pull = createMenuPull({ hint, model, say: needs.say });
   return {
-    ...{ openAt, openPull },
+    ...{ openAt, takePull: pull.take, drop: pull.drop },
     showRow: (row, label, point) => {
       // Told once: every entry is about these commits, whatever the graph is by the time of the press.
       const about = needs.chosen(row);
@@ -86,7 +81,7 @@ export function createMenus(page: HTMLElement, needs: MenusNeeds): Menus {
           nameOf,
         },
         remote: told ? defaultRemote(told.refs, told.remotes) : '',
-        ...{ ...needs.movingOf(about.commits), onPull: openPull },
+        ...{ ...needs.movingOf(about.commits), pull },
         current: told ? headName(told.refs.head) : '',
       });
       openAt(items, point);

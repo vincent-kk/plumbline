@@ -149,7 +149,6 @@ export function createGraphHost(
       form: isSame ? (opened?.graph.form() ?? FIRST_FORM) : FIRST_FORM,
       columns: choices.columns(),
       filesView: deps.filesView(),
-      looksUpPulls: deps.pullRequests.mayLookUp(),
     });
     if (isSame) {
       opened?.graph.tellAgain();

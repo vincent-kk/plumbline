@@ -14,7 +14,10 @@ import {
 import type { HostDeps } from '../../types/hostDeps';
 import type { GraphState, HostMessage } from '../../types/hostMessage';
 import { createRowTeller, type RowTeller } from '../graph/createRowTeller';
-import { createBranchesTeller } from './createBranchesTeller';
+import {
+  createBranchesTeller,
+  type BranchesTeller,
+} from './createBranchesTeller';
 import { createRefsTeller, type RefsTeller } from './createRefsTeller';
 import { createUndoTeller } from './createUndoTeller';
 import { createWorkReader } from './createWorkReader';
@@ -26,6 +29,7 @@ import { joinChanges, NO_CHANGE, type Due } from './joinChanges';
 export interface Reading {
   readonly rows: Pick<RowTeller, 'shown' | 'see' | 'open' | 'select'>;
   readonly refs: Pick<RefsTeller, 'told'>;
+  readonly branches: Pick<BranchesTeller, 'told'>;
   /** Shows another choice of rows; of several in a row only the last is read to its end. */
   choose(request: GraphRequest): void;
   /** Reads all of it again. */
@@ -238,7 +242,7 @@ export function createReading(
   };
   let watching = follow();
   return {
-    ...{ rows, refs },
+    ...{ rows, refs, branches },
     choose: (next) => {
       request = next;
       ask(NO_CHANGE);

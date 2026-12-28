@@ -19,7 +19,7 @@ export function onGraph(
   const { commit, groups }: AnyAsked = asked;
   // What only the page needs, and what is put in another way below, does not go along.
   const rest = Object.entries(asked).filter(
-    ([field]) => !['between', 'commit', 'groups'].includes(field),
+    ([field]) => !['between', 'commit', 'groups', 'namesake'].includes(field),
   );
   const place = (id: string) => {
     const row = rowOf(id);

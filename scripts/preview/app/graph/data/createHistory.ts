@@ -6,8 +6,7 @@ import type {
   GraphStash,
   GraphTag,
 } from '@apps/graph/data/types/graphRefs';
-import type { RowPull } from '@apps/graph/view/types/row';
-import type { MadeUpCommit } from './madeUpRepository';
+import type { MadeUpCommit, MadeUpPull } from './madeUpRepository';
 
 const HOUR = 3600;
 
@@ -33,7 +32,7 @@ export function createHistory(
 ) {
   const commits: MadeUpCommit[] = [];
   const tips = new Map<string, string>();
-  const pulls = new Map<string, RowPull>();
+  const pulls = new Map<string, MadeUpPull>();
   const branches: GraphLocalBranch[] = [];
   const remoteBranches: GraphRemoteBranch[] = [];
   const tags: GraphTag[] = [];
@@ -69,7 +68,7 @@ export function createHistory(
       author: string,
       hours = 3,
     ) => add(into, [tip(into), tip(from)], subject, author, hours),
-    pull: (commit: string, pull: RowPull) => void pulls.set(commit, pull),
+    pull: (commit: string, pull: MadeUpPull) => void pulls.set(commit, pull),
     /** @param more - What it follows, and the worktree that has it. */
     branch: (
       name: string,

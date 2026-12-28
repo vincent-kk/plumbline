@@ -217,7 +217,7 @@ async function pressInGraph(page, steps, place = 'main#graph') {
       .or(frame.locator('.row').getByText(name, { exact: true }))
       .first();
   let last;
-  /** Where the fields and buttons stood that a step has named. */
+  /** Where the fields, buttons and entries of a menu stood that a step has named. */
   const places = new Map();
   for (const step of steps) {
     if (last !== undefined && !(await hasFocus(frame))) {
@@ -570,12 +570,17 @@ async function pressInGraph(page, steps, place = 'main#graph') {
       await frame.locator('.row').first().waitFor({ timeout: SHOW_MS });
       const found = frame
         .getByRole('textbox', { name: field, exact: true })
-        .or(frame.getByRole('button', { name: field, exact: true }));
-      const { x } = (await found.boundingBox({ timeout: SHOW_MS })) ?? {};
-      const from = places.get(field) ?? x;
+        .or(frame.getByRole('button', { name: field, exact: true }))
+        .or(frame.getByRole('menuitem', { name: field, exact: true }));
+      const box = await found.boundingBox({ timeout: SHOW_MS });
+      const from = places.get(field) ?? box;
       places.set(field, from);
-      if (x === undefined || Math.abs(x - from) >= 1) {
-        return `"${field}" went from ${from} to ${x}`;
+      const isThere =
+        box !== null &&
+        Math.abs(box.x - from.x) < 1 &&
+        Math.abs(box.y - from.y) < 1;
+      if (!isThere) {
+        return `"${field}" went from ${JSON.stringify(from)} to ${JSON.stringify(box)}`;
       }
       last = undefined;
       continue;

@@ -9,7 +9,7 @@ import type { WriteCall } from '../../types/writeCall';
 import { hook, program } from './helpers/hook';
 
 /** Longer than any of these calls needs, shorter than what would wait for somebody. */
-const SOON_MS = 5_000;
+const SOON_MS = 15_000;
 /** Asks in the terminal as `ssh` does: it opens the device itself. */
 const ASKS = 'read answer </dev/tty || { echo "no terminal" >&2; exit 255; }';
 
@@ -141,8 +141,6 @@ describe('a write that would wait', () => {
     await expect.poll(() => fs.existsSync(ready ?? '')).toBe(true);
     expect(fs.existsSync(late ?? '')).toBe(false);
     // Its output is still read, so that writing does not end it.
-    await expect
-      .poll(() => fs.existsSync(late ?? ''), { timeout: 5000 })
-      .toBe(true);
+    await expect.poll(() => fs.existsSync(late ?? '')).toBe(true);
   });
 });

@@ -21,14 +21,12 @@ The cards `gv-3` to `gv-17`.
 - The row of the uncommitted changes is no commit of the data. It stands above the first one and leads
   to `HEAD`, whose number is known only once a piece names it, so a number that no commit has stands for
   `HEAD` until then and afterwards.
-- The date, the author, the commit and the pull request stand at the right edge, and the titles take all the room that they
+- The date, the author and the commit stand at the right edge, and the titles take all the room that they
   leave: names of branches stand before a title, and with a width of its own the column would cut both beside empty room.
-- The pull request has a column of its own and looks the same in every row, also where one brought in many commits. Beside
-  the title it was read as a part of that, and pushed the title aside when GitHub answered. The title is the one of git: a
-  number at its end can be that of another pull request. Only a merge has the title of its own, once that is known, since
-  its own words name nothing but a number and a branch; that of another one than it names, as in a fork, stays out. The
-  column stays in a narrow tab, in which the others go. Its name is `State`, for the icon in it, so the title of the number
-  and what a screen reader hears say that it is a pull request.
+- No row tells of a pull request. GitHub would be asked about each row that comes into sight, the answers come late, and those of one
+  branch are the same number many times. The details of a commit tell of its own, and its menu opens the page.
+- The title of a row is the one of git, also that of a merge, which GitHub writes without a word of what it brought: another one
+  would come late and change under the eyes, and would not be what a search looks into.
 - A column is made wider by the edge at its left, which takes room of the titles, down to `LEAST_TITLE_WIDTH`. A light line
   in the head shows each edge that can be moved, and no other. A window that is too narrow shows less of the titles and
   keeps the width that the user chose for a wider one.
@@ -148,8 +146,6 @@ The cards `gv-3` to `gv-17`.
   a theme are gray. Its letters have the theme's color for the ground or for texts, whichever can be read, or else black
   or white. Of the others only the ground and the border have the color: a letter in it could not be read in every theme,
   and in high contrast the border alone has it.
-- The color of a pull request's state is on its icon alone. Where most rows have one, a colored number in each draws
-  the eye before the titles do, which is what a graph is read by.
 - One button at most is filled, the one that is recommended. The border of the others is the theme's own for them: with
   that of the filled one, `Cancel` would stand out as much as what it cancels.
 - What takes away, disables or makes anew something that can have the focus does it by `keepFocus`. A focus that
@@ -160,10 +156,17 @@ The cards `gv-3` to `gv-17`.
   questions about different things would lie over each other.
 - A question that is open when the graph shows another repository, as after `Show in Graph` in another view, goes with the old
   one: what it asks is about that. A text that was written in it is offered to be copied, since nothing else holds it.
+- While another way of a question is read, all of the question is held but `Cancel` and `Escape`: what is written or pressed then would
+  be about the way that is left, and git can be slow. It is held by `aria-disabled` and not disabled, or the keys would lose the way that
+  they are on, and it is dimmed only after a moment, since most answers come at once.
+  - When nothing comes of the other way, the question goes on in the way that it speaks of, with the reason and with what was written: a
+    way that is chosen beside the words of another one would have the user agree to what they did not read.
+  - The host keeps only the last preview, so the facts are read again when the user agrees after that.
 - A text or a way that was changed in a question needs other facts, so they are read again. They are
   run without another question only when they say what the user agreed to.
 - A button of the bar does what it says and asks only when there is something to choose; the same in a menu always asks, since the
-  choices are there. Who began it is told by the place of the press (`isFromBar`), and not by the name of the operation.
+  choices are there. Only `Switch…` on the remote branch of the one that is checked out pulls as the bar does: there is nothing to
+  switch to, and the pull is what is left of the wish. Who began it is told by the place of the press (`isFromBar`), and not by the name of the operation.
   - `Push` asks when git by itself would not go to that place, when the branch is new there or gone, and when the remote has commits
     that it lacks. That a branch is gone is told with the preview (`isGoneThere`): its name here is still there, so the facts look as if the
     remote had it.
@@ -171,6 +174,27 @@ The cards `gv-3` to `gv-17`.
     `way-not-chosen`, and the page asks then, by the facts of after the fetch, unless the user does something else by now or the page was made
     anew meanwhile.
   - While one runs its button does nothing. Its icon turns, and a refusal beside it would say no more.
+- A switch to a branch of a remote goes to the local branch of its name when there is one (`goToRemote`): that name is taken, so a new
+  branch cannot have it, and names that stand apart in the graph have mostly parted, which a pull mends.
+  - A local branch that only follows the remote one does not count. `topic` that was made from `origin/main` follows that too, and a
+    press on `origin/main` would lead to it.
+  - The local one is looked for among `branches`, not among the names in the graph: the filters can hide it, and the user would hear
+    that the name is taken by a branch that is not in sight.
+  - One that follows the remote one is asked about once, with the pull chosen. One that is checked out is pulled as by the button of the bar.
+  - Of one that does not follow it nobody knows what a pull should bring, so none is offered. The question gives the choice between it
+    and another name. One that is checked out here, or in another worktree, where git refuses the switch, leaves only another
+    name. The first question says why: heard after the press, it would be one press too late.
+- The pull after a switch is a pull of the bar in all it asks and says. It is begun when the switch is told as done, also when a hook
+  failed after it, since the user agreed to it and is on the branch. After a refusal or a failure it would pull into another branch.
+  - The page begins it, and git knows no operation for both. Closing the tab, opening another repository or a page that VS Code makes
+    anew before the switch has ended leaves the pull out, and nothing tells of it.
+  - It is meant for one branch, as is the pull that a press on the name of a remote branch begins, while `Pull` of the bar takes the one
+    that is checked out. When another one is by then, as after a switch in a terminal that the page has not heard of, nothing is
+    pulled and that is told: the other one would get commits that nobody asked for.
+  - When the user has begun something else by then, it is left out and that is told: its preview would take the place of the
+    other one, whose question could not be agreed to any more.
+  - Files that the question before the switch told as not saved neither have the pull ask nor are told again where it asks. Every other
+    second question tells them again.
 - A branch is deleted on its remote together with the local one only when the host tells that it may be: a
   branch follows the one it was made from until it is pushed, which is the work of others. The question names the
   remote branch, and says why it stays when it does.
@@ -185,8 +209,7 @@ The cards `gv-3` to `gv-17`.
 - The results of other words go after `FOUND_STALE_MS` (150 ms), since most answers come before that and the number
   would blink at every letter. The words stay in the field for another repository and are looked for there.
 - What a search found is painted in the letters themselves, with the colors of the editor's own find. A mark beside the
-  row alone leaves open whether its title, its author, its id or a branch was meant. The words of a merge that a row does
-  not show, since it has the title of the pull request, cannot be painted; the mark beside the row stays for them.
+  row alone leaves open whether its title, its author, its id or a branch was meant.
 - The letters are painted by ranges and not by elements, so that no cell of a row is made anew at a search.
 - The first search in a large repository reads the titles that are not known yet, and only then an icon turns in the box; later ones end before it could. A pattern that takes too long is told from one that finds nothing.
 - A text claims only what its answer proves. That nothing was changed is not said of an operation that may have
@@ -244,8 +267,16 @@ The cards `gv-3` to `gv-17`.
 - A menu has everything at once, in groups with a line between them. What is hard to take back needs no hiding: its name
   ends in `…`, and it asks first. Only the references of a commit have menus of their own, for these are about something else.
   A copy says of what it is, as `Copy Tag Name`, since the menus of a tag, a branch and a commit look alike.
-- What opens the page of a pull request has the icon of every press that opens a page of GitHub (`src/extension/DETAIL.md`). The number in the
-  row opens it too and keeps the icon of the state, which it is there to tell.
+- What opens the page of a pull request has the icon of every press that opens a page of GitHub (`src/extension/DETAIL.md`).
+- The menu of a commit has one entry for its pull request, whatever is known of it, and it is there from the beginning. GitHub is asked
+  when the menu is drawn, and the answer is written into the same button (`follows`): an entry that came or went would put another one
+  under the pointer just before the press, and a button made anew would lose the focus.
+  - A number with a page can be opened at once, also while nobody has confirmed it, as in a code lens. When GitHub names another one,
+    the entry says that. A press opens the page of the number that was seen, so the number goes to the host with it.
+  - An entry that opens nothing is dimmed and says why in its title. `Look Up Pull Request` stands in its place while the
+    user wants to be asked first; the menu stays open for the answer.
+  - Each answer carries the number of the request that followed the commit. One that comes late is for a menu that is closed, and must not
+    be read in that of another commit.
 - Two commits are compared from their menus, first one and then the other, so that keys can do it too. The
   first is remembered by its id, and only until the page opens another repository.
 - Which columns are shown is the choice of the user and which rows is that of the view, so a column is hidden
@@ -284,14 +315,13 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 ### AC-graph-view-words — what a row says
 
-- The current branch comes first; a branch and the same one of a remote are one label; a merge has the
-  title of its pull request once that is known, and every other commit that of git, whatever number it ends with; a date has its year and its hour; how many references are
+- The current branch comes first; a branch and the same one of a remote are one label; every title is that of git, also of
+  a merge; a date has its year and its hour; how many references are
   named by the room of the titles.
 
 ### AC-graph-view-loaded — a graph as it is told
 
-- Rows of the page and of the host; the row of the changes that comes and goes; texts and pull requests
-  that stay with their commit in the next graph; the old graph until the new one is placed.
+- Rows of the page and of the host; the row of the changes that comes and goes; texts that stay with their commit in the next graph; the old graph until the new one is placed.
 
 ### AC-graph-view-arranging — picking and moving commits
 
@@ -342,6 +372,25 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 - When they run at once and when they ask, those of a menu always; the question after the fetch, with its facts, and none over what the
   user does by then; a second press while the first runs.
+
+### AC-graph-view-agreed-pull — a pull that was agreed to with a switch
+
+- When it begins, when it is left out and what is said then; text that is not saved; that the host hears nothing of what the page does itself.
+
+### AC-graph-view-remote-switch — a press on a branch of a remote, over the real host
+
+- No local branch of its name; one that follows it, also while it is hidden; one that is checked out, that follows another one or none, or
+  that another worktree has; another name for it. What is held while the other way is read, and what stays when that is refused.
+
+### AC-graph-view-switch-pull — a switch with a pull after it, over the real host
+
+- Behind, ahead, both with a setting and without one, and gone on the remote; a cancel of the pull; a switch that git refuses; a pull that is
+  not chosen; one question where text is not saved.
+
+### AC-graph-view-menu-pull — the pull request in the menu of a commit, over the real host
+
+- GitHub is asked about no row, and about one commit when its menu opens; a late answer in the same button; the page of the number that was
+  seen; each reason; a press that looks it up; nothing of another commit; nothing followed once the menu is closed.
 
 ### AC-graph-view-answering — when a question can be agreed to
 

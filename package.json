@@ -231,7 +231,7 @@
           "plumbline.pullRequest.lookUpAutomatically": {
             "type": "boolean",
             "default": true,
-            "markdownDescription": "Asks GitHub for the pull requests of the commits on the screen: those of the code lenses, of the cursor line, of a hover, of the visible histories, of the visible rows of the branch graph while it shows its column of pull requests, and of a commit that you open there. For an author beside the code whose picture is not known, GitHub is asked about one of their commits. Turned off, GitHub is asked about a commit only by `Look Up Pull Request`; answers that are stored and numbers found in the local history still show. Pictures of authors are still loaded where their address is stored or follows from the author's mail address; `#plumbline.hover.showAuthorPicture#` turns those off.",
+            "markdownDescription": "Asks GitHub for the pull requests of the commits on the screen: those of the code lenses, of the cursor line, of a hover, of the visible histories, and of a commit that you open in the branch graph or whose menu you open there. For an author beside the code whose picture is not known, GitHub is asked about one of their commits. Turned off, GitHub is asked about a commit only by `Look Up Pull Request`; answers that are stored and numbers found in the local history still show. Pictures of authors are still loaded where their address is stored or follows from the author's mail address; `#plumbline.hover.showAuthorPicture#` turns those off.",
             "order": 1
           },
           "plumbline.pullRequest.filters": {

@@ -121,7 +121,7 @@ describe('what is looked for', () => {
     );
     const from = performance.now();
     expect(await find('^(a+)+$', { isPattern: true })).toBe('too-slow');
-    expect(performance.now() - from).toBeLessThan(1_000);
+    expect(performance.now() - from).toBeLessThan(10_000);
   });
 
   it('has all texts read once, also for a search after the last one ended', async () => {

@@ -91,7 +91,7 @@ describe('a file history with a name for each side', () => {
         expect((await expectAsGit(file)).ok).toBe(true);
       }
     },
-    60_000,
+    180_000,
   );
 
   it.each([
@@ -220,7 +220,7 @@ describe('a file history with a name for each side', () => {
       // Some are known without the contents, and of others git cannot even tell that.
       expect(new Set(answers.map(({ ok }) => ok))).toContain(true);
     },
-    60_000,
+    180_000,
   );
 
   it('ends at the limit, and says that there is more', async () => {

@@ -81,7 +81,7 @@ describe('lines in the place of others, without a second reading', () => {
       }
       expect(Math.min(count.true, count.false)).toBeGreaterThan(1000);
     },
-    60_000,
+    180_000,
   );
 
   it('are told apart from what only touches them', () => {

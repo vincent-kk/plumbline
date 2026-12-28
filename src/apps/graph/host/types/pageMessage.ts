@@ -83,8 +83,8 @@ export type PageMessage =
   | (Said & { readonly kind: 'files-view'; readonly isList: boolean })
   | (Said & { readonly kind: 'refresh' })
   /**
-   * Tells which rows are on the screen. Their pull requests follow, and their texts with those of
-   * `LIMITS.textMargin` rows before and after them, which the page draws ahead.
+   * Tells which rows are on the screen. Their texts follow with those of `LIMITS.textMargin` rows before and after them, which
+   * the page draws ahead.
    */
   | (Said &
       OfGraph & {
@@ -120,8 +120,22 @@ export type PageMessage =
       /** Which one of several, as the button says. */
       readonly at?: number;
     })
-  /** Does what the number of the pull request does in a hover. */
-  | (Said & OfGraph & { readonly kind: 'open-pull'; readonly row: number })
+  /** The menu of a commit is open: `pull-request` tells of it until `leave-pull`, or until another one is followed. */
+  | (Said & OfGraph & { readonly kind: 'follow-pull'; readonly row: number })
+  | (Said & { readonly kind: 'leave-pull' })
+  /** Asks GitHub about the commit that is followed, since the user pressed for it. */
+  | (Said & {
+      readonly kind: 'look-up-pull';
+      /** The request that followed it. */
+      readonly follow: number;
+    })
+  /** Opens the page of the pull request that the menu of the commit named, whatever is known by now. */
+  | (Said &
+      OfGraph & {
+        readonly kind: 'open-pull';
+        readonly row: number;
+        readonly number: number;
+      })
   | (Said & { readonly kind: 'search'; readonly search: Search })
   /** Opens the view of VS Code in which conflicts are solved. */
   | (Said & { readonly kind: 'open-source-control' })

@@ -9,7 +9,7 @@ export interface ViewNeeds {
   readonly onForm: (change: Partial<GraphForm>) => void;
 }
 
-const COLUMNS = ['date', 'author', 'commit', 'pull'] as const;
+const COLUMNS = ['date', 'author', 'commit'] as const;
 const ORDERS = ['date', 'author-date', 'topology'] as const;
 const PARTS = ['firstParentOnly', 'hidesTags', 'hidesStashes'] as const;
 

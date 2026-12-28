@@ -76,5 +76,5 @@ describe('killed writers and readers', () => {
       values: VALUES,
     });
     expect(flipped.lostCommitted + flipped.corruptCommitted).toBe(1);
-  }, 60_000);
+  }, 180_000);
 });

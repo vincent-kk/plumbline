@@ -1,7 +1,7 @@
 import type { OperationName, Operations } from '@apps/graph/actions';
 import type { Confirmation } from '../../types/confirmation';
 
-/** Those that nobody is asked about (card `gv-8`). */
+/** Those that nobody is asked about (card `gv-8`), as long as there is nothing to choose. */
 const UNASKED: readonly OperationName[] = [
   'fetch',
   'switch-branch',
@@ -30,7 +30,7 @@ const ASKED_FROM_BAR: {
  */
 export function isPlain<N extends OperationName>(
   operation: N,
-  { options }: Confirmation,
+  { options, ways }: Confirmation,
   {
     facts,
     isFromBar,
@@ -46,7 +46,9 @@ export function isPlain<N extends OperationName>(
 ): boolean {
   const isUnasked =
     wasNamed ||
-    UNASKED.includes(operation) ||
+    (UNASKED.includes(operation) &&
+      options.length === 0 &&
+      ways === undefined) ||
     (isFromBar && ASKED_FROM_BAR[operation]?.(facts, isGoneThere) === false);
   return isUnasked && !options.some(({ isNeeded }) => isNeeded);
 }

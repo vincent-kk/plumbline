@@ -10,8 +10,7 @@ import type { HostMessage, HostRefusal } from '../../types/hostMessage';
 import { createDetails } from '../details/createDetails';
 import { createReading } from '../reading/createReading';
 import { requestOf } from '../reading/requestOf';
-import { createRowPulls } from '../rows/createRowPulls';
-import type { VisibleRows } from '../rows/createRowTexts';
+import { createMenuPull } from '../pulls/createMenuPull';
 import type { Runs } from '../runs/createRuns';
 import { createSearch } from '../search/createSearch';
 import { createGraphTexts } from '../texts/createGraphTexts';
@@ -73,7 +72,6 @@ export function createOpenedGraph(
   let filters: GraphFilters = choices.filters(worktree.commonDir);
   /** The graph that was read to its end, or is shown since git failed after it. */
   let whole: number | undefined;
-  let seen: VisibleRows | undefined;
   /** Has the texts of a graph read ahead once it is whole, and found again whatever is whole or has another name. */
   const postAndFollow = (message: HostMessage) => {
     if (message.kind === 'state') {
@@ -115,6 +113,7 @@ export function createOpenedGraph(
     return {
       graph: reading.rows.shown(),
       refs: refs ?? { branches: [], remoteBranches: [], tags: [] },
+      listed: reading.branches.told()?.branches ?? [],
       remotes,
     };
   };
@@ -129,10 +128,7 @@ export function createOpenedGraph(
     },
     post,
   );
-  const pulls = createRowPulls(
-    ...([pullRequests, worktree, VIEW, post] as const),
-    () => choices.columns().pull,
-  );
+  const menuPull = createMenuPull(pullRequests, worktree, VIEW, post);
   const details = createDetails(deps, worktree, post);
   const page = runs.open(worktree, told, (message) => {
     post(message);
@@ -176,11 +172,7 @@ export function createOpenedGraph(
       read();
     },
     columns: ({ columns, request }) => {
-      const isOther = columns.pull !== choices.columns().pull;
       choices.keepColumns(columns);
-      if (isOther && seen !== undefined) {
-        pulls.show(seen);
-      }
       done(request);
     },
     'files-view': async ({ isList, request }) => {
@@ -194,9 +186,7 @@ export function createOpenedGraph(
     visible: (message) =>
       withRows(message, [message.first], ({ graph }) => {
         reading.rows.see(message.first, message.last);
-        seen = { graph, first: message.first, last: message.last };
-        texts.show(seen);
-        pulls.show(seen);
+        texts.show({ graph, first: message.first, last: message.last });
         done(message.request);
       }),
     select: (message) =>
@@ -228,16 +218,35 @@ export function createOpenedGraph(
       }),
     file: details.file,
     'piece-act': details.act,
-    'open-pull': (message) =>
-      withRows(message, [message.row], async ({ held }) => {
-        const [row] = held;
-        if (
-          row !== undefined &&
-          (await openPull(pullRequests, worktree, row.commit))
-        ) {
-          done(message.request);
-        } else {
+    'follow-pull': (message) =>
+      withRows(message, [message.row], ({ held: [row] }) => {
+        // The entry of a stash is no commit of a pull request.
+        if (row === undefined || row.isStash) {
           refuse(message.request, HOST_REFUSAL.notShown);
+        } else {
+          menuPull.follow(message.request, row.commit);
+        }
+      }),
+    'leave-pull': ({ request }) => {
+      menuPull.leave();
+      done(request);
+    },
+    'look-up-pull': ({ follow, request }) => {
+      if (menuPull.lookUp(follow)) {
+        done(request);
+      } else {
+        refuse(request, HOST_REFUSAL.notShown);
+      }
+    },
+    'open-pull': (message) =>
+      withRows(message, [message.row], async ({ held: [row] }) => {
+        const { commit = '' } = row ?? {};
+        const url = menuPull.urlOf(commit, message.number);
+        if (url === undefined) {
+          refuse(message.request, HOST_REFUSAL.notShown);
+        } else {
+          await openPull(pullRequests, worktree, commit, url);
+          done(message.request);
         }
       }),
     search: (message) => search.ask(message.request, message.search),
@@ -291,7 +300,7 @@ export function createOpenedGraph(
       reading.rows.open();
       reading.tellAgain();
       texts.tellAgain();
-      pulls.tellAgain();
+      menuPull.leave();
       page.tellAgain();
       seeking.tellAgain();
     },
@@ -303,16 +312,14 @@ export function createOpenedGraph(
       details.setVisible(isVisible);
       page.setVisible(isVisible);
       if (!isVisible) {
-        pulls.rest();
-      } else if (seen !== undefined) {
-        pulls.show(seen);
+        menuPull.leave();
       }
     },
     workChanged: reading.workChanged,
     dispose: () => {
       line.end();
       [
-        ...[seeking, reading, texts, search, pulls],
+        ...[seeking, reading, texts, search, menuPull],
         ...[{ dispose: details.close }, { dispose: page.close }],
       ].forEach((one) => one.dispose());
     },

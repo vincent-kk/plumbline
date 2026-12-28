@@ -1937,6 +1937,7 @@
     "format:check": "prettier --check .",
     "changeset:add": "changeset add",
     "changeset:version": "changeset version",
+    "release": "node scripts/release/release.mjs",
     "vsce:package": "pnpm vsce package --no-dependencies --no-yarn --out plumbline.vsix",
     "vsce:publish": "pnpm vsce publish --packagePath plumbline.vsix",
     "verify": "pnpm install --frozen-lockfile && pnpm run check-types && pnpm run check-types:measure && pnpm run check-types:preview && pnpm run check-types:scripts && pnpm run format:check && pnpm run lint && pnpm test && pnpm run bundle && echo VERIFY_OK"

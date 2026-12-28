@@ -169,8 +169,14 @@ change is and for its text, which is for users: what is other now and why it mat
 | `patch` | A fault is gone                                                              |
 
 `pnpm run changeset:version` takes all of these files, raises the version in `package.json` by the largest of them and puts the texts
-into `CHANGELOG.md`, which the marketplace shows. It commits nothing. Run it for the last commit before a release, and make the
-package from that commit.
+into `CHANGELOG.md`, which the marketplace shows. It commits nothing. Commit what it changed as `chore: release <version>`.
+
+`pnpm run release` then says what it would do for that version and what is in the way, such as a change that is not committed. With
+`--go` it does it: it makes the package, pushes `master`, waits until the checks of that commit have passed on every system, and makes the tag
+and the release on GitHub, with the text of `CHANGELOG.md` and the package. When the checks fail it makes neither. Start it again after
+a stop; what is done is not done twice. It uses your sign-in of git and of `gh`.
+
+At the end it names the file for the marketplace, which is uploaded by hand on the page of the publisher.
 
 There is no command here for `changeset publish`. It would put the extension on npm, where it does not belong, as soon as `"private": true` were missing in
 `package.json`. With it, it makes a tag and sends nothing.

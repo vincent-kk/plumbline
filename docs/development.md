@@ -11,8 +11,8 @@ From a fresh machine to a running extension. Every command runs in the root of t
 | git  | 2.50.0 or later       | The extension refuses an older one, because the tests ran with no older one; the tests start real git. On Windows it is Git for Windows |
 
 The extension is developed on macOS. GitHub runs the tests on macOS, Linux and Windows for each pull request and each push
-to `master` or to a branch that begins with `try/` (`.github/workflows/verify.yml`). The window tests also
-use `openssl`, and on Linux they need a virtual display (`xvfb`). The tests need no GitHub account and no `gh`: they
+to `master` or to a branch that begins with `try/` (`.github/workflows/verify.yml`). When only documents changed, it checks their format
+and nothing else. The window tests also use `openssl`, and on Linux they need a virtual display (`xvfb`). The tests need no GitHub account and no `gh`: they
 answer themselves from a server of your machine.
 
 ## Once

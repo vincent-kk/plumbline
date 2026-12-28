@@ -8,7 +8,8 @@ Nothing here is in the package, and nothing in `src` imports it. `docs/developme
 - `pictures/` — draws the pictures of the README from scenes of the preview.
 - `real-scenes/` — draws the hover for lines of real public repositories and looks for faults.
 - `window/` — runs the extension in a real VS Code: the window tests and the measurement of its memory.
-- `ci/` — asks a system for the facts that the product rests on there, on the machines of GitHub.
+- `ci/` — asks a system for the facts that the product rests on there, on the machines of GitHub, and tells the workflow whether only
+  documents changed.
 - `measure/` — measures how fast it is; `runMeasure.mjs` starts any program in TypeScript, those of `verify/` too.
 - `verify/` — compares it with real git, real GitHub and the scanners of real languages.
 - `test-folder/`, `test-report/` — what the unit tests of `vitest.config.ts` need: their temporary folder, and the files about failed ones, which `tellFailures.mjs` tells.

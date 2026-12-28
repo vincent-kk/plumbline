@@ -25,9 +25,11 @@ on:
 permissions:
   contents: read
 
-# A newer push ends the run of the older one; on master a run goes on to its end. A push ends no run started by hand.
+# A newer push ends the run of the older one. On master each commit has a run of its own that goes on to its end: a run that waited
+# for another would give way to the next push, and that of a document would then hide code that was never tested. A push ends no run
+# started by hand.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref == 'refs/heads/master' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 defaults:
@@ -36,9 +38,27 @@ defaults:
     shell: bash
 
 jobs:
+  # Documents can break only the format, so nothing else runs when nothing but them changed.
+  changes:
+    name: Changes
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      only-documents: ${{ steps.tell.outputs.only-documents }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: tell
+        run: node scripts/ci/tellChanges.mjs "$FROM" | tee -a "$GITHUB_OUTPUT"
+        env:
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
+
   types:
     name: Types
-    if: ${{ !inputs.checks || inputs.checks == 'all' }}
+    needs: changes
+    if: ${{ needs.changes.outputs.only-documents == 'false' && (!inputs.checks || inputs.checks == 'all') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -67,7 +87,8 @@ jobs:
   # The limit of a step is below that of its job: a job that reaches its own is ended without its last steps.
   tests:
     name: Tests ${{ matrix.shard }} on ${{ matrix.system }}
-    if: ${{ inputs.checks != 'window tests' }}
+    needs: changes
+    if: ${{ needs.changes.outputs.only-documents == 'false' && inputs.checks != 'window tests' }}
     runs-on: ${{ matrix.system }}
     timeout-minutes: 45
     strategy:
@@ -113,7 +134,8 @@ jobs:
 
   window-tests:
     name: Window tests on ${{ matrix.system }}
-    if: ${{ inputs.checks != 'unit tests' }}
+    needs: changes
+    if: ${{ needs.changes.outputs.only-documents == 'false' && inputs.checks != 'unit tests' }}
     runs-on: ${{ matrix.system }}
     timeout-minutes: 50
     strategy:
@@ -144,12 +166,14 @@ jobs:
         with:
           name: window-tests-${{ matrix.system }}
 
-  # The one job to ask for before a merge: it fails when any other failed or was ended.
+  # The one job to ask for before a merge: it fails unless every other passed or was left out on purpose.
   ci:
-    needs: [types, style, tests, window-tests]
+    needs: [changes, types, style, tests, window-tests]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
+      # It asks for the good ends by name: jobs that got no machine were neither `failure` nor `cancelled` here.
+      - run: jq -e 'map_values(.result) | ., all(. == "success" or . == "skipped")' <<< "$RESULTS"
+        env:
+          RESULTS: ${{ toJSON(needs) }}

@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=vincent-kkelvin.plumbline">Install it from the Visual Studio Marketplace</a>
+</p>
+
+<p align="center">
   For macOS, Linux and Windows. It needs <a href="#begin">git 2.50.0 or later</a>.
 </p>
 
@@ -180,7 +184,8 @@ to pull or push in the graph.
 ## Questions and faults
 
 Write to the [issues of the repository](https://github.com/vincent-kk/plumbline/issues). The output channel `Plumbline` holds a log;
-read it before you paste it, since names of branches and titles can stand in it.
+read it before you paste it, since names of branches and titles can stand in it. If you find a weakness that somebody could misuse,
+[report it in private](https://github.com/vincent-kk/plumbline/security/advisories/new) instead.
 
 What is new stands in the [changelog](CHANGELOG.md). To build, test and run Plumbline from its source, read
 [CONTRIBUTING.md](CONTRIBUTING.md).

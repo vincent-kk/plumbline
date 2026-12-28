@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": ["ES2024"],
+    "strict": true,
+    "sourceMap": true,
+    "outDir": "out",
+    "rootDir": "src",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@tools/*": ["./src/tools/*"],
+      "@apps/*": ["./src/apps/*"],
+      "@extension/*": ["./src/extension/*"],
+      "@tests/*": ["./src/__tests__/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": [
+    "node_modules",
+    ".vscode-test",
+    "vitest.config.ts",
+    "src/tools/page-kit/elements",
+    "src/apps/graph/view/lib/page",
+    "src/apps/pull-request/view/lib/page"
+  ]
+}

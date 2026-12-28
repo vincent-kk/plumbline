@@ -1,0 +1,7 @@
+scripts/verify/pr-rules/storedSample.json
+# Written by tools in a form of their own.
+pnpm-lock.yaml
+.filid/config.json
+# Supplied by plugins, or notes of a task.
+.claude/
+.seiri/

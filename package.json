@@ -1,0 +1,1943 @@
+{
+  "name": "plumbline",
+  "displayName": "Plumbline",
+  "description": "See who changed a line, when and why, work in the branch graph, and review pull requests without leaving VS Code.",
+  "version": "0.0.0",
+  "private": true,
+  "publisher": "vincent-kkelvin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vincent-kk/plumbline"
+  },
+  "bugs": {
+    "url": "https://github.com/vincent-kk/plumbline/issues"
+  },
+  "homepage": "https://github.com/vincent-kk/plumbline#readme",
+  "icon": "assets/plumbline.png",
+  "galleryBanner": {
+    "color": "#161C21",
+    "theme": "dark"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": "^24.20.0",
+    "vscode": "^1.151.1"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "blame",
+    "git blame",
+    "history",
+    "branch graph",
+    "pull request",
+    "code review",
+    "github",
+    "code lens",
+    "commit message"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:plumbline.graph"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Plumbline runs git in the workspace, and a repository's git configuration and hooks can start programs."
+    }
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": [
+      {
+        "id": "plumbline.display",
+        "title": "Display",
+        "order": 1,
+        "properties": {
+          "plumbline.codeLens.enabled": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show who changed a function, a class or a type last, and when, above it.",
+            "order": 1
+          },
+          "plumbline.codeLens.form": {
+            "type": "string",
+            "enum": [
+              "recentChangeAndAuthors",
+              "recentChange"
+            ],
+            "enumDescriptions": [
+              "Who made the latest change, when, and its pull request.",
+              "When the latest change was, and its pull request."
+            ],
+            "default": "recentChangeAndAuthors",
+            "markdownDescription": "What the code lenses above functions, classes and types show.",
+            "order": 2
+          },
+          "plumbline.fileBlame.style": {
+            "type": "string",
+            "enum": [
+              "bands",
+              "bandsAndCommits"
+            ],
+            "enumDescriptions": [
+              "Age bands beside every line, and the commit at the end of the cursor line.",
+              "Age bands, and left of the code the age, the author's picture and the title of each commit, beside the first of its lines."
+            ],
+            "default": "bands",
+            "markdownDescription": "What the heatmap shows in every file once `Toggle Blame Heatmap` turns it on. The button at the top right of the editor changes this setting. A file whose lines wrap has the bands alone.",
+            "order": 3
+          },
+          "plumbline.fileBlame.titleWidth": {
+            "type": "integer",
+            "default": 32,
+            "minimum": 20,
+            "maximum": 80,
+            "markdownDescription": "How many letters of a commit's title have room left of the code, from 20 to 80, when `#plumbline.fileBlame.style#` shows the commits. Wider titles move the code further to the right. A longer title is cut, but keeps the number of a pull request at its end.",
+            "order": 4
+          },
+          "plumbline.hover.showAuthorPicture": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Shows the picture of a commit's author in the hover, in the card of the status bar, in the heatmap, in Commit Details and beside a commit that is open in the branch graph, from GitHub or your Enterprise server. Turned off, none of them contacts an image server or has a place for a picture.",
+            "order": 5
+          },
+          "plumbline.files.viewMode": {
+            "type": "string",
+            "enum": [
+              "tree",
+              "list"
+            ],
+            "enumDescriptions": [
+              "By folder.",
+              "One below the other, with the folder behind the name."
+            ],
+            "default": "tree",
+            "markdownDescription": "How changed files are shown, in the side bar and in the branch graph. `View as List` and `View as Tree` change it. Folders with a single folder in them share a row unless `#scm.compactFolders#` is off.",
+            "order": 6
+          }
+        }
+      },
+      {
+        "id": "plumbline.results",
+        "title": "Blame",
+        "order": 2,
+        "properties": {
+          "plumbline.blame.detectMovedLines": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Follow lines moved within a file (`git blame -w -M`). Turn off to blame with `-w` alone; results of each setting are kept apart.",
+            "order": 1
+          },
+          "plumbline.blame.useIgnoreRevsFile": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Skip the commits listed in the repository's `.git-blame-ignore-revs`, such as formatting commits. The list of Plumbline in the status bar says `Ignoring revisions` while it applies.",
+            "order": 2
+          }
+        }
+      },
+      {
+        "title": "Commit Messages",
+        "order": 3,
+        "properties": {
+          "plumbline.commitMessage.provider": {
+            "type": "string",
+            "enum": [
+              "ask",
+              "off",
+              "claude",
+              "codex",
+              "anthropic-key",
+              "openai-key"
+            ],
+            "enumDescriptions": [
+              "Nobody yet. The first press on the button asks you, and nothing is sent before.",
+              "Nobody. There is no button in Source Control.",
+              "The `claude` program, with your subscription. What is sent goes to Anthropic.",
+              "The `codex` program, with your subscription. What is sent goes to OpenAI.",
+              "The API of Anthropic, with a key of yours that is paid for by use. What is sent goes to Anthropic.",
+              "The API of OpenAI, with a key of yours that is paid for by use. What is sent goes to OpenAI."
+            ],
+            "default": "ask",
+            "scope": "application",
+            "markdownDescription": "Who writes a commit message when you press the button in Source Control. [Choose from a list](command:plumbline.commitMessage.chooseModel), which also shows the models and asks for an API key where one is needed.\n\nWhat is staged is sent, or every change and all of each new file when nothing is, with the three lines before and after each change, the texts of the last ten commits and what the message box holds. Known forms of keys and tokens are hidden first, which cannot find every secret; `#plumbline.commitMessage.namesOnly#` keeps whole files back. The key is kept in the secret storage of VS Code and in no setting.",
+            "order": 1
+          },
+          "plumbline.commitMessage.model": {
+            "type": "string",
+            "default": "",
+            "scope": "application",
+            "markdownDescription": "The model that writes. A family, such as `opus` or `astra`, is always its newest model; with a version, such as `opus-5.5` or `astra-6.2`, it is that one. An exact name is taken as it is. Empty for the model that the program uses by itself; with an API key there is none, so a name is needed. [Choose from a list](command:plumbline.commitMessage.chooseModel).",
+            "order": 2
+          },
+          "plumbline.commitMessage.effort": {
+            "type": "string",
+            "default": "",
+            "scope": "application",
+            "markdownDescription": "How much the model thinks, by the word that the program or the API takes. Empty for its default.",
+            "order": 3
+          },
+          "plumbline.commitMessage.language": {
+            "type": "string",
+            "default": "auto",
+            "scope": "resource",
+            "markdownDescription": "The language of the message, such as `English`. `auto` follows the last commits.",
+            "order": 4
+          },
+          "plumbline.commitMessage.instructions": {
+            "type": "string",
+            "editPresentation": "multilineText",
+            "default": "",
+            "scope": "resource",
+            "markdownDescription": "What you want of a message, in place of these usual instructions: follow the form of the recent commits; at most 72 characters in the first line, in the imperative; a body only when the reason is not plain from the first line.",
+            "order": 5
+          },
+          "plumbline.commitMessage.namesOnly": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              ".env",
+              ".env.*",
+              "!.env.example",
+              "*.pem",
+              "*.key",
+              "id_rsa*",
+              ".npmrc",
+              "credentials*"
+            ],
+            "scope": "application",
+            "markdownDescription": "Files of which only the name is sent, as globs with `*`, `**` and `?`. One without a slash holds in every folder, and for a folder too; one with a slash holds from the top of the repository. The last rule that fits counts, and `!` makes an exception. A rule goes by the name: a copy under another one is sent.",
+            "order": 6
+          }
+        }
+      },
+      {
+        "id": "plumbline.pullRequest",
+        "title": "Pull Requests",
+        "order": 4,
+        "properties": {
+          "plumbline.pullRequest.lookUpAutomatically": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Asks GitHub for the pull requests of the commits on the screen: those of the code lenses, of the cursor line, of a hover, of the visible histories, of the visible rows of the branch graph while it shows its column of pull requests, and of a commit that you open there. For an author beside the code whose picture is not known, GitHub is asked about one of their commits. Turned off, GitHub is asked about a commit only by `Look Up Pull Request`; answers that are stored and numbers found in the local history still show. Pictures of authors are still loaded where their address is stored or follows from the author's mail address; `#plumbline.hover.showAuthorPicture#` turns those off.",
+            "order": 1
+          },
+          "plumbline.pullRequest.filters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "exclude": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "markdownDescription": "Paths to hide, as globs. One without a slash holds in every folder; one that begins with a slash holds at the top of the repository. Braces are a choice, as in `*.{md,txt}`; a rule cannot begin with `!`."
+                },
+                "hideCommentOnly": {
+                  "type": "boolean",
+                  "markdownDescription": "Hide the files that differ in comments and empty lines alone. TypeScript, JavaScript and the languages of `#plumbline.pullRequest.commentSyntax#` are judged; a change of a directive such as `eslint-disable` counts as code."
+                }
+              },
+              "additionalProperties": false
+            },
+            "default": {
+              "Hide tests": {
+                "exclude": [
+                  "**/*.test.*",
+                  "**/*.spec.*",
+                  "**/*_test.go",
+                  "**/__tests__/**",
+                  "**/test/**",
+                  "**/tests/**",
+                  "**/Tests/**",
+                  "**/src/*Test/**",
+                  "**/testdata/**",
+                  "**/*_test.py",
+                  "**/test_*.py",
+                  "**/*_test.dart",
+                  "**/*_spec.rb",
+                  "**/*{Test,Tests}.{java,kt,cs}",
+                  "**/*Tests.swift"
+                ]
+              },
+              "Hide docs": {
+                "exclude": [
+                  "**/*.md",
+                  "**/docs/**",
+                  "**/*.{mdx,rst,adoc}",
+                  "**/doc/**"
+                ]
+              },
+              "Hide comment-only changes": {
+                "hideCommentOnly": true
+              }
+            },
+            "scope": "resource",
+            "markdownDescription": "Filters offered above the files of a pull request, by name, such as `{ \"Hide docs\": { \"exclude\": [\"**/*.md\"] } }`. A workspace changes a filter by its name and keeps the others; `null` removes one.",
+            "order": 2
+          },
+          "plumbline.pullRequest.commentSyntax": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "endings"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "endings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "markdownDescription": "The endings of the files, each with its dot."
+                },
+                "line": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "markdownDescription": "What begins a comment up to the end of the line."
+                },
+                "block": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "start": {
+                        "type": "string"
+                      },
+                      "end": {
+                        "type": "string"
+                      },
+                      "nests": {
+                        "type": "boolean",
+                        "markdownDescription": "Another comment can begin within it, and each has to end."
+                      }
+                    }
+                  },
+                  "markdownDescription": "Comments over several lines, by their beginning and their end."
+                },
+                "strings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "start"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "markdownDescription": "A regular expression. Without `end` it finds the whole text."
+                      },
+                      "end": {
+                        "type": "string",
+                        "markdownDescription": "A regular expression. `$1` stands for what the first group of `start` found; so it does in `escape` and `code`."
+                      },
+                      "escape": {
+                        "type": "string",
+                        "markdownDescription": "A regular expression of what is passed over before the end is looked for, such as `\\\\\\\\.`."
+                      },
+                      "lines": {
+                        "type": "boolean",
+                        "markdownDescription": "The text can go over the end of a line."
+                      },
+                      "code": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "markdownDescription": "Where code begins within the text, as a regular expression, and the bracket that ends it, such as `[\"\\\\$\\\\{\", \"}\"]`."
+                      }
+                    }
+                  },
+                  "markdownDescription": "Texts in which the marks of comments mean nothing. Of two that begin at the same place the first counts."
+                },
+                "keep": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "markdownDescription": "Regular expressions. A comment in which one is found tells a program something, so a change of it is not hidden."
+                },
+                "unless": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "markdownDescription": "Regular expressions. A file in which one is found is not judged."
+                }
+              }
+            },
+            "default": {
+              "Go": {
+                "endings": [
+                  ".go"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/"
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "`",
+                    "end": "`",
+                    "lines": true
+                  },
+                  {
+                    "start": "\"",
+                    "end": "\"",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  },
+                  {
+                    "start": "'",
+                    "end": "'",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  }
+                ],
+                "keep": [
+                  "^//[a-z0-9]+:[a-z0-9]",
+                  "^//\\s*\\+",
+                  "^//\\s*nolint\\b",
+                  "^//(?:export|extern|line|sys|sysnb)\\b",
+                  "^/\\*line\\b",
+                  "^/[/*]\\s*(?:[Uu]nordered\\s+)?[Oo]utput:",
+                  "\\bDeprecated:",
+                  "#nosec\\b",
+                  "^//\\s*@\\w",
+                  "^//\\s*[a-z][\\w-]*:[a-z]",
+                  "\\bENUM\\("
+                ],
+                "unless": [
+                  "\"C\""
+                ]
+              },
+              "Java": {
+                "endings": [
+                  ".java"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/"
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "\"\"\"",
+                    "end": "\"\"\"",
+                    "escape": "\\\\(?:\\r\\n|[^])",
+                    "lines": true
+                  },
+                  {
+                    "start": "\"",
+                    "end": "\"",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  },
+                  {
+                    "start": "'",
+                    "end": "'",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  }
+                ],
+                "keep": [
+                  "\\bNOSONAR\\b",
+                  "@formatter:",
+                  "\\bCHECKSTYLE\\b",
+                  "\\bCS(?:OFF|ON)\\b",
+                  "\\bNOPMD\\b",
+                  "\\bCPD-O(?:FF|N)\\b",
+                  "\\$NON-NLS",
+                  "\\$(?:FALL-THROUGH|CASES-OMITTED)\\$",
+                  "\\blanguage=",
+                  "spotless:",
+                  "@hide\\b",
+                  "^//@",
+                  "\\b(?:tag|end)::"
+                ],
+                "unless": [
+                  "\\\\u+00(?:22|27|2[aAfF]|5[cC]|0[aAdD])",
+                  "(?<!\\\\)(?:\\\\\\\\)*\\\\\\{"
+                ]
+              },
+              "Kotlin": {
+                "endings": [
+                  ".kt",
+                  ".kts"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/",
+                    "nests": true
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "`[^`\\n]+`"
+                  },
+                  {
+                    "start": "(\\$\\$+)\"\"\"",
+                    "end": "\"{3,}",
+                    "lines": true,
+                    "code": [
+                      "$1\\{",
+                      "}"
+                    ]
+                  },
+                  {
+                    "start": "(\\$\\$+)\"",
+                    "end": "\"",
+                    "escape": "\\\\(?:\\r\\n|[^])",
+                    "code": [
+                      "$1\\{",
+                      "}"
+                    ]
+                  },
+                  {
+                    "start": "\"\"\"",
+                    "end": "\"{3,}",
+                    "lines": true,
+                    "code": [
+                      "\\$\\{",
+                      "}"
+                    ]
+                  },
+                  {
+                    "start": "\"",
+                    "end": "\"",
+                    "escape": "\\\\(?:\\r\\n|[^])",
+                    "code": [
+                      "\\$\\{",
+                      "}"
+                    ]
+                  },
+                  {
+                    "start": "'",
+                    "end": "'",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  }
+                ],
+                "keep": [
+                  "\\bNOSONAR\\b",
+                  "@formatter:",
+                  "@suppress\\b",
+                  "\\bktlint\\b",
+                  "\\bktfmt\\b",
+                  "\\bdetekt:",
+                  "\\blanguage="
+                ]
+              },
+              "Rust": {
+                "endings": [
+                  ".rs"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/",
+                    "nests": true
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "(?<!\\w)(?:b|c)?r(#*)\"",
+                    "end": "\"$1",
+                    "lines": true
+                  },
+                  {
+                    "start": "\"",
+                    "end": "\"",
+                    "escape": "\\\\(?:\\r\\n|[^])",
+                    "lines": true
+                  },
+                  {
+                    "start": "'(?:\\\\[^][^'\\n]*|[^\\\\'\\n]|[\\ud800-\\udbff][\\udc00-\\udfff])'"
+                  }
+                ],
+                "keep": [
+                  "^(?://[/!]|/\\*[*!])[^]*(?:```|~~~)",
+                  "^//[/!](?: {4,}|\\t)\\S",
+                  "^/\\*[*!][^]*\\n\\s*\\*?(?: {4,}|\\t)\\S",
+                  "\\b(?:SAFETY|Safety|safety):",
+                  "#\\s*Safety\\b",
+                  "\\b(?:RUN|CHECK[\\w-]*):|\\bexpected-(?:error|warning|note)",
+                  "\\brustfmt\\b",
+                  "\\bcbindgen:",
+                  "^//[@~]"
+                ]
+              },
+              "C and C++": {
+                "endings": [
+                  ".c",
+                  ".h",
+                  ".cc",
+                  ".cpp",
+                  ".cxx",
+                  ".c++",
+                  ".hh",
+                  ".hpp",
+                  ".hxx",
+                  ".h++",
+                  ".ipp",
+                  ".inl",
+                  ".tcc"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/"
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "(?<!\\w)(?:u8|[uUL])?R\"([^()\\\\\\s]{0,16})\\(",
+                    "end": "\\)$1\"",
+                    "lines": true
+                  },
+                  {
+                    "start": "^[ \\t]*#[ \\t]*(?:error|warning)\\b[^\\n]*"
+                  },
+                  {
+                    "start": "\\b\\d(?:'?[\\w.])*"
+                  },
+                  {
+                    "start": "\"",
+                    "end": "\"",
+                    "escape": "\\\\(?:[ \\t]*\\r?\\n|[^])"
+                  },
+                  {
+                    "start": "'",
+                    "end": "'",
+                    "escape": "\\\\(?:[ \\t]*\\r?\\n|[^])"
+                  }
+                ],
+                "keep": [
+                  "\\bNOLINT",
+                  "clang-format",
+                  "\\bIWYU\\b",
+                  "\\bNOSONAR\\b",
+                  "\\bcppcheck-suppress",
+                  "\\bcoverity\\b",
+                  "\\b(?:LCOV|GCOVR?)_",
+                  "^/\\*\\s*(?:ARGSUSED|LINTED|NOTREACHED|FALLTHRU)\\b",
+                  "^/[/*]\\s*lint\\b",
+                  "^//-V",
+                  "\\bINDENT-O(?:FF|N)\\b",
+                  "\\bUSER CODE (?:BEGIN|END)\\b",
+                  "\\b(?:RUN|CHECK[\\w-]*):|\\bexpected-(?:error|warning|note)"
+                ],
+                "unless": [
+                  "\\\\[ \\t]*\\r?$(?<=//[^\\n]*)",
+                  "\\*\\\\[ \\t]*\\r?\\n(?:[ \\t]*\\\\[ \\t]*\\r?\\n)*/",
+                  "/\\\\[ \\t]*\\r?\\n[/*]",
+                  "\\?\\?/"
+                ]
+              },
+              "C#": {
+                "endings": [
+                  ".cs",
+                  ".csx"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/"
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "^[ \\t]*#(?:[ \\t]*(?:error|warning|region|endregion|pragma)\\b|:)[^\\n]*"
+                  },
+                  {
+                    "start": "@\"",
+                    "end": "\"",
+                    "escape": "\"\"",
+                    "lines": true
+                  },
+                  {
+                    "start": "\\$\"(?!\"\")",
+                    "end": "\"",
+                    "escape": "\\\\[^]|\\{\\{",
+                    "code": [
+                      "\\{",
+                      "}"
+                    ]
+                  },
+                  {
+                    "start": "(\"{3,})",
+                    "end": "$1",
+                    "lines": true
+                  },
+                  {
+                    "start": "\"",
+                    "end": "\"",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  },
+                  {
+                    "start": "'",
+                    "end": "'",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  }
+                ],
+                "keep": [
+                  "\\bReSharper\\b",
+                  "\\bNOSONAR\\b",
+                  "@formatter:",
+                  "\\blang(?:uage)?=",
+                  "\\bcsharpier\\b",
+                  "<include\\b"
+                ],
+                "unless": [
+                  "^[ \\t]*#[ \\t]*if\\b",
+                  "\\$\"\"\"",
+                  "(?:\\$@|@\\$)\""
+                ]
+              },
+              "Swift": {
+                "endings": [
+                  ".swift"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/",
+                    "nests": true
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "`[^`\\n]+`"
+                  },
+                  {
+                    "start": "(?<!#)(#+)/",
+                    "end": "/$1",
+                    "escape": "\\\\[^]",
+                    "lines": true
+                  },
+                  {
+                    "start": "(?<!#)(#*)\"\"\"(?=[ \\t]*\\r?\\n)",
+                    "end": "\"\"\"$1",
+                    "escape": "\\\\$1(?!\\()[^]",
+                    "lines": true,
+                    "code": [
+                      "\\\\$1\\(",
+                      ")"
+                    ]
+                  },
+                  {
+                    "start": "(?<!#)(#*)\"",
+                    "end": "\"$1",
+                    "escape": "\\\\$1(?!\\()[^]",
+                    "code": [
+                      "\\\\$1\\(",
+                      ")"
+                    ]
+                  },
+                  {
+                    "start": "(?<=^|[\\s(\\[{,;:=!?&|])/(?![\\s/*=])(?:\\\\.|[^/\\\\\\n])+/"
+                  }
+                ],
+                "keep": [
+                  "swiftlint:",
+                  "swiftformat:",
+                  "swift-tools-version",
+                  "sourcery:",
+                  "periphery:",
+                  "\\bNOSONAR\\b",
+                  "\\b(?:RUN|CHECK[\\w-]*):|\\bexpected-(?:error|warning|note)"
+                ]
+              },
+              "Dart": {
+                "endings": [
+                  ".dart"
+                ],
+                "line": [
+                  "//"
+                ],
+                "block": [
+                  {
+                    "start": "/*",
+                    "end": "*/",
+                    "nests": true
+                  }
+                ],
+                "strings": [
+                  {
+                    "start": "(?<![\\w$])r(\"\"\"|''')",
+                    "end": "$1",
+                    "lines": true
+                  },
+                  {
+                    "start": "(?<![\\w$])r([\"'])",
+                    "end": "$1"
+                  },
+                  {
+                    "start": "(\"\"\"|''')",
+                    "end": "$1",
+                    "escape": "\\\\(?:\\r\\n|[^])",
+                    "lines": true,
+                    "code": [
+                      "\\$\\{",
+                      "}"
+                    ]
+                  },
+                  {
+                    "start": "([\"'])",
+                    "end": "$1",
+                    "escape": "\\\\(?:\\r\\n|[^])",
+                    "code": [
+                      "\\$\\{",
+                      "}"
+                    ]
+                  }
+                ],
+                "keep": [
+                  "^//\\s*ignore(?:_for_file)?:",
+                  "@dart\\b",
+                  "\\bdart format\\b",
+                  "coverage:ignore",
+                  "\\bexpect_lint:",
+                  "\\{@",
+                  "@docImport\\b"
+                ]
+              },
+              "Python": {
+                "endings": [
+                  ".py",
+                  ".pyi",
+                  ".pyw"
+                ],
+                "line": [
+                  "#"
+                ],
+                "strings": [
+                  {
+                    "start": "(\"\"\"|''')",
+                    "end": "$1",
+                    "escape": "\\\\(?:\\r\\n|[^])",
+                    "lines": true
+                  },
+                  {
+                    "start": "([\"'])",
+                    "end": "$1",
+                    "escape": "\\\\(?:\\r\\n|[^])"
+                  }
+                ],
+                "keep": [
+                  "^#!",
+                  "^#.*coding[:=]\\s*[-\\w.]",
+                  "^#\\s*type:",
+                  "\\bnoqa\\b",
+                  "\\bpylint:",
+                  "\\bpragma:",
+                  "^#\\s*(?:fmt|yapf|isort|mypy|pyright|pyre|ruff|flake8|ty|cython|distutils|nopep8|autopep8):",
+                  "\\bnosec\\b",
+                  "^#\\s*///",
+                  "^#\\s*%%",
+                  "\\b(?:based)?py(?:right|re|type|refly)\\b\\s*[:-]",
+                  "^#\\s*(?:MAGIC|COMMAND)\\b",
+                  "^#\\s*Databricks\\b",
+                  "^#\\s*[%!]"
+                ],
+                "unless": [
+                  "(?<!\\w)(?:[fFtT][rR]?|[rR][fFtT])([\"'])(?!\\1\\1)[^\\n]{0,400}\\{[^\\n]{0,400}\\1\\1\\1",
+                  "(?<!\\w)(?:[fFtT][rR]?|[rR][fFtT])(\"\"\"|''')(?:(?!\\1)[^])*\\{[^{}]*\\1"
+                ]
+              }
+            },
+            "scope": "resource",
+            "markdownDescription": "How comments are written, by language, for `hideCommentOnly` of `#plumbline.pullRequest.filters#` and for the comparison without comments. A workspace changes a language by its name and keeps the others; `null` removes one. TypeScript and JavaScript are read by their compiler and are not changed by this. A language that is described wrongly can have a change of code hidden.",
+            "order": 3
+          }
+        }
+      },
+      {
+        "id": "plumbline.github",
+        "title": "GitHub",
+        "order": 5,
+        "properties": {
+          "plumbline.github.enterpriseHosts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::[0-9]{1,5})?$",
+              "patternErrorMessage": "Write a host name, with a port when the server has its own, such as ghe.example.com or ghe.example.com:8443."
+            },
+            "uniqueItems": true,
+            "default": [],
+            "scope": "application",
+            "markdownDescription": "GitHub Enterprise servers whose pull requests Plumbline may look up, such as `ghe.example.com`. A token is sent only to github.com and to these. Only user settings count.",
+            "order": 1
+          },
+          "plumbline.github.accounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "scope": "window",
+            "markdownDescription": "The account of the GitHub CLI to use for each host, such as `{ \"github.com\": \"octocat\" }`. Without an entry the active account is used.",
+            "order": 2
+          },
+          "plumbline.github.sshHostAliases": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "scope": "machine",
+            "markdownDescription": "The GitHub host each SSH alias of your SSH configuration stands for, such as `{ \"work\": \"github.com\" }`.",
+            "order": 3
+          }
+        }
+      },
+      {
+        "id": "plumbline.advanced",
+        "title": "Advanced",
+        "order": 6,
+        "properties": {
+          "plumbline.commitMessage.claudePath": {
+            "type": "string",
+            "default": "",
+            "scope": "machine",
+            "markdownDescription": "The path of the `claude` program, when it is not found by itself.",
+            "order": 1
+          },
+          "plumbline.commitMessage.codexPath": {
+            "type": "string",
+            "default": "",
+            "scope": "machine",
+            "markdownDescription": "The path of the `codex` program, when it is not found by itself.",
+            "order": 2
+          },
+          "plumbline.cache.maxSizeMb": {
+            "type": "integer",
+            "default": 512,
+            "minimum": 32,
+            "maximum": 4096,
+            "scope": "machine",
+            "markdownDescription": "About how much disk space, in MB, the shared blame cache of this user on this machine may take. It is brought back to this from time to time, so it can take more for a while. The oldest parts leave first, outside the time a file is opened.",
+            "order": 3
+          },
+          "plumbline.cache.maxIdleDays": {
+            "type": "integer",
+            "default": 90,
+            "minimum": 1,
+            "scope": "machine",
+            "markdownDescription": "Days after its last use a part of the shared blame cache leaves.",
+            "order": 4
+          },
+          "plumbline.git.maxProcesses": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null,
+            "minimum": 1,
+            "maximum": 8,
+            "markdownDescription": "Most git processes Plumbline runs at once. Leave empty to use the number of processors, from 4 to 8. A change takes effect after the window is reloaded.",
+            "order": 5
+          }
+        }
+      }
+    ],
+    "icons": {
+      "plumbline-comments-shown": {
+        "description": "The comments of the code are shown in the comparison in front",
+        "default": {
+          "fontPath": "./dist/webview/plumbline-icons.ttf",
+          "fontCharacter": "\\E002"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "plumbline.graph.open",
+        "title": "Branch Graph",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.blame.fetchMissingObjects",
+        "title": "Fetch Missing Objects and Blame",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.repository.optimize",
+        "title": "Optimize Repository",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.commit.open",
+        "title": "Open Commit",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.commit.openPreviousFiles",
+        "title": "Open Previous 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "plumbline.commit.openPreviousFiles.running",
+        "title": "Open Previous 1,000 Files",
+        "category": "Plumbline",
+        "icon": {
+          "light": "assets/turning-light.svg",
+          "dark": "assets/turning-dark.svg"
+        }
+      },
+      {
+        "command": "plumbline.commit.openPreviousFiles.done",
+        "title": "Open Previous 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plumbline.commit.openNextFiles",
+        "title": "Open Next 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "plumbline.commit.openNextFiles.running",
+        "title": "Open Next 1,000 Files",
+        "category": "Plumbline",
+        "icon": {
+          "light": "assets/turning-light.svg",
+          "dark": "assets/turning-dark.svg"
+        }
+      },
+      {
+        "command": "plumbline.commit.openNextFiles.done",
+        "title": "Open Next 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plumbline.commit.openPatch",
+        "title": "Open Commit as Patch",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.commit.copyId",
+        "title": "Copy Commit ID",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.commit.openOnGithub",
+        "title": "Open Commit on GitHub",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.commit.showInGraph",
+        "title": "Show in Graph",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.file.openAtCommit",
+        "title": "Open File at This Commit",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.line.openPreviousChange",
+        "title": "Compare with Previous Change",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.file.showHistory",
+        "title": "File History",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.commitDetails.pin",
+        "title": "Pin",
+        "category": "Plumbline",
+        "icon": "$(pin)"
+      },
+      {
+        "command": "plumbline.commitDetails.unpin",
+        "title": "Unpin",
+        "category": "Plumbline",
+        "icon": "$(pinned)"
+      },
+      {
+        "command": "plumbline.changedFiles.openAll",
+        "title": "Open Commit",
+        "category": "Plumbline",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "plumbline.changedFiles.openAll.running",
+        "title": "Open Commit",
+        "category": "Plumbline",
+        "icon": {
+          "light": "assets/turning-light.svg",
+          "dark": "assets/turning-dark.svg"
+        }
+      },
+      {
+        "command": "plumbline.changedFiles.openAll.done",
+        "title": "Open Commit",
+        "category": "Plumbline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plumbline.files.viewAsList",
+        "title": "View as List",
+        "category": "Plumbline",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "plumbline.files.viewAsTree",
+        "title": "View as Tree",
+        "category": "Plumbline",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "plumbline.history.openPull",
+        "title": "Open PR",
+        "category": "Plumbline",
+        "icon": "$(github)"
+      },
+      {
+        "command": "plumbline.history.openCommit",
+        "title": "Open Commit",
+        "category": "Plumbline",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "plumbline.history.copyCommitId",
+        "title": "Copy Commit ID",
+        "category": "Plumbline",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "plumbline.history.showInGraph",
+        "title": "Show in Graph",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.fileBlame.toggle",
+        "title": "Toggle Blame Heatmap",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.fileBlame.toggleCommits",
+        "title": "Toggle Commits in Blame Heatmap",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.fileBlame.hideCommits",
+        "title": "Hide Commits in Blame Heatmap",
+        "category": "Plumbline",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "plumbline.fileBlame.showCommits",
+        "title": "Show Commits in Blame Heatmap",
+        "category": "Plumbline",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "plumbline.github.signIn",
+        "title": "Sign In to GitHub…",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.pullRequest.lookUp",
+        "title": "Look Up Pull Request",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.pullRequest.open",
+        "title": "Open PR",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.pullRequest.copyLink",
+        "title": "Copy PR Link",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.pullRequest.review",
+        "title": "Review Pull Request…",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.review.compareWithComments",
+        "title": "Compare With Comments",
+        "category": "Plumbline",
+        "icon": "$(code)"
+      },
+      {
+        "command": "plumbline.review.compareWithoutComments",
+        "title": "Compare Code Only, Without Comments",
+        "category": "Plumbline",
+        "icon": "$(plumbline-comments-shown)"
+      },
+      {
+        "command": "plumbline.review.openComparedFile",
+        "title": "Open File",
+        "category": "Plumbline",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "plumbline.review.refresh",
+        "title": "Refresh",
+        "category": "Plumbline",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "plumbline.review.refresh.running",
+        "title": "Refresh",
+        "category": "Plumbline",
+        "icon": {
+          "light": "assets/turning-light.svg",
+          "dark": "assets/turning-dark.svg"
+        }
+      },
+      {
+        "command": "plumbline.review.refresh.done",
+        "title": "Refresh",
+        "category": "Plumbline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plumbline.review.openAll",
+        "title": "Open All Changes",
+        "category": "Plumbline",
+        "icon": "$(diff-multiple)"
+      },
+      {
+        "command": "plumbline.review.openAll.running",
+        "title": "Open All Changes",
+        "category": "Plumbline",
+        "icon": {
+          "light": "assets/turning-light.svg",
+          "dark": "assets/turning-dark.svg"
+        }
+      },
+      {
+        "command": "plumbline.review.openAll.done",
+        "title": "Open All Changes",
+        "category": "Plumbline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plumbline.review.openPreviousFiles",
+        "title": "Open Previous 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "plumbline.review.openPreviousFiles.running",
+        "title": "Open Previous 1,000 Files",
+        "category": "Plumbline",
+        "icon": {
+          "light": "assets/turning-light.svg",
+          "dark": "assets/turning-dark.svg"
+        }
+      },
+      {
+        "command": "plumbline.review.openPreviousFiles.done",
+        "title": "Open Previous 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plumbline.review.openNextFiles",
+        "title": "Open Next 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "plumbline.review.openNextFiles.running",
+        "title": "Open Next 1,000 Files",
+        "category": "Plumbline",
+        "icon": {
+          "light": "assets/turning-light.svg",
+          "dark": "assets/turning-dark.svg"
+        }
+      },
+      {
+        "command": "plumbline.review.openNextFiles.done",
+        "title": "Open Next 1,000 Files",
+        "category": "Plumbline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "plumbline.review.addComment",
+        "title": "Add Comment",
+        "category": "Plumbline",
+        "enablement": "!commentIsEmpty"
+      },
+      {
+        "command": "plumbline.review.deleteComment",
+        "title": "Delete Comment",
+        "category": "Plumbline",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "plumbline.commitMessage.chooseModel",
+        "title": "Choose the Model for Commit Messages…",
+        "category": "Plumbline"
+      },
+      {
+        "command": "plumbline.commitMessage.write",
+        "title": "Write Commit Message",
+        "category": "Plumbline",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "plumbline.commitMessage.stop",
+        "title": "Stop Writing Commit Message",
+        "category": "Plumbline",
+        "icon": "$(stop-circle)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "plumbline.blame.fetchMissingObjects",
+          "when": "plumbline.blameDeferred"
+        },
+        {
+          "command": "plumbline.commit.open",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.commit.openPreviousFiles",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commit.openPreviousFiles.running",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commit.openPreviousFiles.done",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commit.openNextFiles",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commit.openNextFiles.running",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commit.openNextFiles.done",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commit.openPatch",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.commit.copyId",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.commit.openOnGithub",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.commit.showInGraph",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.file.openAtCommit",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.line.openPreviousChange",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.file.showHistory",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.fileBlame.toggle",
+          "when": "resourceScheme == file"
+        },
+        {
+          "command": "plumbline.fileBlame.toggleCommits",
+          "when": "plumbline.canShowBlameCommits"
+        },
+        {
+          "command": "plumbline.fileBlame.hideCommits",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.fileBlame.showCommits",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.pullRequest.lookUp",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.pullRequest.open",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.pullRequest.copyLink",
+          "when": "resourceScheme =~ /^(file|git|plumbline-revision)$/"
+        },
+        {
+          "command": "plumbline.commitDetails.pin",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commitDetails.unpin",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.changedFiles.openAll",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.changedFiles.openAll.running",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.changedFiles.openAll.done",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.files.viewAsList",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.files.viewAsTree",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.history.openPull",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.history.openCommit",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.history.copyCommitId",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.history.showInGraph",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.compareWithComments",
+          "when": "plumbline.canCompareWithComments"
+        },
+        {
+          "command": "plumbline.review.compareWithoutComments",
+          "when": "plumbline.canCompareWithoutComments"
+        },
+        {
+          "command": "plumbline.review.openComparedFile",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.refresh",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.refresh.running",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.refresh.done",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openAll",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openAll.running",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openAll.done",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openPreviousFiles",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openPreviousFiles.running",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openPreviousFiles.done",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openNextFiles",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openNextFiles.running",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.openNextFiles.done",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.addComment",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.review.deleteComment",
+          "when": "false"
+        },
+        {
+          "command": "plumbline.commitMessage.stop",
+          "when": "plumbline.writingCommitMessage"
+        }
+      ],
+      "editor/lineNumber/context": [
+        {
+          "command": "plumbline.fileBlame.toggle",
+          "when": "resourceScheme == file",
+          "group": "plumbline@1"
+        },
+        {
+          "command": "plumbline.fileBlame.toggleCommits",
+          "when": "plumbline.canShowBlameCommits",
+          "group": "plumbline@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "plumbline.commitDetails.pin",
+          "when": "view == plumbline.commitDetails && plumbline.commitDetailsPinned == free",
+          "group": "navigation"
+        },
+        {
+          "command": "plumbline.commitDetails.unpin",
+          "when": "view == plumbline.commitDetails && plumbline.commitDetailsPinned == pinned",
+          "group": "navigation"
+        },
+        {
+          "command": "plumbline.files.viewAsList",
+          "when": "view == plumbline.changedFiles && plumbline.changedFilesHasCommit && config.plumbline.files.viewMode != list",
+          "group": "navigation@1"
+        },
+        {
+          "command": "plumbline.files.viewAsTree",
+          "when": "view == plumbline.changedFiles && plumbline.changedFilesHasCommit && config.plumbline.files.viewMode == list",
+          "group": "navigation@1"
+        },
+        {
+          "command": "plumbline.changedFiles.openAll",
+          "when": "view == plumbline.changedFiles && plumbline.changedFilesHasCommit && !plumbline.openCommitAnswer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "plumbline.changedFiles.openAll.running",
+          "when": "view == plumbline.changedFiles && plumbline.changedFilesHasCommit && plumbline.openCommitAnswer == running",
+          "group": "navigation@2"
+        },
+        {
+          "command": "plumbline.changedFiles.openAll.done",
+          "when": "view == plumbline.changedFiles && plumbline.changedFilesHasCommit && plumbline.openCommitAnswer == done",
+          "group": "navigation@2"
+        },
+        {
+          "command": "plumbline.review.refresh",
+          "when": "view == plumbline.reviewer && !plumbline.reviewRefreshAnswer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "plumbline.review.refresh.running",
+          "when": "view == plumbline.reviewer && plumbline.reviewRefreshAnswer == running",
+          "group": "navigation@2"
+        },
+        {
+          "command": "plumbline.review.refresh.done",
+          "when": "view == plumbline.reviewer && plumbline.reviewRefreshAnswer == done",
+          "group": "navigation@2"
+        },
+        {
+          "command": "plumbline.review.openAll",
+          "when": "view == plumbline.reviewer && plumbline.reviewerHasFiles && !plumbline.reviewOpenAllAnswer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "plumbline.review.openAll.running",
+          "when": "view == plumbline.reviewer && plumbline.reviewerHasFiles && plumbline.reviewOpenAllAnswer == running",
+          "group": "navigation@1"
+        },
+        {
+          "command": "plumbline.review.openAll.done",
+          "when": "view == plumbline.reviewer && plumbline.reviewerHasFiles && plumbline.reviewOpenAllAnswer == done",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "plumbline.history.openPull",
+          "when": "viewItem == plumblineChangeWithPull",
+          "group": "inline@1"
+        },
+        {
+          "command": "plumbline.history.openCommit",
+          "when": "viewItem =~ /^plumblineChange(WithPull)?$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "plumbline.history.copyCommitId",
+          "when": "viewItem =~ /^plumblineChange(WithPull)?$/",
+          "group": "inline@3"
+        },
+        {
+          "command": "plumbline.history.showInGraph",
+          "when": "viewItem =~ /^plumblineChange(WithPull)?$/",
+          "group": "1_show@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "plumbline.commit.openPreviousFiles",
+          "when": "resourceScheme == plumbline-cut-commit && !plumbline.previousOfCommitAnswer && resourceExtname =~ /middle|last/",
+          "group": "navigation@-2"
+        },
+        {
+          "command": "plumbline.commit.openPreviousFiles.running",
+          "when": "resourceScheme == plumbline-cut-commit && plumbline.previousOfCommitAnswer == running",
+          "group": "navigation@-2"
+        },
+        {
+          "command": "plumbline.commit.openPreviousFiles.done",
+          "when": "resourceScheme == plumbline-cut-commit && plumbline.previousOfCommitAnswer == done",
+          "group": "navigation@-2"
+        },
+        {
+          "command": "plumbline.commit.openNextFiles",
+          "when": "resourceScheme == plumbline-cut-commit && !plumbline.nextOfCommitAnswer && resourceExtname =~ /first|middle/",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "plumbline.commit.openNextFiles.running",
+          "when": "resourceScheme == plumbline-cut-commit && plumbline.nextOfCommitAnswer == running",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "plumbline.commit.openNextFiles.done",
+          "when": "resourceScheme == plumbline-cut-commit && plumbline.nextOfCommitAnswer == done",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "plumbline.review.openPreviousFiles",
+          "when": "resourceScheme == plumbline-cut-review && !plumbline.previousOfReviewAnswer && resourceExtname =~ /middle|last/",
+          "group": "navigation@-2"
+        },
+        {
+          "command": "plumbline.review.openPreviousFiles.running",
+          "when": "resourceScheme == plumbline-cut-review && plumbline.previousOfReviewAnswer == running",
+          "group": "navigation@-2"
+        },
+        {
+          "command": "plumbline.review.openPreviousFiles.done",
+          "when": "resourceScheme == plumbline-cut-review && plumbline.previousOfReviewAnswer == done",
+          "group": "navigation@-2"
+        },
+        {
+          "command": "plumbline.review.openNextFiles",
+          "when": "resourceScheme == plumbline-cut-review && !plumbline.nextOfReviewAnswer && resourceExtname =~ /first|middle/",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "plumbline.review.openNextFiles.running",
+          "when": "resourceScheme == plumbline-cut-review && plumbline.nextOfReviewAnswer == running",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "plumbline.review.openNextFiles.done",
+          "when": "resourceScheme == plumbline-cut-review && plumbline.nextOfReviewAnswer == done",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "plumbline.fileBlame.hideCommits",
+          "when": "plumbline.showsBlameCommits && resourceScheme == file",
+          "group": "navigation"
+        },
+        {
+          "command": "plumbline.fileBlame.showCommits",
+          "when": "plumbline.canShowBlameCommits && !plumbline.showsBlameCommits && resourceScheme == file",
+          "group": "navigation"
+        },
+        {
+          "command": "plumbline.review.compareWithComments",
+          "when": "plumbline.canCompareWithComments",
+          "group": "navigation"
+        },
+        {
+          "command": "plumbline.review.compareWithoutComments",
+          "when": "plumbline.canCompareWithoutComments",
+          "group": "navigation"
+        },
+        {
+          "command": "plumbline.review.openComparedFile",
+          "when": "plumbline.canOpenComparedFile",
+          "group": "navigation"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "plumbline.review.addComment",
+          "when": "commentController == plumblineReviewComments",
+          "group": "inline"
+        }
+      ],
+      "comments/comment/title": [
+        {
+          "command": "plumbline.review.deleteComment",
+          "when": "commentController == plumblineReviewComments && comment == plumblineWaitingComment",
+          "group": "inline"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "plumbline.commitMessage.write",
+          "when": "scmProvider == git && config.plumbline.commitMessage.provider != off && !plumbline.writingCommitMessage",
+          "group": "navigation"
+        },
+        {
+          "command": "plumbline.commitMessage.stop",
+          "when": "scmProvider == git && config.plumbline.commitMessage.provider != off && plumbline.writingCommitMessage",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "plumbline",
+          "title": "Plumbline",
+          "icon": "assets/plumbline.svg"
+        },
+        {
+          "id": "plumblineReview",
+          "title": "Plumbline Review",
+          "icon": "assets/plumbline-review.svg"
+        }
+      ]
+    },
+    "views": {
+      "plumbline": [
+        {
+          "id": "plumbline.commitDetails",
+          "type": "webview",
+          "name": "Commit Details",
+          "initialSize": 1
+        },
+        {
+          "id": "plumbline.changedFiles",
+          "name": "Changed Files",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "plumbline.fileHistory",
+          "name": "File History",
+          "initialSize": 1
+        },
+        {
+          "id": "plumbline.lineHistory",
+          "name": "Line History",
+          "initialSize": 1
+        }
+      ],
+      "plumblineReview": [
+        {
+          "id": "plumbline.reviewer",
+          "type": "webview",
+          "name": "Plumbline Review"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "plumbline.accent",
+        "description": "Marks where you are in a review, such as its branch and the picked commit, and that there is something to pull or push in the graph.",
+        "defaults": {
+          "dark": "#5ba0fa",
+          "light": "#004a99",
+          "highContrast": "#aed0fe",
+          "highContrastLight": "#004085"
+        }
+      },
+      {
+        "id": "plumbline.lineEndForeground",
+        "description": "Text of the blame at the end of a line.",
+        "defaults": {
+          "dark": "#b0b0b073",
+          "light": "#4d4d4d73",
+          "highContrast": "#949494",
+          "highContrastLight": "#5f5f5f"
+        }
+      },
+      {
+        "id": "plumbline.pullRequest.openForeground",
+        "description": "Icon of an open pull request.",
+        "defaults": {
+          "dark": "#57c27d",
+          "light": "#1b7a3d",
+          "highContrast": "#7fe3a0",
+          "highContrastLight": "#125a2b"
+        }
+      },
+      {
+        "id": "plumbline.pullRequest.mergedForeground",
+        "description": "Icon of a merged pull request.",
+        "defaults": {
+          "dark": "#b693f5",
+          "light": "#7340c2",
+          "highContrast": "#d2b5ff",
+          "highContrastLight": "#53279f"
+        }
+      },
+      {
+        "id": "plumbline.pullRequest.closedForeground",
+        "description": "Icon of a pull request closed without a merge.",
+        "defaults": {
+          "dark": "#f47c7c",
+          "light": "#bf2f39",
+          "highContrast": "#ff9f9f",
+          "highContrastLight": "#96111d"
+        }
+      }
+    ]
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "@eslint/js": "^9.13.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/node": "^22",
+    "@types/vscode": "^1.85.0",
+    "@vscode/codicons": "0.0.44",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/test-web": "0.0.81",
+    "@vscode/vsce": "^3.6.0",
+    "buffer": "6.0.3",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.13.0",
+    "playwright": "1.66.0",
+    "prettier": "^3.8.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^3.1.0"
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "bundle": "node esbuild.js",
+    "test": "vitest run",
+    "test:apple-git": "PLUMBLINE_TEST_GIT=/usr/bin vitest run",
+    "test:watch": "vitest",
+    "test:extension": "node esbuild.js && node scripts/window/test-extension.mjs",
+    "report:failures": "node scripts/test-report/tellFailures.mjs",
+    "measure": "node scripts/measure/runMeasure.mjs",
+    "measure:comments": "node scripts/measure/runMeasure.mjs scripts/measure/comments/measureComments.ts",
+    "measure:graph": "node scripts/measure/runMeasure.mjs scripts/measure/graph/measureGraph.ts",
+    "measure:graph-page": "node scripts/measure/graph/measureGraphPage.mjs",
+    "collect:graph": "node scripts/measure/runMeasure.mjs scripts/measure/graph/collectGraph.ts",
+    "measure:memory": "node esbuild.js && node scripts/window/measure-memory.mjs",
+    "measure:opening-files": "node scripts/measure/runMeasure.mjs scripts/measure/opening-files/measureOpeningFiles.ts",
+    "measure:history": "node scripts/measure/runMeasure.mjs scripts/measure/history/measureHistory.ts",
+    "measure:review-questions": "node scripts/measure/runMeasure.mjs scripts/measure/github/measureReviewQuestions.ts",
+    "measure:review-page": "node scripts/measure/review-page/measureReviewPage.mjs",
+    "measure:pulls": "node scripts/measure/runMeasure.mjs scripts/measure/github/measurePulls.ts",
+    "measure:pull-diffs": "node scripts/measure/runMeasure.mjs scripts/measure/github/measurePullDiffs.ts",
+    "check:github": "node scripts/measure/runMeasure.mjs scripts/verify/github/checkGithub.ts",
+    "check:github-send": "node scripts/measure/runMeasure.mjs scripts/verify/github/checkGithubSend.ts",
+    "check-types:measure": "tsc --noEmit -p scripts/measure/tsconfig.json",
+    "verify:clones": "node scripts/measure/runMeasure.mjs scripts/verify/clones/verifyCloneSharing.ts",
+    "verify:comment-syntax": "node scripts/measure/runMeasure.mjs scripts/verify/comment-syntax/verifyCommentSyntax.ts",
+    "verify:comments": "node scripts/measure/runMeasure.mjs scripts/verify/comments/verifyComments.ts",
+    "verify:kill": "node scripts/measure/runMeasure.mjs scripts/verify/kill/verifyKill.ts",
+    "verify:pr-rules": "node scripts/measure/runMeasure.mjs scripts/verify/pr-rules/verifyPrRules.ts",
+    "verify:samples": "node scripts/measure/runMeasure.mjs scripts/verify/samples/verifySamples.ts",
+    "verify:title-numbers": "node scripts/measure/runMeasure.mjs scripts/verify/pr-rules/verifyTitleNumbers.ts",
+    "verify:stream": "node scripts/measure/runMeasure.mjs scripts/measure/stream/measureStream.ts",
+    "preview": "node scripts/preview/serve.mjs",
+    "preview:setup": "node scripts/preview/setup.mjs",
+    "preview:clean": "node scripts/preview/clean.mjs",
+    "preview:check": "node scripts/preview/check.mjs",
+    "draw:icon": "node scripts/icon/drawIcon.mjs",
+    "draw:pictures": "node scripts/pictures/drawPictures.mjs",
+    "draw:icon-font": "node scripts/icon/font/drawIconFont.mjs",
+    "scenes:real": "node scripts/real-scenes/check.mjs",
+    "check-types:preview": "tsc --noEmit -p scripts/preview/tsconfig.json && tsc --noEmit -p scripts/preview/app/graph/page/tsconfig.json && tsc --noEmit -p scripts/preview/app/review/page/tsconfig.json && tsc --noEmit -p scripts/real-scenes/tsconfig.json",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
+    "check-types": "tsc --noEmit && tsc --noEmit -p src/tools/page-kit/elements/tsconfig.json && tsc --noEmit -p src/apps/graph/view/lib/page/tsconfig.json && tsc --noEmit -p src/apps/pull-request/view/lib/page/tsconfig.json",
+    "check-types:scripts": "tsc --noEmit -p scripts/tsconfig.json",
+    "lint": "eslint src scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "changeset:add": "changeset add",
+    "changeset:version": "changeset version",
+    "vsce:package": "pnpm vsce package --no-dependencies --no-yarn --out plumbline.vsix",
+    "vsce:publish": "pnpm vsce publish --packagePath plumbline.vsix",
+    "verify": "pnpm install --frozen-lockfile && pnpm run check-types && pnpm run check-types:measure && pnpm run check-types:preview && pnpm run check-types:scripts && pnpm run format:check && pnpm run lint && pnpm test && pnpm run bundle && echo VERIFY_OK"
+  }
+}

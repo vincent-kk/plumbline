@@ -1,0 +1,6 @@
+# The same line ends on every system: Windows would else check texts out with others, and the formatter
+# and the tests that read files of this repository would fail there.
+* text=auto eol=lf
+
+*.png binary
+*.ttf binary

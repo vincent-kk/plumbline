@@ -1,0 +1,57 @@
+{
+  "version": "3.0",
+  "language": "english",
+  "adapters": {
+    "mode": "auto",
+    "enabled": [
+      "ecmascript"
+    ]
+  },
+  "facts": {
+    "covers": [
+      "**/*.cjs",
+      "**/*.cts",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.mjs",
+      "**/*.mts",
+      "**/*.ts",
+      "**/*.tsx"
+    ]
+  },
+  "verification": {
+    "organNames": [
+      "__tests__",
+      "__benchmarks__",
+      "test",
+      "tests",
+      "spec",
+      "specs",
+      "fixtures",
+      "e2e"
+    ]
+  },
+  "resolution": {
+    "aliases": [
+      { "from": "@tools/*", "to": "src/tools/*" },
+      { "from": "@apps/*", "to": "src/apps/*" },
+      { "from": "@extension/*", "to": "src/extension/*" },
+      { "from": "@tests/*", "to": "src/__tests__/*" }
+    ]
+  },
+  "rules": {},
+  "structure": {
+    "organNames": [
+      "tools",
+      "apps"
+    ],
+    "entryPointOverrides": {
+      "ecmascript": [
+        "check.mjs",
+        "clean.mjs",
+        "serve.mjs",
+        "setup.mjs"
+      ]
+    }
+  }
+}

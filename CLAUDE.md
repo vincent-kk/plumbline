@@ -1,0 +1,24 @@
+# Plumbline
+
+What the code does not tell. How to set up and run is in [docs/development.md](docs/development.md).
+
+## Concepts
+
+- A folder with an `INTENT.md` is a module: `INTENT.md` holds its boundary, `DETAIL.md` its contract. Read both before a change there, and
+  change `DETAIL.md` together with the code.
+- An acceptance criterion `AC-…` in a `DETAIL.md` belongs to one test file, which names it in its first line: `// filid:contract AC-…`.
+- A mark such as `gv-6` or `len-20` is the number of a design rule that is not in this repository. Keep the ones that stand; make no new ones.
+- A scene is one invented state of what the extension shows, in the preview. A new state of a page needs a scene.
+
+## Commands
+
+- `pnpm run verify`: all that a commit has to pass.
+- `pnpm run preview:check --scene "<part of a title>"`: draws scenes in a hidden browser and checks them, after a change of looks.
+- `pnpm run test:extension`: hidden windows of the real VS Code. It refuses to start in the sandbox of an agent; run it outside.
+- `pnpm run changeset:add` asks questions, so write the file in `.changeset/` by hand: one for each change that a user notices, in the same commit.
+
+## Never without being asked
+
+- `check:github` and any program with `--real` use the owner's sign-in to GitHub; `check:github-send --go` writes there.
+- `changeset:version`, `vsce:publish`, and `changeset publish`, which would go to npm.
+- A write below `.git` of the user's repository without an act of the user, in product code.

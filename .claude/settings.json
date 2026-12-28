@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "filid@ogham": true,
+    "seiri@ogham": true
+  },
+  "hooks": {},
+  "permissions": {}
+}

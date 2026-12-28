@@ -37,6 +37,8 @@ export default defineConfig({
     ],
     // Many tests start real git processes, which a busy machine delays.
     testTimeout: TEST_LIMITS.test,
+    // What prepares a test starts as many of them, and would have ten seconds without this.
+    hookTimeout: TEST_LIMITS.test,
     expect: { poll: { timeout: TEST_LIMITS.wait } },
     setupFiles: ['scripts/test-limits/setUpWaits.ts'],
   },

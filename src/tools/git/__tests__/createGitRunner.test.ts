@@ -213,10 +213,12 @@ describe('createGitRunner on real git', () => {
       const own = counter + '/' + process.pid;
       fs.writeFileSync(own, '');
       fs.appendFileSync(counter + '.peaks', fs.readdirSync(counter).length + '\\n');
+      // It ends by itself after a while, so that a test that failed or was stopped leaves none behind.
+      const until = Date.now() + 120_000;
       const look = setInterval(() => {
-        if (fs.existsSync(counter + '.go')) {
+        if (fs.existsSync(counter + '.go') || Date.now() > until) {
           clearInterval(look);
-          fs.rmSync(own);
+          fs.rmSync(own, { force: true });
         }
       }, 20);`,
     );

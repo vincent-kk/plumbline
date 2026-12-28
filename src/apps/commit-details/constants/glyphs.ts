@@ -1,0 +1,38 @@
+/**
+ * The characters of the icon font, in hexadecimal, by the names of VS Code's icons: those that `Commit Details` may show. The font is
+ * the usual one of `ICON_FONTS` in `dist/webview`.
+ */
+export const GLYPHS: Readonly<Record<string, string>> = {
+  account: 'eb99',
+  calendar: 'eab0',
+  'circle-slash': 'eabd',
+  'cloud-download': 'eac2',
+  copy: 'ebcc',
+  database: 'eace',
+  'debug-disconnect': 'ead0',
+  'diff-multiple': 'ec23',
+  edit: 'ea73',
+  ellipsis: 'ea7c',
+  error: 'ea87',
+  'eye-closed': 'eae7',
+  'git-branch': 'ea68',
+  'git-commit': 'eafc',
+  'git-compare': 'eafd',
+  'git-merge': 'eafe',
+  'git-pull-request': 'ea64',
+  'git-pull-request-closed': 'ebda',
+  github: 'ea84',
+  globe: 'eb01',
+  history: 'ea82',
+  info: 'ea74',
+  key: 'eb11',
+  loading: 'eb19',
+  question: 'eb32',
+  refresh: 'eb37',
+  'repo-push': 'eb41',
+  shield: 'eb53',
+  'sign-in': 'ea6f',
+  sync: 'ea77',
+  warning: 'ea6c',
+  watch: 'eb7c',
+};

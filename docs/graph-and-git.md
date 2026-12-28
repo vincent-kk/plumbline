@@ -5,6 +5,10 @@ at once. So do `Pull` and `Push` of the bar when there is nothing to choose. A p
 was deleted there, when the remote has commits that it lacks, and when it follows another place than `git push` would go to. A pull asks when both
 sides have commits and no setting says how to join them. In a menu both always ask, as does every other operation.
 
+A switch to a branch of a remote goes to your local branch of the same name when you have one. When that follows the remote
+branch, you are asked once, and `Pull after the switch` does the same as `Pull` of the bar. When it is checked out
+already, the pull begins at once. When it does not follow the remote branch, you choose between it and a branch with another name, and nothing is pulled.
+
 A pull from a branch that was deleted on its remote says so, and offers to remove the name of that branch here, which runs at
 once too. A question can tell how many files have uncommitted changes, that a branch is not merged, or that commits are on the
 remote already. It does not foretell a conflict. After a rebase, a reset, a squash, a move, a drop or a deletion, the status bar

@@ -154,13 +154,14 @@ describe('the question before an operation', () => {
     expect(hard.changes).toEqual(['3 files have uncommitted changes']);
     expect([hard.isHard, reset('mixed', 3).isHard]).toEqual([true, false]);
     expect(reset('hard', 0).changes).toEqual([]);
-    const ways = hard.ways?.map(({ input, isNow }) => [
-      ...[input.mode, input.commit, isNow],
-    ]);
+    const ways = hard.ways?.map(({ isNow, to }) => [to, isNow]);
+    const way = (mode: string) => ({
+      ...{ operation: 'reset', input: { commit: idAt(2), mode } },
+    });
     expect(ways).toEqual([
-      ['soft', idAt(2), false],
-      ['mixed', idAt(2), false],
-      ['hard', idAt(2), true],
+      [way('soft'), false],
+      [way('mixed'), false],
+      [way('hard'), true],
     ]);
     const changes = { changed: 1, untracked: 0, conflicted: 0 };
     expect(question('abort', { operation: 'rebase', changes })).toMatchObject({

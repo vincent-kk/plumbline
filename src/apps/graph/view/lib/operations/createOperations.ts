@@ -1,8 +1,12 @@
 import type { OperationName, Operations, Refusal } from '@apps/graph/actions';
-import type { PageChoices } from '@apps/graph/host';
 import { BAR_WORDS } from '../../constants/barWords';
 import { REFUSALS } from '../../constants/refusals';
-import type { AskedInputs } from '../../types/asked';
+import type {
+  AskedChoices,
+  AskedInputs,
+  AskedOperation,
+  OwnChoice,
+} from '../../types/asked';
 import type { Confirmation, Option } from '../../types/confirmation';
 import type { NameOf } from '../../types/nameOf';
 import type { Outcome } from '../../types/outcome';
@@ -61,15 +65,19 @@ interface Pending {
   readonly press: object;
   /** Whether a button of the bar began it, which says what it does and offers nothing else. */
   readonly isFromBar: boolean;
+  /** The branch that has to be checked out for it, by its short name; whichever is without it. */
+  readonly onto?: string | undefined;
   readonly onLeft?: () => void;
 }
 interface Doing<N extends OperationName> extends Pending {
   readonly operation: N;
   readonly input: AskedInputs[N];
   /** What the last question had chosen when the user agreed to it; nothing before that. */
-  readonly choice: PageChoices[N];
+  readonly choice: AskedChoices[N];
   /** What was offered beside the name, which stays in sight in the next question. */
-  readonly offered: readonly Option<PageChoices[N]>[];
+  readonly offered: readonly Option<AskedChoices[N]>[];
+  /** The files that a question of this press has told as not saved. */
+  readonly unsaved?: readonly string[];
   /** Called once when nothing comes of it. */
   readonly onLeft?: () => void;
   /** Set once the user agreed: to a name before anything was read, or to these facts. */
@@ -87,11 +95,18 @@ export interface Operating {
    * @param from.onLeft - Called once when nothing comes of it: the user does not agree, it is refused or cannot be read, or
    *   another one takes its place.
    * @param from.isFromBar - Whether a button of the bar began it. That is asked about only when there is something to choose.
+   * @param from.choice - What its question shows as chosen at first.
+   * @param from.onto - The branch that it is meant for. Nothing comes of it when another one is checked out by then.
    */
   start<N extends OperationName>(
     operation: N,
     input: AskedInputs[N],
-    from?: { readonly onLeft?: () => void; readonly isFromBar?: boolean },
+    from?: {
+      readonly onLeft?: () => void;
+      readonly isFromBar?: boolean;
+      readonly choice?: AskedChoices[N] | undefined;
+      readonly onto?: string;
+    },
   ): void;
   takePreview<N extends OperationName>(told: Told<N>): void;
   /** @param preview - The number of the one that the run was started with. */
@@ -117,6 +132,11 @@ const LEFT: readonly Ended<OperationName>['answer']['kind'][] = [
   ...(['refused', 'failed', 'cancelled'] as const),
 ];
 
+/** Leaves out what the page itself does afterwards. */
+const forHost = (choice: object): object => {
+  const { pullsAfter: _, ...rest }: OwnChoice = choice;
+  return rest;
+};
 const joined = <Choice>(choices: readonly Choice[]): Choice =>
   Object.assign({}, ...choices);
 const keyOf = (value: unknown) => JSON.stringify(value);
@@ -203,7 +223,7 @@ export function createOperations({
   };
   const run = <N extends OperationName>(preview: number, doing: Doing<N>) => {
     const { choice, operation } = doing;
-    const request = speaker.run(operation, preview, choice);
+    const request = speaker.run(operation, preview, forHost(choice));
     running.set(preview, { request, doing });
   };
   const askName = <N extends OperationName>(
@@ -217,6 +237,7 @@ export function createOperations({
     takePlace(doing);
     ask(withChosen(question, [], doing.choice), {
       ...(problem !== undefined && { problem }),
+      onWay: (to) => turn(doing, to),
       onCancel: () => leave(doing),
       onAgree: (choices, input = doing.input) => {
         asking = undefined;
@@ -228,17 +249,45 @@ export function createOperations({
     });
     return true;
   };
+  const begin = <N extends OperationName>(doing: Doing<N>) => {
+    if (!askName(doing)) {
+      read(doing);
+    }
+  };
+  /** Goes on in another way. What was agreed to before is about the one that is left. */
+  const turn = <N extends OperationName>(
+    { isFromBar, onLeft, press }: Pending,
+    { input, operation }: AskedOperation<N>,
+  ) =>
+    begin<N>({
+      ...{ operation, input, choice: joined([]), offered: [] },
+      ...{ isFromBar, press, ...(onLeft && { onLeft }) },
+    });
+  /**
+   * Pulls into a branch as the button of the bar does, once the switch to it was done.
+   * @param unsaved - The files that the question about both has told as not saved.
+   */
+  const pullAfter = ({ input, unsaved = [] }: Doing<'switch-branch'>) => {
+    const onto = input.ref.replace('refs/heads/', '');
+    if (asking === undefined && waiting === undefined) {
+      read<'pull'>({
+        ...{ operation: 'pull', input: {}, choice: {}, offered: [] },
+        ...{ press: {}, isFromBar: true, onto, unsaved },
+      });
+    } else {
+      // Another preview would take what the user does now out of the hands of the host.
+      hint(BAR_WORDS.notPulled);
+    }
+  };
   const confirm = <N extends OperationName>(
     preview: number,
-    question: Confirmation<AskedInputs[N], PageChoices[N]>,
+    question: Confirmation<AskedInputs[N], AskedChoices[N]>,
     facts: string,
     doing: Doing<N>,
   ) => {
     takePlace(doing);
     ask(withChosen(question, doing.offered, doing.choice), {
-      // What was agreed to before is about another way.
-      onWay: (input) =>
-        read({ ...doing, input, choice: joined([]), agreed: undefined }),
+      onWay: (to) => turn(doing, to),
       onCancel: () => leave(doing),
       onAgree: (choices, input = doing.input) => {
         asking = undefined;
@@ -258,16 +307,23 @@ export function createOperations({
   };
 
   return {
-    start: (operation, input, { isFromBar = false, onLeft } = {}) => {
-      const doing: Doing<typeof operation> = {
-        ...{ operation, input, choice: joined([]), offered: [], press: {} },
-        isFromBar,
+    start: (
+      operation,
+      input,
+      { choice = joined([]), isFromBar = false, onLeft, onto } = {},
+    ) =>
+      begin({
+        ...{
+          operation,
+          input,
+          choice,
+          offered: [],
+          press: {},
+          isFromBar,
+          onto,
+        },
         ...(onLeft && { onLeft }),
-      };
-      if (!askName(doing)) {
-        read(doing);
-      }
-    },
+      }),
     takePreview: (told) => {
       const { facts, input, operation, preview, refusal } = told;
       const doing = waiting?.doing;
@@ -290,6 +346,15 @@ export function createOperations({
         hint(BAR_WORDS.readFailed);
         return;
       }
+      const { head } = facts;
+      const isElsewhere =
+        doing.onto !== undefined &&
+        !(head.kind === 'branch' && head.name === doing.onto);
+      if (isElsewhere) {
+        leave(doing);
+        hint(REFUSALS.changed);
+        return;
+      }
       const { agreed, choice, input: asked } = doing;
       const { isGoneThere = false, unsaved = [] } = told;
       const certain = CONFIRMATIONS[operation]({
@@ -298,17 +363,21 @@ export function createOperations({
       const about = { choice, facts, input, operation, unsaved };
       const plain = withUnsaved(certain, about);
       const key = keyOf([facts, plain.changes]);
+      const isToldAlready =
+        plain === certain ||
+        unsaved.every((file) => doing.unsaved?.includes(file));
       const isAgreed =
         typeof agreed === 'object'
           ? agreed.facts === key
-          : plain === certain &&
+          : isToldAlready &&
             isPlain(operation, plain, {
               ...{ facts, isGoneThere, wasNamed, isFromBar: doing.isFromBar },
             });
       if (isAgreed) {
         run(preview, doing);
       } else {
-        confirm(preview, plain, key, doing);
+        const question = isToldAlready ? certain : plain;
+        confirm(preview, question, key, { ...doing, unsaved });
       }
     },
     takeEnd: (ended) => {
@@ -329,6 +398,10 @@ export function createOperations({
         ran.doing.onLeft?.();
       }
       tell(outcomeOf(ended, nameOf), ended.run);
+      const isSwitched = answer.kind === 'done' && isOf(doing, 'switch-branch');
+      if (isSwitched && doing.choice.pullsAfter) {
+        pullAfter(doing);
+      }
     },
     isRunning: (operation) =>
       [...running.values()].some(({ doing }) => isOf(doing, operation)),

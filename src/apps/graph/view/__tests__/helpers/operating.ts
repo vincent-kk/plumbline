@@ -3,6 +3,7 @@ import { expect } from 'vitest';
 import { createSpeaker } from '../../lib/model/createSpeaker';
 import { createOperations } from '../../lib/operations/createOperations';
 import type { Ended } from '../../lib/operations/outcomeOf';
+import type { OwnChoice } from '../../types/asked';
 import type { Confirmation } from '../../types/confirmation';
 import type { Outcome } from '../../types/outcome';
 import { FACT_CASES, idAt, nameOf } from './facts';
@@ -19,7 +20,8 @@ export interface Asked {
 
 /**
  * Operations whose messages, questions and outcomes are kept. Whatever is run is checked against the last
- * question: what is sent as chosen is what was ticked there, and nothing when there was no question.
+ * question: what is sent as chosen is what was ticked there, but for what the page does itself, and nothing when there was no
+ * question.
  */
 export function operatingFixture() {
   const said: Record<string, unknown>[] = [];
@@ -52,14 +54,19 @@ export function operatingFixture() {
           const chosen = question.options
             .filter(({ label }) => labels.includes(label))
             .map(({ choice }) => choice);
-          ticked = Object.assign({}, question.chooses, ...chosen);
+          const { pullsAfter: _, ...sent }: OwnChoice = Object.assign(
+            {},
+            question.chooses,
+            ...chosen,
+          );
+          ticked = sent;
           const { field } = question;
           onAgree(chosen, field?.write(text ?? field.value));
         },
         way: (at) => {
-          const input = question.ways?.[at]?.input;
-          if (input !== undefined) {
-            onWay?.(input);
+          const to = question.ways?.[at]?.to;
+          if (to !== undefined) {
+            onWay?.(to);
           }
         },
         cancel: () => onCancel?.(),

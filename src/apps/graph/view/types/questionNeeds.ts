@@ -1,3 +1,4 @@
+import type { AskedOperation } from './asked';
 import type { TextField } from './confirmation';
 
 /** What comes of a question. */
@@ -13,7 +14,7 @@ export interface QuestionNeeds<Input, Choice> {
    */
   readonly onAgree: (choices: readonly Choice[], input?: Input) => void;
   /** Called when the user wants it done in another way; the question stays until the next one. */
-  readonly onWay?: (input: Input) => void;
+  readonly onWay?: (to: AskedOperation) => void;
   /** Called when the user does not agree. */
   readonly onCancel?: () => void;
   /** Called once it is gone, to give the focus back. */

@@ -9,7 +9,7 @@ export const INPUT_MAKERS: {
     input: PageInputs[N],
   ) => Operations[N]['input'];
 } = {
-  'switch-branch': (find, { ref }) => ({ branch: find.branch(ref) }),
+  'switch-branch': (find, { ref }) => ({ branch: find.anyBranch(ref) }),
   'track-branch': (find, { ref, name }) => ({
     ...{ remoteBranch: find.remoteBranch(ref), name },
   }),

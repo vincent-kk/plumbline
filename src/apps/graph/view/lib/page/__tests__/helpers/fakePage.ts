@@ -22,6 +22,8 @@ export class FakeElement {
   textContent = '';
   /** What is written in it, as in a field. */
   value = '';
+  /** Whether it is ticked, as a box. */
+  checked = false;
   private children: (FakeElement | string)[] = [];
   private parent: FakeElement | undefined;
   private readonly attributes = new Map<string, string>();
@@ -33,6 +35,7 @@ export class FakeElement {
   readonly classList = {
     add: (name: string) => this.classList.toggle(name, true),
     contains: (name: string) => this.className.split(' ').includes(name),
+    remove: (name: string) => this.classList.toggle(name, false),
     toggle: (name: string, isOn = !this.classList.contains(name)) => {
       const others = this.className.split(' ').filter((one) => one !== name);
       this.className = [...others, ...(isOn ? [name] : [])].join(' ');
@@ -122,6 +125,19 @@ export class FakeElement {
   }
   press(): void {
     this.heard.get('click')?.forEach((hears) => hears({}));
+  }
+  /** Has it hear that the user chose something else in it. */
+  change(): void {
+    this.heard.get('change')?.forEach((hears) => hears({}));
+  }
+  /** All that is written in it and below it. */
+  text(): string {
+    return (
+      this.textContent +
+      this.children
+        .map((one) => (typeof one === 'string' ? one : one.text()))
+        .join('')
+    );
   }
   /** Has it hear a press twice on something in it. */
   pressTwice(target: FakeElement): void {

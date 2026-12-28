@@ -115,6 +115,7 @@ export function createOpenedGraph(
     return {
       graph: reading.rows.shown(),
       refs: refs ?? { branches: [], remoteBranches: [], tags: [] },
+      listed: reading.branches.told()?.branches ?? [],
       remotes,
     };
   };

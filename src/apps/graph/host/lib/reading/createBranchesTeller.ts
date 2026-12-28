@@ -7,15 +7,18 @@ type Branches = Extract<HostMessage, { kind: 'branches' }>;
 /** Tells the page all branches to choose from. */
 export interface BranchesTeller {
   onFound(refs: GraphRefs): void;
+  /** What was told last. */
+  told(): Branches | undefined;
   tellAgain(): void;
 }
 
 /** Makes the list of all of them. */
 function branchesOf({ branches, head, remoteBranches }: GraphRefs): Branches {
   const local = branches.map(
-    ({ commit, name, ref, upstream }): ListedBranch => ({
+    ({ commit, name, otherWorktree, ref, upstream }): ListedBranch => ({
       ...{ ref, name, commit },
       ...(upstream && { upstream: upstream.ref }),
+      ...(otherWorktree !== undefined && { otherWorktree }),
     }),
   );
   const remote = remoteBranches.map(
@@ -46,6 +49,7 @@ export function createBranchesTeller(
         post(next);
       }
     },
+    told: () => told,
     tellAgain: () => {
       if (told !== undefined) {
         post(told);

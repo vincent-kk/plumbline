@@ -171,6 +171,26 @@ The cards `gv-3` to `gv-17`.
     `way-not-chosen`, and the page asks then, by the facts of after the fetch, unless the user does something else by now or the page was made
     anew meanwhile.
   - While one runs its button does nothing. Its icon turns, and a refusal beside it would say no more.
+- A switch to a branch of a remote goes to the local branch of its name when there is one (`goToRemote`): that name is taken, so a new
+  branch cannot have it, and names that stand apart in the graph have mostly parted, which a pull mends.
+  - A local branch that only follows the remote one does not count. `topic` that was made from `origin/main` follows that too, and a
+    press on `origin/main` would lead to it.
+  - The local one is looked for among `branches`, not among the names in the graph: the filters can hide it, and the user would hear
+    that the name is taken by a branch that is not in sight.
+  - One that follows the remote one is asked about once, with the pull chosen. One that is checked out is pulled as by the button of the bar.
+  - Of one that does not follow it nobody knows what a pull should bring, so none is offered. The question gives the choice between it
+    and another name. One that is checked out here, or in another worktree, where git refuses the switch, leaves only another
+    name. The first question says why: heard after the press, it would be one press too late.
+- The pull after a switch is a pull of the bar in all it asks and says. It is begun when the switch is told as done, also when a hook
+  failed after it, since the user agreed to it and is on the branch. After a refusal or a failure it would pull into another branch.
+  - The page begins it, and git knows no operation for both. Closing the tab, opening another repository or a page that VS Code makes
+    anew before the switch has ended leaves the pull out, and nothing tells of it.
+  - It is meant for one branch, as is the pull that a press on the name of a remote branch begins, while `Pull` of the bar takes the one
+    that is checked out. When another one is by then, as after a switch in a terminal that the page has not heard of, nothing is
+    pulled and that is told: the other one would get commits that nobody asked for.
+  - When the user has begun something else by then, it is left out and that is told: its preview would take the place of the
+    other one, whose question could not be agreed to any more.
+  - Files that the question before the switch told as not saved neither have the pull ask nor are told again where it asks.
 - A branch is deleted on its remote together with the local one only when the host tells that it may be: a
   branch follows the one it was made from until it is pushed, which is the work of others. The question names the
   remote branch, and says why it stays when it does.
@@ -342,6 +362,20 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 - When they run at once and when they ask, those of a menu always; the question after the fetch, with its facts, and none over what the
   user does by then; a second press while the first runs.
+
+### AC-graph-view-agreed-pull — a pull that was agreed to with a switch
+
+- When it begins, when it is left out and what is said then; text that is not saved; that the host hears nothing of what the page does itself.
+
+### AC-graph-view-remote-switch — a press on a branch of a remote, over the real host
+
+- No local branch of its name; one that follows it, also while it is hidden; one that is checked out, that follows another one or none, or
+  that another worktree has; another name for it.
+
+### AC-graph-view-switch-pull — a switch with a pull after it, over the real host
+
+- Behind, ahead, both with a setting and without one, and gone on the remote; a cancel of the pull; a switch that git refuses; a pull that is
+  not chosen; one question where text is not saved.
 
 ### AC-graph-view-answering — when a question can be agreed to
 

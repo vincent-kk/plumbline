@@ -1,5 +1,5 @@
 import type { OperationName } from '@apps/graph/actions';
-import type { PageChoices, PageMessage } from '@apps/graph/host';
+import type { PageMessage } from '@apps/graph/host';
 
 type Without<T> = T extends unknown ? Omit<T, 'token' | 'request'> : never;
 /** What the page says besides the first word and what an operation needs. */
@@ -23,6 +23,7 @@ export interface Speaker {
   run<N extends OperationName>(
     operation: N,
     preview: number,
-    choice: PageChoices[N],
+    /** What the user chose, as far as the host is to know it. */
+    choice: object,
   ): number;
 }

@@ -15,6 +15,7 @@ import {
   createOperations,
   type OperationNeeds,
 } from '../../operations/createOperations';
+import { goToRemote } from '../../operations/goToRemote';
 import { INPUTS } from '../../operations/inputs';
 import { standingOf } from '../../operations/standingOf';
 import { subjectOf } from '../../words/subjectOf';
@@ -43,7 +44,7 @@ const WAITING = 0;
 /** What operations are about, and what they have the page do. */
 export interface OperationDeskNeeds {
   readonly model: Pick<GraphModel, 'shown' | 'changes' | 'refs' | 'state'>;
-  readonly facts: Pick<RepositoryFacts, 'opened'>;
+  readonly facts: Pick<RepositoryFacts, 'branches' | 'opened'>;
   readonly speaker: Speaker;
   readonly nameOf: NameOf;
   readonly hint: (text: string) => void;
@@ -61,6 +62,7 @@ export interface OperationDesk {
   readonly root: HTMLElement;
   /** Shows what runs; it has its place over the names of the columns. */
   readonly runs: HTMLElement;
+  /** Starts it. For a new branch that follows a remote one it takes the local one of its name when there is one. */
   start(operation: OperationName, target: Target): void;
   /** Starts what is about no commit of the graph. */
   startAlone(
@@ -140,6 +142,27 @@ export function createOperationDesk(
     operations.start(operation, INPUTS[operation](target));
   const startAlone: OperationDesk['startAlone'] = (operation, ref = '') =>
     start(operation, { commit: '', ref, remote: '' });
+  /** @param onto - The branch that it is meant for, when that is not whichever is checked out. */
+  const pressOn = (
+    operation: Parameters<OperationDesk['press']>[0],
+    ref: string,
+    onto?: string,
+  ) => {
+    if (!operations.isRunning(operation)) {
+      const target = { commit: '', ref, remote: '' };
+      operations.start(operation, INPUTS[operation](target), {
+        ...{ isFromBar: true, ...(onto !== undefined && { onto }) },
+      });
+    }
+  };
+  const goThere = (target: Target) => {
+    const { choice, input, operation } = goToRemote(target, facts.branches);
+    if (operation === 'pull') {
+      pressOn(operation, '', INPUTS['track-branch'](target).name);
+    } else {
+      operations.start(operation, input, { choice });
+    }
+  };
   const doAct = (act: Told<'note-act'>['act']) => {
     if (act.kind !== 'operation') {
       say(act);
@@ -191,15 +214,10 @@ export function createOperationDesk(
   };
   return {
     root: element('div', {}, ended, notices.root),
-    ...{ runs: line.root, start, startAlone },
-    press: (operation, ref) => {
-      if (!operations.isRunning(operation)) {
-        const target = { commit: '', ref, remote: '' };
-        operations.start(operation, INPUTS[operation](target), {
-          isFromBar: true,
-        });
-      }
-    },
+    ...{ runs: line.root, startAlone },
+    press: (operation, ref) => pressOn(operation, ref),
+    start: (operation, target) =>
+      operation === 'track-branch' ? goThere(target) : start(operation, target),
     rewrite: (order, onLeft) =>
       operations.start('rewrite', order, onLeft && { onLeft }),
     undoLast: () => {

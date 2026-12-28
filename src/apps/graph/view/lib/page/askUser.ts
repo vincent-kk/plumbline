@@ -99,7 +99,7 @@ export function askUser<Input, Choice>(
     radio.addEventListener('change', () => {
       // What is written here is about the other way.
       run.disabled = true;
-      onWay?.(way.input);
+      onWay?.(way.to);
     });
     return element('label', { class: 'option' }, radio, way.label);
   });

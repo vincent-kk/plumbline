@@ -179,6 +179,8 @@ export interface ListedBranch {
   readonly commit: Sha;
   /** The whole name of what a local one follows. */
   readonly upstream?: string;
+  /** The top level of another worktree that has a local one checked out, so that it cannot be switched to here. */
+  readonly otherWorktree?: string;
 }
 
 /** Everything the page is told. */

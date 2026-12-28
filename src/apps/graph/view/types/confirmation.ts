@@ -1,3 +1,5 @@
+import type { AskedOperation } from './asked';
+
 /** Something the user may choose before it is done. */
 export interface Option<Choice> {
   readonly label: string;
@@ -33,10 +35,10 @@ export interface Confirmation<Input = unknown, Choice = unknown> {
   /** What agreeing itself chooses, which the lines have told. */
   readonly chooses?: Choice;
   readonly field?: TextField<Input>;
-  /** Other ways to do it, each of which is asked about anew. */
+  /** Other ways to do it, each of which is asked about anew and can be another operation. */
   readonly ways?: readonly {
     readonly label: string;
-    readonly input: Input;
+    readonly to: AskedOperation;
     readonly isNow: boolean;
   }[];
   readonly action: string;

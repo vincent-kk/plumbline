@@ -1,5 +1,5 @@
 import { SHOWN_FIGURE, SHOWN_SAMPLE } from '../world/pictures';
-import type { GraphChanges } from '@apps/graph/data';
+import type { GraphChanges, GraphRefs } from '@apps/graph/data';
 import type { GraphCase } from '../graph/graphCase';
 import { busyRepository } from '../graph/data/busyRepository';
 import type { MadeUpRepository } from '../graph/data/madeUpRepository';
@@ -1375,6 +1375,102 @@ const NAMED: readonly Scene[] = [
   }),
 ];
 
+/** The usual one with `origin/try/ladders` beside the local branch of that name, which is like this besides. */
+const besideLadders =
+  (more: Partial<GraphRefs['branches'][number]> = {}) =>
+  (now: number): MadeUpRepository => {
+    const usual = usualRepository(now);
+    const { branches, remoteBranches } = usual.refs;
+    const { at: committedAt = 0, commit = '' } =
+      usual.commits.find(
+        ({ subject }) => subject === 'Name the wall in every message',
+      ) ?? {};
+    const name = 'try/ladders';
+    const there = { ref: LADDERS_THERE, name, remote: 'origin' };
+    return {
+      ...usual,
+      refs: {
+        ...usual.refs,
+        branches: branches.map((one) =>
+          one.name === name ? { ...one, ...more } : one,
+        ),
+        remoteBranches: [...remoteBranches, { ...there, commit, committedAt }],
+      },
+    };
+  };
+const LADDERS_THERE = 'refs/remotes/origin/try/ladders';
+const TO_LADDERS = ['menu of origin/try/ladders', 'Switch…'];
+const TO_MAIN = ['menu of origin/main', 'Switch…'];
+/** The present branch and the one of its name on the remote have parted, and it follows that no more. */
+const partedFromItsName = (now: number): MadeUpRepository => {
+  const usual = following(
+    'feature/doors',
+    'Name the wall in every message',
+  )(now);
+  const branches = usual.refs.branches.map(({ upstream, ...one }) =>
+    one.name === 'feature/doors' || upstream === undefined
+      ? one
+      : { ...one, upstream },
+  );
+  return { ...usual, refs: { ...usual.refs, branches } };
+};
+
+const HERE_ALREADY: readonly Scene[] = [
+  graph(
+    'a remote branch is here already',
+    'You have this branch already. It follows “origin/main”',
+    { presses: TO_MAIN },
+  ),
+  graph(
+    'a remote branch is here already and a text is not saved',
+    'Not saved in this repository',
+    { presses: TO_MAIN, unsaved: ['src/measure/wall.ts'] },
+  ),
+  {
+    ...graph('a switch and a pull were done', '', {
+      presses: [...TO_MAIN, 'Switch'],
+    }),
+    expect: { anchor: 'graph-tools', text: 'Pull: check' },
+  },
+  graph(
+    'a pull after a switch is asked about when both sides have commits',
+    'Pull “origin/try/ladders” into “try/ladders”?',
+    {
+      repository: besideLadders({ upstream: { ref: LADDERS_THERE } }),
+      presses: [...TO_LADDERS, 'Switch'],
+    },
+  ),
+  graph(
+    'a remote branch is here already and does not follow it',
+    'It does not follow “origin/try/ladders”, so nothing is pulled',
+    { repository: besideLadders(), presses: TO_LADDERS },
+  ),
+  graph(
+    'a remote branch gets another name here',
+    'You have “try/ladders” already',
+    {
+      repository: besideLadders(),
+      presses: [...TO_LADDERS, 'Create a branch with another name'],
+    },
+  ),
+  graph(
+    'a remote branch is in another worktree',
+    'so it cannot be switched to here',
+    {
+      repository: besideLadders({ otherWorktree: '/work/plumb-ladders' }),
+      presses: TO_LADDERS,
+    },
+  ),
+  graph(
+    'a remote branch has the name of the present one, which does not follow it',
+    'You are on “feature/doors” already',
+    {
+      repository: partedFromItsName,
+      presses: ['menu of origin/feature/doors', 'Switch…'],
+    },
+  ),
+];
+
 const REFUSED: readonly Scene[] = [
   noted('the graph changed before a press', 'press once more', {
     isStale: true,
@@ -1600,6 +1696,7 @@ export const GRAPH_SCENES: readonly Scene[] = [
   ...CHOOSING_BRANCHES,
   ...CONFIRMED,
   ...NAMED,
+  ...HERE_ALREADY,
   ...REFUSED,
   ...WAITING,
   ...ENDED,

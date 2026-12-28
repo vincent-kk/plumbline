@@ -1,9 +1,9 @@
 import type { OperationName } from '@apps/graph/actions';
-import type { PageChoices } from '@apps/graph/host';
-import type { AskedInputs } from '../../types/asked';
+import type { AskedChoices, AskedInputs } from '../../types/asked';
 import type { Confirmation } from '../../types/confirmation';
 import type { NameOf } from '../../types/nameOf';
 import { named } from '../words/named';
+import { namesakeCreation } from './parts/namesakeCreation';
 
 /** The operations that make a name, which is asked for before anything is read. */
 type NamedOperation = {
@@ -17,7 +17,7 @@ type NamedOperation = {
 type Question<N extends OperationName> = (
   input: AskedInputs[N],
   nameOf: NameOf,
-) => Confirmation<AskedInputs[N], PageChoices[N]>;
+) => Confirmation<AskedInputs[N], AskedChoices[N]>;
 
 const PLAIN = { changes: [], options: [] };
 
@@ -29,6 +29,7 @@ export const NAME_QUESTIONS: {
     ...PLAIN,
     title: `Switch to ${named(input.ref)}`,
     changes: ['Creates a branch here that follows it, and switches to it'],
+    ...(input.namesake && namesakeCreation(input.namesake)),
     field: {
       ...{ label: 'Name', value: input.name, most: 'nameMax' },
       write: (name) => ({ ...input, name }),

@@ -204,7 +204,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 ### AC-graph-host-branches — all branches to choose from
 
-- Local and remote ones with their commits and what they follow, whatever is chosen or hidden; again when one comes, moves or goes and not
+- Local and remote ones with their commits, what they follow and which other worktree has them, whatever is chosen or hidden; again when one comes, moves or goes and not
   for a choice; none is the present one while `HEAD` is on a commit; all of it to a page made anew, without a call of git.
 
 ### AC-graph-host-work — how often what is not committed is counted
@@ -238,7 +238,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-graph-host-asked — what an operation is asked with
 
 - Every operation with what the page names becomes names and ids that it was told. A row with another id, or
-  of another graph, is `stale-graph`; a row, reference or remote that was not told is `not-shown`.
+  of another graph, is `stale-graph`; a row, reference or remote that was not told is `not-shown`. A switch alone takes a branch that the filters hide.
 
 ### AC-graph-host-runs — an operation from the question to its end
 

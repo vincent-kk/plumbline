@@ -217,6 +217,10 @@ export function createGraphHost(
           ...('remote' in one && { remote: one.remote }),
           ...('upstream' in one &&
             one.upstream && { upstream: one.upstream.ref }),
+          ...('otherWorktree' in one &&
+            one.otherWorktree !== undefined && {
+              otherWorktree: one.otherWorktree,
+            }),
         })),
       }),
       ...changed({ kind: 'changes', changes }),

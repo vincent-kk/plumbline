@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { vi } from 'vitest';
 import { gitPath } from '@tests/helpers/gitPath';
 import { createChangeGate } from '../../lib/watch/createChangeGate';
 import type { WatchedState } from '../../lib/watch/readWatchedState';
@@ -17,10 +18,9 @@ export const BOTH: RepoChange = { ...NONE, head: true, refs: true };
 const FILES: WatchedState = {
   ...{ head: '1', refs: '1', shallow: '', grafts: '', index: '', newest: 0 },
 };
-export const pause = (ms: number) =>
-  new Promise((done) => setTimeout(done, ms));
+const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-/** A gate over watches that hear what a test tells, and over folders whose files the test makes others. */
+/** A gate over watches that hear what a test tells, and over folders whose files the test makes others. It needs a made-up clock. */
 export function gateFixture() {
   const root = fs.realpathSync(
     fs.mkdtempSync(path.join(os.tmpdir(), 'plumbline-gate-')),
@@ -86,9 +86,9 @@ export function gateFixture() {
   /** Has the watch of a repository hear of a file; nothing when it has none. */
   const event = (repository: string, file: string | null) =>
     tellers.get(repository)?.('rename', file);
-  /** Longer than events gather and a look that follows them takes. */
+  /** Lets the made-up clock go on for longer than events gather, and gives what was heard by then. */
   const settle = async () => {
-    await pause(250);
+    await vi.advanceTimersByTimeAsync(120);
     return heard.splice(0);
   };
   return {

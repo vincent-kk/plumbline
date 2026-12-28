@@ -12,7 +12,7 @@ import { threadFiles } from '../helpers/threadFile';
 
 const LIMITS = {
   idleMs: 60_000,
-  answerMs: 5000,
+  answerMs: 600_000,
   failures: 3,
   memoryMb: 64,
   youngMemoryMb: 16,
@@ -39,9 +39,15 @@ describe('the thread of the compiler', () => {
     made.forEach((one) => one.dispose());
     files.dispose();
   });
-  const create = (body: string, limits = {}) => {
+  /** @param answerMs - How long the first questions may take; those after them have no limit that matters. */
+  const create = (body: string, limits = {}, answerMs: number[] = []) => {
     const file = files.write('thread.js', body);
-    const thread = createCompilerThread(file, { ...LIMITS, ...limits });
+    const thread = createCompilerThread(file, {
+      ...{ ...LIMITS, ...limits },
+      get answerMs() {
+        return answerMs.shift() ?? LIMITS.answerMs;
+      },
+    });
     made.push(thread);
     return async (text: string) => {
       const answer = await thread.ask(ask(text));
@@ -89,8 +95,9 @@ describe('the thread of the compiler', () => {
     async (_, body) => {
       const tell = create(
         `if (question.base.text === 'bad') { ${body} } ${ECHO}`,
-        // Only one that never answers is known by the time it takes.
-        { answerMs: body.startsWith('for') ? 1500 : 600_000 },
+        // Only one that never answers is known by the time it takes. The next one has all the time that it needs.
+        {},
+        body.startsWith('for') ? [1500] : [],
       );
       const answers = await Promise.all(['bad', 'b'].map(tell));
       expect(answers.map((one) => one?.base)).toEqual([UNREADABLE, 'b']);

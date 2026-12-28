@@ -3,6 +3,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isAlive } from '@tests/helpers/isAlive';
 import { isWindows } from '@tests/helpers/system';
 import { endTree } from '../lib/process/endTree';
 import { isTreeAlive } from '../lib/process/isTreeAlive';
@@ -13,14 +14,6 @@ import { processTools } from '../lib/process/windows/processTools';
 import { readProcessList } from '../lib/process/windows/readProcessList';
 import { startedBelow } from '../lib/process/windows/startedBelow';
 import type { ListedProcess, ProcessTools } from '../types/processTree';
-
-const isAlive = (pid: number) => {
-  try {
-    return process.kill(pid, 0);
-  } catch {
-    return false;
-  }
-};
 
 describe('the end of a program and of what it started', () => {
   let folder: string;

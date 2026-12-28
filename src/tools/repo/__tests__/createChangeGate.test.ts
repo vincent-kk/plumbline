@@ -1,7 +1,7 @@
 // filid:contract AC-repo-change-gate
 import * as fs from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BOTH, gateFixture, NONE, pause } from './helpers/gateFixture';
+import { BOTH, gateFixture, NONE } from './helpers/gateFixture';
 
 const LINKED = 'r/worktrees/w';
 
@@ -10,12 +10,16 @@ describe('a gate for changes', () => {
   /** Three who listen, once their first look is over. */
   let watching: ReturnType<typeof made.listen>[];
   beforeEach(async () => {
+    vi.useFakeTimers();
     made = gateFixture();
     watching = ['r', LINKED, 'other'].map((name) => made.listen(name));
     expect(await made.settle()).toEqual([]);
     made.looks.length = 0;
   });
-  afterEach(() => made.dispose());
+  afterEach(() => {
+    made.dispose();
+    vi.useRealTimers();
+  });
 
   describe('for files that decide', () => {
     it('tells of the files that are others, whatever the event was of', async () => {
@@ -141,14 +145,14 @@ describe('a gate for changes', () => {
       slow.until = promise;
       write('r', { head: '2' });
       event('r', 'HEAD');
-      await expect.poll(() => looks).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(60);
+      expect(looks).toHaveLength(1);
       // Too late for that look, which has seen the files.
       write('r', { refs: '2' });
       event('r', 'refs/heads/main');
       expect(heard).toEqual([]);
       slow.until = Promise.resolve();
       resolve();
-      await expect.poll(() => heard).toHaveLength(2);
       expect(await settle()).toEqual([
         ['r', { ...NONE, head: true }],
         ['r', { ...NONE, refs: true }],
@@ -156,12 +160,18 @@ describe('a gate for changes', () => {
     });
 
     it('looks at the index alone when nothing else was heard of', async () => {
-      const { event, folderOf, looks, settle } = made;
+      const { event, folderOf, heard, looks, settle } = made;
       fs.writeFileSync(`${folderOf('r')}/index`, '');
       event('r', 'index');
-      expect(await settle()).toEqual([['r', 'index']]);
+      // This file is a real one, and how long it takes to look at it is up to the disk.
+      await vi.waitFor(() => expect(heard).toEqual([['r', 'index']]));
       event('r', 'index');
-      expect(await settle()).toEqual([]);
+      await vi.advanceTimersByTimeAsync(120);
+      fs.writeFileSync(`${folderOf('r')}/index`, 'more');
+      event('r', 'index');
+      // Of the event between them nothing is told.
+      await vi.waitFor(() => expect(heard).toHaveLength(2));
+      expect(await settle()).toHaveLength(2);
       expect(looks).toEqual([]);
     });
 
@@ -231,25 +241,20 @@ describe('a gate for changes', () => {
 
     it('stays open for half a minute after the last one left, and closes at once with the gate', async () => {
       const { gate, listen, log } = made;
-      vi.useFakeTimers();
-      try {
-        watching[2]?.dispose();
-        await vi.advanceTimersByTimeAsync(29_000);
-        const again = listen('other');
-        await vi.advanceTimersByTimeAsync(60_000);
-        expect(log).toEqual(['open r', 'open other']);
-        again.dispose();
-        await vi.advanceTimersByTimeAsync(30_000);
-        expect(log.slice(2)).toEqual(['close other']);
-        watching[0]?.dispose();
-        watching[1]?.dispose();
-        gate.dispose();
-        expect(log.slice(3)).toEqual(['close r']);
-        // Nothing keeps the process alive after that.
-        expect(vi.getTimerCount()).toBe(0);
-      } finally {
-        vi.useRealTimers();
-      }
+      watching[2]?.dispose();
+      await vi.advanceTimersByTimeAsync(29_000);
+      const again = listen('other');
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(log).toEqual(['open r', 'open other']);
+      again.dispose();
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(log.slice(2)).toEqual(['close other']);
+      watching[0]?.dispose();
+      watching[1]?.dispose();
+      gate.dispose();
+      expect(log.slice(3)).toEqual(['close r']);
+      // Nothing keeps the process alive after that.
+      expect(vi.getTimerCount()).toBe(0);
     });
 
     it('tells nothing any more once it was closed, also of a look that runs', async () => {
@@ -258,7 +263,8 @@ describe('a gate for changes', () => {
       slow.until = promise;
       write('r', { head: '2' });
       event('r', 'HEAD');
-      await expect.poll(() => looks).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(60);
+      expect(looks).toHaveLength(1);
       gate.dispose();
       resolve();
       expect(await settle()).toEqual([]);
@@ -268,45 +274,35 @@ describe('a gate for changes', () => {
       const { gate, hold, looks } = made;
       const release = hold('r');
       gate.dispose();
-      vi.useFakeTimers();
-      try {
-        await release(true);
-        expect([looks, vi.getTimerCount()]).toEqual([[], 0]);
-      } finally {
-        vi.useRealTimers();
-      }
+      await release(true);
+      expect([looks, vi.getTimerCount()]).toEqual([[], 0]);
     });
 
     it('looks for what was lost after a watch was opened or closed, once for all', async () => {
       made.dispose();
-      vi.useFakeTimers();
-      try {
-        made = gateFixture();
-        const { heard, listen, looks, write } = made;
-        listen('r');
-        await vi.advanceTimersByTimeAsync(4_000);
-        looks.length = 0;
-        const ofR = () => looks.flat().filter((name) => name === 'r').length;
-        listen('other');
-        await vi.advanceTimersByTimeAsync(2_000);
-        const third = listen('third');
-        write('r', { refs: '2' });
-        // Three seconds after the last one.
-        await vi.advanceTimersByTimeAsync(2_900);
-        expect(ofR()).toBe(0);
-        await vi.advanceTimersByTimeAsync(1_000);
-        expect(ofR()).toBe(1);
-        // Not for a listener that opens nothing, and also when one is closed.
-        listen('r').dispose();
-        third.dispose();
-        await vi.advanceTimersByTimeAsync(32_000);
-        expect(ofR()).toBe(1);
-        await vi.advanceTimersByTimeAsync(2_000);
-        expect(ofR()).toBe(2);
-        expect(heard).toContainEqual(['r', { ...NONE, refs: true }]);
-      } finally {
-        vi.useRealTimers();
-      }
+      made = gateFixture();
+      const { heard, listen, looks, write } = made;
+      listen('r');
+      await vi.advanceTimersByTimeAsync(4_000);
+      looks.length = 0;
+      const ofR = () => looks.flat().filter((name) => name === 'r').length;
+      listen('other');
+      await vi.advanceTimersByTimeAsync(2_000);
+      const third = listen('third');
+      write('r', { refs: '2' });
+      // Three seconds after the last one.
+      await vi.advanceTimersByTimeAsync(2_900);
+      expect(ofR()).toBe(0);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(ofR()).toBe(1);
+      // Not for a listener that opens nothing, and also when one is closed.
+      listen('r').dispose();
+      third.dispose();
+      await vi.advanceTimersByTimeAsync(32_000);
+      expect(ofR()).toBe(1);
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(ofR()).toBe(2);
+      expect(heard).toContainEqual(['r', { ...NONE, refs: true }]);
     });
   });
 
@@ -320,10 +316,8 @@ describe('a gate for changes', () => {
       event('other', 'refs/heads/main');
       // Another repository goes on.
       expect(await settle()).toEqual([['other', { ...NONE, refs: true }]]);
-      const began = performance.now();
+      // The clock stands still here, so this would never end if it waited for the next look.
       await release(true);
-      // The next look by itself is three seconds away.
-      expect(performance.now() - began).toBeLessThan(1_500);
       expect(heard.splice(0)).toEqual([
         ['r', { ...BOTH, shallow: true }],
         ['r', 'index'],
@@ -331,7 +325,7 @@ describe('a gate for changes', () => {
         [LINKED, BOTH],
       ]);
       for (const wait of [0, 300]) {
-        await pause(wait);
+        await vi.advanceTimersByTimeAsync(wait);
         ['HEAD', 'shallow', 'index'].forEach((file) => event('r', file));
         expect(await settle()).toEqual([]);
       }
@@ -363,7 +357,8 @@ describe('a gate for changes', () => {
       slow.until = promise;
       write('r', { head: '2', refs: undefined });
       event('r', 'refs/heads/main');
-      await expect.poll(() => looks).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(60);
+      expect(looks).toHaveLength(1);
       const release = hold('r');
       resolve();
       expect(await settle()).toEqual([]);

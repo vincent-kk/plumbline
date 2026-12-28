@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { hasAbility } from '@tests/helpers/abilities';
 import { leavesBehind } from '@tests/helpers/leavesBehind';
 import { installProgram } from '@tests/helpers/installProgram';
+import { isAlive } from '@tests/helpers/isAlive';
 import { needs } from '@tests/helpers/needs';
 import { TestRepository } from '@tests/helpers/testRepository';
 import { testWriter } from '@tests/helpers/testWriter';
@@ -31,7 +32,16 @@ describe('the stop of a write', () => {
   afterEach(() => repository.dispose());
 
   /** What a made-up git does to tell that it runs. */
-  const tellsStart = () => `fs.writeFileSync(${JSON.stringify(started)}, '');`;
+  const tellsStart = () =>
+    `fs.writeFileSync(${JSON.stringify(started)}, String(process.pid));`;
+  /** Waits until a made-up git has started and ended. */
+  const gitEnded = () =>
+    expect
+      .poll(() => {
+        const pid = fs.existsSync(started) && fs.readFileSync(started, 'utf8');
+        return Boolean(pid) && !isAlive(Number(pid));
+      })
+      .toBe(true);
 
   /** Stops a call once the program in it has started. */
   const stopped = async (call: WriteCall, by: 'cancel' | 'force') => {
@@ -156,8 +166,8 @@ describe('the stop of a write', () => {
     const stop = new AbortController();
     const { write } = testWriter({}, { gitPath });
     const ended = write(repository, merge, { force: stop.signal });
-    await expect.poll(() => fs.existsSync(started)).toBe(true);
-    // Between the end of git and the time its output may stay open.
+    await gitEnded();
+    // Its output may stay open for longer than this.
     await new Promise((done) => setTimeout(done, 60));
     stop.abort();
     expect(await ended).toMatchObject({ kind: 'exited', exitCode: 3 });
@@ -175,7 +185,7 @@ describe('the stop of a write', () => {
     const { write } = testWriter({}, { gitPath });
     const fetch = { form: 'fetch', remote: 'o' } as const;
     const ended = write(repository, fetch, { cancel: stop.signal });
-    await expect.poll(() => fs.existsSync(started)).toBe(true);
+    await gitEnded();
     // The program that it left holds the pipe for longer than the call waits for that.
     await new Promise((done) => setTimeout(done, 100));
     stop.abort();

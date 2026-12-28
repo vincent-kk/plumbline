@@ -25,6 +25,10 @@ pnpm install --frozen-lockfile
 pnpm run verify
 ```
 
+No test may pass or fail by how fast the machine is. To see that something does not become slow, count what it does, or hold
+its time for much against its time for little with `src/__tests__/helpers/growthOf.ts`. To see that something does not wait,
+stop the clock with `vi.useFakeTimers()`, or look at the order in which things end. A limit in milliseconds only ends what hangs.
+
 `verify` ends with `VERIFY_OK`. When a test fails, its name and message are also in a new file in
 `out/failed-tests/`, where the newest twenty stay; look there for a test that fails only sometimes.
 `pnpm run report:failures` prints the newest one, and what failed in the windows of `test:extension`. On GitHub the same text

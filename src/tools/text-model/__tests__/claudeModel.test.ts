@@ -101,7 +101,7 @@ describe('claude', () => {
     async (letter) => {
       const result = `fix: one${letter}two`;
       fake = claude([INIT, { ...RESULT, result }]);
-      const model = createClaudeModel(fake.options({ waitMs: 10_000 }));
+      const model = createClaudeModel(fake.options());
       expect(await model.write(ASKED, never)).toEqual({
         ...{ ok: true, value: result },
       });

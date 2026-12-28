@@ -119,9 +119,8 @@ describe('what is looked for', () => {
         return { ok: true, value: undefined };
       },
     );
-    const from = performance.now();
+    // It would take years, so it says this only when it was ended.
     expect(await find('^(a+)+$', { isPattern: true })).toBe('too-slow');
-    expect(performance.now() - from).toBeLessThan(10_000);
   });
 
   it('has all texts read once, also for a search after the last one ended', async () => {

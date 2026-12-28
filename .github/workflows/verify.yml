@@ -100,13 +100,14 @@ jobs:
       fail-fast: false
       matrix:
         # The one place that says which systems a run has. A pull request leaves out macOS, on which the extension is developed;
-        # master has it, before a release.
+        # master has it, before a release. That one has a processor of Intel, which the developer's has not, and those of Apple
+        # were short: a job that gets no machine within a quarter of an hour is given up.
         system: ${{ fromJSON(
           inputs.systems == 'linux' && '["ubuntu-26.04"]'
           || inputs.systems == 'windows' && '["windows-2025"]'
-          || inputs.systems == 'macos' && '["macos-26"]'
+          || inputs.systems == 'macos' && '["macos-26-intel"]'
           || (inputs.systems == 'linux+windows' || github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/try/') && github.event_name == 'push') && '["ubuntu-26.04", "windows-2025"]'
-          || '["ubuntu-26.04", "macos-26", "windows-2025"]') }}
+          || '["ubuntu-26.04", "macos-26-intel", "windows-2025"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -163,8 +163,8 @@ to pull or push in the graph.
 
 ## What it cannot do
 
-- The tests run on Macs with Apple's processors, and on Linux and Windows with x64. Nothing in it is made for one processor, so
-  others should do as well. Alpine Linux was not tried.
+- The tests run on Macs with processors of Apple and of Intel, and on Linux and Windows with x64. Nothing in it is made for one
+  processor, so others should do as well. Alpine Linux was not tried.
 - In a remote window, over SSH, in WSL or in a container, it runs on the other machine and needs git there. None of these was tried on Linux
   or Windows yet. It does not work in VS Code in a browser.
 - On Windows, open a repository of WSL in a window of WSL, and not by its path `\\wsl$`. A folder of the network will most likely not

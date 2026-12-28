@@ -13,6 +13,6 @@ Nothing here is in the package, and nothing in `src` imports it. `docs/developme
 - `release/` — puts a version on GitHub: its tag, its text and its package, once the checks have passed.
 - `measure/` — measures how fast it is; `runMeasure.mjs` starts any program in TypeScript, those of `verify/` too.
 - `verify/` — compares it with real git, real GitHub and the scanners of real languages.
-- `test-folder/`, `test-limits/`, `test-report/` — what the unit tests of `vitest.config.ts` need: their temporary folder, how long they
-  may take, and the files about failed ones, which `tellFailures.mjs` tells.
+- `test-folder/`, `test-limits/`, `test-report/`, `test-scope/` — what the unit tests of `vitest.config.ts` need: their temporary folder, how
+  long they may take, the files about failed ones, which `tellFailures.mjs` tells, and which of them GitHub leaves out.
 - `vscodeBuild.mjs` — the one version of VS Code that `preview/` and `window/` use.

@@ -126,6 +126,7 @@ dialog .problem:empty { display: none; }
 .problem .codicon { color: var(--vscode-errorForeground); }
 .option { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .option input { margin: 0; width: 16px; height: 16px; accent-color: var(--vscode-button-background); }
+.waiting .option, .waiting .field, .waiting .act:disabled { opacity: 0.5; transition: opacity 0s 0.2s; }
 .field { display: block; margin-top: 12px; }
 .field input, .field textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 4px 6px; font: inherit; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--vscode-widget-border, var(--vscode-contrastBorder, transparent))); border-radius: 4px; }
 .field textarea { min-height: 110px; resize: vertical; }

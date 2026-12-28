@@ -16,5 +16,9 @@ export function refusalOf(
   if (operation === 'create-branch' && isTaken) {
     return { kind: 'refused', reason: 'name-taken' };
   }
+  const isThere = refs.branches.some(({ ref }) => ref === asked.ref);
+  if (operation === 'switch-branch' && !isThere) {
+    return { kind: 'refused', reason: 'not-found' };
+  }
   return undefined;
 }

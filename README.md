@@ -56,7 +56,8 @@ cherry-pick, revert, reset and stash from there. Pick several commits to squash 
 the last squash or move back, until the branch moves on or the window closes. `Show in Graph` leads there from a line, a hover or a history.
 
 The graph runs your own `git` and repeats what it says. It asks first, except for a fetch, a switch to a local branch, taking
-back a squash or a move, and `Pull` and `Push` of its bar when there is nothing to choose. A push cannot be taken back.
+back a squash or a move, `Pull` and `Push` of its bar when there is nothing to choose, and a switch to the remote branch that you are on
+already, which pulls. A push cannot be taken back.
 [What the graph leaves to git](docs/graph-and-git.md) tells what can be lost, as in a terminal.
 
 ## Review a pull request

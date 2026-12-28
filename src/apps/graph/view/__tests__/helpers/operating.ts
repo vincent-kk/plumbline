@@ -66,7 +66,7 @@ export function operatingFixture() {
         way: (at) => {
           const to = question.ways?.[at]?.to;
           if (to !== undefined) {
-            onWay?.(to);
+            onWay?.(to, (why) => hints.push(why));
           }
         },
         cancel: () => onCancel?.(),

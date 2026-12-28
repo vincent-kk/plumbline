@@ -320,7 +320,7 @@ export function createGraphPage({ page, post }: GraphPageNeeds): GraphPage {
       speaker.wasPressed(request);
     },
     refused: ({ reason, request }) => {
-      desk.drop(request);
+      desk.drop(request, HOST_REFUSALS[reason]);
       details.drop(request);
       menus.drop(request);
       search.drop(request);

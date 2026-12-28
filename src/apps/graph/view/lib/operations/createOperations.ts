@@ -1,11 +1,11 @@
 import type { OperationName, Operations, Refusal } from '@apps/graph/actions';
+import type { PageChoices } from '@apps/graph/host';
 import { BAR_WORDS } from '../../constants/barWords';
 import { REFUSALS } from '../../constants/refusals';
 import type {
   AskedChoices,
   AskedInputs,
   AskedOperation,
-  OwnChoice,
 } from '../../types/asked';
 import type { Confirmation, Option } from '../../types/confirmation';
 import type { NameOf } from '../../types/nameOf';
@@ -115,11 +115,17 @@ export interface Operating {
   ): void;
   /** Whether one of these runs now. */
   isRunning(operation: OperationName): boolean;
-  /** Forgets what waits for the answer to a message that was refused. */
-  drop(request: number): void;
+  /**
+   * Forgets what waits for the answer to a message that was refused.
+   * @param why - Said in the question that waits for it; nothing is said without one.
+   */
+  drop(request: number, why: string): void;
   /** Forgets everything, as for another repository. */
   reset(): void;
 }
+
+/** Has the question whose other way was taken go on, with the reason. */
+type Stay = (why: string) => void;
 
 /** Those that name a commit by its id alone, since it is no row that the user picked. */
 const BY_ID: readonly OperationName[] = [
@@ -133,9 +139,12 @@ const LEFT: readonly Ended<OperationName>['answer']['kind'][] = [
 ];
 
 /** Leaves out what the page itself does afterwards. */
-const forHost = (choice: object): object => {
-  const { pullsAfter: _, ...rest }: OwnChoice = choice;
-  return rest;
+const forHost = <N extends OperationName>(
+  choice: AskedChoices[N],
+): PageChoices[N] => {
+  const sent = { ...choice };
+  Reflect.deleteProperty(sent, 'pullsAfter');
+  return sent;
 };
 const joined = <Choice>(choices: readonly Choice[]): Choice =>
   Object.assign({}, ...choices);
@@ -177,7 +186,14 @@ export function createOperations({
 }: OperationNeeds): Operating {
   /** The host takes the last preview only, so an earlier one is of no use any more. */
   let waiting:
-    { readonly request: number; readonly doing: Pending } | undefined;
+    | {
+        readonly request: number;
+        readonly doing: Pending;
+        readonly stay?: Stay | undefined;
+      }
+    | undefined;
+  /** The number of the last message that asked for a preview. */
+  let lastRead = 0;
   /** Whose question is on the screen; another one takes its place without a cancel. */
   let asking: Pending | undefined;
   /** Those that run, by the number of the preview they were started with. */
@@ -203,7 +219,17 @@ export function createOperations({
     }
     asking = doing;
   };
-  const read = <N extends OperationName>(doing: Doing<N>) => {
+  /** Ends what nothing comes of. A question that waits for it stays and says why. */
+  const giveUp = (doing: Pending, why: string, stay?: Stay) => {
+    if (stay === undefined) {
+      leave(doing);
+      hint(why);
+    } else {
+      stay(why);
+    }
+  };
+  /** @param stay - Given when a question waits for it. */
+  const read = <N extends OperationName>(doing: Doing<N>, stay?: Stay) => {
     const { input, operation, press } = doing;
     const former = waiting?.doing;
     if (former !== undefined && former.press !== press) {
@@ -214,16 +240,15 @@ export function createOperations({
       ? input
       : here && onGraph(input, here.rowOf);
     if (here === undefined || sent === undefined) {
-      leave(doing);
-      hint(BAR_WORDS.gone);
+      giveUp(doing, BAR_WORDS.gone, stay);
       return;
     }
-    const request = speaker.preview(operation, sent, here.graph);
-    waiting = { request, doing };
+    lastRead = speaker.preview(operation, sent, here.graph);
+    waiting = { request: lastRead, doing, stay };
   };
   const run = <N extends OperationName>(preview: number, doing: Doing<N>) => {
     const { choice, operation } = doing;
-    const request = speaker.run(operation, preview, forHost(choice));
+    const request = speaker.run(operation, preview, forHost<N>(choice));
     running.set(preview, { request, doing });
   };
   const askName = <N extends OperationName>(
@@ -237,7 +262,7 @@ export function createOperations({
     takePlace(doing);
     ask(withChosen(question, [], doing.choice), {
       ...(problem !== undefined && { problem }),
-      onWay: (to) => turn(doing, to),
+      onWay: (to, stay) => turn(doing, to, stay),
       onCancel: () => leave(doing),
       onAgree: (choices, input = doing.input) => {
         asking = undefined;
@@ -249,20 +274,24 @@ export function createOperations({
     });
     return true;
   };
-  const begin = <N extends OperationName>(doing: Doing<N>) => {
+  const begin = <N extends OperationName>(doing: Doing<N>, stay?: Stay) => {
     if (!askName(doing)) {
-      read(doing);
+      read(doing, stay);
     }
   };
   /** Goes on in another way. What was agreed to before is about the one that is left. */
   const turn = <N extends OperationName>(
     { isFromBar, onLeft, press }: Pending,
     { input, operation }: AskedOperation<N>,
+    stay: Stay,
   ) =>
-    begin<N>({
-      ...{ operation, input, choice: joined([]), offered: [] },
-      ...{ isFromBar, press, ...(onLeft && { onLeft }) },
-    });
+    begin<N>(
+      {
+        ...{ operation, input, choice: joined([]), offered: [] },
+        ...{ isFromBar, press, ...(onLeft && { onLeft }) },
+      },
+      stay,
+    );
   /**
    * Pulls into a branch as the button of the bar does, once the switch to it was done.
    * @param unsaved - The files that the question about both has told as not saved.
@@ -285,9 +314,10 @@ export function createOperations({
     facts: string,
     doing: Doing<N>,
   ) => {
+    const own = lastRead;
     takePlace(doing);
     ask(withChosen(question, doing.offered, doing.choice), {
-      onWay: (to) => turn(doing, to),
+      onWay: (to, stay) => turn(doing, to, stay),
       onCancel: () => leave(doing),
       onAgree: (choices, input = doing.input) => {
         asking = undefined;
@@ -297,7 +327,8 @@ export function createOperations({
             question.chooses ? [question.chooses, ...choices] : choices,
           ),
         };
-        if (keyOf(input) === keyOf(doing.input)) {
+        // The host has forgotten this preview when another way was read since, which was refused.
+        if (keyOf(input) === keyOf(doing.input) && lastRead === own) {
           run(preview, next);
         } else {
           read(next);
@@ -326,7 +357,7 @@ export function createOperations({
       }),
     takePreview: (told) => {
       const { facts, input, operation, preview, refusal } = told;
-      const doing = waiting?.doing;
+      const { doing, stay } = waiting ?? {};
       if (waiting?.request !== told.request || !isOf(doing, operation)) {
         return;
       }
@@ -336,14 +367,12 @@ export function createOperations({
         const { files = [], reason } = refusal;
         const more = files.length > 0 ? `: ${listed(files.map(quoted))}` : '';
         if (!wasNamed || !askName(doing, REFUSALS[reason])) {
-          leave(doing);
-          hint(REFUSALS[reason] + more);
+          giveUp(doing, REFUSALS[reason] + more, stay);
         }
         return;
       }
       if (facts === undefined || preview === undefined) {
-        leave(doing);
-        hint(BAR_WORDS.readFailed);
+        giveUp(doing, BAR_WORDS.readFailed, stay);
         return;
       }
       const { head } = facts;
@@ -351,8 +380,7 @@ export function createOperations({
         doing.onto !== undefined &&
         !(head.kind === 'branch' && head.name === doing.onto);
       if (isElsewhere) {
-        leave(doing);
-        hint(REFUSALS.changed);
+        giveUp(doing, REFUSALS.changed, stay);
         return;
       }
       const { agreed, choice, input: asked } = doing;
@@ -376,7 +404,9 @@ export function createOperations({
       if (isAgreed) {
         run(preview, doing);
       } else {
-        const question = isToldAlready ? certain : plain;
+        // Only the first question of a pull after a switch follows one that has told it.
+        const isRepeated = isToldAlready && typeof agreed !== 'object';
+        const question = isRepeated ? certain : plain;
         confirm(preview, question, key, { ...doing, unsaved });
       }
     },
@@ -405,9 +435,15 @@ export function createOperations({
     },
     isRunning: (operation) =>
       [...running.values()].some(({ doing }) => isOf(doing, operation)),
-    drop: (request) => {
+    drop: (request, why) => {
       if (waiting?.request === request) {
-        leave(waiting.doing);
+        const { doing, stay } = waiting;
+        forget();
+        if (stay === undefined) {
+          leave(doing);
+        } else {
+          stay(why);
+        }
       }
       running.forEach((one, preview) => {
         if (one.request === request) {

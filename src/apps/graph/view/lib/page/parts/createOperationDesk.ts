@@ -92,8 +92,11 @@ export interface OperationDesk {
   take(
     message: Told<'preview' | 'step' | 'run-ended' | 'undo' | 'note-act'>,
   ): void;
-  /** Ends a preview or a run that the host refused. */
-  drop(request: number): void;
+  /**
+   * Ends a preview or a run that the host refused.
+   * @param why - Said in the question that waits for it.
+   */
+  drop(request: number, why: string): void;
   /** Lets go of everything, as for another repository; a run goes on. */
   reset(): void;
 }

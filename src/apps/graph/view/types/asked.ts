@@ -58,10 +58,12 @@ export type AskedChoices = {
     (N extends 'switch-branch' ? OwnChoice : unknown);
 };
 
-/** An operation with all that it is begun with. */
-export interface AskedOperation<N extends OperationName = OperationName> {
-  readonly operation: N;
-  readonly input: AskedInputs[N];
-  /** What its question shows as chosen at first. */
-  readonly choice?: AskedChoices[N];
-}
+/** An operation with all that it is begun with. Each name has its own input, also where it can be any of them. */
+export type AskedOperation<N extends OperationName = OperationName> = {
+  readonly [K in N]: {
+    readonly operation: K;
+    readonly input: AskedInputs[K];
+    /** What its question shows as chosen at first. */
+    readonly choice?: AskedChoices[K];
+  };
+}[N];

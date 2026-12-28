@@ -4,6 +4,7 @@ import { MESSAGE_LINES } from '../../constants/sizes';
 import { element, icon } from '@tools/page-kit/elements';
 import { afterPress } from '../operations/afterPress';
 import { canAgree } from '../operations/canAgree';
+import { createQuestionLock } from './parts/createQuestionLock';
 
 /** Makes the field of a long text as high as the text, up to `MESSAGE_LINES`, also where lines wrap. */
 const fit = (field: HTMLTextAreaElement) => {
@@ -56,6 +57,8 @@ export function askUser<Input, Choice>(
   const run = element('button', { class: 'act' }, action);
   const cancel = element('button', { class: 'act' }, 'Cancel');
   (isHard ? cancel : run).classList.add('ready');
+  /** Another way is read, whose question takes the place of this one. */
+  let isWaiting = false;
   const check = () => {
     const { isReady, tooLong } = canAgree(
       question,
@@ -73,7 +76,7 @@ export function askUser<Input, Choice>(
         : []),
     );
     input?.setAttribute('aria-invalid', String(tooLong !== undefined));
-    run.disabled = !isReady;
+    run.disabled = isWaiting || !isReady;
   };
   boxes.forEach(({ box }, at) =>
     box.addEventListener('change', () => {
@@ -97,12 +100,18 @@ export function askUser<Input, Choice>(
     const radio = element('input', {});
     Object.assign(radio, { type: 'radio', name: 'way', checked: way.isNow });
     radio.addEventListener('change', () => {
-      // What is written here is about the other way.
-      run.disabled = true;
-      onWay?.(way.to);
+      wait(true);
+      onWay?.(way.to, stay);
     });
-    return element('label', { class: 'option' }, radio, way.label);
+    const made = element('label', { class: 'option' }, radio, way.label);
+    return { ...way, radio, made };
   });
+  const problemTold = element('p', { class: 'problem', role: 'alert' });
+  const tellProblem = (text: string) =>
+    problemTold.replaceChildren(icon('error'), text);
+  if (problem !== undefined) {
+    tellProblem(problem);
+  }
   const told = element(
     'div',
     {},
@@ -114,27 +123,48 @@ export function askUser<Input, Choice>(
     {},
     heading,
     ...(wayButtons.length > 0
-      ? [element('div', { class: 'modes', role: 'radiogroup' }, ...wayButtons)]
+      ? [
+          element(
+            'div',
+            { class: 'modes', role: 'radiogroup' },
+            ...wayButtons.map(({ made }) => made),
+          ),
+        ]
       : []),
     told,
     ...(input && field
       ? [element('label', { class: 'field' }, field.label, input), lengthTold]
       : []),
-    ...(problem === undefined
-      ? []
-      : [
-          element(
-            'p',
-            { class: 'problem', role: 'alert' },
-            icon('error'),
-            problem,
-          ),
-        ]),
+    problemTold,
     ...boxes.map(({ made }) => made),
     element('div', { class: 'buttons' }, run, cancel),
   );
   dialog.setAttribute('aria-labelledby', heading.id);
   dialog.setAttribute('aria-describedby', told.id);
+  const lock = createQuestionLock({
+    ...{ cancel, dialog, field: input },
+    ticks: [
+      ...wayButtons.map(({ radio }) => radio),
+      ...boxes.map(({ box }) => box),
+    ],
+  });
+  const wait = (isNow: boolean) => {
+    isWaiting = isNow;
+    lock(isNow);
+    check();
+  };
+  /** Goes on with this question, in the way that it speaks of, when nothing came of the other one. */
+  const stay = (why: string) => {
+    const hadFocus = dialog.querySelector('input[type=radio]:focus') !== null;
+    wayButtons.forEach(({ isNow, radio }) => {
+      radio.checked = isNow;
+      if (isNow && hadFocus) {
+        radio.focus();
+      }
+    });
+    tellProblem(why);
+    wait(false);
+  };
   let isAgreed = false;
   const agree = () => {
     isAgreed = true;

@@ -119,6 +119,55 @@ describe('a press on a branch of a remote', () => {
     expect(made.mine.text(upstream)).toBe('o/topic');
   });
 
+  /** Asks for another name, and begins to write it. */
+  const writeName = async () => {
+    made.git('branch', '--unset-upstream', 'topic');
+    await open();
+    await page.switchTo('o/topic');
+    await page.choose('another name');
+    const [field, dialog] = [page.field(), page.dialog()];
+    if (!field || !dialog) {
+      throw new Error('no name is asked for');
+    }
+    field.value = 'mine';
+    const have = page.optionOf('the branch you have');
+    have.checked = true;
+    return { dialog, field, have, other: page.optionOf('another name') };
+  };
+
+  it('holds everything but `Cancel` while another way is read, whose late answer asks nothing then', async () => {
+    const { dialog, field, have, other } = await writeName();
+    have.change();
+    const [run, cancel] = [page.button('Switch'), page.button('Cancel')];
+    expect([field.readOnly, run.disabled]).toEqual([true, true]);
+    for (const radio of [have, other]) {
+      expect(radio.getAttribute('aria-disabled')).toBe('true');
+      expect(dialog.isHeld('click', radio)).toBe(true);
+      expect(dialog.isHeld('keydown', radio, 'ArrowDown')).toBe(true);
+    }
+    dialog.isHeld('keydown', field, 'Enter');
+    expect(page.title()).toBe('Switch to “o/topic”');
+    expect(dialog.isHeld('click', cancel)).toBe(false);
+    await page.answer('Cancel');
+    expect([page.asked(), page.ran]).toEqual([undefined, []]);
+  });
+
+  it('stays in the way it speaks of when the other one is refused, with the reason and what was written', async () => {
+    const { field, have, other } = await writeName();
+    made.git('merge', '-q', '--no-ff', '--no-commit', 'topic');
+    have.change();
+    await page.settle();
+    expect(page.title()).toBe('Switch to “o/topic”');
+    expect([have.checked, other.checked]).toEqual([false, true]);
+    expect(page.asked()).toContain('git is in the middle of another operation');
+    expect(page.field()).toBe(field);
+    expect([field.value, field.readOnly]).toEqual(['mine', false]);
+    expect(page.button('Switch').disabled).toBe(false);
+    made.git('merge', '--abort');
+    await page.choose('the branch you have');
+    expect(page.title()).toBe('Switch to “topic”');
+  });
+
   it('has only a new name for one that is checked out and does not follow it', async () => {
     made.git('checkout', '-q', 'topic');
     made.git('branch', '--unset-upstream');

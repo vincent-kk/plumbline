@@ -156,10 +156,17 @@ The cards `gv-3` to `gv-17`.
   questions about different things would lie over each other.
 - A question that is open when the graph shows another repository, as after `Show in Graph` in another view, goes with the old
   one: what it asks is about that. A text that was written in it is offered to be copied, since nothing else holds it.
+- While another way of a question is read, all of the question is held but `Cancel` and `Escape`: what is written or pressed then would
+  be about the way that is left, and git can be slow. It is held by `aria-disabled` and not disabled, or the keys would lose the way that
+  they are on, and it is dimmed only after a moment, since most answers come at once.
+  - When nothing comes of the other way, the question goes on in the way that it speaks of, with the reason and with what was written: a
+    way that is chosen beside the words of another one would have the user agree to what they did not read.
+  - The host keeps only the last preview, so the facts are read again when the user agrees after that.
 - A text or a way that was changed in a question needs other facts, so they are read again. They are
   run without another question only when they say what the user agreed to.
 - A button of the bar does what it says and asks only when there is something to choose; the same in a menu always asks, since the
-  choices are there. Who began it is told by the place of the press (`isFromBar`), and not by the name of the operation.
+  choices are there. Only `Switch…` on the remote branch of the one that is checked out pulls as the bar does: there is nothing to
+  switch to, and the pull is what is left of the wish. Who began it is told by the place of the press (`isFromBar`), and not by the name of the operation.
   - `Push` asks when git by itself would not go to that place, when the branch is new there or gone, and when the remote has commits
     that it lacks. That a branch is gone is told with the preview (`isGoneThere`): its name here is still there, so the facts look as if the
     remote had it.
@@ -186,7 +193,8 @@ The cards `gv-3` to `gv-17`.
     pulled and that is told: the other one would get commits that nobody asked for.
   - When the user has begun something else by then, it is left out and that is told: its preview would take the place of the
     other one, whose question could not be agreed to any more.
-  - Files that the question before the switch told as not saved neither have the pull ask nor are told again where it asks.
+  - Files that the question before the switch told as not saved neither have the pull ask nor are told again where it asks. Every other
+    second question tells them again.
 - A branch is deleted on its remote together with the local one only when the host tells that it may be: a
   branch follows the one it was made from until it is pushed, which is the work of others. The question names the
   remote branch, and says why it stays when it does.
@@ -372,7 +380,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-graph-view-remote-switch — a press on a branch of a remote, over the real host
 
 - No local branch of its name; one that follows it, also while it is hidden; one that is checked out, that follows another one or none, or
-  that another worktree has; another name for it.
+  that another worktree has; another name for it. What is held while the other way is read, and what stays when that is refused.
 
 ### AC-graph-view-switch-pull — a switch with a pull after it, over the real host
 

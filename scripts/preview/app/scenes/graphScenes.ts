@@ -1347,7 +1347,9 @@ const CONFIRMED: readonly Scene[] = [
     presses: [
       `menu of ${PUSHED}`,
       'Reset “feature/doors” to Here…',
-      'Discard changes',
+      // By the keys through all ways. A press on the one that is on changes nothing, but waits until it was read.
+      ...['Keep all, staged', 'Keep all, staged', 'key ArrowRight'],
+      ...['Keep all, not staged', 'key ArrowRight'],
     ],
   }),
 ];
@@ -1451,6 +1453,18 @@ const HERE_ALREADY: readonly Scene[] = [
       presses: [...TO_LADDERS, 'Create a branch with another name'],
     },
   ),
+  graph('the way that was taken is refused', 'It does not exist any more', {
+    repository: besideLadders(),
+    presses: [
+      ...[
+        ...TO_LADDERS,
+        'Create a branch with another name',
+        'Name',
+        'type mine',
+      ],
+      ...['told branch -try/ladders', 'Use the branch you have'],
+    ],
+  }),
   graph(
     'a remote branch is in another worktree',
     'so it cannot be switched to here',

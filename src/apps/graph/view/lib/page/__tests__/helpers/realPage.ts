@@ -67,6 +67,16 @@ export async function realPage(repository: TestRepository) {
     /** What the open question says, from its title on; nothing without one. */
     asked: () => dialog()?.text(),
     title: () => dialog()?.querySelector('h2')?.text(),
+    /** The open question itself. */
+    dialog,
+    /** A button of the open question. */
+    button: (label: string) =>
+      found(
+        label,
+        dialog()
+          ?.all()
+          .filter((one) => one.classList.contains('act')),
+      ),
     field: () => dialog()?.querySelector('.field')?.querySelector('input'),
     /** Scrolls the list. */
     scrollTo: async (top: number) => {

@@ -11,6 +11,7 @@ export class FakeElement {
   readonly dataset = {};
   hidden = false;
   disabled = false;
+  readOnly = false;
   scrollTop = 0;
   clientHeight = 0;
   readonly offsetTop = 0;
@@ -139,6 +140,19 @@ export class FakeElement {
   pressRight(target: FakeElement): void {
     const event = { target, clientX: 0, clientY: 0, preventDefault: () => {} };
     this.heard.get('contextmenu')?.forEach((hears) => hears(event));
+  }
+  /**
+   * Has it hear a key or a press on something in it.
+   * @returns Whether that was held back, so that a browser would do nothing more.
+   */
+  isHeld(name: 'keydown' | 'click', target: FakeElement, key = ''): boolean {
+    let isHeld = false;
+    const preventDefault = () => {
+      isHeld = true;
+    };
+    const event = { target, key, preventDefault, stopPropagation: () => {} };
+    this.heard.get(name)?.forEach((hears) => hears(event));
+    return isHeld;
   }
   /** Has it hear that the user chose something else in it. */
   change(): void {

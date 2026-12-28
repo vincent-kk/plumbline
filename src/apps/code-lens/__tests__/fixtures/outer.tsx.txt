@@ -1,0 +1,100 @@
+import { forwardRef, memo, useMemo } from 'react';
+
+type Props = { readonly name: string; readonly onPick: (name: string) => void };
+
+const Provider = ({ name, onPick }: Props) => {
+  const value = useMemo(() => ({ name, onPick }), [name, onPick]);
+  const pick = () => onPick(name);
+  function inner() {
+    return value;
+  }
+  return <button onClick={() => pick()}>{inner().name}</button>;
+};
+
+const Field = memo(
+  forwardRef<HTMLInputElement, Props>((props, ref) => {
+    const id = useMemo(() => props.name, [props.name]);
+    return <input id={id} ref={ref} />;
+  }),
+);
+
+export const useStore = create((set) => ({
+  count: 0,
+  add: () => set((state: { count: number }) => ({ count: state.count + 1 })),
+  reset() {
+    set({ count: 0 });
+  },
+}));
+
+export const useTyped = create<{ run: () => void }>()((set) => ({
+  run: () => set({}),
+}));
+
+const handlers = {
+  open(name: string) {
+    return name;
+  },
+  close: (name: string) => {
+    return name;
+  },
+  old: function (name: string) {
+    return name;
+  },
+  wrapped: memo(() => null),
+  label: 'x',
+  nested: {
+    deep: () => 1,
+    size: 2,
+  },
+  async *walk() {
+    yield 1;
+  },
+  get size() {
+    return 1;
+  },
+  'quoted-name': () => 1,
+};
+
+const frozen = Object.freeze({
+  go: () => 1,
+});
+const checked = {
+  go: () => 1,
+} satisfies Record<string, () => number>;
+const list = [() => 1, () => 2];
+const limit = 300;
+const later: (name: string) => void = (name) => {
+  console.log(name);
+};
+const callback: (() => void) | undefined = undefined;
+const withDefault = (size = 3, pick = () => 1) => size + pick();
+const plainFunction = function named(name: string) {
+  return name;
+};
+const asyncArrow = async <T,>(value: T): Promise<T> => value;
+const names = ['a'].map((name) => name.length);
+const sum = add(1, 2);
+let first = 1,
+  second = () => 2;
+var older = function () {
+  return 1;
+};
+const Klass = class {
+  method() {
+    return 1;
+  }
+};
+const { a, b = () => 1 } = handlers as never;
+const [c, d] = list;
+const text = `=> ${limit}`;
+const isMore = limit >= 3;
+const picked = limit > 3 ? () => 1 : () => 2;
+const holder: { run: () => void } = { run: () => undefined };
+// => a comment before
+const commented = /* => */ 3;
+const pattern = /=>/;
+
+export default () => {
+  const hidden = () => 1;
+  return hidden();
+};

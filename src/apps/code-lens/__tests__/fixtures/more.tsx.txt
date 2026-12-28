@@ -1,0 +1,50 @@
+const Context = createContext<{
+  name: string;
+  onPick: (name: string) => void;
+  onDrop: ((name: string) => void) | undefined;
+  run(): void;
+}>({
+  name: '',
+  onPick: () => undefined,
+  onDrop: undefined,
+  run() {},
+});
+const listeners = new Map<string, (name: string) => void>();
+const ref = useRef<() => void>(null);
+const slice = createSlice({
+  name: 'x',
+  reducers: {
+    add: (state) => state,
+    drop(state) {
+      return state;
+    },
+  },
+  pick: memo(() => 1),
+});
+const Box = styled.div`
+  color: ${(p) => p.color};
+`;
+const element = <Box onClick={() => 1}>it's</Box>;
+const Typed = class {
+  onPick = () => 1;
+  pickType: () => void;
+};
+const cast = {
+  go: () => 1,
+} as const;
+const wrapped = ({
+  go: () => 1,
+});
+const each = LIST.map((one) => one.id);
+const lazy = lazyOf(() => import('./x'));
+const [state, setState] = pairOf(() => 1);
+const typedArrow: Handler<() => void> = async function* () {};
+const iife = (() => {
+  const inner = () => 1;
+  return inner();
+})();
+const typeOnly: { run: () => void } = given;
+export default memo(() => {
+  const inner = () => 1;
+  return inner();
+});

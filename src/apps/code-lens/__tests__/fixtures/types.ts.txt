@@ -1,0 +1,98 @@
+export interface Reader {
+  readonly name: string;
+  read(id: string): string;
+  readonly write: (id: string) => void;
+  (call: string): void;
+  new (made: string): Reader;
+  nested: { run(): void };
+}
+interface OneLine { a: string }
+type Alias = {
+  run(): void;
+  readonly pick: (name: string) => void;
+};
+export type Union = 'a' | 'b';
+type Fn = (name: string) => void;
+type Generic<T = () => void> = T extends () => infer R ? R : never;
+export declare const declared: () => void;
+enum Color {
+  Red,
+  Green = 2,
+}
+const enum Fast { One }
+export enum Shown { A = 'a' }
+export abstract class Machine {
+  private count = 0;
+  static readonly limit = 3;
+  readonly onPick = (name: string) => {
+    const inner = () => name;
+    return inner();
+  };
+  readonly bag = { run: () => 1, stop() {} };
+  readonly pickType: () => void;
+  readonly made = memoize(() => 1);
+  constructor(private readonly name: string) {
+    this.pickType = () => undefined;
+  }
+  run(): string {
+    const nestedFn = () => this.name;
+    class Inside {
+      go() {}
+    }
+    return nestedFn();
+  }
+  abstract stop(): void;
+  get size() {
+    return this.count;
+  }
+  set size(value: number) {
+    this.count = value;
+  }
+  static {
+    this.limit;
+  }
+  static Inner = class {
+    go() {}
+  };
+  #hidden() {}
+}
+class Empty {}
+namespace Space {
+  export function shown() {}
+  export const arrow = () => 1;
+  export interface In { a: string }
+  export namespace Deep {
+    export class K {
+      m() {}
+    }
+  }
+}
+declare module 'made-up' {
+  export function f(): void;
+  interface Options { a: string }
+}
+/** Documented. */
+@decorate()
+export class Decorated {
+  /** Documented too. */
+  @bound
+  method() {}
+}
+/**
+ * A comment of several lines.
+ */
+export const documented = () => 1;
+function overloaded(a: string): void;
+function overloaded(a: number): void;
+function overloaded(a: unknown) {}
+function outer() {
+  function middle() {
+    return () => 1;
+  }
+  const obj = { m() {} };
+  return middle();
+}
+interface Merged { a: string }
+interface Merged { b: string }
+export { Color as Colour };
+const run = () => 1, other = () => 2;

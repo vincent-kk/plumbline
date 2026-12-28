@@ -1,0 +1,12 @@
+export { FILE_SELECTOR } from './constants/fileSelector';
+export { createBlame } from './lib/controller/createBlame';
+export type { FileBlameStyle } from './constants/fileBlame';
+export type { Blame } from './types/blame';
+export type { Blamed, BlamedDocument } from './types/blamed';
+export type { BlameDependencies } from './types/blameDependencies';
+export type { BlameSnapshot } from './types/blameSnapshot';
+export type { CursorLine, LineStanding } from './types/cursorLine';
+export type { FunctionLink } from './types/functionLink';
+export type { LineLink } from './types/lineLink';
+export type { LineSpan } from './types/lineSpan';
+export type { PullCommands } from './types/pullCommands';

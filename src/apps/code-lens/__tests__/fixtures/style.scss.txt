@@ -1,0 +1,13 @@
+$size: 1px;
+@mixin round($r) {
+  border-radius: $r;
+}
+.wall {
+  color: red;
+  .lean {
+    @include round($size);
+  }
+}
+@function twice($n) {
+  @return $n * 2;
+}

@@ -1,0 +1,74 @@
+Interface 0:0-7:1 Reader
+  Variable 4:2-4:23 ()
+  Constructor 5:2-5:29 new()
+  Property 1:2-1:24 name
+  Property 6:2-6:26 nested
+  Method 2:2-2:27 read
+  Property 3:2-3:39 write
+Interface 8:0-8:31 OneLine
+  Property 8:20-8:29 a
+Variable 9:0-12:2 Alias
+Variable 13:0-13:30 Union
+Variable 14:0-14:33 Fn
+Variable 15:0-15:67 Generic
+Variable 16:21-16:41 declared
+Enum 17:0-20:1 Color
+  Variable 19:2-19:11 Green
+  Variable 18:2-18:5 Red
+Enum 21:0-21:23 Fast
+  Variable 21:18-21:21 One
+Enum 22:0-22:29 Shown
+  Variable 22:20-22:27 A
+Class 23:0-57:1 Machine
+  Constructor 33:2-35:3 constructor
+    Function 34:20-34:35 pickType
+  Method 56:2-56:14 #hidden
+  Property 30:2-30:45 bag
+    Method 30:19-30:31 run
+    Method 30:33-30:42 stop
+  Property 24:2-24:20 count
+  Property 53:2-55:4 Inner
+    Method 54:4-54:11 go
+  Property 25:2-25:28 limit
+  Property 32:2-32:35 made
+    Function 32:26-32:33 memoize() callback
+  Property 33:14-33:43 name
+  Property 26:2-29:4 onPick
+    Variable 27:10-27:28 inner
+  Property 31:2-31:32 pickType
+  Method 36:2-42:3 run
+    Class 38:4-40:5 Inside
+      Method 39:6-39:13 go
+    Variable 37:10-37:36 nestedFn
+  Property 44:2-46:3 (get) size
+  Property 47:2-49:3 (set) size
+  Method 43:2-43:24 stop
+Class 58:0-58:14 Empty
+Module 59:0-68:1 Space
+  Variable 61:15-61:30 arrow
+  Module 63:2-67:3 Deep
+    Class 64:4-66:5 K
+      Method 65:6-65:12 m
+  Interface 62:2-62:35 In
+    Property 62:24-62:33 a
+  Function 60:2-60:28 shown
+Module 69:0-72:1 'made-up'
+  Function 70:2-70:28 f
+  Interface 71:2-71:33 Options
+    Property 71:22-71:31 a
+Class 74:0-79:1 Decorated
+  Method 77:2-78:13 method
+Variable 83:13-83:33 documented
+Function 84:0-84:37 overloaded
+Function 85:0-85:37 overloaded
+Function 86:0-86:34 overloaded
+Function 87:0-93:1 outer
+  Function 88:2-90:3 middle
+  Variable 91:8-91:24 obj
+    Method 91:16-91:22 m
+Interface 94:0-94:30 Merged
+  Property 94:19-94:28 a
+Interface 95:0-95:30 Merged
+  Property 95:19-95:28 b
+Variable 97:6-97:19 run
+Variable 97:21-97:36 other

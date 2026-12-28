@@ -1,0 +1,14 @@
+const a = 1;
+export default a;
+export const type = () => 1;
+export const load = async () => {
+  return 1;
+};
+export const {
+  one,
+  two = () => 2,
+} = load;
+let late: () => void;
+late = () => 1;
+Object.assign(load, { x: () => 1 });
+window.go = () => 1;

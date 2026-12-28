@@ -1,0 +1,71 @@
+Variable 2:0-2:80 Props
+Variable 4:6-11:1 Provider
+  Function 7:2-9:3 inner
+  Variable 4:20-4:24 name
+  Variable 4:26-4:32 onPick
+  Variable 6:8-6:33 pick
+  Variable 5:8-5:65 value
+    Function 5:24-5:48 useMemo() callback
+      Property 5:33-5:37 name
+      Property 5:39-5:45 onPick
+Variable 13:6-18:1 Field
+  Function 14:38-17:3 forwardRef() callback
+    Variable 15:10-15:54 id
+      Function 15:23-15:39 useMemo() callback
+Variable 20:13-26:3 useStore
+  Function 20:31-26:2 create() callback
+    Method 22:2-22:76 add
+      Function 22:17-22:75 set() callback
+        Property 22:50-22:72 count
+    Property 21:2-21:10 count
+    Method 23:2-25:3 reset
+      Property 24:10-24:18 count
+Variable 28:13-30:3 useTyped
+  Function 28:54-30:2 <function>
+    Method 29:2-29:20 run
+  Property 28:33-28:48 run
+Variable 32:6-55:1 handlers
+  Method 36:2-38:3 close
+  Property 43:2-43:12 label
+  Property 44:2-47:3 nested
+    Method 45:4-45:17 deep
+    Property 46:4-46:11 size
+  Method 39:2-41:3 old
+  Method 33:2-35:3 open
+  Method 54:2-54:24 'quoted-name'
+  Property 51:2-53:3 (get) size
+  Method 48:2-50:3 walk
+  Property 42:2-42:27 wrapped
+    Function 42:16-42:26 memo() callback
+Variable 57:6-59:2 frozen
+  Method 58:2-58:13 go
+Variable 60:6-62:40 checked
+  Method 61:2-61:13 go
+Variable 63:6-63:31 list
+Variable 64:6-64:17 limit
+Variable 65:6-67:1 later
+Variable 68:6-68:52 callback
+Variable 69:6-69:63 withDefault
+Variable 70:6-72:1 plainFunction
+Variable 73:6-73:60 asyncArrow
+Variable 74:6-74:46 names
+  Function 74:24-74:45 map() callback
+Variable 75:6-75:21 sum
+Variable 76:4-76:13 first
+Variable 77:2-77:18 second
+Variable 78:4-80:1 older
+Variable 81:6-85:1 Klass
+  Method 82:2-84:3 method
+Variable 86:8-86:9 a
+Variable 86:11-86:22 b
+Variable 87:7-87:8 c
+Variable 87:10-87:11 d
+Variable 88:6-88:26 text
+Variable 89:6-89:25 isMore
+Variable 90:6-90:44 picked
+Variable 91:6-91:60 holder
+  Method 91:38-91:58 run
+Variable 93:6-93:28 commented
+Variable 94:6-94:20 pattern
+Function 96:0-99:2 default
+  Variable 97:8-97:24 hidden

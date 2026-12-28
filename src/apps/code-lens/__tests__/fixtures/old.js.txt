@@ -1,0 +1,8 @@
+function Old() {
+  this.a = 1;
+}
+Old.prototype.go = function () {
+  return 1;
+};
+const arrow = () => 1;
+module.exports = { arrow, run() {} };

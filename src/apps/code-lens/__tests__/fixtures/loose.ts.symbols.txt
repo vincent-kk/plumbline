@@ -1,0 +1,10 @@
+Variable 0:6-0:11 a
+Variable 1:0-1:17 default
+Variable 2:13-2:27 type
+Variable 3:13-5:1 load
+Variable 7:2-7:5 one
+Variable 8:2-8:15 two
+Variable 10:4-10:20 late
+Function 11:7-11:14 late
+Method 12:22-12:32 x
+Function 13:12-13:19 go

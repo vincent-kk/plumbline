@@ -1,0 +1,9 @@
+.wall {
+  color: red;
+}
+#lean, a:hover {
+  color: blue;
+}
+@media print {
+  .wall { color: black; }
+}

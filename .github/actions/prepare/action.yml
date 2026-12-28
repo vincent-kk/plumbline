@@ -1,0 +1,17 @@
+# The first steps of every job, after its checkout, with which this file comes.
+name: Prepare
+description: Sets up pnpm and Node as package.json names them, and installs the packages of the lockfile
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: package.json
+        cache: pnpm
+    # The extension needs git 2.50.0 or later; this line shows what the runner has.
+    - run: git --version
+      shell: bash
+    - run: pnpm install --frozen-lockfile
+      shell: bash

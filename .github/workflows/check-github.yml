@@ -1,0 +1,29 @@
+# Asks github.com every question of the extension, with the token of this run, which may only read
+# this repository. Started by hand: it depends on GitHub, so a change of the code must not wait
+# for it. The report holds counts, times and kinds of failures, so it is printed.
+name: Check GitHub
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-github:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      # The extension reads the sign-in gh has stored and no token of the environment.
+      - name: Sign gh in
+        env:
+          RUN_TOKEN: ${{ github.token }}
+        run: printf '%s' "$RUN_TOKEN" | gh auth login --hostname github.com --with-token
+      - run: pnpm run check:github
+      - name: Report
+        if: always()
+        run: cat out/check-github/*.json

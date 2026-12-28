@@ -1,0 +1,59 @@
+# Asks Windows and Linux for the facts that the product rests on there. It prints them and judges nothing, so it runs
+# for a push to a branch that begins with `try/probe`, or by hand. One that begins with `try/probe-window` asks instead which
+# processes of git run before the first texts in a real window.
+name: Probe
+
+on:
+  push:
+    branches: ['try/probe*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Probe ${{ matrix.system }}
+    if: ${{ !startsWith(github.ref_name, 'try/probe-window') }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-26.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+      # In the usual shell of each system: that of Git for Windows would put another git first. It needs no package.
+      - run: node scripts/ci/probeSystem.mjs
+
+  first-line:
+    name: First line on ${{ matrix.system }}
+    if: startsWith(github.ref_name, 'try/probe-window')
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-26.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .vscode-test/vscode-*
+          key: vscode-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/vscodeBuild.mjs') }}
+      - run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} node scripts/ci/traceGit.mjs --until large-open pnpm run test:extension --show-window
+        env:
+          # The search path of this shell has the true git first; users start the one that starts it.
+          PLUMBLINE_FIRST_PATH: ${{ runner.os == 'Windows' && 'C:\Program Files\Git\cmd' || '' }}

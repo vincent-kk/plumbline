@@ -1,0 +1,155 @@
+# Runs the repository's own checks, those that depend on the system on Linux, macOS and Windows. Every
+# step calls a script that also runs on a developer's machine; no test logic lives here.
+name: Verify
+
+on:
+  push:
+    branches: [master, 'try/**', '!try/probe*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: Where the tests run
+        type: choice
+        options: [all, linux+windows, linux, windows]
+        default: all
+      checks:
+        description: What runs
+        type: choice
+        options: [all, unit tests, window tests]
+        default: all
+      tests:
+        description: Only these unit tests, such as src/tools/git, or window tests, such as --only-graph; empty for all
+        type: string
+
+permissions:
+  contents: read
+
+# A newer push ends the run of the older one; on master a run goes on to its end. A push ends no run started by hand.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+defaults:
+  run:
+    # One shell on every system; Windows would else take PowerShell.
+    shell: bash
+
+jobs:
+  types:
+    name: Types
+    if: ${{ !inputs.checks || inputs.checks == 'all' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - run: pnpm run check-types
+      - run: pnpm run check-types:measure
+      - run: pnpm run check-types:preview
+      - run: pnpm run check-types:scripts
+
+  style:
+    name: Format and lint
+    if: ${{ !inputs.checks || inputs.checks == 'all' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - run: pnpm run format:check
+      - run: pnpm run lint
+
+  # The limit of a step is below that of its job: a job that reaches its own is ended without its last steps.
+  tests:
+    name: Tests ${{ matrix.shard }} on ${{ matrix.system }}
+    if: ${{ inputs.checks != 'window tests' }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # The one place that says which systems a run has. A push to try/ leaves out macOS, whose minutes cost most.
+        system: &systems ${{ fromJSON(
+          inputs.systems == 'linux' && '["ubuntu-26.04"]'
+          || inputs.systems == 'windows' && '["windows-2025"]'
+          || (inputs.systems == 'linux+windows' || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/try/')) && '["ubuntu-26.04", "windows-2025"]'
+          || '["ubuntu-26.04", "macos-26", "windows-2025"]') }}
+        # Windows starts processes slowly, so it has four parts. A few chosen tests are one part.
+        shard: ${{ fromJSON(inputs.tests && '["1/1"]' || '["1/2", "2/2", "1/4", "2/4", "3/4", "4/4"]') }}
+        exclude:
+          - { system: windows-2025, shard: 1/2 }
+          - { system: windows-2025, shard: 2/2 }
+          - { system: ubuntu-26.04, shard: 1/4 }
+          - { system: ubuntu-26.04, shard: 2/4 }
+          - { system: ubuntu-26.04, shard: 3/4 }
+          - { system: ubuntu-26.04, shard: 4/4 }
+          - { system: macos-26, shard: 1/4 }
+          - { system: macos-26, shard: 2/4 }
+          - { system: macos-26, shard: 3/4 }
+          - { system: macos-26, shard: 4/4 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - run: pnpm run bundle
+      - run: pnpm run test --shard=${{ matrix.shard }} $WORKERS $TESTS
+        env:
+          TESTS: ${{ inputs.tests }}
+          # Files that run side by side slow each other down on Windows, some tests tenfold, so that they run out of their time.
+          WORKERS: ${{ runner.os == 'Windows' && '--maxWorkers=1 --minWorkers=1' || '' }}
+          # The one that users start: it starts the true git and waits for it. This shell would find the true one first.
+          PLUMBLINE_TEST_GIT: ${{ runner.os == 'Windows' && 'C:\Program Files\Git\cmd' || '' }}
+        timeout-minutes: 35
+      - if: failure()
+        uses: ./.github/actions/tell-failures
+        with:
+          name: tests-${{ matrix.system }}-${{ strategy.job-index }}
+
+  window-tests:
+    name: Window tests on ${{ matrix.system }}
+    if: ${{ inputs.checks != 'unit tests' }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        system: *systems
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      # The file names the version of VS Code that the tests download.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .vscode-test/vscode-*
+          key: vscode-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/vscodeBuild.mjs') }}
+      - name: Window tests with the windows on the screen
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} pnpm run test:extension --show-window $TESTS
+        env:
+          TESTS: ${{ inputs.checks == 'window tests' && inputs.tests || '' }}
+        timeout-minutes: 30
+      # It has nothing to do with the windows, and saves a job of its own.
+      - if: ${{ !cancelled() && !inputs.tests }}
+        run: pnpm run verify:kill
+        timeout-minutes: 15
+      - if: failure()
+        uses: ./.github/actions/tell-failures
+        with:
+          name: window-tests-${{ matrix.system }}
+
+  # The one job to ask for before a merge: it fails when any other failed or was ended.
+  ci:
+    needs: [types, style, tests, window-tests]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

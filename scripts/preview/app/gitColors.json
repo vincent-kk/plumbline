@@ -1,0 +1,42 @@
+[
+  {
+    "id": "gitDecoration.addedResourceForeground",
+    "description": "Name of a file git added; the git extension of VS Code offers it, which the browser has not.",
+    "defaults": {
+      "dark": "#81b88b",
+      "light": "#587c0c",
+      "highContrast": "#a1e3ad",
+      "highContrastLight": "#374e06"
+    }
+  },
+  {
+    "id": "gitDecoration.modifiedResourceForeground",
+    "description": "Name of a file git modified; the git extension of VS Code offers it, which the browser has not.",
+    "defaults": {
+      "dark": "#e2c08d",
+      "light": "#895503",
+      "highContrast": "#e2c08d",
+      "highContrastLight": "#895503"
+    }
+  },
+  {
+    "id": "gitDecoration.deletedResourceForeground",
+    "description": "Name of a file git deleted; the git extension of VS Code offers it, which the browser has not.",
+    "defaults": {
+      "dark": "#c74e39",
+      "light": "#ad0707",
+      "highContrast": "#c74e39",
+      "highContrastLight": "#ad0707"
+    }
+  },
+  {
+    "id": "gitDecoration.renamedResourceForeground",
+    "description": "Name of a file git renamed; the git extension of VS Code offers it, which the browser has not.",
+    "defaults": {
+      "dark": "#73c991",
+      "light": "#007100",
+      "highContrast": "#73c991",
+      "highContrastLight": "#007100"
+    }
+  }
+]

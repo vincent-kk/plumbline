@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../.."
+  },
+  "include": ["./**/*.ts", "../../src/**/*.ts"],
+  "exclude": [
+    "./__tests__",
+    "../../src/**/__tests__",
+    "../../src/tools/page-kit/elements",
+    "../../src/apps/graph/view/lib/page",
+    "../../src/apps/pull-request/view/lib/page"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "show": "plumblinePreview.showScene",
+  "showAny": "plumblinePreview.showAnyScene",
+  "next": "plumblinePreview.nextScene",
+  "previous": "plumblinePreview.previousScene",
+  "takeReview": "plumblinePreview.takeReview",
+  "reload": "plumblinePreview.reload",
+  "onStage": "plumblinePreview.isOnStage",
+  "onReview": "plumblinePreview.isOnReview"
+}

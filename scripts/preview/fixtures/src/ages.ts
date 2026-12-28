@@ -1,0 +1,10 @@
+export const just = 'now';
+export const minutes = 'ago';
+export const hours = 'ago';
+export const yesterday = 'was';
+export const days = 'ago';
+export const months = 'ago';
+export const halfYear = 'ago';
+export const aYear = 'ago';
+export const years = 'ago';
+export const notYet = 'committed';

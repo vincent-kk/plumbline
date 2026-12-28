@@ -3,6 +3,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isAlive } from '@tests/helpers/isAlive';
 import { leavesBehind } from '@tests/helpers/leavesBehind';
 import { installProgram } from '@tests/helpers/installProgram';
 import { needs } from '@tests/helpers/needs';
@@ -49,11 +50,10 @@ describe('a cancelled call that a process holds', () => {
       });
       await started();
       const next = runner.run({ root: folder }, ['rev-parse', 'again']);
-      const stopped = performance.now();
       stop.abort();
+      // It holds until the test is over, so nothing comes after this when the call is not ended.
       expect(await held).toEqual({ ok: false, error: { kind: 'cancelled' } });
       expect((await next).ok).toBe(true);
-      expect(performance.now() - stopped).toBeLessThan(15_000);
     },
   );
 
@@ -74,10 +74,8 @@ describe('a cancelled call that a process holds', () => {
         error: { kind: 'cancelled' },
       });
       await started();
-      const stopped = performance.now();
       stop.abort();
       await held;
-      expect(performance.now() - stopped).toBeLessThan(15_000);
     },
   );
 
@@ -92,14 +90,7 @@ describe('a cancelled call that a process holds', () => {
     const pid = await own();
     stop.abort();
     await held;
-    const isAlive = () => {
-      try {
-        return process.kill(pid, 0);
-      } catch {
-        return false;
-      }
-    };
-    await expect.poll(isAlive).toBe(false);
+    await expect.poll(() => isAlive(pid)).toBe(false);
   };
 
   it('leaves no process behind: git', () => leavesNone('git'));

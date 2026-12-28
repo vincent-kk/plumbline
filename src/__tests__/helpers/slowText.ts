@@ -1,5 +1,6 @@
 import * as vm from 'node:vm';
 import type { ProductPattern } from './productPatterns';
+import { workedMs } from './workedMs';
 
 type Pattern = Pick<ProductPattern, 'source' | 'flags'>;
 
@@ -86,12 +87,6 @@ const context = vm.createContext({ own: undefined, text: '' });
 const script = new vm.Script(
   'own.lastIndex = 0; own.flags.includes("g") ? text.replace(own, "") : own.exec(text);',
 );
-
-/** The time the processor worked for this process, which others on the computer do not lengthen. */
-const workedMs = () => {
-  const { user, system } = process.cpuUsage();
-  return (user + system) / 1000;
-};
 
 /** Gives how long an expression needs for a text; infinite when it was ended. */
 function timeOf({ source, flags }: Pattern, text: string): number {

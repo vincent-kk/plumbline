@@ -1,5 +1,6 @@
 // filid:contract AC-blame-view-hover-lines
 import { describe, expect, it } from 'vitest';
+import { growthOf, TOO_FAST } from '@tests/helpers/growthOf';
 import { readLinks } from '@tools/commit-facts/lib/message/readLinks';
 import { cutColumns } from '@tools/safe-text/lib/columns/cutColumns';
 import { cutText } from '../lib/hover/text/cutText';
@@ -46,16 +47,16 @@ describe('the lines of a text in the hover', () => {
     expect(readLinks(long, PLACES)).toEqual([{ text: long }]);
   });
 
-  it('are read in a time that grows with their length only', () => {
-    for (const text of ['-', '.', 'a.', 'a/', 'a/b-', '$(', '# ', 'http://']) {
-      // Where the time grows with the square, this takes several seconds.
-      const long = text.repeat(60_000 / text.length);
-      const started = performance.now();
-      link(long);
-      wrap(long, 40);
-      expect(performance.now() - started, text).toBeLessThan(2000);
-    }
-  });
+  it.each(['-', '.', 'a.', 'a/', 'a/b-', '$(', '# ', 'http://'])(
+    'are read in a time that grows with their length only: %s',
+    (text) => {
+      const reading = (length: number) => {
+        const long = text.repeat(length / text.length);
+        return () => [link(long), wrap(long, 40)];
+      };
+      expect(growthOf(reading, 15_000)).toBeLessThan(TOO_FAST);
+    },
+  );
 
   it('count a wide letter double, and break between words', () => {
     expect(textWidth('가나')).toBeGreaterThan(1.7 * textWidth('ab'));

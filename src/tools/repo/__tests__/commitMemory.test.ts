@@ -1,5 +1,5 @@
 // filid:contract AC-repo-commit-memory
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   createCommitMemory,
   type CommitsInUse,
@@ -103,12 +103,13 @@ describe('what is remembered of commits', () => {
   });
 
   it('is a question of memory, and takes no time to notice, for as many as a window keeps', () => {
-    const memory = createCommitMemory<number>();
-    const from = performance.now();
+    // It asks for those in use each time that it looks through all, which is what takes time.
+    const inUse = vi.fn(() => []);
+    const memory = createCommitMemory<number>({ inUse });
     for (let at = 0; at < 100_000; at++) {
       memory.set('a', `c${at}`, at);
     }
-    expect(performance.now() - from).toBeLessThan(2_000);
+    expect(inUse.mock.calls.length).toBeLessThan(100);
     expect(memory.has('a', 'c77999')).toBe(false);
     expect(memory.has('a', 'c80000')).toBe(true);
   });

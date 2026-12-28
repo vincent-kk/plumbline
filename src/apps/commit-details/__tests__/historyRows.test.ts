@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { fakeDependencies, WORKTREE } from '@tests/helpers/fakeDependencies';
+import { growthOf, TOO_FAST } from '@tests/helpers/growthOf';
 import { fakePullRequests } from '@tools/pull-words/__tests__/helpers/fakePullRequests';
 import { GRADE_TRACES } from '@tools/pull-words/__tests__/helpers/pullTraces';
 import type { PullTrace } from '@tools/pr-trace';
@@ -83,10 +84,12 @@ describe('the row of a commit in a history', () => {
   });
 
   it('takes no time for a long title, and cuts it', () => {
-    const summary = `a${' '.repeat(50_000)}b${'c'.repeat(50_000)} (#12)`;
-    const started = performance.now();
-    const said = row({ summary });
-    expect(performance.now() - started).toBeLessThan(500);
+    const writing = (length: number) => {
+      const summary = `a${' '.repeat(length)}b${'c'.repeat(length)} (#12)`;
+      return () => row({ summary });
+    };
+    expect(growthOf(writing, 6_000)).toBeLessThan(TOO_FAST);
+    const said = writing(50_000)();
     expect(said.label.length).toBe('#12 '.length + 2001);
     expect(said.tooltip.length).toBeLessThan(2100);
   });

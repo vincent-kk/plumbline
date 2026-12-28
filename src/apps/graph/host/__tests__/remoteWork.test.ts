@@ -54,10 +54,7 @@ describe('a press that talks to a remote', () => {
     }
     const { preview } = told;
     await page.say('run', { operation, preview, choice });
-    await vi.waitFor(
-      () => expect(page.last('run-ended')).toBeDefined(),
-      10_000,
-    );
+    await vi.waitFor(() => expect(page.last('run-ended')).toBeDefined());
     await page.host.quiet();
     return page.last('run-ended')?.answer;
   };

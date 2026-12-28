@@ -1,5 +1,6 @@
 // filid:contract AC-blame-shift
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { growthOf, TOO_FAST } from '@tests/helpers/growthOf';
 import { testRunner } from '@tests/helpers/countingRunner';
 import { TestRepository } from '@tests/helpers/testRepository';
 import { shiftBlame } from '../lib/edit/shiftBlame';
@@ -170,17 +171,19 @@ describe('many edits at once', () => {
   });
 
   it('keep nobody waiting when a replacement changes a thousand lines', () => {
-    const groups = Array.from({ length: 5000 }, (_, i) =>
-      group(i % 2 === 0 ? A : B, 3 * i + 1, 3),
-    );
-    // Two changes in one line now and then, as when a word stands there twice.
-    const edits = Array.from({ length: 999 }, (_, i) =>
-      edit(15 * (999 - (i - (i % 2))), 1, 1),
-    );
-    const start = performance.now();
-    const shifted = shiftBlame({ lineCount: 15_000, groups }, edits);
-    // One after another they take seconds.
-    expect(performance.now() - start).toBeLessThan(1_500);
+    const replacing = (count: number) => {
+      const groups = Array.from({ length: 5 * count }, (_, i) =>
+        group(i % 2 === 0 ? A : B, 3 * i + 1, 3),
+      );
+      // Two changes in one line now and then, as when a word stands there twice.
+      const edits = Array.from({ length: count - 1 }, (_, i) =>
+        edit(15 * (count - 1 - (i - (i % 2))), 1, 1),
+      );
+      return () => shiftBlame({ lineCount: 15 * count, groups }, edits);
+    };
+    // One after another each would go through the whole table.
+    expect(growthOf(replacing, 250)).toBeLessThan(TOO_FAST);
+    const shifted = replacing(1000)();
     expect(shifted.lineCount).toBe(15_000);
     const zeros = shifted.groups.filter(({ commit }) => commit === ZERO);
     expect(zeros).toHaveLength(500);

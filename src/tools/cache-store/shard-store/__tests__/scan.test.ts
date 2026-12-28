@@ -1,8 +1,10 @@
 // filid:contract AC-shard-store-scan
 import * as fs from 'node:fs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { growthOf, TOO_FAST } from '@tests/helpers/growthOf';
 import { SCAN_LIMITS } from '../constants/shardFormat';
 import { encodeRecord } from '../lib/format/encodeRecord';
+import * as recordCrc from '../lib/format/recordCrc';
 import { slotHash } from '../lib/format/slotHash';
 import { createDiskCacheStore } from '../lib/store/createDiskCacheStore';
 import { createHandleCache } from '../lib/read/createHandleCache';
@@ -18,12 +20,6 @@ const record = (n: number, value = `value ${n}`) =>
   encodeRecord(SALT, slotOf(n), Buffer.from(value));
 const slots = (scan: ReturnType<typeof scanRecords>) =>
   scan.entries.map((e) => e.slot.slice(0, 2));
-
-/**
- * Far above the time of a linear scan, also on a busy machine, and far below the time
- * the inputs below take when every damaged header is searched or summed anew.
- */
-const QUADRATIC_MS = 2_000;
 
 describe('scanning and reading records', () => {
   let store: ReturnType<typeof storeFolder> | undefined;
@@ -161,13 +157,13 @@ describe('scanning and reading records', () => {
     const torn = Buffer.alloc(12);
     Buffer.from('PLRC').copy(torn);
     torn.writeUInt32LE(1024 * 1024, 4);
-    const bytes = Buffer.concat([
-      ...Array.from({ length: 20_000 }, () => torn),
-      record(1),
-    ]);
-    const started = performance.now();
-    const scan = scanRecords(bytes, SALT, 16);
-    expect(performance.now() - started).toBeLessThan(QUADRATIC_MS);
+    const scanOf = (count: number) => {
+      const headers = Array.from({ length: count }, () => torn);
+      const bytes = Buffer.concat([...headers, record(1)]);
+      return () => scanRecords(bytes, SALT, 16);
+    };
+    expect(growthOf(scanOf, 1_000)).toBeLessThan(TOO_FAST);
+    const scan = scanOf(20_000)();
     expect([slots(scan), scan.corrupt]).toEqual([['01'], 20_000]);
   });
 
@@ -182,10 +178,17 @@ describe('scanning and reading records', () => {
     const bytes = Buffer.concat([record(1), dense]);
     const readAt = (buffer: Buffer, position: number) =>
       bytes.copy(buffer, 0, position - 16, position - 16 + buffer.length);
-    const started = performance.now();
+    // Each of a million headers has a sum over a megabyte. The bytes that are summed are counted, and not the time.
+    const sums = vi.spyOn(recordCrc, 'recordCrc');
+    const summed = () =>
+      sums.mock.calls.reduce((all, [, , part]) => all + part.length, 0);
     const scan = scanRecords(bytes, SALT, 16);
+    const most = 2 * bytes.length + SCAN_LIMITS.crcSlackBytes + 1024 * 1024;
+    expect(summed()).toBeLessThan(most);
+    sums.mockClear();
     const windowed = scanShardTail(readAt, SALT, 16, 16 + bytes.length);
-    expect(performance.now() - started).toBeLessThan(QUADRATIC_MS);
+    expect(summed()).toBeLessThan(2 * most);
+    sums.mockRestore();
     expect([slots(scan), windowed.entries]).toEqual([['01'], scan.entries]);
   });
 

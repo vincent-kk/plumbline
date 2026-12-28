@@ -2,6 +2,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isAlive } from '@tests/helpers/isAlive';
 import { TestRepository } from '@tests/helpers/testRepository';
 import { testWriter } from '@tests/helpers/testWriter';
 import type { WriteCall } from '../../types/writeCall';
@@ -85,13 +86,6 @@ describe('a stop by force while a hook never ends', () => {
     hook(repository, 'pre-merge-commit', run);
     await force();
     const pid = Number(fs.readFileSync(started, 'utf8'));
-    const isAlive = () => {
-      try {
-        return process.kill(pid, 0);
-      } catch {
-        return false;
-      }
-    };
-    await expect.poll(isAlive).toBe(false);
+    await expect.poll(() => isAlive(pid)).toBe(false);
   });
 });

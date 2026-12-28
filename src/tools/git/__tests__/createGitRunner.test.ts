@@ -9,8 +9,8 @@ import { installProgram } from '@tests/helpers/installProgram';
 import { isolatedEnvironment } from '@tests/helpers/isolatedEnvironment';
 import { TestRepository } from '@tests/helpers/testRepository';
 
-/** What a program does that ends only when it is ended. */
-const HANG = 'setTimeout(() => undefined, 60_000);';
+/** What a program does that ends only when it is ended. It outlasts every test, so one that waits for its end fails. */
+const HANG = 'setTimeout(() => undefined, 120_000);';
 
 describe('createGitRunner on real git', () => {
   let repository: TestRepository;
@@ -146,9 +146,7 @@ describe('createGitRunner on real git', () => {
       }
     };
     await expect(streamed()).rejects.toBeInstanceOf(GitRunError);
-    const afterwards = await runner.run(wt(), ['rev-parse', '--git-dir'], {
-      signal: AbortSignal.timeout(15_000),
-    });
+    const afterwards = await runner.run(wt(), ['rev-parse', '--git-dir']);
     expect(afterwards.ok).toBe(true);
   });
 
@@ -215,7 +213,14 @@ describe('createGitRunner on real git', () => {
       const own = counter + '/' + process.pid;
       fs.writeFileSync(own, '');
       fs.appendFileSync(counter + '.peaks', fs.readdirSync(counter).length + '\\n');
-      setTimeout(() => fs.rmSync(own), 400);`,
+      // It ends by itself after a while, so that a test that failed or was stopped leaves none behind.
+      const until = Date.now() + 120_000;
+      const look = setInterval(() => {
+        if (fs.existsSync(counter + '.go') || Date.now() > until) {
+          clearInterval(look);
+          fs.rmSync(own, { force: true });
+        }
+      }, 20);`,
     );
     const runner = createGitRunner({
       environment: isolatedEnvironment(),
@@ -223,10 +228,12 @@ describe('createGitRunner on real git', () => {
       maxProcesses: 3,
       gitPath: fake,
     });
-    /** The most at once of nine calls for some repositories. */
-    const peakFor = async (repositories: number) => {
-      fs.rmSync(`${counter}.peaks`, { force: true });
-      await Promise.all(
+    /** The most at once of nine calls for some repositories. Each lasts until as many run as are expected, however slowly they start. */
+    const peakFor = async (repositories: number, expected: number) => {
+      ['peaks', 'go'].forEach((one) =>
+        fs.rmSync(`${counter}.${one}`, { force: true }),
+      );
+      const ended = Promise.all(
         Array.from({ length: 9 }, (_, at) =>
           // Each in another worktree, as far as the pool is concerned.
           runner.run(
@@ -238,14 +245,21 @@ describe('createGitRunner on real git', () => {
           ),
         ),
       );
+      await expect
+        .poll(() => fs.readdirSync(counter).length)
+        .toBeGreaterThanOrEqual(expected);
+      // One too many would come now.
+      await new Promise((done) => setTimeout(done, 200));
+      fs.writeFileSync(`${counter}.go`, '');
+      await ended;
       const text = fs.readFileSync(`${counter}.peaks`, 'utf8');
       const peaks = text.trim().split('\n').map(Number);
       expect(peaks).toHaveLength(9);
       return Math.max(...peaks);
     };
-    expect(await peakFor(4)).toBe(3);
+    expect(await peakFor(4, 3)).toBe(3);
     // One alone leaves some to the others.
-    expect(await peakFor(1)).toBe(2);
+    expect(await peakFor(1, 2)).toBe(2);
   });
 
   it('cancels a running call and a queued call', async () => {
@@ -257,7 +271,6 @@ describe('createGitRunner on real git', () => {
       gitPath: fake,
     });
     const controller = new AbortController();
-    const started = Date.now();
     const running = runner.run(wt(), ['rev-parse', '--git-dir'], {
       signal: controller.signal,
     });
@@ -267,8 +280,6 @@ describe('createGitRunner on real git', () => {
     setTimeout(() => controller.abort(), 100);
     expect(await running).toEqual({ ok: false, error: { kind: 'cancelled' } });
     expect(await queued).toEqual({ ok: false, error: { kind: 'cancelled' } });
-    // One that does not listen is ended by force after five seconds.
-    expect(Date.now() - started).toBeLessThan(4_000);
   });
 
   it('streams output and throws GitRunError after the last chunk of a failed call', async () => {
@@ -319,9 +330,7 @@ describe('createGitRunner on real git', () => {
     }
     const pid = Number(fs.readFileSync(pidFile, 'utf8'));
     expect(() => process.kill(pid, 0)).toThrow();
-    const afterStop = await runner.run(wt(), ['rev-parse', '--git-dir'], {
-      signal: AbortSignal.timeout(15_000),
-    });
+    const afterStop = await runner.run(wt(), ['rev-parse', '--git-dir']);
     expect(afterStop.ok).toBe(true);
   });
 

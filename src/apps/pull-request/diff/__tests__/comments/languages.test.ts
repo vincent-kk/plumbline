@@ -1,5 +1,6 @@
 // filid:contract AC-pr-diff-languages
 import { describe, expect, it } from 'vitest';
+import { growthOf, TOO_FAST } from '@tests/helpers/growthOf';
 import { readBySyntax } from '../../lib/comments/compiler/syntax/readBySyntax';
 import { spansMeeting } from '../../lib/comments/compiler/spansMeeting';
 import { DEFAULT_SYNTAX, syntaxFor } from '../helpers/defaultSyntax';
@@ -220,11 +221,14 @@ describe('the comments of a language that is known by its marks', () => {
   });
 
   it('are found in a large file without looking everywhere again', () => {
-    const lines = Array.from({ length: 20_000 }, (_, at) =>
-      at % 2 ? `// "a" 'b' ${at}` : `f("/*", 'c', ${at})`,
-    );
-    const started = performance.now();
-    expect(read('Go', lines.join('\n'))?.comments).toHaveLength(10_000);
-    expect(performance.now() - started).toBeLessThan(5_000);
+    const reading = (count: number) => {
+      const lines = Array.from({ length: count }, (_, at) =>
+        at % 2 ? `// "a" 'b' ${at}` : `f("/*", 'c', ${at})`,
+      );
+      const text = lines.join('\n');
+      return () => read('Go', text);
+    };
+    expect(growthOf(reading, 2_500)).toBeLessThan(TOO_FAST);
+    expect(reading(20_000)()?.comments).toHaveLength(10_000);
   });
 });

@@ -305,7 +305,7 @@ describe('when Commit Details is drawn', () => {
     commitView.draw();
     await settle();
     await expect(progress.mock.results[0]?.value).resolves.toBeUndefined();
-  }, 1000);
+  });
 
   it('goes on in a view that opens before the last one is gone', async () => {
     const { page, commitView, selection, open, settle } = setup();

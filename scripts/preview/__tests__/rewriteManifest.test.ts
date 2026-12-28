@@ -42,8 +42,8 @@ describe('the manifest of a preview that is open', () => {
     expect(written).toEqual(['"first"']);
     await context.watch();
     // esbuild remembers how the files are when a build ends, so a change before that is lost.
-    await vi.waitFor(() => expect(ended).toBe(2), 10_000);
+    await vi.waitFor(() => expect(ended).toBe(2));
     fs.writeFileSync(source, '"second"');
-    await vi.waitFor(() => expect(written.at(-1)).toBe('"second"'), 10_000);
-  }, 30_000);
+    await vi.waitFor(() => expect(written.at(-1)).toBe('"second"'));
+  });
 });

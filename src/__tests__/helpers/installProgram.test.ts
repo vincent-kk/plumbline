@@ -4,6 +4,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isAlive } from './isAlive';
 import { launcherOf, systemKind } from '@tools/platform';
 import { installProgram } from './installProgram';
 
@@ -30,14 +31,6 @@ const run = (
 ) => {
   const { args, file } = startOf(program, options.env);
   return spawnSync(file, [...args, ...given], options);
-};
-
-const isRunning = (pid: number) => {
-  try {
-    return process.kill(pid, 0);
-  } catch {
-    return false;
-  }
 };
 
 describe('a made-up program', () => {
@@ -123,8 +116,8 @@ describe('a made-up program', () => {
     child.kill('SIGKILL');
     await ended;
     try {
-      await expect.poll(() => isRunning(numberIn(own))).toBe(false);
-      expect(isRunning(numberIn(other))).toBe(true);
+      await expect.poll(() => isAlive(numberIn(own))).toBe(false);
+      expect(isAlive(numberIn(other))).toBe(true);
     } finally {
       process.kill(numberIn(other), 'SIGKILL');
     }

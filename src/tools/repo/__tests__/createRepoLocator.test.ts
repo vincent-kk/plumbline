@@ -174,8 +174,10 @@ describe('createRepoLocator on real git', () => {
       `process.cwd().startsWith(${JSON.stringify(path.normalize(hung))})`,
     );
     const environment = isolatedEnvironment();
+    // Those that hang here end because nobody waits for them any more, and not by the limit.
     const locator = createRepoLocator(
       createGitRunner({ ...{ environment, gitPath }, processorCount: 4 }),
+      600_000,
     );
     await locator.locate(path.join(repo.root, 'a.txt'));
     const closed = new AbortController();

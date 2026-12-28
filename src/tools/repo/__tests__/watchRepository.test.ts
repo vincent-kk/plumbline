@@ -308,9 +308,7 @@ describe('the watch of a repository on real git', HEARING_LIMIT, () => {
       const { size } = watch.hearing.names;
       fs.rmSync(path.join(repo.root, '.git'), { recursive: true, force: true });
       await vi
-        .waitFor(() => expect(flagsOf(watch.changes)).toContain('gone'), {
-          timeout: 3_000,
-        })
+        .waitFor(() => expect(flagsOf(watch.changes)).toContain('gone'))
         .catch((error: unknown) => {
           throw watch.hearing.names.size === size
             ? new Unheard('of .git')

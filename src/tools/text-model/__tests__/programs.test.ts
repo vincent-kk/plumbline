@@ -1,6 +1,7 @@
 // filid:contract AC-text-model-programs
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { setImmediate as nextTurn } from 'node:timers/promises';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createClaudeModel } from '../lib/claude/createClaudeModel';
 import { createCodexModel } from '../lib/codex/createCodexModel';
@@ -37,7 +38,6 @@ describe('the program that asks a model', () => {
     const { environment } = fake.options();
     const kept = { HOME: '/home', CLAUDE_CONFIG_DIR: '/c', LANG: 'C' };
     const options = fake.options({
-      waitMs: 3_000,
       environment: {
         ...{ ...environment, ...kept, EMPTY: undefined },
         ...{ ANTHROPIC_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 'k' },
@@ -47,7 +47,12 @@ describe('the program that asks a model', () => {
       },
     });
     await createClaudeModel(options).models(never);
-    await createCodexModel(options).models(never);
+    // This one does not know what is said to it, and answers never.
+    const stop = new AbortController();
+    const asked = createCodexModel(options).models(stop.signal);
+    await vi.waitFor(() => expect(fake.starts()).toHaveLength(2));
+    stop.abort();
+    await asked;
     const [claude, codex] = fake.starts().map((one) => one.environment);
     expect(claude).toMatchObject(kept);
     const names = (all: object = {}) =>
@@ -127,9 +132,9 @@ describe('the program that asks a model', () => {
       const more = (error) => error ?? process.stdout.write('x'.repeat(65_536), more);
       more();`;
     const file = fake.install(fake.file('flood'), flood);
-    // It ends as soon as too much came; a busy machine needs its time until then.
+    // Too much ends it, and not the time that it may take.
     const model = createClaudeModel(
-      fake.options({ path: file, waitMs: 12_000 }),
+      fake.options({ path: file, waitMs: 600_000 }),
     );
     expect(await model.models(never)).toEqual({
       ...{ ok: false, error: { kind: 'failed', words: '' } },
@@ -138,19 +143,23 @@ describe('the program that asks a model', () => {
   });
 
   describe('that does not answer', () => {
+    const WAIT_MS = 600_000;
     /** It starts another one, and each writes a line again and again as long as it lives. */
     const beating = (first: string) => {
       const beat = `${first} setInterval(() => require('node:fs').appendFileSync(process.env.BEAT, 'x'), 50);`;
       return `require('node:child_process').spawn(process.execPath, ['-e', ${JSON.stringify(beat)}], { stdio: 'inherit' });
         ${beat}`;
     };
-    const begin = (first: string, waitMs: number) => {
+    const begin = (first: string) => {
       fake = fakeProgram('claude', '');
       const beat = fake.file('beat');
       const size = () => (fs.existsSync(beat) ? fs.statSync(beat).size : 0);
       const { environment } = fake.options();
       const options = fake.options({
-        ...{ path: fake.install(fake.file('hang'), beating(first)), waitMs },
+        ...{
+          path: fake.install(fake.file('hang'), beating(first)),
+          waitMs: WAIT_MS,
+        },
         environment: { ...environment, BEAT: beat },
       });
       const isStill = async () => {
@@ -162,27 +171,32 @@ describe('the program that asks a model', () => {
     };
 
     it('is ended after its time, with what it started', async () => {
-      // Long enough for it to start on a busy machine: one that never ran would prove nothing.
-      const { isStill, model, size } = begin('', 4_000);
-      expect(await model.models(never)).toEqual({
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const { isStill, model, size } = begin('');
+      const asked = model.models(never);
+      try {
+        // One that never ran would prove nothing.
+        await vi.waitFor(() => expect(size()).toBeGreaterThan(0));
+        vi.advanceTimersByTime(WAIT_MS);
+      } finally {
+        vi.useRealTimers();
+      }
+      expect(await asked).toEqual({
         ...{ ok: false, error: { kind: 'no-answer' } },
       });
-      expect(size()).toBeGreaterThan(0);
       await vi.waitFor(async () => expect(await isStill()).toBe(true));
     });
 
     it('is ended by the signal, at once for the caller and also when it does not listen', async () => {
-      const { isStill, model, size } = begin(DEAF, 60_000);
+      const { isStill, model, size } = begin(DEAF);
       const stop = new AbortController();
       const asked = model.models(stop.signal);
       await vi.waitFor(() => expect(size()).toBeGreaterThan(0));
-      const before = performance.now();
       stop.abort();
-      expect(await asked).toEqual({
+      // The answer is there before anything else has its turn, such as the end of the program.
+      expect(await Promise.race([asked, nextTurn('late')])).toEqual({
         ...{ ok: false, error: { kind: 'cancelled' } },
       });
-      // Whoever waits for its end waits for two seconds.
-      expect(performance.now() - before).toBeLessThan(1_500);
       await vi.waitFor(async () => expect(await isStill()).toBe(true));
     });
   });

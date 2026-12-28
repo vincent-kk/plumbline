@@ -8,8 +8,6 @@ import { testWriter } from '@tests/helpers/testWriter';
 import type { WriteCall } from '../../types/writeCall';
 import { hook, program } from './helpers/hook';
 
-/** Longer than any of these calls needs, shorter than what would wait for somebody. */
-const SOON_MS = 15_000;
 /** Asks in the terminal as `ssh` does: it opens the device itself. */
 const ASKS = 'read answer </dev/tty || { echo "no terminal" >&2; exit 255; }';
 
@@ -19,7 +17,10 @@ describe('a write that would wait', () => {
   let merge: WriteCall;
   let server: http.Server;
   let names: (string | undefined)[];
+  /** Ends what a test has left running. */
+  let over: AbortController;
   beforeEach(async () => {
+    over = new AbortController();
     repository = TestRepository.create();
     repository.write('a', '1');
     repository.commit('One');
@@ -43,21 +44,24 @@ describe('a write that would wait', () => {
   });
   afterEach(() => {
     server.closeAllConnections();
+    over.abort();
     server.close();
     repository.dispose();
   });
-  /** Runs a call and fails when it does not end soon. */
-  const soon = async (call: WriteCall, extra: Record<string, string> = {}) => {
-    const started = Date.now();
-    const force = AbortSignal.timeout(SOON_MS);
-    const end = await testWriter(extra).write(repository, call, { force });
+  /** Runs a call that has to end by itself. One that waits for somebody lasts longer than its test may, and is ended after it. */
+  const byItself = async (
+    call: WriteCall,
+    extra: Record<string, string> = {},
+  ) => {
+    const end = await testWriter(extra).write(repository, call, {
+      force: over.signal,
+    });
     expect(end.kind).toBe('exited');
-    expect(Date.now() - started).toBeLessThan(SOON_MS);
     return end.kind === 'exited' ? end : undefined;
   };
 
   it('fails where a name and a password are missing, and sends none', async () => {
-    const end = await soon({ form: 'fetch', remote: 'http' });
+    const end = await byItself({ form: 'fetch', remote: 'http' });
     expect(end?.exitCode).not.toBe(0);
     expect(end?.text).toContain('terminal prompts disabled');
     expect(names).toEqual([undefined]);
@@ -69,41 +73,41 @@ describe('a write that would wait', () => {
     const asked = repository.sibling('asked');
     const ask = 'extensions/git/dist/askpass.sh';
     const GIT_ASKPASS = program(repository, ask, `touch '${asked}'`);
-    await soon({ form: 'fetch', remote: 'http' }, { GIT_ASKPASS });
+    await byItself({ form: 'fetch', remote: 'http' }, { GIT_ASKPASS });
     expect(fs.existsSync(asked)).toBe(false);
     expect(names).toEqual([undefined]);
     // The one a user chose is asked, as in a terminal.
     const own = program(repository, 'ask', `touch '${asked}'; echo me`);
-    await soon({ form: 'fetch', remote: 'http' }, { GIT_ASKPASS: own });
+    await byItself({ form: 'fetch', remote: 'http' }, { GIT_ASKPASS: own });
     expect(fs.existsSync(asked)).toBe(true);
   });
 
   it('fails where a program asks in the terminal', async () => {
     const ask = program(repository, 'ask', ASKS);
-    const ssh = await soon(
+    const ssh = await byItself(
       ...([{ form: 'fetch', remote: 'ssh' }, { GIT_SSH: ask }] as const),
     );
     expect(ssh?.exitCode).not.toBe(0);
     expect(ssh?.text).toContain('no terminal');
     repository.run(['config', 'credential.helper', ask]);
-    const helped = await soon({ form: 'fetch', remote: 'http' });
+    const helped = await byItself({ form: 'fetch', remote: 'http' });
     expect(helped?.exitCode).not.toBe(0);
     repository.run(['config', 'commit.gpgSign', 'true']);
     repository.run(['config', 'gpg.program', ask]);
-    expect((await soon(merge))?.exitCode).not.toBe(0);
+    expect((await byItself(merge))?.exitCode).not.toBe(0);
   });
 
   it('gives a hook that reads the end of the input, and no terminal', async () => {
     hook(repository, 'pre-merge-commit', 'read answer || echo "no input" >&2');
-    expect((await soon(merge))?.text).toContain('no input');
+    expect((await byItself(merge))?.text).toContain('no input');
     repository.run(['reset', '-q', '--hard', 'HEAD~1']);
     hook(repository, 'pre-merge-commit', ASKS);
-    expect((await soon(merge))?.exitCode).not.toBe(0);
+    expect((await byItself(merge))?.exitCode).not.toBe(0);
   });
 
   /** Names an editor that waits in every place where git looks for one, and gives the environment. */
   const slowEditor = () => {
-    const editor = program(repository, 'editor', 'sleep 30');
+    const editor = program(repository, 'editor', 'sleep 120');
     repository.run(['config', 'core.editor', editor]);
     repository.run(['config', 'sequence.editor', editor]);
     return { GIT_EDITOR: editor, VISUAL: editor, EDITOR: editor };
@@ -119,28 +123,29 @@ describe('a write that would wait', () => {
       [{ form: 'rebase', onto: side, after: side }, 'rebase'],
     ] as const) {
       const before = repository.head();
-      expect((await soon(call, extra))?.exitCode, command).not.toBe(0);
+      expect((await byItself(call, extra))?.exitCode, command).not.toBe(0);
       repository.write('b', 'solved');
       repository.run(['add', 'b']);
       const goOn = { form: 'sequence', command, action: 'continue' } as const;
-      expect((await soon(goOn, extra))?.exitCode, command).toBe(0);
+      expect((await byItself(goOn, extra))?.exitCode, command).toBe(0);
       repository.run(['checkout', '-q', '-B', 'main', before]);
     }
   });
 
   it('ends when git has ended, and leaves alone what a hook left behind', async () => {
-    const [ready, late] = ['ready', 'late'].map((one) =>
-      repository.sibling(one),
+    const [ready = '', goOn = '', late = ''] = ['ready', 'on', 'late'].map(
+      (one) => repository.sibling(one),
     );
     hook(
       ...([repository, 'post-merge'] as const),
-      `(touch '${ready}'; sleep 2; echo late; echo late >&2; echo more && touch '${late}') &`,
+      `(touch '${ready}'; until [ -e '${goOn}' ]; do sleep 0.05; done; echo late; echo late >&2; echo more && touch '${late}') &`,
     );
-    const end = await soon(merge);
+    const end = await byItself(merge);
     expect(end?.exitCode).toBe(0);
-    await expect.poll(() => fs.existsSync(ready ?? '')).toBe(true);
-    expect(fs.existsSync(late ?? '')).toBe(false);
+    await expect.poll(() => fs.existsSync(ready)).toBe(true);
+    expect(fs.existsSync(late)).toBe(false);
     // Its output is still read, so that writing does not end it.
-    await expect.poll(() => fs.existsSync(late ?? '')).toBe(true);
+    fs.writeFileSync(goOn, '');
+    await expect.poll(() => fs.existsSync(late)).toBe(true);
   });
 });

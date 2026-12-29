@@ -127,11 +127,24 @@ describe('trace', () => {
       ['a file that is not there', 'none.txt', /no history of this file/],
       ['a line behind the end', 'file.txt:9', /file\.txt has 4 lines/],
       [
+        'a file in a folder that is not there',
+        'no/such.txt:1',
+        /^There is no folder no\.$/,
+      ],
+      [
+        'a file below another file',
+        'file.txt/a',
+        /^There is no folder file\.txt\.$/,
+      ],
+      ['a folder', 'folder', /^folder is a folder; trace takes a file\.$/],
+      ['the folder it runs in', '.', /^\. is a folder; trace takes a file\.$/],
+      [
         'a file outside of every repository',
         '../a.txt',
         /in no git repository/,
       ],
     ])('ends with a reason for %s', async (_, place, reason) => {
+      program.repository.write('folder/a.txt', 'a\n');
       write();
       const { answer, code, told } = await program.run('trace', place);
       expect([code, answer]).toEqual([1, '']);

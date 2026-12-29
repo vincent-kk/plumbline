@@ -54,7 +54,7 @@
 - The commits of one pull request stand together, each with its lines within the asked ones; lines that are not committed; one request the
   first time and none the next, also offline; no letters that steer a terminal; without a sign-in, and with one that may not see the
   repository, what the local history tells and what to do; a partial clone before and after the file was fetched; an entry for the
-  cache also with an ignore file; a reason for a file or a line that is not there.
+  cache also with an ignore file; a reason for a file, a folder or a line that is not there, and for a folder in place of a file.
 
 ### AC-cli-pulls — the pull requests of commits
 

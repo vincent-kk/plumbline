@@ -13,6 +13,7 @@ import { toldCommit } from '../commits/toldCommit';
 import { failureOf } from '../failures/failureOf';
 import { groupByPull } from '../pulls/groupByPull';
 import { lookUpPulls } from '../pulls/lookUpPulls';
+import { explainNoFile } from './explainNoFile';
 import { joinRanges } from './joinRanges';
 
 const failed = (error: string) => ({ ok: false, error }) as const;
@@ -41,6 +42,8 @@ export async function readTrace(
   { file, lines: asked }: TraceCommand,
   folder: string,
 ): Promise<Result<TraceAnswer, string>> {
+  const reason = await explainNoFile(file, folder);
+  if (reason !== undefined) return failed(reason);
   const located = await session.locator.locate(path.resolve(folder, file));
   if (!located.ok) return failed(failureOf(located.error));
   if (located.value === undefined) {

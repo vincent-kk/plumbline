@@ -56,6 +56,18 @@ describe('the pull requests of the hover', () => {
     expect(decoded(row)).toContain('"the other way" \\")');
   });
 
+  it('are cut for the button that looks up again, which ends the last row', () => {
+    const title = 'Walls that lean the other way '.repeat(5);
+    const lengthOf = (trace: PullTrace) =>
+      /^\([\w-]+\) (.*)…/.exec(read(trace)[0] ?? '')?.[1]?.length ?? 0;
+    const open = [pull(12, { title, state: 'open' })];
+    const alone = traceOf(open, { grade: 'open' });
+    expect(read(alone)[0]).toMatch(/\(refresh\)$/);
+    const above = traceOf(open, { grade: 'open', localNumber: 7 });
+    expect(read(above)[0]).not.toContain('(refresh)');
+    expect(lengthOf(alone)).toBeLessThan(lengthOf(above));
+  });
+
   it('tell in the tooltip how a rewritten commit was matched, after a title that is cut', () => {
     const rewritten =
       'This commit was rewritten after the merge and is matched by the time of the merge';

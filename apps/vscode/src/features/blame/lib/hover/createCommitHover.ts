@@ -47,7 +47,7 @@ export function createCommitHover(
         await within(entering, POLICY.hoverAnswerMs);
       }
       const card = await cardOf({
-        ...{ document, line },
+        ...{ document, isInEditor: true, line },
         viewOf: (commit) => views.take({ uri, line, commit }),
         onCommit: (wt, commit) => lookUpPull(uri, wt, commit),
       });

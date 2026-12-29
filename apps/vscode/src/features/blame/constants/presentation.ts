@@ -87,7 +87,7 @@ export const PRESENTATION = {
     /** The width of its lines in parts of the letters' size, and the widest in pixels. */
     widthEm: 40,
     widestPx: 730,
-    /** The least width of a card, which one of short texts would be narrower than. */
+    /** The least width of a card outside of an editor, which one of short texts would be narrower than. */
     narrowestEm: 30,
     /** How wide a letter of a fixed width is, in parts of its size. */
     fixedLetterEm: 0.602,

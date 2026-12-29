@@ -8,6 +8,7 @@ import { fileTools } from './card/fileTools';
 import { escapeText } from './markup/gates/escapeText';
 import { markup } from './markup/gates/markup';
 import { joinMarkup } from './markup/joinMarkup';
+import { strut } from './markup/strut';
 
 /**
  * Makes the hover of a line that is not committed yet, in the rows of the card of a commit. Who changed it is the user, and when is
@@ -28,6 +29,7 @@ export function uncommittedCard(
   };
   const parts = [
     authorRow(author, frame),
+    strut(Math.round(frame.leastWidth * frame.letters.size)),
     escapeText(notCommitted),
     fileTools(target, frame, tools),
     ...(change

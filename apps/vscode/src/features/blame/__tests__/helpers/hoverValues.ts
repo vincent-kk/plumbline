@@ -12,6 +12,7 @@ export const REPOSITORY = 'https://github.com/o/r';
 /** A frame of the usual letters, with a command id that says what it does. */
 export const frameOf = (more: Partial<HoverFrame> = {}): HoverFrame => ({
   letters: { size: 12, line: 18 },
+  leastWidth: 40,
   view: { isExpanded: false, hasAllPulls: false },
   commands: {
     openCommit: 'open',
@@ -53,6 +54,8 @@ export const decoded = (markdown: string): string =>
 export const seen = (markdown: string): string =>
   decoded(
     markdown
+      // What holds the width is not seen.
+      .replace(/<img [^>]*align="left"[^>]*>\n\n/, '')
       .replace(
         /<span class="codicon codicon-still"><span class="codicon codicon-(\w+)[^"]*"><\/span><img [^>]*><\/span>/g,
         '($1)',

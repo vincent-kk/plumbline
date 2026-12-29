@@ -22,6 +22,8 @@ import { pullLine } from './pullLine';
 import type { RowEnd } from './rowEnd';
 
 const GAP = 5;
+/** The button that looks up again takes the room of this many letters with its gap. */
+const LOOK_UP = 2;
 const NO_END: RowEnd = { piece: markup``, width: 0 };
 
 /**
@@ -55,22 +57,25 @@ export function pullLines(
       'descriptionForeground',
       markup`${icon(id, letters)}${space(GAP)}${escapeText(text)}`,
     );
-  const rows = [
-    ...shown.map((pull, at) =>
-      pullLine(
-        pull,
-        hover,
-        frame,
-        others > 0 && at === shown.length - 1
-          ? { piece: markup`${space(GAP)}${button}`, width: textWidth(face) }
-          : NO_END,
-      ),
-    ),
+  const below = [
     ...pullNotes(trace).map(({ icon: id, text }) => quiet(id, text)),
     circumstanceLine(hover, frame),
   ].filter((row) => row !== '');
+  const mayLookUp = trace !== undefined && canLookUp(trace);
+  const lastEnd: RowEnd = {
+    piece: others > 0 ? markup`${space(GAP)}${button}` : markup``,
+    width:
+      (others > 0 ? textWidth(face) : 0) +
+      (mayLookUp && below.length === 0 ? LOOK_UP : 0),
+  };
+  const rows = [
+    ...shown.map((pull, at) =>
+      pullLine(pull, hover, frame, at === shown.length - 1 ? lastEnd : NO_END),
+    ),
+    ...below,
+  ];
   const last = rows.pop();
-  if (last === undefined || trace === undefined || !canLookUp(trace)) {
+  if (last === undefined || !mayLookUp) {
     return last === undefined ? rows : [...rows, last];
   }
   const again = commandLink(

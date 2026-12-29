@@ -3,7 +3,6 @@ import type {
   HoverFrame,
 } from '#vscode/features/blame/types/hoverCard';
 import type { Markup } from '#vscode/features/blame/types/markup';
-import { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import { AUTHOR_PICTURE } from '#vscode/tools/author-pictures';
 import { cleanText } from '@plumbline/tools/safe-text';
 import { COMMIT_TEXT, cutName } from '#vscode/tools/commit-facts';
@@ -27,8 +26,7 @@ const SIDES = 3;
 
 /**
  * Who changed the line and when, as far as that is known, with the picture's place when there is one. In a narrow row the
- * date gives way first and the name next, never the number of the pull request. A short one is filled up to the least width of a
- * card, which every card has by it.
+ * date gives way first and the name next, never the number of the pull request.
  */
 export function authorRow(hover: HoverAuthor, frame: HoverFrame): Markup {
   const { info, picture: image, timeTip } = hover;
@@ -42,8 +40,11 @@ export function authorRow(hover: HoverAuthor, frame: HoverFrame): Markup {
     info.authorTime === undefined
       ? { age: '', dated: '' }
       : datedAge(nowSeconds, info.authorTime, timeZone);
-  const widest = frameWidth(letters);
-  const room = widest - SIDES - end.width - (image === undefined ? 0 : hoverEm);
+  const room =
+    frameWidth(letters) -
+    SIDES -
+    end.width -
+    (image === undefined ? 0 : hoverEm);
   const isWide = BOLD * textWidth(name) + textWidth(dated) <= room;
   const when = isWide ? dated : age;
   const shown = cutName(name, (one) =>
@@ -59,13 +60,7 @@ export function authorRow(hover: HoverAuthor, frame: HoverFrame): Markup {
   );
   const told = timeTip === undefined ? time : withTip(time, timeTip);
   const row = markup`${place}**${escapeText(shown)}**`;
-  const free = room - BOLD * textWidth(shown) - textWidth(when);
-  const missing = Math.round(
-    (free - Math.max(0, widest - PRESENTATION.hover.narrowestEm)) *
-      letters.size,
-  );
-  const rest = missing > 0 ? space(missing) : markup``;
   return when === ''
-    ? markup`${row}${end.piece}${rest}`
-    : markup`${row}${space(8)}${told}${end.piece}${rest}`;
+    ? markup`${row}${end.piece}`
+    : markup`${row}${space(8)}${told}${end.piece}`;
 }

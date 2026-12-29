@@ -8,6 +8,7 @@ import { AUTHOR_PICTURE } from '#vscode/tools/author-pictures';
 import { shownPulls } from '#vscode/tools/pull-words';
 import { markup } from '../markup/gates/markup';
 import { joinMarkup } from '../markup/joinMarkup';
+import { strut } from '../markup/strut';
 import { authorRow } from './authorRow';
 import { changedLines } from './changedLines';
 import { chooseLayout } from './chooseLayout';
@@ -55,10 +56,11 @@ export function drawCard(hover: HoverCommit, frame: HoverFrame): Markup {
   const author = authorRow(hover, frame);
   const rows = pullLines(hover, frame, layout.isPullsShort);
   const isOnGithub = places.repositoryUrl !== undefined;
+  const held = strut(Math.round(frame.leastWidth * letters.size));
   const parts = [
     ...(layout.hasTitleGap
-      ? [author, heading]
-      : [markup`${author}${BREAK}${heading}`]),
+      ? [author, held, heading]
+      : [markup`${author}${BREAK}${heading}`, held]),
     ...body.map((lines) => joinMarkup(lines, BREAK)),
     toolRow(target, frame, { ...hover, isOnGithub }),
     ...(rows.length > 0 ? [RULE, joinMarkup(rows, BREAK)] : []),

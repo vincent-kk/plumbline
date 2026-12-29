@@ -75,6 +75,8 @@ export interface HoverCommit {
 /** What the rows of a hover are drawn with. */
 export interface HoverFrame {
   readonly letters: Letters;
+  /** The width that the card has at least, in parts of the letters' size. */
+  readonly leastWidth: number;
   readonly view: HoverView;
   readonly commands: HoverCommands;
   readonly nowSeconds: number;

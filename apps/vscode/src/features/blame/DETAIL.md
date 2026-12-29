@@ -51,9 +51,12 @@ decision wherever it is used.
   gives a hover at most 250 pixels of height in an editor that is not very high, and scrolls
   the rest, so the card is planned: its lines are broken here, at 40 parts of the letters' size
   with wide letters counted double, and `chooseLayout` lets rows give way in the order of card
-  `len-6` until a closed card fits. A card of short texts is still 30 parts wide: the author's row is filled up to that with an empty image,
-  the only thing that takes a width there. Both count with estimated widths and heights, because an
+  `len-6` until a closed card fits. Both count with estimated widths and heights, because an
   extension cannot measure a text; a font much wider than usual may still make it scroll.
+- Every card in an editor is as wide as its lines are planned (`strut`), also one of short texts. VS Code gives a hover no more width than
+  its editor has and tells nobody how much that is, so in a split window the lines would break once more and the card would scroll. An
+  empty image cannot be broken: it holds the width, and the card goes over the editor beside it. It floats in a paragraph of its own, since
+  in a row it would take a height or make the row wider. The card of the status bar is in no editor and is 30 parts wide at least.
 - The hover may run commands and draw images, so a text somebody else wrote (a name, a message, a
   title, code, a host) has one way into it. The type `Markup` stands for what is safe, only the
   functions in `lib/hover/markup/gates/` make it, and everything that builds the hover takes nothing
@@ -653,7 +656,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 - The order of the rows; the author with and without a picture, with the number, and what gives way
   in a narrow row; the title and the message closed and open; which tools there are; the changed
   line with one side and two; texts of others inert in every row; the longest card; the card of an
-  uncommitted line; the least width of a card.
+  uncommitted line; what holds the width of a card.
 
 ### AC-blame-view-hover-picture — the picture of the author
 
@@ -668,7 +671,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 ### AC-blame-view-hover-pulls — the pull requests of the hover
 
-- Every state and grade, with a title and without; what is cut and what is not; the rows a closed
+- Every state and grade, with a title and without; what is cut and what is not, the button at the end of a row counted; the rows a closed
   card has and the button for the others; doubts and the number the history names.
 
 ### AC-blame-view-hover-circumstances — why the hover has no better answer

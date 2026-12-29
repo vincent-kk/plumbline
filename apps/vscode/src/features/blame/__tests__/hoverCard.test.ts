@@ -14,7 +14,6 @@ import {
   seen,
 } from './helpers/hoverValues';
 import { GRADE_TRACES } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import { textWidth } from '../lib/hover/text/textWidth';
 
 const card = (
   more: Partial<HoverCommit> = {},
@@ -60,7 +59,7 @@ describe('the card of the hover', () => {
   });
 
   it('makes no code block of a title that starts with a tab', () => {
-    expect(card({ info: infoOf('\t    Fix it ') }).split('\n\n')[1]).toBe(
+    expect(card({ info: infoOf('\t    Fix it ') }).split('\n\n')[2]).toBe(
       'Fix it',
     );
   });
@@ -106,19 +105,23 @@ describe('the card of the hover', () => {
     expect(own).toMatch(/^\(picture\) You \(calendar\) \*3 days ago\* .*#12$/);
   });
 
-  it('fills a short row up to the least width of a card, and no longer one', () => {
-    const { size } = frameOf().letters;
-    const fillOf = (authorName: string) => {
-      const [row = ''] = card({ info: { ...infoOf('Fix'), authorName } }).split(
-        '\n\n',
-      );
-      return Number(/width="(\d+)" height="1">$/.exec(row)?.[1] ?? 0) / size;
-    };
-    expect(fillOf('Ann')).toBeGreaterThan(5);
-    // What a name takes is no longer to be filled.
-    const taken = fillOf('Ann') - fillOf('Ann Example');
-    expect(taken).toBeCloseTo(1.06 * textWidth(' Example'), 0);
-    expect(fillOf('Ann '.repeat(10))).toBe(0);
+  it('is held at its width by what takes no height, between two paragraphs', () => {
+    const held = (markdown: string) =>
+      markdown
+        .split('\n\n')
+        .findIndex((part) =>
+          /^<img [^>]*align="left" width="360" height="0">$/.test(part),
+        );
+    const frame = { leastWidth: 30 };
+    expect(held(card({}, frame))).toBe(1);
+    // A card that is short of room has the title in the first paragraph.
+    const full = { info: infoOf(LONG), body: LONG, trace: GRADE_TRACES.none };
+    const letters = { size: 12, line: 40 };
+    expect(held(card(full, { ...frame, letters }))).toBe(1);
+    const { target } = commitOf();
+    const tools = { hasPrevious: false, hasHistory: false };
+    const mine = { target, tools, userName: 'Ann' };
+    expect(held(uncommittedCard(mine, frameOf(frame)))).toBe(1);
   });
 
   it('gives way as a whole: one row more leaves room for one pull request', () => {
@@ -248,7 +251,7 @@ describe('the card of the hover', () => {
     const change = { removed: '  a - b;', added: '  a + b;' };
     const whole = uncommittedCard({ ...bare, changedAt, change }, frameOf());
     expect(seen(whole).split('\n')).toEqual([
-      '(picture) Ann (You) (calendar) *10 minutes ago (Dec 22, 2026)* ',
+      '(picture) Ann (You) (calendar) *10 minutes ago (Dec 22, 2026)*',
       'Not committed yet',
       '(git-compare) (history)',
       ...['---', '```diff', '- a - b;', '+ a + b;', '```'],
@@ -256,6 +259,6 @@ describe('the card of the hover', () => {
     expect(decoded(whole)).toContain('title="When the file was last changed"');
     const none = { hasPrevious: false, hasHistory: false };
     const least = uncommittedCard({ ...bare, tools: none }, frameOf());
-    expect(seen(least)).toBe('(picture) Ann (You) \nNot committed yet');
+    expect(seen(least)).toBe('(picture) Ann (You)\nNot committed yet');
   });
 });

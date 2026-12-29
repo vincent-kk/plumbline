@@ -3,6 +3,7 @@ import { isUncommitted } from '@plumbline/tools/blame-engine';
 import type { Sha } from '@plumbline/tools/git';
 import type { RepoWorktree } from '@plumbline/tools/repo';
 import { POLICY } from '../../constants/policy';
+import { PRESENTATION } from '../../constants/presentation';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { HoverCommands, HoverView } from '../../types/hoverCard';
 import type { BlameDependencies } from '../../types/blameDependencies';
@@ -12,6 +13,7 @@ import { soonLookedUp } from '../pulls/soonLookedUp';
 import { lineOrigin } from '@plumbline/tools/blame-engine/history';
 import { messageBody } from '#vscode/tools/commit-facts';
 import { groupOfLine } from '../rules/groupOfLine';
+import { frameWidth } from './card/frameWidth';
 import { commitCard } from './commitCard';
 import { readLetters } from './readLetters';
 import type { HoverReader } from './reads/createHoverReads';
@@ -31,6 +33,8 @@ export interface AskedCard {
   readonly document: vscode.TextDocument;
   /** The line, counted from 0. */
   readonly line: number;
+  /** Whether it is drawn in an editor. It has all of its width there, however narrow the editor is. */
+  readonly isInEditor?: boolean;
   /** Tells what of the card of a commit is open. */
   readonly viewOf: (commit: Sha) => HoverView;
   /** Called with the commit before anything is read of it. */
@@ -62,7 +66,7 @@ export function createLineCards(
 ): LineCards {
   const { signIn, lookUp } = deps.pullCommands;
   const commands: HoverCommands = { ...deps.actionCommands, signIn, lookUp };
-  return async ({ document, line, onCommit, viewOf }) => {
+  return async ({ document, isInEditor, line, onCommit, viewOf }) => {
     const uri = document.uri.toString();
     const record = records.get(uri);
     const group = groupOfLine(record, document, line);
@@ -70,8 +74,14 @@ export function createLineCards(
       return undefined;
     }
     const { commit } = group;
+    const letters = readLetters(document, deps.usualLineRatio);
+    const width = frameWidth(letters);
     const frame = {
-      letters: readLetters(document, deps.usualLineRatio),
+      letters,
+      leastWidth:
+        isInEditor === true
+          ? width
+          : Math.min(PRESENTATION.hover.narrowestEm, width),
       view: viewOf(commit),
       commands,
       nowSeconds: deps.nowSeconds(),

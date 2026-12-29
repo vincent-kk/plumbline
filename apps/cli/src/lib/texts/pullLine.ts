@@ -10,7 +10,7 @@ const REASONS: Readonly<Record<NonNullable<PullAnswer['why']>, string>> = {
   'host-undecided':
     'its remote names neither github.com nor a server with a known sign-in of gh; it may be an alias of SSH',
   'looking-up': 'the lookup did not end',
-  'no-github-remote': 'there is no remote that can be on GitHub',
+  'no-github-remote': 'no remote that has it can be on GitHub',
   'not-looked-up': 'GitHub was not asked',
   'not-on-remote': 'it is on no remote',
   'remote-undecided': 'several remotes have it',

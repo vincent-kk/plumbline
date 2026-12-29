@@ -90,8 +90,13 @@ describe('pulls', () => {
   });
 
   it.each([
-    ['no remote', undefined, 'no-github-remote', /no remote that can be on/],
-    ['a folder as its remote', '/srv/r', 'no-github-remote', /no remote that/],
+    ['no remote', undefined, 'no-github-remote', /no remote that has it can/],
+    [
+      'a folder as its remote',
+      '/srv/r',
+      'no-github-remote',
+      /no remote that has it/,
+    ],
     [
       'a remote on another server',
       'https://git.example/o/r',

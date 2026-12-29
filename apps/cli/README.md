@@ -89,8 +89,8 @@ A shallow clone, as many CI jobs make one, has no history before its end. git gi
 tells that commit as `unknown`, and `why` is `history-cut`. In `pulls` and `landed`, `isShallow` is true when a range met the end, so that
 commits can be missing, and when a commit is `absent`, which the branch can have all the same. `git fetch --unshallow` gets the rest.
 
-When the repository has no remote that can be on GitHub, `why` is `no-github-remote`. With a remote on another server it is
-`unsupported-host`.
+When there is no remote, or none that has the commit can be on GitHub, `why` is `no-github-remote`. A remote on another server is
+`unsupported-host` when its address has the form that GitHub uses, `<server>/<owner>/<repository>`, and else `no-github-remote` as well.
 
 `pulls` and `landed` tell of 1000 commits at most, in the order asked and the newest of a range first; `isCut` says whether there are more.
 

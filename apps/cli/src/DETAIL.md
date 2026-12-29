@@ -21,9 +21,10 @@
   them. `isShallow` is not true for every answer in such a clone, or nobody would heed it: a range has to meet the end on one of its sides,
   or a commit has to be `absent`. A commit that is named itself has its own pull request in a shallow clone as well. The program names the
   command that fetches the rest and does not run it.
-- Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them there,
-  are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH. When there is no
-  remote, or only paths and addresses that GitHub does not use, `why` is `no-github-remote`. The tracer has one word for this and for
+- Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them
+  there, are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH. When
+  there is no remote, or the commit is only on paths and addresses that GitHub does not use, `why` is `no-github-remote`. An address on
+  another server counts as such when it has not the form `<server>/<owner>/<repository>`. The tracer has one word for this and for
   `unsupported-host`, with a host only for the latter, and the program tells them apart by that: there is no server to sign in to.
 - The cache keeps which servers these are. So the next answer needs no `gh` for them, and `--offline` finds what is stored of them. A sign-in
   that ended since then shows as `auth-required` once something has to be asked, for nothing is sent without a token. When the extension

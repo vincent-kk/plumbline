@@ -16,7 +16,7 @@ export type Reason =
   | 'git-failed'
   /** A shallow clone ends at the commit, so its lines can be from an older one. */
   | 'history-cut'
-  /** There is no remote, or none whose address could be one of GitHub. */
+  /** There is no remote, or none that has the commit and whose address could be one of GitHub. */
   | 'no-github-remote';
 
 /** What is known of the pull request of a commit. */

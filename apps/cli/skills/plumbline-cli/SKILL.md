@@ -45,7 +45,7 @@ Run it in a folder of the repository.
   - `unreachable`: no network, or GitHub's limit is used up. Do not repeat it at once.
   - `history-cut`: the clone is shallow and ends at this commit, so the lines can be from any older one. Do not name its pull request as
     their origin. Run `git fetch --unshallow` and ask again.
-  - `no-github-remote`: the repository has no remote that can be on GitHub, so there is nobody to ask.
+  - `no-github-remote`: no remote that has the commit can be on GitHub, so there is nobody to ask.
 
 `landed` goes by the id of the commit. A pull request that was squashed or rebased brings its changes in under other ids, so `absent` does not
 prove that a change is missing:

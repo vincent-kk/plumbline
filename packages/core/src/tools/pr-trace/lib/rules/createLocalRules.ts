@@ -1,0 +1,103 @@
+import type { GitError, GitRunner, Result, Sha } from '#core/tools/git';
+import type { GithubRepository } from '#core/tools/github';
+import type { RepoWorktree } from '#core/tools/repo';
+import type { LocalAnswer } from '../../types/localAnswer';
+import { createChainMemory } from '../commits/createChainMemory';
+import { readTitles } from '../commits/readTitles';
+import { chooseFromMerges } from './chooseFromMerges';
+import { createMergeSearch } from './createMergeSearch';
+import { readMergeTitle } from './readMergeTitle';
+import { readTitleNumber } from './readTitleNumber';
+
+const DONE = { ok: true, value: undefined } as const;
+
+/** What the rules judge commits against. */
+export interface RuleTarget {
+  /** The commit whose first-parent chain is the main line (card `prt-5`). */
+  readonly base: Sha;
+  /** The repository whose pull requests are wanted; absent while it is undecided. */
+  readonly repository?: GithubRepository;
+}
+
+/** The local rules of card `prt-2`. */
+export interface LocalRules {
+  /**
+   * Finds the numbers of commits without asking GitHub.
+   * @param commits - Full ids of commits the repository has.
+   * @param onAnswer - Called once per commit as its answer is known; `undefined` when no
+   *   rule answers.
+   * @returns Success after every commit was announced, or the first failure; the commits
+   *   not announced by then have no answer.
+   */
+  apply(
+    wt: RepoWorktree,
+    commits: readonly Sha[],
+    target: RuleTarget,
+    onAnswer: (commit: Sha, answer: LocalAnswer | undefined) => void,
+    signal?: AbortSignal,
+  ): Promise<Result<void, GitError>>;
+}
+
+/**
+ * Creates the local rules. They keep the first-parent chains of the bases a
+ * worktree used last.
+ * @param runner - Starts every git call, as background calls.
+ */
+export function createLocalRules(runner: GitRunner): LocalRules {
+  const chainOf = createChainMemory(runner);
+  const searchMerges = createMergeSearch(runner);
+  return {
+    apply: async (wt, commits, { base, repository }, onAnswer, signal) => {
+      if (commits.length === 0) {
+        return DONE;
+      }
+      const titles = await readTitles(runner, wt, commits, signal);
+      if (!titles.ok) {
+        return titles;
+      }
+      const untitled: [Sha, string][] = [];
+      for (const [commit, { title }] of titles.value) {
+        const number = readTitleNumber(title);
+        if (number === undefined) {
+          untitled.push([commit, title]);
+        } else {
+          onAnswer(commit, { number });
+        }
+      }
+      if (untitled.length === 0) {
+        return DONE;
+      }
+      const chain = await chainOf(wt, base, signal);
+      if (!chain.ok) {
+        return chain;
+      }
+      const owner = repository?.owner.toLowerCase();
+      const answer = async (
+        commit: Sha,
+        title: string,
+      ): Promise<Result<void, GitError>> => {
+        const own = readMergeTitle(title);
+        const isOnChain = chain.value.has(commit);
+        const counts = isOnChain || owner === undefined || own?.owner === owner;
+        if (own !== undefined && counts) {
+          onAnswer(commit, { number: own.number });
+          return DONE;
+        }
+        if (isOnChain) {
+          onAnswer(commit, undefined);
+          return DONE;
+        }
+        const merges = await searchMerges(wt, { commit, base }, signal);
+        if (!merges.ok) {
+          return merges;
+        }
+        onAnswer(commit, chooseFromMerges(merges.value, owner, own?.number));
+        return DONE;
+      };
+      const results = await Promise.all(
+        untitled.map(([commit, title]) => answer(commit, title)),
+      );
+      return results.find((result) => !result.ok) ?? DONE;
+    },
+  };
+}

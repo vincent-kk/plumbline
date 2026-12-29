@@ -33,10 +33,10 @@
   },
   "resolution": {
     "aliases": [
-      { "from": "@tools/*", "to": "src/tools/*" },
-      { "from": "@apps/*", "to": "src/apps/*" },
-      { "from": "@extension/*", "to": "src/extension/*" },
-      { "from": "@tests/*", "to": "src/__tests__/*" }
+      { "from": "#core/*", "to": "packages/core/src/*" },
+      { "from": "#vscode/*", "to": "packages/vscode/src/*" },
+      { "from": "@plumbline/core/src/*", "to": "packages/core/src/*" },
+      { "from": "@plumbline/core/*", "to": "packages/core/src/*" }
     ]
   },
   "rules": {},

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"],
+  "exclude": [
+    "src/tools/page-kit/elements",
+    "src/apps/graph/view/lib/page",
+    "src/apps/pull-request/view/lib/page"
+  ]
+}

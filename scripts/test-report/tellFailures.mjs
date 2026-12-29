@@ -6,7 +6,10 @@ import * as path from 'node:path';
 /** Where the reporter of vitest.config.ts writes; the last name is the newest report. */
 const UNIT_REPORTS = path.join('out', 'failed-tests');
 /** Where the checks in the windows of `test:extension` write. */
-const WINDOW_REPORT = path.join('out', 'extension-tests', 'failure.log');
+const WINDOW_REPORT = path.join(
+  ...['packages', 'vscode'],
+  ...['out', 'extension-tests', 'failure.log'],
+);
 /** A message can hold a whole file in one line, and would leave no room for the names of others. */
 const LINE_MAX = 300;
 /** GitHub shows nothing of a summary above 1 MiB, which the words around the reports count to. */

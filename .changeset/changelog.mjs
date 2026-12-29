@@ -9,7 +9,7 @@ const getReleaseLine = async ({ summary }) =>
     .map((line, at) => (at > 0 && line ? `  ${line}` : line))
     .join('\n')}`;
 
-/** The extension is the only package here, so no other one of ours can change below it. */
+/** Core is in both products and has no version, so no package of ours can change below another one. */
 const getDependencyReleaseLine = async () => '';
 
 export default { getReleaseLine, getDependencyReleaseLine };

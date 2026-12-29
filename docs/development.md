@@ -2,6 +2,16 @@
 
 From a fresh machine to a running extension. Every command runs in the root of the repository.
 
+## The packages
+
+| Folder            | Name              | What it is                                                                                         | Where it goes                         |
+| ----------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `packages/core`   | `@plumbline/core` | What needs no editor: `src/tools` reaches git, GitHub and the disk, `src/apps` is shared behaviour | Into the bundle of whoever uses it    |
+| `packages/vscode` | `plumbline`       | The extension: what is seen in VS Code, and its manifest                                           | The marketplace, and a file on GitHub |
+
+A script of the extension runs in its folder: `pnpm run vscode <script>`. A path that you give it is read from there, so give a whole one.
+A version that several packages ask for stands once, in the catalog of `pnpm-workspace.yaml`.
+
 ## What you need
 
 | Tool | Version               | Why this one                                                                                                                            |
@@ -29,7 +39,7 @@ The tests use two processor cores at most (`vitest.config.ts`), so that a run le
 quarter of an hour then. `--maxWorkers` changes that for one run.
 
 No test may pass or fail by how fast the machine is. To see that something does not become slow, count what it does, or hold
-its time for much against its time for little with `src/__tests__/helpers/growthOf.ts`. To see that something does not wait,
+its time for much against its time for little with `packages/core/src/__tests__/helpers/growthOf.ts`. To see that something does not wait,
 stop the clock with `vi.useFakeTimers()`, or look at the order in which things end. A limit in milliseconds only ends what hangs.
 
 `verify` ends with `VERIFY_OK`. When a test fails, its name and message are also in a new file in
@@ -39,23 +49,23 @@ is in the summary of the job, and the files are kept with the run.
 
 ## Every day
 
-| Command                               | What it does                                                                                                                              |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run verify`                     | Everything a commit must pass: install, types, format, lint, tests, bundle                                                                |
-| `pnpm test src/apps/blame`            | The tests of one folder                                                                                                                   |
-| `pnpm run test:apple-git`             | The tests with the git of Apple. `PLUMBLINE_TEST_GIT` names the folder of any other; the first line says which one runs                   |
-| `pnpm run format`                     | Formats the files; `pnpm run lint` finds what formatting cannot                                                                           |
-| `pnpm run test:extension`             | The checks in a real VS Code. The first run downloads it. On macOS its windows stay hidden, so they do not take the focus                 |
-| `xvfb-run -a pnpm run test:extension` | The same on Linux                                                                                                                         |
-| F5 in VS Code ("Run Extension")       | Opens a second window with the extension and rebuilds on every change; reload that window to see one                                      |
-| `pnpm run vsce:package`               | Makes `plumbline.vsix`, one file for every system, since nothing in it is made for one of them                                            |
-| `pnpm run vsce:publish`               | Publishes this file as it is, so that what was checked is what users get                                                                  |
-| `pnpm run draw:icon`                  | Draws `assets/plumbline.png` anew after a change of `scripts/icon/plumbline.svg`, with the browser of `preview:setup`                     |
-| `pnpm run draw:pictures`              | Draws `assets/page/` anew from the scenes of the preview, or one with `--only graph`; needs `preview:setup`                               |
-| `pnpm run draw:icon-font`             | Makes the font of our own icons anew after a change of a drawing in `scripts/icon/font`. A new icon is named in `contributes.icons` first |
+| Command                                    | What it does                                                                                                                                              |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run verify`                          | Everything a commit must pass: install, types, format, lint, tests, bundle                                                                                |
+| `pnpm test packages/vscode/src/apps/blame` | The tests of one folder                                                                                                                                   |
+| `pnpm run test:apple-git`                  | The tests with the git of Apple. `PLUMBLINE_TEST_GIT` names the folder of any other; the first line says which one runs                                   |
+| `pnpm run format`                          | Formats the files; `pnpm run lint` finds what formatting cannot                                                                                           |
+| `pnpm run test:extension`                  | The checks in a real VS Code. The first run downloads it. On macOS its windows stay hidden, so they do not take the focus                                 |
+| `xvfb-run -a pnpm run test:extension`      | The same on Linux                                                                                                                                         |
+| F5 in VS Code ("Run Extension")            | Opens a second window with the extension and rebuilds on every change; reload that window to see one                                                      |
+| `pnpm run vscode vsce:package`             | Makes `packages/vscode/plumbline.vsix`, one file for every system, since nothing in it is made for one of them                                            |
+| `pnpm run vscode vsce:publish`             | Publishes this file as it is, so that what was checked is what users get                                                                                  |
+| `pnpm run vscode draw:icon`                | Draws `packages/vscode/assets/plumbline.png` anew after a change of `packages/vscode/scripts/icon/plumbline.svg`, with the browser of `preview:setup`     |
+| `pnpm run vscode draw:pictures`            | Draws `assets/page/` anew from the scenes of the preview, or one with `--only graph`; needs `preview:setup`                                               |
+| `pnpm run vscode draw:icon-font`           | Makes the font of our own icons anew after a change of a drawing in `packages/vscode/scripts/icon/font`. A new icon is named in `contributes.icons` first |
 
 `test:extension` keeps all that its windows write in a temporary folder, apart from your own VS Code. It puts every crash
-that VS Code recorded into `out/extension-tests/crashes`, and fails when VS Code itself crashed. It starts nothing in the sandbox of a coding agent, where VS
+that VS Code recorded into `packages/vscode/out/extension-tests/crashes`, and fails when VS Code itself crashed. It starts nothing in the sandbox of a coding agent, where VS
 Code cannot start.
 
 ## See the lenses in a browser
@@ -64,35 +74,35 @@ The preview shows every state of the lenses with invented data, in VS Code for t
 needs no repository and no GitHub account.
 
 ```sh
-pnpm run preview:setup   # once: downloads what the table below names, then ends
-pnpm run preview         # shows it at http://localhost:47513; Ctrl+C ends it
+pnpm run vscode preview:setup   # once: downloads what the table below names, then ends
+pnpm run vscode preview         # shows it at http://localhost:47513; Ctrl+C ends it
 ```
 
 Open the address in your own browser. While something else uses that port, `preview` says so and
 prints another address. Ctrl+Alt+S chooses from the short list of what is worth looking at by hand
-(`scripts/preview/app/scenes/toLookAt.ts`), Ctrl+Alt+N and Ctrl+Alt+P go to its next and its previous one, and
+(`packages/vscode/scripts/preview/app/scenes/toLookAt.ts`), Ctrl+Alt+N and Ctrl+Alt+P go to its next and its previous one, and
 `Preferences: Color Theme` changes the theme. Ctrl+Alt+A chooses any scene of the checks; many of
 those differ only after the check pressed something. In a scene whose review waits for GitHub, Ctrl+Alt+G lets it arrive. After a
 change of the code, `New build. Reload` appears in the status bar; a page in the background
-reloads by itself. Start `preview` again after a change of `scripts/preview/lib`.
+reloads by itself. Start `preview` again after a change of `packages/vscode/scripts/preview/lib`.
 
-`pnpm run preview:check` shows every scene in a browser without a window, checks its text and
-writes a picture of each to `out/preview/screens/`. It also measures the contrast of every hover. `pnpm run check-types:preview` finds a state
+`pnpm run vscode preview:check` shows every scene in a browser without a window, checks its text and
+writes a picture of each to `packages/vscode/out/preview/screens/`. It also measures the contrast of every hover. `pnpm run vscode check-types:preview` finds a state
 that has no scene. Run both after a change of what the lenses show; `verify` runs only the second.
-`pnpm run preview:check --width 2200` shows them in a wider window. `pnpm run preview:check --theme "Light 2026"` makes the pictures in another theme and expects the
+`pnpm run vscode preview:check --width 2200` shows them in a wider window. `pnpm run vscode preview:check --theme "Light 2026"` makes the pictures in another theme and expects the
 colors of that one. The few scenes with a theme of their own are left out then.
 
 The graph of the preview can show a real public repository as well. Read one that is cloned on your
-machine with `pnpm run collect:graph --source <folder> --remote origin`; only the branches of that
-remote and its tags are read, and they stay in `out/real-graph/`. Then
-`pnpm run preview:check --scene "to its end"` scrolls through all its rows and prints the time
+machine with `pnpm run vscode collect:graph --source <folder> --remote origin`; only the branches of that
+remote and its tags are read, and they stay in `packages/vscode/out/real-graph/`. Then
+`pnpm run vscode preview:check --scene "to its end"` scrolls through all its rows and prints the time
 between the frames as `GRAPH_FRAMES`. It passes nearly ten thousand rows a second, far more than a hand does;
-`pnpm run measure:graph-page` below measures what is seen in use.
+`pnpm run vscode measure:graph-page` below measures what is seen in use.
 
-`pnpm run scenes:real --repository cli/cli` draws the hover for lines of real public repositories,
+`pnpm run vscode scenes:real --repository cli/cli` draws the hover for lines of real public repositories,
 chosen by what is special about their commits, such as a merge, a revert, a long message or a
 renamed file. It looks for faults, such as a pull request that is both named and denied, and writes
-the pictures, the texts and `report.json` to `out/real-scenes/`. It clones the repositories into a
+the pictures, the texts and `report.json` to `packages/vscode/out/real-scenes/`. It clones the repositories into a
 temporary folder and asks GitHub without a sign-in. GitHub answers sixty such requests an hour, so
 the first run may end with fewer scenes; the answers are kept, and a run an hour later goes on from
 there. More repositories go after commas, `--each <number>` tells how many lines of each kind, and
@@ -100,61 +110,61 @@ there. More repositories go after commas, `--each <number>` tells how many lines
 
 ## Measure
 
-The programs in `scripts/measure/` measure speed, and those in `scripts/verify/` check the extension against real repositories. Each
-begins with a comment on its use, for example `pnpm run measure:pulls --rehearse --way rest-1`.
+The programs in `packages/vscode/scripts/measure/` measure speed, and those in `packages/vscode/scripts/verify/` check the extension against real repositories. Each
+begins with a comment on its use, for example `pnpm run vscode measure:pulls --rehearse --way rest-1`.
 `--rehearse` stays on your machine; `--real` reads your `gh` sign-in and asks github.com, so run
-it only when you mean to. `pnpm run measure:pull-diffs --anonymous --step diffs` compares the
+it only when you mean to. `pnpm run vscode measure:pull-diffs --anonymous --step diffs` compares the
 diffs of real pull requests with GitHub's counts and needs no sign-in.
 
-`pnpm run measure:memory` tells whether the memory of a window goes on growing. A hidden window does in fifteen minutes what a
+`pnpm run vscode measure:memory` tells whether the memory of a window goes on growing. A hidden window does in fifteen minutes what a
 user does in some hours, and what is left after each round is told as growth for a round and for an hour. `MEMORY_OK` is
 followed by the most that could grow without being noticed: about a hundred kilobytes a round in the history that is made up,
 and half a megabyte in a copy of a large repository of yours, which `--source <folder>` takes. `--only graph` does one part
 alone, and `--explain` tells what grew and who holds it. Run it with `--leak 100` and without `--source` once after a change of
 the measurement itself: it has to end with `MEMORY_GROWS heap`.
 
-`pnpm run measure:review-questions --rehearse` asks the questions of the pull request reviewer in turn and prints how long each
+`pnpm run vscode measure:review-questions --rehearse` asks the questions of the pull request reviewer in turn and prints how long each
 takes; `--real` asks github.com with your `gh` sign-in, and only reads.
 
-`pnpm run verify:comment-syntax --language Go --folder "$(go env GOROOT)/src"` compares the default of
+`pnpm run vscode verify:comment-syntax --language Go --folder "$(go env GOROOT)/src"` compares the default of
 `plumbline.pullRequest.commentSyntax` with the scanner of the language: no line of code may be told as a comment. It knows
 Go, Python, C and C++, Rust and Swift, and needs their tools and a folder of sources. Run it after a change of that setting.
 
-`pnpm run check:github` asks github.com every question of the extension once or a few times, with
+`pnpm run vscode check:github` asks github.com every question of the extension once or a few times, with
 your `gh` sign-in, and ends with `CHECK_GITHUB_OK` or `CHECK_GITHUB_FAILED` and what to do next.
-The details are in a file in `out/check-github/`, which holds counts, times and kinds of failures
-only. No test runs it; `pnpm run check:github --rehearse right` shows it without GitHub.
+The details are in a file in `packages/vscode/out/check-github/`, which holds counts, times and kinds of failures
+only. No test runs it; `pnpm run vscode check:github --rehearse right` shows it without GitHub.
 With `--pull <address>` it asks only how GitHub gives the files of that pull request, a hundred at a time, from the start
 and from the end. It reads and changes nothing.
 
-`pnpm run check:github-send --pull <address>` is the only command that writes to GitHub: it sends a review and marks of
+`pnpm run vscode check:github-send --pull <address>` is the only command that writes to GitHub: it sends a review and marks of
 viewed files to an open pull request of yours, by the code of the extension, to see how GitHub answers. Call it from a clone
 of that repository, or name one with `--in <folder>`. It says what it would leave and does nothing until `--go` is added. The review stays until you delete it
-on the page. `pnpm run check:github-send --rehearse right` shows it without GitHub.
+on the page. `pnpm run vscode check:github-send --rehearse right` shows it without GitHub.
 
-`pnpm run measure:graph-page` scrolls the page of the graph over 94,000 made-up commits at row 50,000, with a
+`pnpm run vscode measure:graph-page` scrolls the page of the graph over 94,000 made-up commits at row 50,000, with a
 commit open, first alone and then while the graph is read again. It prints the frames that were late and
 how long the page took for each kind of message; the second hardly depends on what else the machine does.
-To compare it with an earlier commit, unpack that one and name its folder:
+To compare it with an earlier commit, unpack that one and name the folder of its extension, beside which its core has to lie:
 
 ```sh
 mkdir -p out/measure/before
-git archive -o out/measure/before.tar <commit> src tsconfig.json
+git archive -o out/measure/before.tar <commit> packages tsconfig.base.json
 tar -xf out/measure/before.tar -C out/measure/before
-pnpm run measure:graph-page --source out/measure/before
+pnpm run vscode measure:graph-page --source "$PWD/out/measure/before/packages/vscode"
 ```
 
-`pnpm run measure:graph-page --repository <folder>` measures instead how that repository opens: when the first rows, their
+`pnpm run vscode measure:graph-page --repository <folder>` measures instead how that repository opens: when the first rows, their
 titles and all rows are drawn, how long rows without a title are seen after a jump, and which calls of git ran. It is only
 read, GitHub is made up, and `--source` compares as above. What a window of VS Code adds to that is measured by
 `pnpm run test:extension --graph-source <folder>`, which needs a build and opens a window. A busy machine changes these
 times by half; to compare two commits, take turns between them with `--only-opening`, which ends each run once all rows came.
 
-`pnpm run measure:opening-files --source <folder>` measures what the extension does when a file is opened, when references change
+`pnpm run vscode measure:opening-files --source <folder>` measures what the extension does when a file is opened, when references change
 while files are open, and in very long files. It counts the calls of git as well, which the load of the machine does not
 change. To compare two versions, run it by turns in two checkouts.
 
-`pnpm run measure:review-page` uses the page of the reviewer with a made-up pull request of 6,106 files, 1,334 folders and
+`pnpm run vscode measure:review-page` uses the page of the reviewer with a made-up pull request of 6,106 files, 1,334 folders and
 1,554 commits. It prints for each press, key and message how long it took until it was seen, then the frames of a scroll
 through the files and the commits, and ends with `REVIEW_PAGE_OK` when none took longer than 50 ms and no frame longer than
 33 ms. `--source <folder>` measures an earlier commit as above, and `--files`, `--folders` and `--commits` another size.
@@ -177,8 +187,9 @@ change is and for its text, which is for users: what is other now and why it mat
 | `minor` | Something new                                                                |
 | `patch` | A fault is gone                                                              |
 
-`pnpm run changeset:version` takes all of these files, raises the version in `package.json` by the largest of them and puts the texts
-into `CHANGELOG.md`, which the marketplace shows. It commits nothing. Commit what it changed as `chore: release <version>`.
+`pnpm run changeset:version` takes all of these files, raises the version in `packages/vscode/package.json` by the largest of them and puts the texts
+into the `CHANGELOG.md` beside it, which the marketplace shows. A file there names `plumbline`, also for a change of core: core has no
+version, and what its users notice is a change of the extension. It commits nothing. Commit what it changed as `chore: release <version>`.
 
 `pnpm run release` then says what it would do for that version and what is in the way, such as a change that is not committed. With
 `--go` it does it: it makes the package, pushes `master`, waits until the checks of that commit have passed on every system, and makes the tag
@@ -187,8 +198,9 @@ a stop; what is done is not done twice. It uses your sign-in of git and of `gh`.
 
 At the end it names the file for the marketplace, which is uploaded by hand on the page of the publisher.
 
-There is no command here for `changeset publish`. It would put the extension on npm, where it does not belong, as soon as `"private": true` were missing in
-`package.json`. With it, it makes a tag and sends nothing.
+There is no command here for `changeset publish`. It would put the extension on npm, where it does not belong: nothing there can
+install it. `"private": true` in its `package.json` keeps it away, and that of core keeps core away, which is nothing without a product
+around it.
 
 ## Marks in the code
 
@@ -197,12 +209,12 @@ the rule asks for is told beside the mark or in the `DETAIL.md` of the module.
 
 ## What is downloaded, and how to remove it
 
-| Place                                  | What                                                                 | Remove                                                           |
-| -------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `node_modules/`                        | The packages of `pnpm-lock.yaml`                                     | Delete it; `pnpm install --frozen-lockfile` again                |
-| `.vscode-test/vscode-*`                | VS Code for the window tests, about 940 MB on macOS                  | Delete it; the next `test:extension` downloads it                |
-| `.vscode-test/web/`                    | VS Code for the Web for the preview, about 205 MB                    | `pnpm run preview:clean`                                         |
-| Playwright's folder in your user cache | Chromium without a window for `preview:check`, about 220 MB on macOS | `pnpm run preview:clean`; it stays while another project uses it |
-| `dist/`, `out/`                        | The bundle, and what tests and tools write                           | Delete them at any time                                          |
+| Place                                   | What                                                                 | Remove                                                                  |
+| --------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `node_modules/`, also in each package   | The packages of `pnpm-lock.yaml`                                     | Delete it; `pnpm install --frozen-lockfile` again                       |
+| `packages/vscode/.vscode-test/vscode-*` | VS Code for the window tests, about 940 MB on macOS                  | Delete it; the next `test:extension` downloads it                       |
+| `packages/vscode/.vscode-test/web/`     | VS Code for the Web for the preview, about 205 MB                    | `pnpm run vscode preview:clean`                                         |
+| Playwright's folder in your user cache  | Chromium without a window for `preview:check`, about 220 MB on macOS | `pnpm run vscode preview:clean`; it stays while another project uses it |
+| `dist/`, `out/`, also in each package   | The bundle, and what tests and tools write                           | Delete them at any time                                                 |
 
 None of it is in git or in the `.vsix`.

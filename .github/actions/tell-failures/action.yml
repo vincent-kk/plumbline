@@ -17,5 +17,5 @@ runs:
         name: ${{ inputs.name }}
         path: |
           out/failed-tests
-          out/extension-tests
+          packages/vscode/out/extension-tests
         if-no-files-found: ignore

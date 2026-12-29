@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { TestRepository } from '@tests/helpers/testRepository';
+import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
 
 const SCRIPT = path.resolve(__dirname, '../tellChanges.mjs');
 const ONLY = 'only-documents=true\n';
@@ -25,8 +25,8 @@ describe('what the workflow is told of a change', () => {
   it.each([
     ['documents, wherever they lie', ['README.md', 'src/deep/DETAIL.md'], ONLY],
     ['a picture of the README', ['assets/page/line.png'], ONLY],
-    ['another picture', ['assets/plumbline.png'], MORE],
-    ['a document that tests read', ['NOTICE.md'], MORE],
+    ['another picture', ['packages/vscode/assets/plumbline.png'], MORE],
+    ['a document that tests read', ['packages/vscode/NOTICE.md'], MORE],
     ['code beside a document', ['README.md', 'b.ts'], MORE],
     ['a name that only holds the ending', ['a.md.ts'], MORE],
   ])('knows %s', (_, files, wanted) => {

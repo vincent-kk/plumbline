@@ -1,19 +1,15 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": true,
     "allowJs": true,
-    "checkJs": false,
-    "rootDir": ".."
+    "checkJs": false
   },
   "include": [
-    "./icon/font/__tests__/**/*.ts",
+    "./source-rules/**/*.ts",
     "./test-folder/**/*.ts",
+    "./test-limits/**/*.ts",
     "./test-report/**/*.ts",
-    "./preview/__tests__/**/*.ts",
-    "./real-scenes/__tests__/**/*.ts",
-    "./build/__tests__/**/*.ts",
-    "./window/__tests__/**/*.ts",
+    "./test-scope/**/*.ts",
     "../vitest.config.ts"
   ],
   "exclude": []

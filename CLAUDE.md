@@ -2,6 +2,14 @@
 
 What the code does not tell. How to set up and run is in [docs/development.md](docs/development.md).
 
+## Packages
+
+- `packages/core`: what needs no editor, in `src/tools` (access to git, GitHub, the cache, systems) and `src/apps` (shared behaviour).
+  Private; its source goes into the bundles of the products. Others import `@plumbline/core/tools/…` and `@plumbline/core/apps/…`.
+- `packages/vscode`: the extension, whose `package.json` is its manifest. Its scripts run as `pnpm run vscode <script>`, from its folder.
+- Core knows no product, and the products do not know each other. A new package of somebody else gets its version in the catalog of
+  `pnpm-workspace.yaml`.
+
 ## Concepts
 
 - A folder with an `INTENT.md` is a module: `INTENT.md` holds its boundary, `DETAIL.md` its contract. Read both before a change there, and
@@ -14,12 +22,13 @@ What the code does not tell. How to set up and run is in [docs/development.md](d
 ## Commands
 
 - `pnpm run verify`: all that a push has to pass. GitHub runs only the essential tests, so nothing else runs the others.
-- `pnpm run preview:check --scene "<part of a title>"`: draws scenes in a hidden browser and checks them, after a change of looks.
+- `pnpm run vscode preview:check --scene "<part of a title>"`: draws scenes in a hidden browser and checks them, after a change of looks.
 - `pnpm run test:extension`: hidden windows of the real VS Code. It refuses to start in the sandbox of an agent; run it outside.
 - `pnpm run changeset:add` asks questions, so write the file in `.changeset/` by hand: one for each change that a user notices, in the same commit.
 
 ## Never without being asked
 
 - `check:github` and any program with `--real` use the owner's sign-in to GitHub; `check:github-send --go` writes there.
-- `changeset:version`, `release --go`, which pushes and makes a public release, `vsce:publish`, and `changeset publish`, which would go to npm.
+- `changeset:version`, `release --go`, which pushes and makes a public release, `vsce:publish`, and `changeset publish` or any other
+  way to npm.
 - A write below `.git` of the user's repository without an act of the user, in product code.

@@ -23,7 +23,7 @@ on:
         description: Every unit test, not only the essential ones; most of an hour on Windows
         type: boolean
       tests:
-        description: Only these unit tests, such as src/tools/git, or window tests, such as --only-graph; empty for all
+        description: Only these unit tests, such as packages/core/src/tools/git, or window tests, such as --only-graph; empty for all
         type: string
 
 permissions:
@@ -71,9 +71,6 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/prepare
       - run: pnpm run check-types
-      - run: pnpm run check-types:measure
-      - run: pnpm run check-types:preview
-      - run: pnpm run check-types:scripts
 
   style:
     name: Format and lint
@@ -130,8 +127,8 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: ${{ !cancelled() && inputs.checks != 'unit tests' }}
         with:
-          path: .vscode-test/vscode-*
-          key: vscode-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/vscodeBuild.mjs') }}
+          path: packages/vscode/.vscode-test/vscode-*
+          key: vscode-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('packages/vscode/scripts/vscodeBuild.mjs') }}
       - name: Window tests with the windows on the screen
         if: ${{ !cancelled() && inputs.checks != 'unit tests' }}
         run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} pnpm run test:extension --show-window $TESTS

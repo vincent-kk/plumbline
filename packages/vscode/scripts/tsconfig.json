@@ -1,0 +1,15 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false
+  },
+  "include": [
+    "./icon/font/__tests__/**/*.ts",
+    "./preview/__tests__/**/*.ts",
+    "./real-scenes/__tests__/**/*.ts",
+    "./build/__tests__/**/*.ts",
+    "./window/__tests__/**/*.ts"
+  ],
+  "exclude": []
+}

@@ -1,4 +1,4 @@
-// Puts the version of package.json on GitHub, with its tag, its text from CHANGELOG.md and the file to install:
+// Puts the version of the extension on GitHub, with its tag, its text from its CHANGELOG.md and the file to install:
 //   pnpm run release        says what it would do, and what is in the way
 //   pnpm run release --go   does it
 // It makes the package, pushes master, waits until the checks of that commit have passed on every system, and only then makes the
@@ -14,7 +14,9 @@ import { whyNot } from './lib/whyNot.mjs';
 
 const ROOT = path.join(import.meta.dirname, '../..');
 const OUT = path.join(ROOT, 'out/release');
-const PACKAGE = path.join(ROOT, 'plumbline.vsix');
+/** The extension; a release is one of it. */
+const EXTENSION = path.join(ROOT, 'packages/vscode');
+const PACKAGE = path.join(EXTENSION, 'plumbline.vsix');
 const WORKFLOW = 'verify.yml';
 /** A push is known to the list of runs after some seconds. */
 const LOOKS = 24;
@@ -51,7 +53,7 @@ function run(program, ...args) {
 }
 
 const linesOf = (text) => text?.split('\n').filter(Boolean) ?? [];
-const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const read = (file) => fs.readFileSync(path.join(EXTENSION, file), 'utf8');
 
 const { version, publisher } = JSON.parse(read('package.json'));
 const tag = `v${version}`;
@@ -101,7 +103,7 @@ if (!process.argv.includes('--go')) {
   process.exit(0);
 }
 
-run('pnpm', 'run', 'vsce:package');
+run('pnpm', 'run', 'vscode', 'vsce:package');
 fs.mkdirSync(OUT, { recursive: true });
 const file = path.join(OUT, `plumbline-${version}.vsix`);
 fs.copyFileSync(PACKAGE, file);

@@ -1,7 +1,10 @@
 // filid:contract AC-cli-arguments
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readCommand } from '../lib/arguments/readCommand';
 
+const ROOT = path.resolve(__dirname, '../..');
 const WISHES = { isJson: false, isOffline: false };
 const trace = (more: object) => ({
   kind: 'command',
@@ -38,6 +41,26 @@ describe('the words of a command', () => {
       ...{ kind: 'misused', fault: expect.stringMatching(/[a-z]/) },
     });
   });
+
+  it.each(['README.md', 'skills/plumbline/SKILL.md'])(
+    'are understood as %s writes them',
+    (document) => {
+      const text = fs.readFileSync(path.join(ROOT, document), 'utf8');
+      const written = [
+        ...text.matchAll(/^plumbline [^#\n]+|`plumbline [^`]+/gm),
+      ];
+      const kinds = written.map(([line]) =>
+        readCommand(line.trim().split(/\s+/).slice(1)),
+      );
+      for (const name of ['trace', 'pulls', 'landed']) {
+        expect(kinds).toContainEqual({
+          kind: 'command',
+          command: expect.objectContaining({ name }),
+        });
+      }
+      expect(kinds.filter(({ kind }) => kind === 'misused')).toEqual([]);
+    },
+  );
 
   it('ask for the help or the version, whatever else is there', () => {
     expect(readCommand(['trace', '--help'])).toEqual({ kind: 'help' });

@@ -30,6 +30,15 @@ A remote whose address uses an alias of your SSH configuration, such as `git@wor
 Behind a proxy, or with certificates of your company, start it with `NODE_OPTIONS="--use-env-proxy --use-system-ca"`: Node then takes the proxy
 from `HTTPS_PROXY` and the certificates from your system.
 
+## For agents
+
+An agent does not know of this program by itself. [The skill](skills/plumbline/SKILL.md) tells it when to use the program and how to read its
+answers. This adds it to your agents, such as Claude Code, Codex or Cursor:
+
+```sh
+npx skills add vincent-kk/plumbline
+```
+
 ## The form of `--json`
 
 `trace` and `pulls` give `groups`: the commits of one pull request, or those for which the same is known.

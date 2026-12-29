@@ -30,6 +30,9 @@
 - It runs with Node 22.21 and later. Those before have no `--use-env-proxy`, which `README.md` names for whoever is behind a proxy, and
   Node 20 lacks `Promise.withResolvers` besides. The tools are shared with the extension and written with a newer Node, so a check on GitHub
   runs the tests of the program with the oldest one.
+- `skills/plumbline/SKILL.md` tells an agent when to use the program and how to read its answers. It goes to npm with the program, where
+  `npx skills sync` finds it for a project that depends on it. No agent looks there by itself: the user adds the skill, by that or by
+  `npx skills add vincent-kk/plumbline`. The program does not do it when it is installed, for it would change the setup of an agent unasked.
 - The bundle has the source of `packages/tools` and no package of somebody else. npm installs those from `dependencies`, and could not
   install the tools, which are private. The build fails when the two do not agree.
 
@@ -37,7 +40,7 @@
 
 ### AC-cli-arguments — the words of a command
 
-- The options in any place, and a reason for all that is not understood.
+- The options in any place, a reason for all that is not understood, and every command that `README.md` and the skill name.
 
 ### AC-cli-place — the file of a command
 

@@ -28,7 +28,8 @@
     "plumbline": "dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "imports": {
     "#cli/*": "./src/*.ts"

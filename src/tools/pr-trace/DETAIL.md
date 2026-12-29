@@ -358,6 +358,11 @@ Each group is bound by one test file through its `filid:contract` marker.
   asked; jobs nobody waits for end; the user's request reaches a remote that does not
   contain the commit; ids of zeros are skipped; every git call is a background call.
 
+### AC-pr-trace-settled — waiting until a commit is looked up
+
+- A program that asks once and ends is told when the answer of GitHub is there, also when another job took over; it waits for
+  nothing where nobody asked, nor once the tracer ends.
+
 ### AC-pr-trace-depth — how far a commit is looked up
 
 - With automatic lookups off nothing is sent for a view, changed references or an opened page,

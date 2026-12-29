@@ -95,6 +95,12 @@ export interface PullTracer {
    * by itself.
    */
   reopened(wt: RepoWorktree, commit: Sha): void;
+  /**
+   * Waits until nothing is looked up for these commits any more, so that `get` tells all that can be known now. The end of a
+   * limit of GitHub and a later try are not waited for.
+   * @returns A promise that never rejects; it is done at once for commits nobody asked about.
+   */
+  settled(wt: RepoWorktree, commits: readonly Sha[]): Promise<void>;
   /** Gives what is known now, or `undefined` for a commit nobody asked about. */
   get(wt: RepoWorktree, commit: Sha): PullTrace | undefined;
   /**
@@ -363,6 +369,7 @@ export function createPullTracer(options: PullTracerOptions): PullTracer {
       }
     },
     ask,
+    settled: jobs.settled,
     get: (wt, commit) => {
       if (!records.has(wt, commit)) {
         return undefined;

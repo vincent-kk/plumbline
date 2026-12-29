@@ -1,4 +1,4 @@
-// Makes the one file that npm installs: `pnpm run bundle`, or `pnpm --filter plumbline-cli run bundle` for this package alone.
+// Makes the one file that npm installs: `pnpm run bundle`, or `pnpm run cli bundle` for this package alone.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as esbuild from 'esbuild';

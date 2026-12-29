@@ -5,6 +5,7 @@ out/
 /apps/vscode/README.md
 /apps/vscode/LICENSE
 *.vsix
+*.tgz
 *.tsbuildinfo
 *.log
 

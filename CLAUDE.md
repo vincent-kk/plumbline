@@ -10,8 +10,8 @@ What is released is in `apps`, and what only goes into it in `packages`.
 - `packages/features`: behaviour that needs no editor, as `@plumbline/features/…`. It stands on the tools.
 - Both are private, and their source goes into the bundles of the products.
 - `apps/vscode`: the extension, whose `package.json` is its manifest. Its scripts run as `pnpm run vscode <script>`, from its folder.
-- `apps/cli`: the command-line tool, for what `git` and `gh` do not do in one call. It bundles the tools and no package of somebody else;
-  those go into its `dependencies`.
+- `apps/cli`: the command-line tool, for what `git` and `gh` do not do in one call. Its scripts run as `pnpm run cli <script>`. It bundles
+  the tools and no package of somebody else; those go into its `dependencies`.
 - What is in `packages` knows no product, and the products do not know each other. A new package of somebody else gets its version in the catalog of
   `pnpm-workspace.yaml`.
 

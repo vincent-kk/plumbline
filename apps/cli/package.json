@@ -36,6 +36,8 @@
   },
   "scripts": {
     "bundle": "node esbuild.mjs",
+    "prepack": "node esbuild.mjs",
+    "npm:package": "pnpm pack --out plumbline-cli.tgz",
     "check-types": "tsc -p tsconfig.json",
     "test": "pnpm -w run test --project cli"
   },

@@ -13,7 +13,8 @@ From a fresh machine to a running extension. Every command runs in the root of t
 
 What is released is in `apps`, and what only goes into it in `packages`.
 
-A script of the extension runs in its folder: `pnpm run vscode <script>`. A path that you give it is read from there, so give a whole one.
+A script of the extension runs in its folder by `pnpm run vscode <script>`, and one of the command-line tool by `pnpm run cli <script>`. A path
+that you give it is read from there, so give a whole one.
 A version that several packages ask for stands once, in the catalog of `pnpm-workspace.yaml`.
 
 `pnpm run bundle` makes the command-line tool too, and `pnpm run plumbline trace README.md:1-20 --offline` starts it. Its bundle holds the tools,
@@ -67,6 +68,8 @@ is in the summary of the job, and the files are kept with the run.
 | `xvfb-run -a pnpm run test:extension`      | The same on Linux                                                                                                                                     |
 | F5 in VS Code ("Run Extension")            | Opens a second window with the extension and rebuilds on every change; reload that window to see one                                                  |
 | `pnpm run vscode vsce:package`             | Makes `apps/vscode/plumbline.vsix`, one file for every system, since nothing in it is made for one of them                                            |
+| `pnpm run cli npm:package`                 | Makes `apps/cli/plumbline-cli.tgz`, the package for npm, from a new bundle. `npm pack` would leave out the `LICENSE`, which is at the top             |
+| `pnpm run package`                         | Makes both of these packages                                                                                                                          |
 | `pnpm run vscode vsce:publish`             | Publishes this file as it is, so that what was checked is what users get                                                                              |
 | `pnpm run vscode draw:icon`                | Draws `apps/vscode/assets/plumbline.png` anew after a change of `apps/vscode/scripts/icon/plumbline.svg`, with the browser of `preview:setup`         |
 | `pnpm run vscode draw:pictures`            | Draws `assets/page/` anew from the scenes of the preview, or one with `--only graph`; needs `preview:setup`                                           |

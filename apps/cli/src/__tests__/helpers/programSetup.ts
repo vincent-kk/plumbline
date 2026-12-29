@@ -19,13 +19,14 @@ import { run } from '../../lib/run';
 const MERGED = '2026-01-02T03:04:05Z';
 const ID = /[0-9a-f]{40}/g;
 
-/** A merged pull request in the words of both ways that GitHub is asked by. */
-const pullOf = (number: number) => {
-  const common = { number, title: `Work ${number}` };
+/** A pull request, merged or still open, in the words of both ways that GitHub is asked by. */
+const pullOf = (number: number, isOpen: boolean) => {
+  const common = { number, title: `Work ${number}`, baseRefName: 'main' };
   const base = { ref: 'main', repo: { full_name: 'o/r' } };
+  const merged = isOpen ? null : MERGED;
   return {
-    ...{ ...common, state: 'MERGED', mergedAt: MERGED, baseRefName: 'main' },
-    ...{ repository: { nameWithOwner: 'o/r' }, base, merged_at: MERGED },
+    ...{ ...common, state: isOpen ? 'OPEN' : 'MERGED', mergedAt: merged },
+    ...{ repository: { nameWithOwner: 'o/r' }, base, merged_at: merged },
   };
 };
 
@@ -49,13 +50,19 @@ export async function programSetup({
   gh.onPath();
   /** What GitHub knows: the numbers of the pull requests by commit. */
   const numbers = new Map<string, readonly number[]>();
+  /** The numbers of those that are not merged yet. */
+  const open = new Set<number>();
   const answerTo = ({ body, method, path: asked }: SeenRequest): FakeAnswer => {
     if (isRefused) return { status: 404, body: { message: 'Not Found' } };
-    const pullsOf = (id: string) => (numbers.get(id) ?? []).map(pullOf);
+    const pullsOf = (id: string) =>
+      (numbers.get(id) ?? []).map((number) => pullOf(number, open.has(number)));
     if (method === 'GET') {
       const [id = ''] = asked.match(ID) ?? [];
       return {
-        body: pullsOf(id).map((pull) => ({ ...pull, state: 'closed' })),
+        body: pullsOf(id).map((pull) => ({
+          ...pull,
+          state: pull.merged_at === null ? 'open' : 'closed',
+        })),
       };
     }
     const fields = (body.match(ID) ?? []).map((id, at) => [
@@ -108,7 +115,7 @@ export async function programSetup({
     return { code, answer: answers.join('\n'), told: told.join('\n') };
   };
   return {
-    ...{ repository, numbers, runIn },
+    ...{ repository, numbers, open, runIn },
     run: (...words: string[]) => runIn(repository.root, words),
     /** Puts `origin/main` where `main` is, as a push does. */
     push: () =>

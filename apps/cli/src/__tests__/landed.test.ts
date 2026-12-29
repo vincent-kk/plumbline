@@ -47,6 +47,32 @@ describe('landed', () => {
     expect(text).toContain('  not in main\n');
   });
 
+  it('does not find a commit whose pull request was squashed, but tells that this is merged', async () => {
+    const { numbers, push, repository } = program;
+    repository.write('a.txt', 'a');
+    repository.commit('First');
+    repository.run(['checkout', '-q', '-b', 'topic']);
+    repository.write('b.txt', 'b');
+    const work = repository.commit('Work');
+    repository.run(['update-ref', 'refs/remotes/origin/topic', 'topic']);
+    repository.run(['checkout', '-q', 'main']);
+    repository.run(['merge', '-q', '--squash', 'topic']);
+    const squash = repository.commit('Work (#7)');
+    push();
+    numbers.set(work, [7]).set(squash, [7]);
+    const words = ['landed', work, squash, '--into', 'main', '--json'];
+    const pull = {
+      certainty: 'confirmed',
+      pull: { number: 7, state: 'merged' },
+    };
+    expect(JSON.parse((await program.run(...words)).answer)).toMatchObject({
+      commits: [
+        { id: work, way: 'absent', merges: [], pull },
+        { id: squash, way: 'direct', merges: [], pull },
+      ],
+    });
+  });
+
   it('ends with a reason for a branch that is not there', async () => {
     program.repository.write('a.txt', 'a');
     program.repository.commit('One');

@@ -68,6 +68,27 @@ describe('pulls', () => {
     ]);
   });
 
+  it('asks again about an open pull request until it is merged', async () => {
+    const [one] = commits(1);
+    const groupOf = async (...words: string[]) =>
+      JSON.parse((await program.run('pulls', one!, '--json', ...words)).answer)
+        .groups[0];
+    program.open.add(7);
+    const pull = { number: 7, state: 'open' };
+    expect(await groupOf()).toMatchObject({ certainty: 'open', pull });
+    expect(await groupOf('--offline')).toMatchObject({
+      ...{ certainty: 'unknown', why: 'not-looked-up' },
+    });
+    program.open.clear();
+    const merged = {
+      certainty: 'confirmed',
+      pull: { ...pull, state: 'merged' },
+    };
+    expect(await groupOf()).toMatchObject(merged);
+    expect(program.requests()).toBe(2);
+    expect(await groupOf('--offline')).toMatchObject(merged);
+  });
+
   it('tells that git failed where there is neither an answer nor a reason', () => {
     const none = { isStored: false } as const;
     for (const trace of [undefined, none]) {

@@ -1,8 +1,9 @@
 # Plumbline on the command line
 
-Tells which pull request code comes from: for lines of a file, for commits, and for all commits between two versions. What GitHub answered
-is kept, so the next question costs no request. The [Plumbline extension](https://github.com/vincent-kk/plumbline) for VS Code shares this
-cache, and is not needed.
+Tells which pull request code comes from: for lines of a file, for commits, and for all commits between two versions. Merged pull
+requests are kept, so the next question about them costs no request; that there is none is kept for a day. An open one can still change, so
+it is asked about each time, and `--offline` does not know it. The [Plumbline extension](https://github.com/vincent-kk/plumbline) for
+VS Code shares this cache, and is not needed.
 
 It is made for what `git` and `gh` do not do in one call, and for agents that would else ask about every commit alone.
 
@@ -68,8 +69,9 @@ from `HTTPS_PROXY` and the certificates from your system.
 | `unconfirmed` | The number is from the title of the commit or of a merge            |
 | `unknown`     | Nothing is known; `why` has the reason, such as `auth-required`     |
 
-`landed` gives for each commit `way` (`direct`, `merged` or `absent`), `merges` from the branch inwards, and `pull`. In a shallow clone, whose
-history is cut off, a commit can be `absent` although the branch has it.
+`landed` gives for each commit `way` (`direct`, `merged` or `absent`), `merges` from the branch inwards, and `pull`. It goes by the id of the
+commit. A pull request that was squashed or rebased brings its changes into the branch under other ids, so its own commits are `absent`
+although `pull` is merged. In a shallow clone, whose history is cut off, a commit can be `absent` although the branch has it.
 
 `pulls` and `landed` tell of 1000 commits at most, in the order asked and the newest of a range first; `isCut` says whether there are more.
 

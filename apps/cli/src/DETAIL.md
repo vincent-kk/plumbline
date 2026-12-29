@@ -50,12 +50,13 @@
 ### AC-cli-pulls — the pull requests of commits
 
 - Ranges and names of all kinds, each commit once, asked in one request; a commit on no remote apart from one without a pull request, and
-  from one that git failed for; no more commits than the limit; a reason for a word that names no commit, or that git would take for an
-  option.
+  from one that git failed for; an open pull request, which is not stored and so asked about again; no more commits than the limit; a reason
+  for a word that names no commit, or that git would take for an option.
 
 ### AC-cli-landed — the merges of a commit
 
-- The merges with their ids, what is on the line of the branch itself, what the branch does not contain, and a branch that is not there.
+- The merges with their ids, what is on the line of the branch itself, what the branch does not contain, also when its pull request was
+  squashed into it, and a branch that is not there.
 
 ### AC-cli-servers — a remote that is not on github.com
 

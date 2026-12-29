@@ -306,7 +306,7 @@ export default tseslint.config(
       '@stylistic': stylistic,
     },
     rules: {
-      curly: 'warn',
+      curly: ['warn', 'multi-line'],
       '@stylistic/semi': ['warn', 'always'],
       '@typescript-eslint/no-unused-vars': [
         'warn',

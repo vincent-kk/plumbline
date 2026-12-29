@@ -194,7 +194,7 @@ change is and for its text, which is for users: what is other now and why it mat
 
 `pnpm run changeset:version` takes all of these files, raises the version in `packages/vscode/package.json` by the largest of them and puts the texts
 into the `CHANGELOG.md` beside it, which the marketplace shows. A file there names `plumbline` or `@plumbline/cli`, whichever changes for
-its users, also for a change of core, which has no version. Both get the same version, whatever changed. It commits nothing. Commit what it changed as `chore: release <version>`.
+its users, also for a change of core, whose own version never moves. Both get the same version, whatever changed. It commits nothing. Commit what it changed as `chore: release <version>`.
 
 `pnpm run release` then says what it would do for that version and what is in the way, such as a change that is not committed. With
 `--go` it does it: it makes the package, pushes `master`, waits until the checks of that commit have passed on every system, and makes the tag

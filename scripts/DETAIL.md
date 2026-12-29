@@ -43,7 +43,7 @@
 
 ### AC-scripts-versions — the versions of the packages
 
-- The products have one version, which `fixed` of the changesets holds together, and core has none. Each product has core in
+- The products have one version, which `fixed` of the changesets holds together, and core stays at 0.0.0. Each product has core in
   `devDependencies` alone: what is published would else name a package that nobody can install.
 
 ### AC-scripts-left-out-way — the one way to leave a test out

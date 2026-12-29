@@ -17,7 +17,8 @@ describe('the versions of the packages', () => {
     expect(read('.changeset/config.json').fixed).toEqual([
       products.map(({ name }) => name),
     ]);
-    expect(manifestOf('core').version).toBeUndefined();
+    // pnpm packs no product while core has none, and this one says that it never leaves the repository.
+    expect(manifestOf('core').version).toBe('0.0.0');
   });
 
   it('name core for the build alone, since npm could not install it', () => {

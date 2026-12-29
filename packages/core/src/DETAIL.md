@@ -13,8 +13,8 @@
   `diff.autoRefreshIndex=false`, and a caller that compares the working tree must ask by
   content, as `isSavedAsHead` of `blame-engine` does.
 - Core has no build of its own: `exports` names TypeScript files, and the bundler of each product reads them. A build would be a step
-  before every test and every type check, for nobody who needs it. Its `package.json` has no version, since it is in both products and
-  a version of its own would tell nothing.
+  before every test and every type check, for nobody who needs it. Its version stays at 0.0.0, since it is in both products and
+  is never released. Without one, pnpm could not pack the command-line tool.
 - Every entry point is listed by itself in `imports` and `exports`. A pattern with a second choice, such as a file and then its folder,
   passes the type check and fails in the bundler and in the tests.
 - The helpers of the tests are here and not in a package of their own: most of them are for the tests of core and are built on its code,

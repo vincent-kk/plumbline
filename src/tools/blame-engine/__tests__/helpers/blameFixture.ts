@@ -1,5 +1,6 @@
 import { countingRunner } from '@tests/helpers/countingRunner';
-import { createMemoryCacheStore, type CacheStore } from '@tools/cache-store';
+import type { CacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import type { GitRunner } from '@tools/git';
 import { createKeyMemory } from '@tools/key-memory';
 import type { RepoWorktree } from '@tools/repo';

@@ -76,7 +76,7 @@ export interface DiskCacheStoreOptions {
   readonly now?: () => number;
   /** The roll-over size; defaults to 16 MiB. Tests use small shards. */
   readonly rollBytes?: number;
-  /** Runs a task later, off the user path; defaults to an unreferenced timer. */
+  /** Runs a task later, off the user path; defaults to a timer that holds no process open for a task with a delay. */
   readonly defer?: (task: () => void, delayMs: number) => { cancel(): void };
   /** Receives one line per index load and maintenance pass: counts and times only. */
   readonly log?: (line: string) => void;

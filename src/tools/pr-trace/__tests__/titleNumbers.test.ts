@@ -1,6 +1,6 @@
 // filid:contract AC-pr-trace-title-numbers
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import type { Sha } from '@tools/git';
 import {
   merged,

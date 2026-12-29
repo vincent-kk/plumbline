@@ -10,7 +10,7 @@ import {
   createCommitInfoReader,
   isToBeCommitted,
 } from '@tools/blame-engine';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import type { GitRunner } from '@tools/git';
 import { READ_SUBCOMMANDS } from '@tools/git/constants/pinnedInvocation';
 import { isAbsentAt } from '@tools/blame-engine/lib/engine/utils/isAbsentAt';

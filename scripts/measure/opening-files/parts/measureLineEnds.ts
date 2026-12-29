@@ -1,6 +1,6 @@
 import { performance } from 'node:perf_hooks';
 import { lineGroup } from '@tools/blame-engine';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { readHead } from '@tools/repo';
 import type { MeasuredCopy } from '../copyRepository';
 import { spread } from '../spread';

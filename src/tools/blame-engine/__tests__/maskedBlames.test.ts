@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { TestRepository } from '@tests/helpers/testRepository';
 import { createKeyMemory } from '@tools/key-memory';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { testRunner } from '@tests/helpers/countingRunner';
 import { createMaskedBlames } from '../lib/engine/memory/createMaskedBlames';
 import { encodeEntry } from '../lib/entry/encodeEntry';

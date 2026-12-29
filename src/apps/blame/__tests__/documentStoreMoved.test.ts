@@ -14,7 +14,7 @@ import {
   isUncommitted,
   readWriteTime,
 } from '@tools/blame-engine';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { createKeyMemory } from '@tools/key-memory';
 import {
   createRepoLocator,

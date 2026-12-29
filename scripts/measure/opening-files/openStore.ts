@@ -6,7 +6,7 @@ import { createDocumentStore } from '@apps/blame/lib/documents/createDocumentSto
 import type { DocumentRecord } from '@apps/blame/types/documentRecord';
 import { FakeDocument } from '@tests/helpers/fakeDocument';
 import { isToBeCommitted, readWriteTime } from '@tools/blame-engine';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { readFileMark, readHead, type RepoChange } from '@tools/repo';
 import type { MeasuredCopy } from './copyRepository';
 import { startEngine } from './startEngine';

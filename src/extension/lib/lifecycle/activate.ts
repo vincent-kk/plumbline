@@ -6,7 +6,7 @@ import {
   isToBeCommitted,
   readWriteTime,
 } from '@tools/blame-engine';
-import { resolveCacheFolder } from '@tools/cache-store';
+import { openCacheStore, resolveCacheFolder } from '@tools/cache-store';
 import { createGitRunner, createGitWriter } from '@tools/git';
 import { readCandidates, repositoryUrl } from '@tools/github';
 import { createKeyMemory } from '@tools/key-memory';
@@ -39,7 +39,6 @@ import {
   ROW_COMMANDS,
 } from '../../constants/commands';
 import { SCREENS } from '../../constants/screens';
-import { openCacheStore } from '../cache/openCacheStore';
 import { createMessageWriter } from '../commit-message/createMessageWriter';
 import { modelOf } from '../commit-message/modelOf';
 import { openGit } from '../commit-message/openGit';

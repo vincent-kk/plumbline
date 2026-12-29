@@ -1,7 +1,7 @@
 // filid:contract AC-extension-github-events
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { testRunner } from '@tests/helpers/countingRunner';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { createPullRequests } from '../lib/github/createPullRequests';
 import { concernsGithub } from '../lib/settings/concernsGithub';
 

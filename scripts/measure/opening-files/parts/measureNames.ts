@@ -1,7 +1,7 @@
 import { performance } from 'node:perf_hooks';
 import { symbolCommits } from '@apps/code-lens/lib/symbolCommits';
 import type { FileBlame } from '@tools/blame-engine';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { readHead, type RepoWorktree } from '@tools/repo';
 import type { MeasuredCopy } from '../copyRepository';
 import { spread } from '../spread';

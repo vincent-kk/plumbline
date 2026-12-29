@@ -1,5 +1,6 @@
 import { countingRunner, testRunner } from '@tests/helpers/countingRunner';
-import { createMemoryCacheStore, type CacheStore } from '@tools/cache-store';
+import type { CacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import type { GitRunner, Sha } from '@tools/git';
 import type {
   CommitPulls,

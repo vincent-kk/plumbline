@@ -2,7 +2,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createMemoryCacheStore, type CacheStore } from '@tools/cache-store';
+import type { CacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { bytes, countedEngine } from './helpers/blameFixture';
 import { dropObject } from './helpers/dropObject';
 import {

@@ -1,7 +1,3 @@
-export { createMemoryCacheStore } from './lib/memory/createMemoryCacheStore';
-export {
-  createDiskCacheStore,
-  resolveCacheFolder,
-  type ShardLimits,
-} from './shard-store';
+export { openCacheStore } from './lib/openCacheStore';
+export { resolveCacheFolder } from './shard-store';
 export type { CacheStore } from './types/cacheStore';

@@ -1,6 +1,7 @@
 // filid:contract AC-pr-trace-entries
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createMemoryCacheStore, type CacheStore } from '@tools/cache-store';
+import type { CacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import type { GithubRepository } from '@tools/github';
 import {
   ENTRY_LAYOUT,

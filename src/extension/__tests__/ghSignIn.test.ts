@@ -1,7 +1,7 @@
 // filid:contract AC-extension-gh-sign-in
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { testRunner } from '@tests/helpers/countingRunner';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { fakeGh } from '@tools/github/__tests__/helpers/fakeGh';
 import { fakeGithub } from '@tools/github/__tests__/helpers/fakeGithub';
 import { historyFixture } from '@tools/pr-trace/__tests__/helpers/historyFixture';

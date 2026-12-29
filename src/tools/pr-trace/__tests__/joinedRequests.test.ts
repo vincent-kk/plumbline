@@ -1,7 +1,7 @@
 // filid:contract AC-pr-trace-joined
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { testRunner } from '@tests/helpers/countingRunner';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { merged, tracerFixture } from './helpers/tracerFixture';
 import { watchedCommit } from './helpers/watchedCommit';
 

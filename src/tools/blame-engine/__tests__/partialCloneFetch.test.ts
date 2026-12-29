@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { addManyPacks } from '@tests/helpers/addManyPacks';
 import { testRunner } from '@tests/helpers/countingRunner';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { bytes, countedEngine } from './helpers/blameFixture';
 import {
   editRepeatedly,

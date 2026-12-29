@@ -17,7 +17,7 @@ import {
   readWriteTime,
 } from '@tools/blame-engine';
 import { readLineDiff } from '@tools/blame-engine/history';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { createKeyMemory } from '@tools/key-memory';
 import { fakePullRequests } from '@tools/pull-words/__tests__/helpers/fakePullRequests';
 import {

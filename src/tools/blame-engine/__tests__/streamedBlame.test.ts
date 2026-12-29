@@ -4,7 +4,7 @@ import * as path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { testRunner } from '@tests/helpers/countingRunner';
 import { TestRepository } from '@tests/helpers/testRepository';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { BLAME_NAMESPACE } from '../constants/blameFormat';
 import { encodeEntry } from '../lib/entry/encodeEntry';
 import { serializeKey } from '../lib/entry/serializeKey';

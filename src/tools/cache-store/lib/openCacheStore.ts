@@ -1,9 +1,6 @@
-import {
-  createDiskCacheStore,
-  createMemoryCacheStore,
-  type CacheStore,
-  type ShardLimits,
-} from '@tools/cache-store';
+import { createDiskCacheStore, type ShardLimits } from '../shard-store';
+import type { CacheStore } from '../types/cacheStore';
+import { createMemoryCacheStore } from './memory/createMemoryCacheStore';
 
 /** How a log line ends when the memory store is used. */
 const IN_MEMORY = 'results stay in memory';
@@ -17,7 +14,7 @@ const NO_FOLDER_LOG = 'no user cache folder on this host';
 /** The code logged for an error that has none. */
 const UNKNOWN_CODE = 'error';
 
-/** The cache store the extension hands to the engine; it chooses its kind on the first `open`. */
+/** The cache store that a program hands to its engine; it chooses its kind on the first `open`. */
 export interface OpenedCacheStore extends CacheStore {
   /** Opens the disk store over the folder, or the memory store; later calls do nothing. */
   open(): void;
@@ -27,7 +24,7 @@ export interface OpenedCacheStore extends CacheStore {
 }
 
 /**
- * Creates the extension's cache store (card `cs-9`): nothing is made until `open`, which
+ * Creates the cache store of a program (card `cs-9`): nothing is made until `open`, which
  * opens the disk store over `folder` or, when there is no folder or it cannot be made,
  * the memory store with one log line. Before `open` every lookup misses.
  * @param folder - The user cache folder, or `undefined` on a host without one.

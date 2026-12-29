@@ -18,7 +18,7 @@ import { encodeEntry } from '@tools/blame-engine/lib/entry/encodeEntry';
 import { serializeKey } from '@tools/blame-engine/lib/entry/serializeKey';
 import { runBlame } from '@tools/blame-engine/lib/engine/runBlame';
 import { blameOptionsFor } from '@tools/blame-engine/lib/options/blameOptionsFor';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { createGitRunner } from '@tools/git';
 import { createKeyMemory } from '@tools/key-memory';
 import type { RepoWorktree } from '@tools/repo';

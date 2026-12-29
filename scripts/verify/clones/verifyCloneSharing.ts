@@ -16,7 +16,7 @@ import { sameTable } from '@tools/blame-engine/lib/engine/sameTable';
 import { serializeKey } from '@tools/blame-engine/lib/entry/serializeKey';
 import { blameOptionsFor } from '@tools/blame-engine/lib/options/blameOptionsFor';
 import { hashIgnoreRevsFile } from '@tools/blame-engine/lib/options/hashIgnoreRevsFile';
-import { createDiskCacheStore } from '@tools/cache-store';
+import { createDiskCacheStore } from '@tools/cache-store/shard-store/lib/store/createDiskCacheStore';
 import { createGitRunner } from '@tools/git';
 import { createKeyMemory } from '@tools/key-memory';
 import { createRepoLocator, type RepoWorktree } from '@tools/repo';

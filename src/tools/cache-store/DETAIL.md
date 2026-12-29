@@ -16,8 +16,11 @@ This document records the decisions of this module.
 - `stats().bytes` counts value bytes only.
 - The memory store holds 64 MB of values, and those that nobody asked for longest go: it stands in for a whole session where there is no folder
   or no hard links, and an entry that went is only a miss. The setting for the size on the disk does not change this.
+- `openCacheStore` chooses between the two stores for a program. Nothing is made before `open`, so that a program touches the disk
+  when it needs an answer and not when it starts. Without a folder, or when it cannot be made, the memory store serves for the
+  session and one log line says so.
 - The disk store is the child fractal `shard-store`; this module's entry point
-  re-exports what the extension builds it with.
+  passes on the choice of its folder.
 
 ## Acceptance Criteria
 
@@ -25,6 +28,11 @@ This document records the decisions of this module.
 
 - Namespaces stay apart, keys compare as bytes, the later `put` wins, values are
   copied, `stats` counts entries and value bytes, and those unused for longest go at the limit.
+
+### AC-cache-store-open — which store serves
+
+- No file is made before the first open, the memory store serves when there is no
+  folder or it cannot be made, and two stores over one folder share entries.
 
 ## Last Updated
 

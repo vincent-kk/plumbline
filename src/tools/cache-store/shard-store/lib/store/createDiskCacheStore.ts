@@ -49,10 +49,15 @@ const EMPTY_MAINTENANCE: MaintenanceReport = {
   ms: 0,
 };
 
-/** An unreferenced timer, so a pending task never keeps the process alive. */
+/**
+ * A timer that keeps the process alive only for a task that is due at once, such as the load of the index: a short program
+ * that waits for `ready` would else end before it, without a word.
+ */
 const laterByTimer = (task: () => void, delayMs: number) => {
   const timer = setTimeout(task, delayMs);
-  timer.unref();
+  if (delayMs > 0) {
+    timer.unref();
+  }
   return { cancel: () => clearTimeout(timer) };
 };
 

@@ -16,7 +16,7 @@ import {
   isToBeCommitted,
   readWriteTime,
 } from '@tools/blame-engine';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { createKeyMemory } from '@tools/key-memory';
 import { createRepoLocator, readFileMark, readHead } from '@tools/repo';
 import { documentStates } from '@tools/revisions/lib/documents/documentStates';

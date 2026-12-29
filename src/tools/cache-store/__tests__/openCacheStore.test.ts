@@ -1,9 +1,9 @@
-// filid:contract AC-extension-cache
+// filid:contract AC-cache-store-open
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { openCacheStore } from '../lib/cache/openCacheStore';
+import { openCacheStore } from '../lib/openCacheStore';
 
 const LIMITS = () => ({ maxBytes: 1 << 30, maxIdleMs: 86_400_000 });
 const bytes = (text: string) => Uint8Array.from(Buffer.from(text));

@@ -2,7 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { TestRepository } from '@tests/helpers/testRepository';
 import type { RepoWorktree } from '@tools/repo';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { bytes, countedEngine } from './blameFixture';
 
 export const numbered = (edits: Record<number, string> = {}) =>

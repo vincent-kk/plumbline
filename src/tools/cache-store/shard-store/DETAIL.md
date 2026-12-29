@@ -4,8 +4,8 @@
 
 The requirements are the cards `cs-3` to `cs-11`.
 This document records the disk format, the decisions of this module,
-and the acceptance groups the tests bind. The extension builds the store with
-`createDiskCacheStore` and chooses its folder with `resolveCacheFolder`.
+and the acceptance groups the tests bind. `openCacheStore` of the parent builds the store with
+`createDiskCacheStore`; a program chooses the folder with `resolveCacheFolder`.
 
 ## API Contracts
 
@@ -62,6 +62,8 @@ files with 0600; Windows keeps no mode, and the rights of the user's own folder 
   scanned: rolling cannot explain it. An index entry whose length is below 16 or above
   4 MiB + 16, whose offset is inside the shard header, or whose record ends past the
   covered bytes throws the whole index file away.
+- **Short programs.** The load of the index keeps the process alive, and maintenance never does. A command that waits for
+  `ready` would else end with success and without an answer, and one that has answered would stay for seconds.
 - **Readiness.** `ready` resolves once index files are read, the remaining shards are
   scanned, and one catch-up has run. Until then `get` answers `undefined` at once; a
   `put` appends and its record is picked up by that catch-up.
@@ -162,6 +164,10 @@ files with 0600; Windows keeps no mode, and the rights of the user's own folder 
 - The `CacheStore` contract holds across instances, a lookup before `ready` is a miss
   without waiting, and records of other instances are found after a catch-up. A folder that is gone is made again; a
   write or a pass that fails is told by its code.
+
+### AC-shard-store-short-process — a program that ends soon
+
+- A process that does nothing but wait for `ready` hears of it, and then ends by itself while the store is still open.
 
 ### AC-shard-store-link-failure — hard link failure
 

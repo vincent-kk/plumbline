@@ -52,11 +52,8 @@ groups the tests bind.
 - `plumbline.git.maxProcesses` is read once, when the runner is made; its description says that a change needs a
   reload. Every other setting is read at each use.
 - `activate` builds the runner, the cache store and the module objects and hands them
-  to the lenses; it starts no git. `openCacheStore` opens the disk store in the user
-  cache folder when the first file document is shown, just before the git version
-  check, so the index loads beside the first git calls; it keeps the memory store
-  when the host has no cache folder or the folder cannot be created, and logs one line
-  then. In `ExtensionMode.Test` the folder is `PLUMBLINE_TEST_CACHE_DIR`, or the memory
+  to the lenses; it starts no git. It opens the cache store when the first file document is shown, just before the git version
+  check, so the index loads beside the first git calls. In `ExtensionMode.Test` the folder is `PLUMBLINE_TEST_CACHE_DIR`, or the memory
   store when that is unset, so tests never write to the user's cache. The size and idle
   limits are read from the settings at every maintenance pass. Every ended git run becomes one line of
   the `Plumbline` log output channel through `formatRunRecord`.
@@ -273,11 +270,6 @@ Each group is bound by one test file through its `filid:contract` marker.
   as their defaults. The setting keys, the watched groups and the display choices match
   the manifest.
 
-### AC-extension-cache — cache store choice
-
-- No file is made before the first open, the memory store serves when there is no
-  folder or it cannot be made, and two stores over one folder share entries.
-
 ### AC-extension-optimize — Optimize Repository
 
 - A missing git or one below the minimum version starts no git call and shows the reason;
@@ -348,6 +340,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 - `package.json` is private and no script publishes to npm, while changesets still raise the version. The package has the licence and the
   notices, and of the folders only the bundle and the pictures; those of the README, in `assets/page`, are read from the repository.
+- The compiler of TypeScript is in no other file of the extension than that of its thread, and `NOTICE.md` names it.
 
 ### AC-extension-title-answer — a button in a title bar that one waits for
 

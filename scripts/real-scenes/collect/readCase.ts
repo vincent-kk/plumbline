@@ -13,7 +13,7 @@ import {
 import { lineOrigin } from '@tools/blame-engine/history/lib/lineOrigin';
 import { namedCommitIds } from '@tools/commit-facts/lib/message/namedCommitIds';
 import { createPullTracer } from '@tools/pr-trace';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import type { GitError, GitRunner, Result, Sha } from '@tools/git';
 import { createKeyMemory } from '@tools/key-memory';
 import { createRepoLocator, readHead } from '@tools/repo';

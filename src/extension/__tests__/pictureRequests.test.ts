@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { testRunner } from '@tests/helpers/countingRunner';
 import { WORKTREE } from '@tests/helpers/fakeDependencies';
 import { authorFigure } from '@tools/author-pictures/lib/draw/authorFigure';
-import { createMemoryCacheStore } from '@tools/cache-store';
+import { createMemoryCacheStore } from '@tools/cache-store/lib/memory/createMemoryCacheStore';
 import { requestBytes } from '@tools/https-request';
 import type { RepoWorktree } from '@tools/repo';
 import { createPullRequests } from '../lib/github/createPullRequests';

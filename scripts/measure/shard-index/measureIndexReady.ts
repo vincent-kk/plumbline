@@ -13,7 +13,7 @@ import { createAppender } from '@tools/cache-store/shard-store/lib/append/create
 import { listFolder } from '@tools/cache-store/shard-store/lib/files/listFolder';
 import { shardFileName } from '@tools/cache-store/shard-store/lib/format/shardFileName';
 import { indexShard } from '@tools/cache-store/shard-store/lib/index/indexShard';
-import { createDiskCacheStore } from '@tools/cache-store';
+import { createDiskCacheStore } from '@tools/cache-store/shard-store/lib/store/createDiskCacheStore';
 
 const at = process.argv.indexOf('--work');
 const parent = path.resolve(at > 0 ? process.argv[at + 1]! : os.tmpdir());

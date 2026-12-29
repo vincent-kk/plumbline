@@ -4,13 +4,13 @@
 // stays open after its extension host has ended is closed, and the last line tells how many were.
 // Expects dist/extension.js to be built first (the test:extension script does that).
 // It runs the full suite, then a session that opens a file with the window, then two
-// windows at once, then a session with pull requests, which --only-pulls runs alone, then
-// one behind a proxy, which --only-proxy runs alone. On macOS
+// windows at once: --only-windows runs these alone. Then come a session with pull requests, which --only-pulls runs alone, and
+// one behind a proxy, which --only-proxy runs alone. Two of these options together run both parts. On macOS
 // the windows stay off the screen unless --show-window is given.
 // --only-graph runs the check of the branch graph alone.
 // --graph-source <repository> only measures the graph of a repository, which is only read: from the press that opens the
 // tab to its page, its rows, their titles, the numbers of pull requests and the row of what is not committed.
-// Usage: pnpm run test:extension [--show-window] [--only-proxy | --only-pulls | --only-graph | --graph-source <repository>]
+// Usage: pnpm run test:extension [--show-window] [--only-windows] [--only-pulls] [--only-proxy] | --only-graph | --graph-source <repository>
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import * as esbuild from 'esbuild';
@@ -27,6 +27,7 @@ import { openSessions } from './windowSessions.mjs';
 // Throws on an option it does not know, before anything is built or started.
 const {
   'show-window': showWindow,
+  'only-windows': onlyWindows,
   'only-proxy': onlyProxy,
   'only-pulls': onlyPulls,
   'only-graph': onlyGraph,
@@ -34,6 +35,7 @@ const {
 } = parseArgs({
   options: {
     'show-window': { type: 'boolean', default: false },
+    'only-windows': { type: 'boolean', default: false },
     'only-proxy': { type: 'boolean', default: false },
     'only-pulls': { type: 'boolean', default: false },
     'only-graph': { type: 'boolean', default: false },
@@ -110,13 +112,14 @@ try {
       PLUMBLINE_TEST_CACHE_DIR: cacheDir,
     });
   } else {
-    if (!onlyProxy && !onlyPulls) {
+    const isWhole = !onlyWindows && !onlyPulls && !onlyProxy;
+    if (isWhole || onlyWindows) {
       await runWindowSessions(launchArgs);
     }
-    if (!onlyProxy) {
+    if (isWhole || onlyPulls) {
       await runPullSession(launchArgs);
     }
-    if (!onlyPulls) {
+    if (isWhole || onlyProxy) {
       await runProxySession(launchArgs);
     }
   }

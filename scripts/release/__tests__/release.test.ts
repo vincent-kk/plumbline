@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { jobsFor } from '../../ci/plan/jobsFor.mjs';
 import { notesOf } from '../lib/notesOf.mjs';
 import { testedRun } from '../lib/testedRun.mjs';
 import { whyNot } from '../lib/whyNot.mjs';
@@ -55,30 +56,35 @@ describe('what is in the way of a release', () => {
 
 describe('the checks of a release', () => {
   const job = (name: string, conclusion = 'success') => ({ name, conclusion });
+  const { jobs: planned } = jobsFor({
+    ...{ isByHand: false, isRelease: true, changed: [], inputs: {} },
+  });
   const ALL = [
-    ...[job('Types'), job('Tests on ubuntu-26.04'), job('Tests on macos-26')],
-    ...[job('Tests on windows-2025'), job('ci')],
+    ...[job('Plan'), ...planned.map(({ name }) => job(name)), job('ci')],
   ];
 
-  it('are enough when the tests have passed', () => {
+  it('are enough when the tests that GitHub plans for a release have passed', () => {
     expect(testedRun({ conclusion: 'success', jobs: ALL })).toBe(undefined);
   });
 
-  it('are not enough when they left out tests, as for documents or macOS in a pull request', () => {
-    const left = ALL.map(({ name }) =>
-      name.includes('ests') ? job(name, 'skipped') : job(name),
-    );
-    expect(testedRun({ conclusion: 'success', jobs: left })).toContain('left');
-    const some = ALL.filter(({ name }) => !name.includes('macos'));
-    expect(testedRun({ conclusion: 'success', jobs: some })).toBe(
-      'The checks left out: Tests on macos.',
-    );
+  it.each([
+    ['skipped', ALL.map(({ name }) => job(name, 'skipped')), 'on windows'],
+    ['related', ALL.map(({ name }) => job(`Related ${name}`)), 'on windows'],
+    [
+      ...['without macOS', ALL.filter(({ name }) => !name.includes('macos'))],
+      'The checks left out: unit tests on macos, window tests on macos.',
+    ],
+    [
+      ...['without a window', ALL.filter(({ name }) => !/\(window/.test(name))],
+      'left out: window tests on ubuntu',
+    ],
+  ] as const)('are not enough when tests were %s', (_, jobs, wanted) => {
+    expect(testedRun({ conclusion: 'success', jobs })).toContain(wanted);
   });
 
   it('name what failed or got no machine', () => {
-    const jobs = [job('Tests on macos-26', 'cancelled'), ...ALL];
+    const jobs = [job('Tests on macos-26 (unit 1/2)', 'cancelled'), ...ALL];
     const told = testedRun({ conclusion: 'failure', jobs });
-    expect(told).toContain('Tests on macos-26');
-    expect(told).not.toContain('Types');
+    expect(told).toBe('The checks did not pass: Tests on macos-26 (unit 1/2).');
   });
 });

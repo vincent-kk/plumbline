@@ -21,6 +21,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
+    "test:related": "node scripts/test-scope/testRelated.mjs",
     "test:apple-git": "PLUMBLINE_TEST_GIT=/usr/bin vitest run",
     "test:watch": "vitest",
     "test:extension": "pnpm --filter plumbline run test:extension",

@@ -1,7 +1,7 @@
 /**
  * The unit tests that GitHub leaves out, as patterns of their files in each project of vitest.config.ts. They ask what the products make
- * of an answer of git or GitHub, in very many cases, which is the same on every system, and take most of the time there. The machine
- * of the developer runs them. What can differ from system to system stays: how programs are started and stopped, how files are kept,
+ * of an answer of git or GitHub, in very many cases, or judge the text of the source, which is the same on every system, and take most
+ * of the time there. The machine of the developer runs them. What can differ from system to system stays: how programs are started and stopped, how files are kept,
  * named and watched, and one test of each part that is left out here.
  */
 export const LEFT_TO_DEVELOPERS = {
@@ -29,5 +29,5 @@ export const LEFT_TO_DEVELOPERS = {
     'src/extension/__tests__/reviewCheckout.test.ts',
     'src/tools/revisions/__tests__/fetching.test.ts',
   ],
-  repository: ['scripts/source-rules/__tests__/slowPatterns.test.ts'],
+  repository: ['scripts/source-rules/**'],
 } as const satisfies Record<string, readonly string[]>;

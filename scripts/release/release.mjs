@@ -21,7 +21,7 @@ const WORKFLOW = 'verify.yml';
 /** A push is known to the list of runs after some seconds. */
 const LOOKS = 24;
 const LOOK_MS = 5_000;
-/** Between two looks at a run that takes a quarter of an hour. */
+/** Between two looks at a run that takes some minutes. */
 const WAIT_MS = 30_000;
 
 /** Ends the script with a sentence instead of a trace. */
@@ -147,9 +147,7 @@ async function endOf(run) {
 }
 
 const id = await findRun();
-console.log(
-  `Waiting for the checks, run ${id}. This takes a quarter of an hour or more.`,
-);
+console.log(`Waiting for the checks, run ${id}. This takes about ten minutes.`);
 const checked = await endOf(id);
 const fault = testedRun(checked);
 if (fault !== undefined) {

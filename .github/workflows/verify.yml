@@ -1,6 +1,7 @@
-# Runs what can go otherwise on another system than the one of the developer: the essential unit tests and those in a real window.
-# All unit tests run on the machine of the developer before a push (`pnpm run verify`), and here only by hand. Every step calls a
-# script that also runs there; no test logic lives here.
+# Runs what can go otherwise on another system than the one of the developer: the essential unit tests and those in a real window, and
+# of these only the ones that the change can break. Types, format, lint and all unit tests run on the machine of the developer
+# before a push (`pnpm run verify`). A run is to end within ten minutes, so the parts of a slow system run side by side. Every step
+# calls a script that also runs there; no test logic lives here.
 name: Verify
 
 on:
@@ -20,7 +21,7 @@ on:
         options: [all, unit tests, window tests]
         default: all
       every-test:
-        description: Every unit test, not only the essential ones; most of an hour on Windows
+        description: Every unit test, not only the essential ones; about half an hour on Windows
         type: boolean
       tests:
         description: Only these unit tests, such as packages/tools/src/git, or window tests, such as --only-graph; empty for all
@@ -42,79 +43,50 @@ defaults:
     shell: bash
 
 jobs:
-  # Documents can break only the format, so nothing else runs when nothing but them changed.
-  changes:
-    name: Changes
+  # `scripts/ci/plan/jobsFor.mjs` is the one place that says which systems and parts a run has.
+  plan:
+    name: Plan
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
-      only-documents: ${{ steps.tell.outputs.only-documents }}
+      since: ${{ steps.plan.outputs.since }}
+      jobs: ${{ steps.plan.outputs.jobs }}
+      cli: ${{ steps.plan.outputs.cli }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # What changed is told by the history, and a release by its tag.
+          fetch-depth: 0
+      - id: plan
+        run: node scripts/ci/planTests.mjs | tee -a "$GITHUB_OUTPUT"
+        env:
+          BEFORE: ${{ github.event.before }}
+          INPUTS: ${{ toJSON(inputs) }}
+
+  # The limit of a step is below that of its job: a job that reaches its own is ended without its last steps.
+  tests:
+    name: ${{ matrix.name }}
+    needs: plan
+    if: ${{ needs.plan.outputs.jobs != '[]' }}
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: ${{ inputs.every-test && 75 || 15 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
-      - id: tell
-        run: node scripts/ci/tellChanges.mjs "$FROM" | tee -a "$GITHUB_OUTPUT"
-        env:
-          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
-
-  types:
-    name: Types
-    needs: changes
-    if: ${{ needs.changes.outputs.only-documents == 'false' && (!inputs.checks || inputs.checks == 'all') }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - uses: ./.github/actions/prepare
-      - run: pnpm run check-types
-
-  style:
-    name: Format and lint
-    if: ${{ !inputs.checks || inputs.checks == 'all' }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/prepare
-      - run: pnpm run format:check
-      - run: pnpm run lint
-
-  # One machine for each system, since those with macOS are scarce. The limit of a step is below that of its job: a job that
-  # reaches its own is ended without its last steps.
-  tests:
-    name: Tests on ${{ matrix.system }}
-    needs: changes
-    if: ${{ needs.changes.outputs.only-documents == 'false' }}
-    runs-on: ${{ matrix.system }}
-    timeout-minutes: ${{ inputs.every-test && 150 || 75 }}
-    strategy:
-      fail-fast: false
-      matrix:
-        # The one place that says which systems a run has. A pull request leaves out macOS, on which the extension is developed;
-        # master has it, before a release. That one has a processor of Intel, which the developer's has not, and those of Apple
-        # were short: a job that gets no machine within a quarter of an hour is given up.
-        system: ${{ fromJSON(
-          inputs.systems == 'linux' && '["ubuntu-26.04"]'
-          || inputs.systems == 'windows' && '["windows-2025"]'
-          || inputs.systems == 'macos' && '["macos-26-intel"]'
-          || (inputs.systems == 'linux+windows' || github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/try/') && github.event_name == 'push') && '["ubuntu-26.04", "windows-2025"]'
-          || '["ubuntu-26.04", "macos-26-intel", "windows-2025"]') }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/prepare
-      - run: pnpm run bundle
       - name: Unit tests
-        if: ${{ inputs.checks != 'window tests' }}
-        run: pnpm run test $WORKERS $TESTS
+        if: ${{ matrix.kind == 'unit' }}
+        run: pnpm run bundle && pnpm run test:related --since="$SINCE" $OPTIONS $WORKERS $TESTS
         env:
+          SINCE: ${{ needs.plan.outputs.since }}
+          OPTIONS: ${{ matrix.options }}
           TESTS: ${{ inputs.tests }}
           # Those that are named or asked for run, whether they are essential or not.
           PLUMBLINE_TESTS: ${{ !inputs.tests && !inputs.every-test && 'essential' || '' }}
@@ -122,40 +94,44 @@ jobs:
           WORKERS: ${{ runner.os == 'Windows' && '--maxWorkers=1 --minWorkers=1' || '' }}
           # The one that users start: it starts the true git and waits for it. This shell would find the true one first.
           PLUMBLINE_TEST_GIT: ${{ runner.os == 'Windows' && 'C:\Program Files\Git\cmd' || '' }}
-        timeout-minutes: ${{ inputs.every-test && 105 || 35 }}
+        timeout-minutes: ${{ inputs.every-test && 60 || 10 }}
       # The file names the version of VS Code that the tests download.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: ${{ !cancelled() && inputs.checks != 'unit tests' }}
+        if: ${{ matrix.kind == 'window' }}
         with:
           path: apps/vscode/.vscode-test/vscode-*
           key: vscode-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/vscode/scripts/vscodeBuild.mjs') }}
       - name: Window tests with the windows on the screen
-        if: ${{ !cancelled() && inputs.checks != 'unit tests' }}
-        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} pnpm run test:extension --show-window $TESTS
+        if: ${{ matrix.kind == 'window' }}
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} pnpm run test:extension --show-window $OPTIONS $TESTS
         env:
+          OPTIONS: ${{ matrix.options }}
           TESTS: ${{ inputs.checks == 'window tests' && inputs.tests || '' }}
-        timeout-minutes: 30
+        timeout-minutes: 10
       - if: failure()
         uses: ./.github/actions/tell-failures
         with:
-          name: tests-${{ matrix.system }}
+          name: tests-${{ strategy.job-index }}
 
   # Whoever installs the command-line tool brings a Node of their own. This is the oldest that `engines` in apps/cli/package.json allows.
   oldest-node:
     name: Command-line tool with the oldest Node
-    needs: changes
-    if: ${{ needs.changes.outputs.only-documents == 'false' && (!inputs.checks || inputs.checks == 'all') }}
+    needs: plan
+    if: ${{ needs.plan.outputs.cli == 'true' }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: ./.github/actions/prepare
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.21.0
-      - run: pnpm run test --project cli
+      - run: pnpm run test:related --since="$SINCE" --project cli
+        env:
+          SINCE: ${{ needs.plan.outputs.since }}
       - if: failure()
         uses: ./.github/actions/tell-failures
         with:
@@ -163,7 +139,7 @@ jobs:
 
   # The one job to ask for before a merge: it fails unless every other passed or was left out on purpose.
   ci:
-    needs: [changes, types, style, tests, oldest-node]
+    needs: [plan, tests, oldest-node]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5

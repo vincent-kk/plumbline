@@ -14,6 +14,12 @@
   package, and what crosses two of them, such as an entry point of `packages/tools` and its users, belongs to neither.
 - One run of Vitest at the top has the tests of all packages. A run for each package would bring its own workers, and together they
   would take more of the machine than `vitest.config.ts` allows.
+- What gives the same answer on every system, such as types, format, lint and the rules of `source-rules/`, is left to `pnpm run verify`.
+  GitHub runs what can go otherwise on another system, and of that only what the change can break, so that a run ends within ten minutes.
+- A release is the backstop of that choice: while the version of the extension has no tag, `master` runs every essential test, on macOS
+  too. A mistake of the choice, or a run of `master` that failed and was passed over, is found there and not by a user.
+- A run on another branch than `master` compares with the point at which the branch left it. A newer push ends the run of the older one, so
+  what changed since the last push alone would leave tests out that never ran to their end.
 
 ## Acceptance Criteria
 
@@ -49,6 +55,16 @@
 ### AC-scripts-left-out-way — the one way to leave a test out
 
 - `needs` alone leaves a test out. No test asks for a system by its name, which would hide that a system can do a thing after all.
+
+### AC-scripts-related-tests — which tests a change can break
+
+- Those that import a changed file, however far away, and those of a package that open a file by its path when anything changed in
+  that package or in what it is made of: no import tells of such a file. Every test, when that cannot be known or when all rest on the file.
+
+### AC-scripts-github-jobs — what GitHub runs
+
+- Nothing for documents, the window tests only for what is in the window, and macOS only for a release or by hand. A run that left tests
+  out says so in the names of its jobs, and `release/` takes none of these for a tested version.
 
 ## Last Updated
 

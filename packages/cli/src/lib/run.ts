@@ -93,12 +93,8 @@ export async function run(
           return EXIT.failed;
         }
         answer(command.isJson ? JSON.stringify(read.value) : read.text);
-        if (needsSignIn(read.pulls)) {
-          tell(SIGN_IN);
-        }
-        if ('isCut' in read.value && read.value.isCut) {
-          tell(IS_CUT);
-        }
+        if (needsSignIn(read.pulls)) tell(SIGN_IN);
+        if ('isCut' in read.value && read.value.isCut) tell(IS_CUT);
         return EXIT.answered;
       } finally {
         session.value.close();

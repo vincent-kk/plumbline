@@ -23,18 +23,19 @@ export function createLandingSearch(runner: GitRunner): LandingSearch {
   const searchMerges = createMergeSearch(runner);
   return async (wt, pair, signal) => {
     const chain = await chainOf(wt, pair.base, signal);
-    if (!chain.ok) {
-      return chain;
-    }
+    if (!chain.ok) return chain;
     if (chain.value.has(pair.commit)) {
       return { ok: true, value: { way: LANDING.direct, merges: [] } };
     }
     const found = await searchMerges(wt, pair, signal);
-    if (!found.ok) {
-      return found;
-    }
+    if (!found.ok) return found;
     const merges = found.value;
-    const way = merges.length > 0 ? LANDING.merged : LANDING.absent;
-    return { ok: true, value: { way, merges } };
+    return {
+      ok: true,
+      value: {
+        way: merges.length > 0 ? LANDING.merged : LANDING.absent,
+        merges,
+      },
+    };
   };
 }

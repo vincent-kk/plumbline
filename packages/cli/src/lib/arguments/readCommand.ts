@@ -75,9 +75,7 @@ export function readCommand(words: readonly string[]): Request {
       options: OPTIONS,
       allowPositionals: true,
     });
-    if (values.help) {
-      return { kind: 'help' };
-    }
+    if (values.help) return { kind: 'help' };
     return values.version
       ? { kind: 'version' }
       : commandOf(values, positionals);

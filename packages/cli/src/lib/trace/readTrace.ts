@@ -42,24 +42,18 @@ export async function readTrace(
   folder: string,
 ): Promise<Result<TraceAnswer, string>> {
   const located = await session.locator.locate(path.resolve(folder, file));
-  if (!located.ok) {
-    return failed(failureOf(located.error));
-  }
+  if (!located.ok) return failed(failureOf(located.error));
   if (located.value === undefined) {
     return failed(`${file} is in no git repository.`);
   }
   const { path: inTree, worktree } = located.value;
   const head = await readHead(session.runner, worktree);
-  if (!head.ok) {
-    return failed(failureOf(head.error));
-  }
+  if (!head.ok) return failed(failureOf(head.error));
   if (head.value === undefined) {
     return failed('This repository has no commit yet.');
   }
   const blamed = await session.engine.blameFile(worktree, inTree, head.value);
-  if (!blamed.ok) {
-    return failed(failureOf(blamed.error));
-  }
+  if (!blamed.ok) return failed(failureOf(blamed.error));
   const { blame, pendingStore } = blamed.value;
   const { from, to } = asked ?? { from: 1, to: blame.lineCount };
   if (to > blame.lineCount) {
@@ -73,17 +67,19 @@ export async function readTrace(
     // With an ignore file the first answer lacks marks that the extension shows, so that it is stored by a call of its own.
     pendingStore && session.engine.blameWithMarks(worktree, inTree, head.value),
   ]);
-  if (!infos.ok) {
-    return failed(failureOf(infos.error));
-  }
-  const commits = ids.map((id): CommitOfLines => ({
-    ...toldCommit(id, infos.value.get(id)),
-    lines: own.get(id) ?? [],
-  }));
+  if (!infos.ok) return failed(failureOf(infos.error));
   return {
     ok: true,
     value: {
-      ...{ file, lines: { from, to }, groups: groupByPull(commits, pulls) },
+      file,
+      lines: { from, to },
+      groups: groupByPull(
+        ids.map((id): CommitOfLines => ({
+          ...toldCommit(id, infos.value.get(id)),
+          lines: own.get(id) ?? [],
+        })),
+        pulls,
+      ),
       uncommitted: [...own]
         .filter(([id]) => isUncommitted(id))
         .flatMap(([, lines]) => lines),

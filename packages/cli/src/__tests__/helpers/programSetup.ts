@@ -50,14 +50,13 @@ export async function programSetup({
   /** What GitHub knows: the numbers of the pull requests by commit. */
   const numbers = new Map<string, readonly number[]>();
   const answerTo = ({ body, method, path: asked }: SeenRequest): FakeAnswer => {
-    if (isRefused) {
-      return { status: 404, body: { message: 'Not Found' } };
-    }
+    if (isRefused) return { status: 404, body: { message: 'Not Found' } };
     const pullsOf = (id: string) => (numbers.get(id) ?? []).map(pullOf);
     if (method === 'GET') {
       const [id = ''] = asked.match(ID) ?? [];
-      const pulls = pullsOf(id).map((pull) => ({ ...pull, state: 'closed' }));
-      return { body: pulls };
+      return {
+        body: pullsOf(id).map((pull) => ({ ...pull, state: 'closed' })),
+      };
     }
     const fields = (body.match(ID) ?? []).map((id, at) => [
       `c${at}`,
@@ -68,9 +67,16 @@ export async function programSetup({
         },
       },
     ]);
-    const known = { defaultBranchRef: { name: 'main' } };
-    const found = { ...known, ...Object.fromEntries(fields) };
-    return { body: { data: { repository: found } } };
+    return {
+      body: {
+        data: {
+          repository: {
+            defaultBranchRef: { name: 'main' },
+            ...Object.fromEntries(fields),
+          },
+        },
+      },
+    };
   };
   const server = await fakeGithub(answerTo);
   repository.run(['config', 'remote.origin.url', origin]);
@@ -116,10 +122,9 @@ export async function programSetup({
     partialClone: () => {
       const clone = repository.adopt('partial');
       repository.run(['config', 'uploadpack.allowFilter', 'true']);
-      const source = `file://${repository.root}`;
       repository.run([
         ...['clone', '-q', '--filter=blob:none', '--no-local'],
-        ...[source, clone.root],
+        ...[`file://${repository.root}`, clone.root],
       ]);
       return clone;
     },

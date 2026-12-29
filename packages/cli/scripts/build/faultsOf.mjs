@@ -15,9 +15,8 @@ const packageOf = (text) => PACKAGE.exec(text)?.[0] ?? text;
  * @returns A sentence for each fault.
  */
 export function faultsOf(metafile, { dependencies = {} }) {
-  const outputs = Object.values(metafile.outputs);
   const outside = new Set(
-    outputs
+    Object.values(metafile.outputs)
       .flatMap(({ imports }) => imports)
       .filter(({ external, path }) => external && !BUILT_IN.has(path))
       .map(({ path }) => packageOf(path)),

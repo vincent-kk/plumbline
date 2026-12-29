@@ -9,9 +9,7 @@ declare const PLUMBLINE_VERSION: string;
 // Whoever reads may have enough of it, as `head` has. That is no failure of the program.
 for (const stream of [process.stdout, process.stderr]) {
   stream.on('error', (error: NodeJS.ErrnoException) => {
-    if (error.code !== 'EPIPE') {
-      throw error;
-    }
+    if (error.code !== 'EPIPE') throw error;
   });
 }
 

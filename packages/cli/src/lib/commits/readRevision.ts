@@ -16,12 +16,8 @@ export async function readRevision(
   word: string,
 ): Promise<Result<Sha, string>> {
   const missing = { ok: false, error: `There is no commit ${word}.` } as const;
-  if (word === '' || NO_NAME.test(word)) {
-    return missing;
-  }
+  if (word === '' || NO_NAME.test(word)) return missing;
   const found = await resolveCommit(runner, wt, word);
-  if (!found.ok) {
-    return { ok: false, error: failureOf(found.error) };
-  }
+  if (!found.ok) return { ok: false, error: failureOf(found.error) };
   return found.value === undefined ? missing : { ok: true, value: found.value };
 }

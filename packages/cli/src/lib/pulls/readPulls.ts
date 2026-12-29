@@ -21,27 +21,23 @@ export async function readPulls(
   folder: string,
 ): Promise<Result<PullsAnswer, string>> {
   const found = await findWorktree(session, folder);
-  if (!found.ok) {
-    return found;
-  }
+  if (!found.ok) return found;
   const worktree = found.value;
   const all = await readRevisions(session, worktree, revisions);
-  if (!all.ok) {
-    return all;
-  }
+  if (!all.ok) return all;
   const ids = all.value.slice(0, COMMITS_MAX);
   const [infos, pulls] = await Promise.all([
     session.commits.read(worktree, ids),
     lookUpPulls(session, worktree, ids),
   ]);
-  if (!infos.ok) {
-    return { ok: false, error: failureOf(infos.error) };
-  }
-  const commits = ids.map((id) => toldCommit(id, infos.value.get(id)));
+  if (!infos.ok) return { ok: false, error: failureOf(infos.error) };
   return {
     ok: true,
     value: {
-      groups: groupByPull(commits, pulls),
+      groups: groupByPull(
+        ids.map((id) => toldCommit(id, infos.value.get(id))),
+        pulls,
+      ),
       isCut: ids.length < all.value.length,
     },
   };

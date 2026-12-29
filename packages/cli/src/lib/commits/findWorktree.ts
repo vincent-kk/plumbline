@@ -13,9 +13,7 @@ export async function findWorktree(
   folder: string,
 ): Promise<Result<RepoWorktree, string>> {
   const found = await locator.locate(path.join(folder, ANY_FILE));
-  if (!found.ok) {
-    return { ok: false, error: failureOf(found.error) };
-  }
+  if (!found.ok) return { ok: false, error: failureOf(found.error) };
   return found.value === undefined
     ? { ok: false, error: `${folder} is in no git repository.` }
     : { ok: true, value: found.value.worktree };

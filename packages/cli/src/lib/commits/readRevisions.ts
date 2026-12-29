@@ -27,9 +27,7 @@ export async function readRevisions(
     const ids: Sha[] = [];
     for (const end of ends) {
       const id = await readRevision(session, wt, end || 'HEAD');
-      if (!id.ok) {
-        return id;
-      }
+      if (!id.ok) return id;
       ids.push(id.value);
     }
     const [base = '', head] = ids;
@@ -38,9 +36,7 @@ export async function readRevisions(
       continue;
     }
     const listed = await listCommits(session.runner, wt, { base, head });
-    if (!listed.ok) {
-      return { ok: false, error: failureOf(listed.error) };
-    }
+    if (!listed.ok) return { ok: false, error: failureOf(listed.error) };
     listed.value.toReversed().forEach(({ id }) => found.add(id));
   }
   return { ok: true, value: [...found] };

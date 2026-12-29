@@ -23,18 +23,12 @@ export async function readLanded(
   folder: string,
 ): Promise<Result<LandedAnswer, string>> {
   const found = await findWorktree(session, folder);
-  if (!found.ok) {
-    return found;
-  }
+  if (!found.ok) return found;
   const worktree = found.value;
   const base = await readRevision(session, worktree, into);
-  if (!base.ok) {
-    return base;
-  }
+  if (!base.ok) return base;
   const all = await readRevisions(session, worktree, revisions);
-  if (!all.ok) {
-    return all;
-  }
+  if (!all.ok) return all;
   const ids = all.value.slice(0, COMMITS_MAX);
   const search = createLandingSearch(session.runner);
   const [infos, pulls, landings] = await Promise.all([
@@ -44,21 +38,19 @@ export async function readLanded(
       ids.map((commit) => search(worktree, { commit, base: base.value })),
     ),
   ]);
-  if (!infos.ok) {
-    return { ok: false, error: failureOf(infos.error) };
-  }
+  if (!infos.ok) return { ok: false, error: failureOf(infos.error) };
   const commits: LandedCommit[] = [];
   for (const [at, id] of ids.entries()) {
     const landing = landings[at]!;
-    if (!landing.ok) {
-      return { ok: false, error: failureOf(landing.error) };
-    }
+    if (!landing.ok) return { ok: false, error: failureOf(landing.error) };
     commits.push({
       ...toldCommit(id, infos.value.get(id)),
       ...landing.value,
       pull: pulls.get(id) ?? pullAnswer(undefined),
     });
   }
-  const isCut = ids.length < all.value.length;
-  return { ok: true, value: { into, commits, isCut } };
+  return {
+    ok: true,
+    value: { into, commits, isCut: ids.length < all.value.length },
+  };
 }

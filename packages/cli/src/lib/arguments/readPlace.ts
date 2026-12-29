@@ -11,13 +11,10 @@ export function readPlace(
   word: string,
 ): Pick<TraceCommand, 'file' | 'lines'> | undefined {
   const found = LINES.exec(word);
-  if (found === null) {
-    return { file: word };
-  }
+  if (found === null) return { file: word };
   const from = Number(found[1]);
   const to = Number(found[2] ?? found[1]);
-  const isPlace = found.index > 0 && from >= 1 && to >= from;
-  return isPlace
+  return found.index > 0 && from >= 1 && to >= from
     ? { file: word.slice(0, found.index), lines: { from, to } }
     : undefined;
 }

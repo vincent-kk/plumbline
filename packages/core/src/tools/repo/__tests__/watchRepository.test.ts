@@ -2,71 +2,11 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readGraphChanges } from '#core/features/graph/data';
-import { testRunner } from '#core/__tests__/helpers/countingRunner';
 import type { TestRepository } from '#core/__tests__/helpers/testRepository';
-import type { RepoChange, RepoWorktree } from '../types/repoWorktree';
-import {
-  createHearing,
-  heardBy,
-  HEARING_LIMIT,
-  Unheard,
-} from './helpers/hearing';
+import type { RepoWorktree } from '../types/repoWorktree';
+import { heardBy, HEARING_LIMIT, Unheard } from './helpers/hearing';
+import { flagsOf, observe } from './helpers/observe';
 import { seedUnheard } from './helpers/seedUnheard';
-import { untilOld } from './helpers/untilOld';
-import { createChangeGate } from '../lib/watch/createChangeGate';
-import { readWatchedStates } from '../lib/watch/readWatchedState';
-
-/** Longer than events gather and a look at a small repository takes. */
-const GATHERED_MS = 250;
-const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
-
-/** What some changes tell, taken together: the events of one command can come in several. */
-const flagsOf = (changes: readonly RepoChange[]) =>
-  (['head', 'refs', 'shallow', 'grafts', 'gone'] as const).filter((flag) =>
-    changes.some((change) => change[flag]),
-  );
-
-/** Starts a watch and sees that it is open. */
-const observe = async (wt: RepoWorktree) => {
-  const changes: RepoChange[] = [];
-  const index = { writes: 0 };
-  const hearing = createHearing(wt.commonDir);
-  let looks = 0;
-  const gate = createChangeGate({
-    open: hearing.open,
-    readFiles: (all) => readWatchedStates(all).finally(() => (looks += 1)),
-    onFailure: (error) => {
-      throw error;
-    },
-  });
-  await untilOld();
-  gate.watch(
-    wt,
-    (change) => changes.push(change),
-    () => (index.writes += 1),
-  );
-  const isStopped = () => changes.some(({ stopped }) => stopped);
-  await hearing.mark(isStopped);
-  // One without a name that came until now is of no write of the test.
-  hearing.names.delete(null);
-  // From then on the files are known.
-  await vi.waitFor(() => expect(looks).toBeGreaterThan(0));
-  if (isStopped()) {
-    // No wait would help: a sandbox, or a system out of watches, refuses to open one.
-    throw new Error('the system refused to watch the folder');
-  }
-  return {
-    ...{ changes, hearing, index },
-    /** Waits until the watch heard of these files, and gives all that it told since it was opened. */
-    told: async (...wanted: readonly string[]) => {
-      await hearing.hear(...wanted);
-      await pause(GATHERED_MS);
-      return flagsOf(changes);
-    },
-    dispose: () => gate.dispose(),
-  };
-};
 
 const worktreeOf = (
   root: string,
@@ -229,25 +169,6 @@ describe('the watch of a repository on real git', HEARING_LIMIT, () => {
       expect(await other.told(file)).toEqual([]);
       expect(own.index.writes).toBeGreaterThan(0);
       expect(other.index.writes).toBe(0);
-    }),
-  );
-
-  it(
-    'hears nothing of the index when it is only read',
-    heard(async () => {
-      const repo = seeded();
-      const watch = await observed(repo.worktree());
-      const index = path.join(repo.root, '.git/index');
-      const before = fs.statSync(index);
-      // git would note the new time in the index, if it may.
-      fs.utimesSync(path.join(repo.root, 'a.txt'), 1, 1);
-      await readGraphChanges(testRunner(), repo.worktree());
-      // The proof that needs no event: git writes another file and puts it in the place of this one.
-      const { ino, mtimeMs } = fs.statSync(index);
-      expect([ino, mtimeMs]).toEqual([before.ino, before.mtimeMs]);
-      fs.writeFileSync(path.join(repo.root, '.git/later'), '');
-      expect(await watch.told('later')).toEqual([]);
-      expect(watch.index.writes).toBe(0);
     }),
   );
 

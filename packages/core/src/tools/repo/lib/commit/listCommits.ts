@@ -9,15 +9,14 @@ import {
   type Sha,
   type Worktree,
 } from '#core/tools/git';
-import type { CommitSpan } from '../../types/comparison';
 
 /** Prints the id, the author by the name that `.mailmap` gives, the author's time and the title. */
 const FORM = fieldsForm(['%H', '%aN', '%at', '%s']);
 /** The oldest first, and none before one that it is built on. */
 const ORDER = ['--topo-order', '--reverse'];
 
-/** A commit of a pull request. The author and the title are texts of others. */
-export interface PullCommit {
+/** A commit between two others. The author and the title are texts of others. */
+export interface ListedCommit {
   readonly id: Sha;
   readonly author: string;
   /** In Unix seconds. */
@@ -26,15 +25,14 @@ export interface PullCommit {
 }
 
 /**
- * Lists the commits that a pull request adds, from the repository alone.
- * @param span - The head of the pull request, and as `base` the commit it is compared with.
+ * Lists the commits that `head` has and `base` has not, such as those of a pull request, from the repository alone.
  */
 export async function listCommits(
   runner: Pick<GitRunner, 'run'>,
   wt: Worktree,
-  { base, head }: CommitSpan,
+  { base, head }: { readonly base: Sha; readonly head: Sha },
   signal?: AbortSignal,
-): Promise<Result<readonly PullCommit[], GitError>> {
+): Promise<Result<readonly ListedCommit[], GitError>> {
   const listed = await runner.run(
     wt,
     [

@@ -6,6 +6,7 @@ export {
   type CommitMemory,
   type CommitsInUse,
 } from './lib/commitMemory/createCommitMemory';
+export { listCommits, type ListedCommit } from './lib/commit/listCommits';
 export { readFirstParentChain } from './lib/commit/readFirstParentChain';
 export { resolveCommit } from './lib/commit/resolveCommit';
 export { readFileMark } from './lib/fileMark/readFileMark';

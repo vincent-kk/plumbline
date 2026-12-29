@@ -9,11 +9,10 @@ import type {
 import type { Sha } from '@plumbline/core/tools/git';
 import type {
   ChangedFile,
-  PullCommit,
   PullDiff,
   PullDiffFailure,
 } from '@plumbline/core/features/pull-request/diff';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { ListedCommit, RepoWorktree } from '@plumbline/core/tools/repo';
 import type { ListShown } from './toPage';
 
 /** A repository on GitHub and the remote that leads to it. */
@@ -110,7 +109,7 @@ export interface KnownPull {
   readonly opened?: OpenedPull;
   readonly diff?: PullDiff;
   /** The oldest first. */
-  readonly commits?: readonly PullCommit[];
+  readonly commits?: readonly ListedCommit[];
   /**
    * The conversations of a new answer whose last page is not read yet; `opened` has those of the answer before until then.
    * They have no number by which the two could be joined.

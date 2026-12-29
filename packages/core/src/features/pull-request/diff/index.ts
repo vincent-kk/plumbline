@@ -5,7 +5,6 @@ export { visibleFiles } from './lib/filters/visibleFiles';
 export { bringHead } from './lib/fetch/bringHead';
 export { openPullDiff } from './lib/openPullDiff';
 export { changedLines } from './lib/changes/changedLines';
-export { listCommits, type PullCommit } from './lib/changes/listCommits';
 export { readChanges } from './lib/changes/readChanges';
 export type {
   Change,

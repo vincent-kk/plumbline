@@ -8,7 +8,7 @@ export const LEFT_TO_DEVELOPERS = {
   core: [
     'src/__tests__/backgroundCalls.test.ts',
     'src/features/graph/actions/__tests__/!(engine|switchBranch).test.ts',
-    'src/features/graph/data/**',
+    'src/features/graph/data/__tests__/!(watchedReads).test.ts',
     'src/features/pull-request/diff/**',
     'src/tools/blame-engine/__tests__/!(blameEngine).test.ts',
     'src/tools/blame-engine/history/**',

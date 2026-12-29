@@ -34,6 +34,8 @@ groups the tests bind.
 - `resolveCommit` reads the commit a name stands for with `rev-parse --verify -q`: exit 1
   means that git names no one commit for it. `readFirstParentChain` lists the first-parent
   chain of a commit, the commit included.
+- `listCommits` gives the commits between two, with the names that `.mailmap` gives, the oldest first and none before one that it is
+  built on. Those of a pull request are the same that GitHub has, so that no request is needed for them.
 - `readHead` resolves `HEAD`: no commit means an unborn
   branch, which has nothing to blame.
 - `readCheckedOut` gives the branch of a worktree with the one that it follows, or the commit when it is on none. Each
@@ -150,6 +152,10 @@ Each group is bound by one test file through its `filid:contract` marker.
 - Once for events that come together, one at a time, with a rest after it that has an end, and once more for what was heard meanwhile; at once at the end of an
   operation; never after the gate was closed.
 
+### AC-repo-list-commits — the commits between two
+
+- Those of a branch with a merge, and none of its base; the author by the name that the repository maps it to.
+
 ### AC-repo-head — reading HEAD
 
 - `readHead` gives the commit of `HEAD`, detached or not, and no commit on an unborn
@@ -200,8 +206,8 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-repo-watch — watching real repositories
 
 - A commit, `checkout -b` and a remote reference `update-ref` each produce a change,
-  in a linked worktree and in a reftable repository too. A file that is staged is told apart, in its own worktree, and
-  what the extension reads itself is not.
+  in a linked worktree and in a reftable repository too. A file that is staged is told apart, in its own
+  worktree. That a read wakes no watch is shown where the read is, by the same watch (`__tests__/helpers/observe.ts`).
 - A system tells of writes late and out of their order: 17 s were seen on a busy Mac, and what was written before the watch was opened
   comes as well. So the repository is moved to another path before it is watched, and a test waits until the watch has heard of the
   file that it means. Neither a pause nor a write that is seen in between would tell that the older ones are over.
@@ -209,8 +215,6 @@ Each group is bound by one test file through its `filid:contract` marker.
   it waits for, and sees by what was told whether the look found it.
 - macOS leaves some writes out altogether, when much is written and when the process opens or closes another watch just then. A test
   begins anew when the watch was told nothing of its write, and only then.
-- The test reads the changes by `features/graph/data`, as the graph does: that this read wakes no watch can only be shown with
-  the read itself.
 
 ### AC-repo-commit-memory — what is remembered of commits
 

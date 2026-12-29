@@ -1,4 +1,4 @@
-import type { PullCommit } from '@plumbline/core/features/pull-request/diff';
+import type { ListedCommit } from '@plumbline/core/tools/repo';
 import type { MadeUpPull } from '../madeUpPull';
 
 const DAY_SECONDS = 86_400;
@@ -7,7 +7,7 @@ const DAY_SECONDS = 86_400;
 export const commitsOf = (
   { commits }: Pick<MadeUpPull, 'commits'>,
   nowSeconds: number,
-): readonly PullCommit[] =>
+): readonly ListedCommit[] =>
   commits
     .map(({ author, days, id, title }) => ({
       ...{ id, author, title, authorTime: nowSeconds - days * DAY_SECONDS },

@@ -55,8 +55,6 @@ The requirements are the cards `prd-1` to `prd-8`. The diff that really landed i
   case. A key that has changed or was revoked is not it: the user must not be led to accept it, and only the
   failed fetch is told.
 
-- `listCommits` gives the commits of a pull request from the repository, with the names that `.mailmap` gives, the oldest first and none before one that it is
-  built on. GitHub has the same ones, so that no request is needed for them.
 - `changedLines` gives the lines of the new side on which GitHub takes a comment: the changed ones and three around them.
   A comment on another line would have it refuse the whole review.
 
@@ -176,8 +174,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 ### AC-pr-diff-reads — what a review reads of the repository
 
-- The commits of a branch with a merge, and none of its base; the lines that take a comment in a changed, an added, a deleted
-  and a binary file.
+- The lines that take a comment in a changed, an added, a deleted and a binary file.
 
 ### AC-pr-diff-code-is-shown — code that looks like a comment
 

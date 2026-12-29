@@ -1,6 +1,5 @@
-import { listCommits } from '@plumbline/core/features/pull-request/diff';
 import type { Result, Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { listCommits, type RepoWorktree } from '@plumbline/core/tools/repo';
 import type { Session } from '../../types/session';
 import { failureOf } from '../failures/failureOf';
 import { readRevision } from './readRevision';

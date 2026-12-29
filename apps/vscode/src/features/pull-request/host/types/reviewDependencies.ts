@@ -18,10 +18,9 @@ import type {
   CommentJudge,
   LineRange,
   openPullDiff,
-  PullCommit,
   PullDiffFailure,
 } from '@plumbline/core/features/pull-request/diff';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { ListedCommit, RepoWorktree } from '@plumbline/core/tools/repo';
 import type * as vscode from 'vscode';
 import type { Checkout } from './checkout';
 import type { Comparison, Filter } from './review';
@@ -75,7 +74,7 @@ export interface ReviewDependencies {
     base: Sha,
     head: Sha,
     signal: AbortSignal,
-  ) => Promise<Result<readonly PullCommit[], GitError>>;
+  ) => Promise<Result<readonly ListedCommit[], GitError>>;
   readonly commitFiles: (
     wt: RepoWorktree,
     commit: Sha,

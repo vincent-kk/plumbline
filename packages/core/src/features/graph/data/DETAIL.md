@@ -144,6 +144,10 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 - Each file once, whatever the user set for `status`; submodules; the worktree that was asked.
 
+### AC-graph-data-watched-reads — reads in a watched repository
+
+- Reading what is not committed writes nothing that the watch of the repository would hear, or the graph would read again without end.
+
 ### AC-graph-data-operation — what git is in the middle of
 
 - Every operation, also between two commits of a sequence, with either form of references, and the

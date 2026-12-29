@@ -70,8 +70,12 @@ export async function programSetup({
   };
   const server = await fakeGithub(answerTo);
   repository.run(['config', 'remote.origin.url', 'https://github.com/o/r']);
+  // Where these are set, they and not the home folder say where the cache is: the first on Linux, the second on Windows.
+  const environment = isolatedEnvironment({
+    ...{ XDG_CACHE_HOME: home, LOCALAPPDATA: home },
+  });
   const surroundings = {
-    ...{ environment: isolatedEnvironment(), home, version: '1.2.3' },
+    ...{ environment, home, version: '1.2.3' },
     connection: { gh: gh.options(), addressesOf: () => server.addresses },
   };
   /** Runs the program in a folder, and gives its end and what it said. */

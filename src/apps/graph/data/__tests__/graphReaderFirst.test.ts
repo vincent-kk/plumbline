@@ -1,6 +1,6 @@
 // filid:contract AC-graph-data-first
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { addCommits } from '@apps/graph/host/__tests__/helpers/addCommits';
+import { addCommits } from './helpers/addCommits';
 import { countingRunner, testRunner } from '@tests/helpers/countingRunner';
 import { TestRepository } from '@tests/helpers/testRepository';
 import { GitRunError, type GitRunner, type Sha } from '@tools/git';

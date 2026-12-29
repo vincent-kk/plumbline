@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RepoWorktree } from '@tools/repo';
 import { TestRepository } from '@tests/helpers/testRepository';
-import { addCommits } from './helpers/addCommits';
+import { addCommits } from '@apps/graph/data/__tests__/helpers/addCommits';
 import { FILTERS, FORM } from './helpers/everyRow';
 import { heldRows } from './helpers/heldRows';
 import type { CommitPlace } from '@apps/graph/data';

@@ -2,6 +2,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { listFiles, PackageManager } from '@vscode/vsce';
+import { buildSync } from 'esbuild';
+import { version } from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = path.join(__dirname, '../../..');
@@ -41,4 +43,22 @@ describe('what is released', () => {
     },
     LISTING_MS,
   );
+
+  it('has the compiler in a file of its own, which NOTICE.md tells', () => {
+    const inputsOf = (entry: string) =>
+      Object.keys(
+        buildSync({
+          ...{ entryPoints: [entry], bundle: true, platform: 'node' },
+          ...{ external: ['vscode'], write: false, metafile: true },
+          outdir: path.join(ROOT, 'out'),
+        }).metafile.inputs,
+      ).filter((name) => name.includes('node_modules/typescript/'));
+    expect(inputsOf('src/extension/index.ts')).toEqual([]);
+    const thread = 'src/apps/pull-request/diff/lib/comments/compiler/thread.ts';
+    expect(inputsOf(thread)).toHaveLength(1);
+    const notice = fs.readFileSync(path.join(ROOT, 'NOTICE.md'), 'utf8');
+    expect(notice).toContain(
+      `Version: ${version}, from the package \`typescript\``,
+    );
+  });
 });

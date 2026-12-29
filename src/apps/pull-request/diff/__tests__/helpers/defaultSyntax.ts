@@ -2,24 +2,16 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type { CommentSyntax } from '../../types/commentSyntax';
 
-const manifest = JSON.parse(
+const table = JSON.parse(
   fs.readFileSync(
-    path.resolve(__dirname, '../../../../../../package.json'),
+    path.resolve(__dirname, '../fixtures/commentSyntax.json'),
     'utf8',
-  ),
-);
-const properties = Object.assign(
-  {},
-  ...manifest.contributes.configuration.map(
-    (group: { properties: object }) => group.properties,
   ),
 );
 
 /** The default of `plumbline.pullRequest.commentSyntax`, by the names of the languages. */
 export const DEFAULT_SYNTAX: ReadonlyMap<string, CommentSyntax> = new Map(
-  Object.entries<CommentSyntax>(
-    properties['plumbline.pullRequest.commentSyntax'].default,
-  ),
+  Object.entries<CommentSyntax>(table),
 );
 
 /** Gives one of them. */

@@ -242,7 +242,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-pr-diff-compiler-thread — the thread of the compiler
 
 - One thread for all questions, which ends when nothing is asked; a text that ends it or is not answered; no more
-  threads after too many failures; the compiler in no other file of the extension, and named in `NOTICE.md`. A
+  threads after too many failures. A
   question for which the system gives no thread is answered as not judged, and the next one tries again.
 
 ### AC-pr-diff-shared-jobs — work that several wait for

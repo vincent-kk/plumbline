@@ -1,7 +1,4 @@
 // filid:contract AC-pr-diff-compiler-thread
-import * as fs from 'node:fs';
-import { buildSync } from 'esbuild';
-import { version } from 'typescript';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createCompilerThread } from '../../lib/comments/thread/createCompilerThread';
 import type {
@@ -129,23 +126,5 @@ describe('the thread of the compiler', () => {
     const other = createCompilerThread(files.write('echo.js', ECHO), LIMITS);
     other.dispose();
     expect(await other.ask(ask('c'))).toBeUndefined();
-  });
-
-  it('has the compiler in a file of its own, which NOTICE.md tells', () => {
-    const inputsOf = (entry: string) =>
-      Object.keys(
-        buildSync({
-          ...{ entryPoints: [entry], bundle: true, platform: 'node' },
-          ...{ external: ['vscode'], write: false, metafile: true },
-          outdir: files.folder,
-        }).metafile.inputs,
-      ).filter((name) => name.includes('node_modules/typescript/'));
-    expect(inputsOf('src/extension/index.ts')).toEqual([]);
-    const thread = 'src/apps/pull-request/diff/lib/comments/compiler/thread.ts';
-    expect(inputsOf(thread)).toHaveLength(1);
-    const notice = fs.readFileSync('NOTICE.md', 'utf8');
-    expect(notice).toContain(
-      `Version: ${version}, from the package \`typescript\``,
-    );
   });
 });

@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PullTrace } from '@tools/pr-trace';
 import { CIRCUMSTANCE_TRACES } from '@tools/pull-words/__tests__/helpers/pullTraces';
-import { addCommits } from '@apps/graph/host/__tests__/helpers/addCommits';
+import { addCommits } from '@apps/graph/data/__tests__/helpers/addCommits';
 import { ROW_HEIGHT } from '@apps/graph/view/constants/sizes';
 import { env } from '@tests/helpers/fakeVscode';
 import { TestRepository } from '@tests/helpers/testRepository';

@@ -67,8 +67,6 @@ const VSCODE = {
 };
 /** What a tool may not take of `vscode`, where that is less than all of it. */
 const VSCODE_OF_TOOL = {
-  // src/tools/safe-text/INTENT.md: the scripts of the pages use it too.
-  'safe-text': [{ ...VSCODE, allowTypeImports: true }],
   // src/tools/revisions/INTENT.md: documents and comparisons exist only there.
   revisions: [],
   // src/tools/commit-acts/INTENT.md: opening, copying and telling exist only there.

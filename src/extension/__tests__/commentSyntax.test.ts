@@ -12,19 +12,23 @@ const read = (value: unknown) =>
     get: (key) => (key === 'pullRequest.commentSyntax' ? value : undefined),
   });
 
+/** The default of `plumbline.pullRequest.commentSyntax` in the manifest. */
+const defaultInManifest = (): Record<string, unknown> => {
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '../../../package.json'), 'utf8'),
+  );
+  const properties = Object.assign(
+    {},
+    ...manifest.contributes.configuration.map(
+      (group: { properties: object }) => group.properties,
+    ),
+  );
+  return properties['plumbline.pullRequest.commentSyntax'].default;
+};
+
 describe('how the comments of the languages are written', () => {
   it('is known by default for some of them, each of which can be used', () => {
-    const manifest = JSON.parse(
-      fs.readFileSync(path.join(__dirname, '../../../package.json'), 'utf8'),
-    );
-    const properties = Object.assign(
-      {},
-      ...manifest.contributes.configuration.map(
-        (group: { properties: object }) => group.properties,
-      ),
-    );
-    const { default: table } =
-      properties['plumbline.pullRequest.commentSyntax'];
+    const table = defaultInManifest();
     const { languages, problems } = read(table);
     expect(problems).toEqual([]);
     expect(languages).toEqual(Object.values(table));
@@ -35,6 +39,16 @@ describe('how the comments of the languages are written', () => {
         ...['.go', '.java', '.kt', '.rs', '.c', '.cpp', '.h', '.cs'],
         ...['.swift', '.dart', '.py'],
       ]),
+    );
+  });
+
+  it('has the default that the tests of the comments use', () => {
+    const fixture = path.join(
+      __dirname,
+      '../../apps/pull-request/diff/__tests__/fixtures/commentSyntax.json',
+    );
+    expect(defaultInManifest()).toEqual(
+      JSON.parse(fs.readFileSync(fixture, 'utf8')),
     );
   });
 

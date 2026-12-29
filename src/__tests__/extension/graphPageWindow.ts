@@ -4,7 +4,7 @@ import * as assert from 'node:assert/strict';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
 import type { createGraphTab } from '@apps/graph/host';
-import { addCommits } from '@apps/graph/host/__tests__/helpers/addCommits';
+import { addCommits } from '@apps/graph/data/__tests__/helpers/addCommits';
 import { TestRepository } from '../helpers/testRepository';
 import { until, type Message } from './graphCheck/openGraph';
 import { blamedText, open, until as untilShown } from './windowHelpers';

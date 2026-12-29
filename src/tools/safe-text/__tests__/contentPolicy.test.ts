@@ -1,5 +1,4 @@
 // filid:contract AC-safe-text-policy
-import type { Webview } from 'vscode';
 import { describe, expect, it } from 'vitest';
 import { piece } from '../lib/gates/piece';
 import { contentPolicy } from '../lib/policy/contentPolicy';
@@ -30,7 +29,7 @@ describe('the content policy', () => {
 
 describe('a page', () => {
   it('is written as it was given', () => {
-    const webview = { html: 'old' } as Webview;
+    const webview = { html: 'old' };
     writePage(webview, piece`<p>${1}</p>`);
     expect(webview.html).toBe('<p>1</p>');
   });

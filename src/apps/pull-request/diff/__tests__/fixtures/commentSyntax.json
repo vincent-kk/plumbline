@@ -1,0 +1,429 @@
+{
+  "Go": {
+    "endings": [".go"],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/"
+      }
+    ],
+    "strings": [
+      {
+        "start": "`",
+        "end": "`",
+        "lines": true
+      },
+      {
+        "start": "\"",
+        "end": "\"",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      },
+      {
+        "start": "'",
+        "end": "'",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      }
+    ],
+    "keep": [
+      "^//[a-z0-9]+:[a-z0-9]",
+      "^//\\s*\\+",
+      "^//\\s*nolint\\b",
+      "^//(?:export|extern|line|sys|sysnb)\\b",
+      "^/\\*line\\b",
+      "^/[/*]\\s*(?:[Uu]nordered\\s+)?[Oo]utput:",
+      "\\bDeprecated:",
+      "#nosec\\b",
+      "^//\\s*@\\w",
+      "^//\\s*[a-z][\\w-]*:[a-z]",
+      "\\bENUM\\("
+    ],
+    "unless": ["\"C\""]
+  },
+  "Java": {
+    "endings": [".java"],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/"
+      }
+    ],
+    "strings": [
+      {
+        "start": "\"\"\"",
+        "end": "\"\"\"",
+        "escape": "\\\\(?:\\r\\n|[^])",
+        "lines": true
+      },
+      {
+        "start": "\"",
+        "end": "\"",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      },
+      {
+        "start": "'",
+        "end": "'",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      }
+    ],
+    "keep": [
+      "\\bNOSONAR\\b",
+      "@formatter:",
+      "\\bCHECKSTYLE\\b",
+      "\\bCS(?:OFF|ON)\\b",
+      "\\bNOPMD\\b",
+      "\\bCPD-O(?:FF|N)\\b",
+      "\\$NON-NLS",
+      "\\$(?:FALL-THROUGH|CASES-OMITTED)\\$",
+      "\\blanguage=",
+      "spotless:",
+      "@hide\\b",
+      "^//@",
+      "\\b(?:tag|end)::"
+    ],
+    "unless": [
+      "\\\\u+00(?:22|27|2[aAfF]|5[cC]|0[aAdD])",
+      "(?<!\\\\)(?:\\\\\\\\)*\\\\\\{"
+    ]
+  },
+  "Kotlin": {
+    "endings": [".kt", ".kts"],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/",
+        "nests": true
+      }
+    ],
+    "strings": [
+      {
+        "start": "`[^`\\n]+`"
+      },
+      {
+        "start": "(\\$\\$+)\"\"\"",
+        "end": "\"{3,}",
+        "lines": true,
+        "code": ["$1\\{", "}"]
+      },
+      {
+        "start": "(\\$\\$+)\"",
+        "end": "\"",
+        "escape": "\\\\(?:\\r\\n|[^])",
+        "code": ["$1\\{", "}"]
+      },
+      {
+        "start": "\"\"\"",
+        "end": "\"{3,}",
+        "lines": true,
+        "code": ["\\$\\{", "}"]
+      },
+      {
+        "start": "\"",
+        "end": "\"",
+        "escape": "\\\\(?:\\r\\n|[^])",
+        "code": ["\\$\\{", "}"]
+      },
+      {
+        "start": "'",
+        "end": "'",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      }
+    ],
+    "keep": [
+      "\\bNOSONAR\\b",
+      "@formatter:",
+      "@suppress\\b",
+      "\\bktlint\\b",
+      "\\bktfmt\\b",
+      "\\bdetekt:",
+      "\\blanguage="
+    ]
+  },
+  "Rust": {
+    "endings": [".rs"],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/",
+        "nests": true
+      }
+    ],
+    "strings": [
+      {
+        "start": "(?<!\\w)(?:b|c)?r(#*)\"",
+        "end": "\"$1",
+        "lines": true
+      },
+      {
+        "start": "\"",
+        "end": "\"",
+        "escape": "\\\\(?:\\r\\n|[^])",
+        "lines": true
+      },
+      {
+        "start": "'(?:\\\\[^][^'\\n]*|[^\\\\'\\n]|[\\ud800-\\udbff][\\udc00-\\udfff])'"
+      }
+    ],
+    "keep": [
+      "^(?://[/!]|/\\*[*!])[^]*(?:```|~~~)",
+      "^//[/!](?: {4,}|\\t)\\S",
+      "^/\\*[*!][^]*\\n\\s*\\*?(?: {4,}|\\t)\\S",
+      "\\b(?:SAFETY|Safety|safety):",
+      "#\\s*Safety\\b",
+      "\\b(?:RUN|CHECK[\\w-]*):|\\bexpected-(?:error|warning|note)",
+      "\\brustfmt\\b",
+      "\\bcbindgen:",
+      "^//[@~]"
+    ]
+  },
+  "C and C++": {
+    "endings": [
+      ".c",
+      ".h",
+      ".cc",
+      ".cpp",
+      ".cxx",
+      ".c++",
+      ".hh",
+      ".hpp",
+      ".hxx",
+      ".h++",
+      ".ipp",
+      ".inl",
+      ".tcc"
+    ],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/"
+      }
+    ],
+    "strings": [
+      {
+        "start": "(?<!\\w)(?:u8|[uUL])?R\"([^()\\\\\\s]{0,16})\\(",
+        "end": "\\)$1\"",
+        "lines": true
+      },
+      {
+        "start": "^[ \\t]*#[ \\t]*(?:error|warning)\\b[^\\n]*"
+      },
+      {
+        "start": "\\b\\d(?:'?[\\w.])*"
+      },
+      {
+        "start": "\"",
+        "end": "\"",
+        "escape": "\\\\(?:[ \\t]*\\r?\\n|[^])"
+      },
+      {
+        "start": "'",
+        "end": "'",
+        "escape": "\\\\(?:[ \\t]*\\r?\\n|[^])"
+      }
+    ],
+    "keep": [
+      "\\bNOLINT",
+      "clang-format",
+      "\\bIWYU\\b",
+      "\\bNOSONAR\\b",
+      "\\bcppcheck-suppress",
+      "\\bcoverity\\b",
+      "\\b(?:LCOV|GCOVR?)_",
+      "^/\\*\\s*(?:ARGSUSED|LINTED|NOTREACHED|FALLTHRU)\\b",
+      "^/[/*]\\s*lint\\b",
+      "^//-V",
+      "\\bINDENT-O(?:FF|N)\\b",
+      "\\bUSER CODE (?:BEGIN|END)\\b",
+      "\\b(?:RUN|CHECK[\\w-]*):|\\bexpected-(?:error|warning|note)"
+    ],
+    "unless": [
+      "\\\\[ \\t]*\\r?$(?<=//[^\\n]*)",
+      "\\*\\\\[ \\t]*\\r?\\n(?:[ \\t]*\\\\[ \\t]*\\r?\\n)*/",
+      "/\\\\[ \\t]*\\r?\\n[/*]",
+      "\\?\\?/"
+    ]
+  },
+  "C#": {
+    "endings": [".cs", ".csx"],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/"
+      }
+    ],
+    "strings": [
+      {
+        "start": "^[ \\t]*#(?:[ \\t]*(?:error|warning|region|endregion|pragma)\\b|:)[^\\n]*"
+      },
+      {
+        "start": "@\"",
+        "end": "\"",
+        "escape": "\"\"",
+        "lines": true
+      },
+      {
+        "start": "\\$\"(?!\"\")",
+        "end": "\"",
+        "escape": "\\\\[^]|\\{\\{",
+        "code": ["\\{", "}"]
+      },
+      {
+        "start": "(\"{3,})",
+        "end": "$1",
+        "lines": true
+      },
+      {
+        "start": "\"",
+        "end": "\"",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      },
+      {
+        "start": "'",
+        "end": "'",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      }
+    ],
+    "keep": [
+      "\\bReSharper\\b",
+      "\\bNOSONAR\\b",
+      "@formatter:",
+      "\\blang(?:uage)?=",
+      "\\bcsharpier\\b",
+      "<include\\b"
+    ],
+    "unless": ["^[ \\t]*#[ \\t]*if\\b", "\\$\"\"\"", "(?:\\$@|@\\$)\""]
+  },
+  "Swift": {
+    "endings": [".swift"],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/",
+        "nests": true
+      }
+    ],
+    "strings": [
+      {
+        "start": "`[^`\\n]+`"
+      },
+      {
+        "start": "(?<!#)(#+)/",
+        "end": "/$1",
+        "escape": "\\\\[^]",
+        "lines": true
+      },
+      {
+        "start": "(?<!#)(#*)\"\"\"(?=[ \\t]*\\r?\\n)",
+        "end": "\"\"\"$1",
+        "escape": "\\\\$1(?!\\()[^]",
+        "lines": true,
+        "code": ["\\\\$1\\(", ")"]
+      },
+      {
+        "start": "(?<!#)(#*)\"",
+        "end": "\"$1",
+        "escape": "\\\\$1(?!\\()[^]",
+        "code": ["\\\\$1\\(", ")"]
+      },
+      {
+        "start": "(?<=^|[\\s(\\[{,;:=!?&|])/(?![\\s/*=])(?:\\\\.|[^/\\\\\\n])+/"
+      }
+    ],
+    "keep": [
+      "swiftlint:",
+      "swiftformat:",
+      "swift-tools-version",
+      "sourcery:",
+      "periphery:",
+      "\\bNOSONAR\\b",
+      "\\b(?:RUN|CHECK[\\w-]*):|\\bexpected-(?:error|warning|note)"
+    ]
+  },
+  "Dart": {
+    "endings": [".dart"],
+    "line": ["//"],
+    "block": [
+      {
+        "start": "/*",
+        "end": "*/",
+        "nests": true
+      }
+    ],
+    "strings": [
+      {
+        "start": "(?<![\\w$])r(\"\"\"|''')",
+        "end": "$1",
+        "lines": true
+      },
+      {
+        "start": "(?<![\\w$])r([\"'])",
+        "end": "$1"
+      },
+      {
+        "start": "(\"\"\"|''')",
+        "end": "$1",
+        "escape": "\\\\(?:\\r\\n|[^])",
+        "lines": true,
+        "code": ["\\$\\{", "}"]
+      },
+      {
+        "start": "([\"'])",
+        "end": "$1",
+        "escape": "\\\\(?:\\r\\n|[^])",
+        "code": ["\\$\\{", "}"]
+      }
+    ],
+    "keep": [
+      "^//\\s*ignore(?:_for_file)?:",
+      "@dart\\b",
+      "\\bdart format\\b",
+      "coverage:ignore",
+      "\\bexpect_lint:",
+      "\\{@",
+      "@docImport\\b"
+    ]
+  },
+  "Python": {
+    "endings": [".py", ".pyi", ".pyw"],
+    "line": ["#"],
+    "strings": [
+      {
+        "start": "(\"\"\"|''')",
+        "end": "$1",
+        "escape": "\\\\(?:\\r\\n|[^])",
+        "lines": true
+      },
+      {
+        "start": "([\"'])",
+        "end": "$1",
+        "escape": "\\\\(?:\\r\\n|[^])"
+      }
+    ],
+    "keep": [
+      "^#!",
+      "^#.*coding[:=]\\s*[-\\w.]",
+      "^#\\s*type:",
+      "\\bnoqa\\b",
+      "\\bpylint:",
+      "\\bpragma:",
+      "^#\\s*(?:fmt|yapf|isort|mypy|pyright|pyre|ruff|flake8|ty|cython|distutils|nopep8|autopep8):",
+      "\\bnosec\\b",
+      "^#\\s*///",
+      "^#\\s*%%",
+      "\\b(?:based)?py(?:right|re|type|refly)\\b\\s*[:-]",
+      "^#\\s*(?:MAGIC|COMMAND)\\b",
+      "^#\\s*Databricks\\b",
+      "^#\\s*[%!]"
+    ],
+    "unless": [
+      "(?<!\\w)(?:[fFtT][rR]?|[rR][fFtT])([\"'])(?!\\1\\1)[^\\n]{0,400}\\{[^\\n]{0,400}\\1\\1\\1",
+      "(?<!\\w)(?:[fFtT][rR]?|[rR][fFtT])(\"\"\"|''')(?:(?!\\1)[^])*\\{[^{}]*\\1"
+    ]
+  }
+}

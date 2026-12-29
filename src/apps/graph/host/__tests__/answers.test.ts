@@ -4,7 +4,7 @@ import * as vscode from 'vscode';
 import { testRunner } from '@tests/helpers/countingRunner';
 import { TestRepository } from '@tests/helpers/testRepository';
 import { FIRST_COLUMNS, FIRST_FILTERS, FIRST_FORM } from '../constants/choices';
-import { addCommits } from './helpers/addCommits';
+import { addCommits } from '@apps/graph/data/__tests__/helpers/addCommits';
 import { pageFixture } from './helpers/pageFixture';
 
 vi.mock('vscode', () => import('@tests/helpers/fakeVscode'));

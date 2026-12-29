@@ -6,7 +6,7 @@ import { TestRepository } from '@tests/helpers/testRepository';
 import type { GitRunner } from '@tools/git';
 import { createGraphHost } from '../lib/createGraphHost';
 import type { HostMessage } from '../types/hostMessage';
-import { addCommits } from './helpers/addCommits';
+import { addCommits } from '@apps/graph/data/__tests__/helpers/addCommits';
 import { hostFixture } from './helpers/hostFixture';
 
 vi.mock('vscode', () => import('@tests/helpers/fakeVscode'));

@@ -11,8 +11,8 @@ needs in a title, a list or the log of VS Code.
 
 - Take every text as written by others: messages, names, titles, paths and addresses are.
 - Give the type `Html` only to what is safe where it will stand.
-- Take only types of `vscode`, for the page that `writePage` is given. The scripts of the pages use this
-  module too, and run where `vscode` does not exist.
+- Import nothing of `vscode`: `writePage` takes whatever has an `html`. The scripts of the pages and programs
+  without an editor use this module too.
 
 ## Ask first
 

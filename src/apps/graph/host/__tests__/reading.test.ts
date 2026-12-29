@@ -8,7 +8,7 @@ import { GitRunError } from '@tools/git';
 import { requestOf } from '../lib/reading/requestOf';
 import type { GraphForm } from '../types/graphForm';
 import type { HostMessage } from '../types/hostMessage';
-import { addCommits } from './helpers/addCommits';
+import { addCommits } from '@apps/graph/data/__tests__/helpers/addCommits';
 import { FILTERS, FORM } from './helpers/everyRow';
 import { hostFixture } from './helpers/hostFixture';
 

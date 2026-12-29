@@ -65,11 +65,14 @@
 
 ### AC-src-left-out-tests — tests that not every system can run
 
-- `needs` alone leaves a test out: it names what the test needs, tries once whether this system can do it, and puts the reason behind the
-  name of the test. No test asks for a system by its name, which would hide that a system can do a thing after all.
+- `needs` names what the test needs, tries once whether this system can do it, and puts the reason behind the name of the test.
 - On macOS nothing is left out, and on another system only for what is known to be missing there. A probe that broke would else leave out
   tests that can run.
 - A run ends with the number of tests that were left out for each reason.
+
+### AC-src-left-out-way — the one way to leave a test out
+
+- `needs` alone leaves a test out. No test asks for a system by its name, which would hide that a system can do a thing after all.
 
 ### AC-src-made-up-program — programs that tests make up
 

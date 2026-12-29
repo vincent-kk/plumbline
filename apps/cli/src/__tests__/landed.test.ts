@@ -73,6 +73,42 @@ describe('landed', () => {
     });
   });
 
+  it('says that absent is in doubt in a shallow clone, and only there', async () => {
+    const { push, repository, run, runIn, shallowClone } = program;
+    const [old, newest] = ['Old', 'Newest'].map((name) => {
+      repository.write('a.txt', name);
+      return repository.commit(name);
+    });
+    push();
+    repository.run(['tag', 'v1', old!]);
+    repository.run(['checkout', '-q', '-b', 'other']);
+    repository.write('b.txt', 'b');
+    const other = repository.commit('Other');
+    const { root } = shallowClone('v1');
+    const wayIn = async (said: ReturnType<typeof run>) => {
+      const { answer, told } = await said;
+      const { commits, isShallow } = JSON.parse(answer);
+      const isTold = told.includes('git fetch --unshallow');
+      return [commits[0].way, isShallow, isTold];
+    };
+    const landed = (id: string) => ['landed', id, '--into', 'main', '--json'];
+    expect(await wayIn(runIn(root, landed(old!)))).toEqual([
+      'absent',
+      true,
+      true,
+    ]);
+    expect(await wayIn(runIn(root, landed(newest!)))).toEqual([
+      'direct',
+      false,
+      false,
+    ]);
+    expect(await wayIn(run(...landed(other)))).toEqual([
+      'absent',
+      false,
+      false,
+    ]);
+  });
+
   it('ends with a reason for a branch that is not there', async () => {
     program.repository.write('a.txt', 'a');
     program.repository.commit('One');

@@ -5,6 +5,8 @@ import type { PullAnswer, ToldPull } from '../../types/answers';
 const REASONS: Readonly<Record<NonNullable<PullAnswer['why']>, string>> = {
   'auth-required': 'GitHub needs a sign-in that may see the repository',
   'git-failed': 'git gave no answer',
+  'history-cut':
+    'the history of this clone ends there, and the lines can be older',
   'host-undecided':
     'its remote names neither github.com nor a server with a known sign-in of gh; it may be an alias of SSH',
   'looking-up': 'the lookup did not end',

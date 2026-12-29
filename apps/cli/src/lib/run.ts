@@ -2,7 +2,7 @@ import { cleanText } from '@plumbline/tools/safe-text';
 import { EXIT } from '../constants/exitCodes';
 import { COMMITS_MAX } from '../constants/limits';
 import { SEE_HELP, USAGE } from '../constants/usage';
-import type { PullAnswer } from '../types/answers';
+import type { PullAnswer, Reason } from '../types/answers';
 import type { Command } from '../types/command';
 import type { Session } from '../types/session';
 import type { Surroundings } from '../types/surroundings';
@@ -17,6 +17,8 @@ import { readTrace } from './trace/readTrace';
 
 const SIGN_IN =
   'GitHub gave no answer for some commits: gh is missing or not signed in, or its account may not see the repository. Run gh auth login, for a GitHub Enterprise server with --hostname, or use --offline.';
+const IS_SHALLOW =
+  'This clone is shallow: lines can be older than its history, and commits can be missing or told as absent. git fetch --unshallow gets the rest.';
 const IS_CUT = `There are more commits; these are the first ${COMMITS_MAX}, in the order asked and the newest of a range first.`;
 
 /** Answers one command: as a value, as a text for a reader, and with what is known of each pull request in it. */
@@ -53,8 +55,8 @@ async function answerOf(session: Session, command: Command, folder: string) {
   }
 }
 
-const needsSignIn = (pulls: readonly PullAnswer[]) =>
-  pulls.some(({ why }) => why === 'auth-required');
+const isTold = (pulls: readonly PullAnswer[], reason: Reason) =>
+  pulls.some(({ why }) => why === reason);
 
 /**
  * Runs the program once.
@@ -92,9 +94,12 @@ export async function run(
           tell(read.error);
           return EXIT.failed;
         }
-        answer(command.isJson ? JSON.stringify(read.value) : read.text);
-        if (needsSignIn(read.pulls)) tell(SIGN_IN);
-        if ('isCut' in read.value && read.value.isCut) tell(IS_CUT);
+        const { pulls, text, value } = read;
+        answer(command.isJson ? JSON.stringify(value) : text);
+        if (isTold(pulls, 'auth-required')) tell(SIGN_IN);
+        if ('isCut' in value && value.isCut) tell(IS_CUT);
+        const isShallow = 'isShallow' in value && value.isShallow;
+        if (isShallow || isTold(pulls, 'history-cut')) tell(IS_SHALLOW);
         return EXIT.answered;
       } finally {
         session.value.close();

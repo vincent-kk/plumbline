@@ -14,6 +14,8 @@ export type Reason =
   | Circumstance
   /** git gave no answer about the commit. */
   | 'git-failed'
+  /** A shallow clone ends at the commit, so its lines can be from an older one. */
+  | 'history-cut'
   /** There is no remote, or none whose address could be one of GitHub. */
   | 'no-github-remote';
 
@@ -66,6 +68,8 @@ export interface PullsAnswer {
   readonly groups: readonly PullGroup[];
   /** Whether there are more commits than are told. */
   readonly isCut: boolean;
+  /** Whether a range met the end of a shallow clone, so that commits can be missing or too many. */
+  readonly isShallow: boolean;
 }
 
 /** How one commit came into a branch. */
@@ -79,4 +83,6 @@ export interface LandedAnswer {
   readonly commits: readonly LandedCommit[];
   /** Whether there are more commits than are told. */
   readonly isCut: boolean;
+  /** Whether the clone is shallow and a commit is `absent`, which can be wrong then, or a range met its end. */
+  readonly isShallow: boolean;
 }

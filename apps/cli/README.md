@@ -83,7 +83,11 @@ npx skills add vincent-kk/plumbline
 
 `landed` gives for each commit `way` (`direct`, `merged` or `absent`), `merges` from the branch inwards, and `pull`. It goes by the id of the
 commit. A pull request that was squashed or rebased brings its changes into the branch under other ids, so its own commits are `absent`
-although `pull` is merged. In a shallow clone, whose history is cut off, a commit can be `absent` although the branch has it.
+although `pull` is merged.
+
+A shallow clone, as many CI jobs make one, has no history before its end. git gives every older line to the commit at the end, so `trace`
+tells that commit as `unknown`, and `why` is `history-cut`. In `pulls` and `landed`, `isShallow` is true when a range met the end, so that
+commits can be missing, and when a commit is `absent`, which the branch can have all the same. `git fetch --unshallow` gets the rest.
 
 When the repository has no remote that can be on GitHub, `why` is `no-github-remote`. With a remote on another server it is
 `unsupported-host`.

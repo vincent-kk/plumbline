@@ -110,6 +110,58 @@ describe('pulls', () => {
     expect((await program.run('pulls', 'HEAD')).answer).toMatch(reason);
   });
 
+  describe('in a shallow clone', () => {
+    const readIn = async (root: string, ...words: string[]) => {
+      const said = await program.runIn(root, ['pulls', ...words, '--json']);
+      expect(said.code).toBe(0);
+      const { groups, isShallow } = JSON.parse(said.answer);
+      const ids = groups.flatMap((group: { commits: { id: string }[] }) =>
+        group.commits.map(({ id }) => id),
+      );
+      return { ids, isShallow, told: said.told };
+    };
+
+    it('says that a range can lack commits', async () => {
+      const [first, , , last] = commits(4);
+      program.repository.run(['tag', 'v1', first!]);
+      const { root } = program.shallowClone('v1');
+      expect(await readIn(root, 'v1..HEAD')).toEqual({
+        ...{ ids: [last], isShallow: true },
+        told: expect.stringContaining('git fetch --unshallow'),
+      });
+    });
+
+    it('says so too when only the beginning of the range is cut off', async () => {
+      const [first] = commits(3);
+      const { repository } = program;
+      repository.run(['checkout', '-q', '-b', 'side', first!]);
+      repository.write('side.txt', 'side');
+      repository.commit('Side');
+      repository.run(['tag', 'v1']);
+      const clone = program.shallowClone('v1');
+      clone.run([
+        'fetch',
+        '-q',
+        '--depth=9',
+        `file://${repository.root}`,
+        'main',
+      ]);
+      const { isShallow } = await readIn(clone.root, 'v1..HEAD');
+      expect(isShallow).toBe(true);
+    });
+
+    it('has no doubt about a commit that is named, nor about a range above the end', async () => {
+      const [, , last] = commits(3);
+      const clone = program.shallowClone();
+      clone.write('file.txt', 'newer\n');
+      const newer = clone.commit('Newer');
+      const sure = { isShallow: false, told: '' };
+      const { root } = clone;
+      expect(await readIn(root, last!)).toEqual({ ids: [last], ...sure });
+      expect(await readIn(root, 'HEAD~1..')).toEqual({ ids: [newer], ...sure });
+    });
+  });
+
   it('tells that git failed where there is neither an answer nor a reason', () => {
     const none = { isStored: false } as const;
     for (const trace of [undefined, none]) {

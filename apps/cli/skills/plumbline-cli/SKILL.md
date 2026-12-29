@@ -43,6 +43,8 @@ Run it in a folder of the repository.
     Tell the user, who can run `gh auth login`.
   - `not-on-remote`: the commit was never pushed, or its branch was deleted after a squash. See below.
   - `unreachable`: no network, or GitHub's limit is used up. Do not repeat it at once.
+  - `history-cut`: the clone is shallow and ends at this commit, so the lines can be from any older one. Do not name its pull request as
+    their origin. Run `git fetch --unshallow` and ask again.
   - `no-github-remote`: the repository has no remote that can be on GitHub, so there is nobody to ask.
 
 `landed` goes by the id of the commit. A pull request that was squashed or rebased brings its changes in under other ids, so `absent` does not
@@ -51,6 +53,9 @@ prove that a change is missing:
 - With a merged `pull`, the change is in the branch that this one was merged into. `gh pr view <number> --json baseRefName,mergeCommit` names it.
 - With `not-on-remote`, look for the title before you answer: `git log <branch> --fixed-strings --grep "<title of the commit>"`. A squash often
   has another title and names this one in its message.
+
+`isShallow` is true when the clone is shallow and the answer can be wrong for that: a range can lack commits, and an `absent` commit can be in
+the branch. Run `git fetch --unshallow` and ask again before you answer.
 
 `isCut` is true when there are more than 1000 commits; ask for a smaller range. `uncommitted` has the lines that are in no commit yet.
 

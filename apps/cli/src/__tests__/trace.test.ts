@@ -113,6 +113,43 @@ describe('trace', () => {
       expect(second.answer).toContain('Change 2');
     });
 
+    it('does not know the lines that are older than a shallow clone, and asks nothing about them', async () => {
+      const [, , last] = write();
+      const { root } = program.shallowClone();
+      const words = ['trace', 'file.txt'];
+      const { answer, code, told } = await program.runIn(root, [
+        ...[...words, '--json'],
+      ]);
+      expect(code).toBe(0);
+      expect(JSON.parse(answer).groups).toEqual([
+        {
+          ...{ certainty: 'unknown', why: 'history-cut' },
+          commits: [
+            expect.objectContaining({ id: last, lines: [{ from: 1, to: 4 }] }),
+          ],
+        },
+      ]);
+      expect(told).toContain('git fetch --unshallow');
+      expect([program.requests(), program.ghStarts()]).toEqual([0, 0]);
+      const text = (await program.runIn(root, words)).answer;
+      expect(text).toContain('pull request unknown: the history of this clone');
+    });
+
+    it('knows the lines that are newer than the end of a shallow clone', async () => {
+      write();
+      const clone = program.shallowClone();
+      clone.write('file.txt', 'a\nB\nc\nd\ne\n');
+      const newer = clone.commit('Newer');
+      clone.run(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+      program.numbers.set(newer, [9]);
+      const words = ['trace', 'file.txt:5', '--json'];
+      const { answer, told } = await program.runIn(clone.root, words);
+      expect(JSON.parse(answer).groups).toMatchObject([
+        { certainty: 'confirmed', pull: { number: 9 } },
+      ]);
+      expect(told).toBe('');
+    });
+
     it('leaves an entry in the cache, also of a file with an ignore file', async () => {
       const [first] = write();
       const { repository } = program;

@@ -1,5 +1,6 @@
 import { createLandingSearch } from '@plumbline/tools/pr-trace';
 import type { Result } from '@plumbline/tools/git';
+import { readCutCommits } from '@plumbline/tools/repo';
 import { COMMITS_MAX } from '../../constants/limits';
 import type { LandedAnswer, LandedCommit } from '../../types/answers';
 import type { LandedCommand } from '../../types/command';
@@ -27,9 +28,10 @@ export async function readLanded(
   const worktree = found.value;
   const base = await readRevision(session, worktree, into);
   if (!base.ok) return base;
-  const all = await readRevisions(session, worktree, revisions);
-  if (!all.ok) return all;
-  const ids = all.value.slice(0, COMMITS_MAX);
+  const named = await readRevisions(session, worktree, revisions);
+  if (!named.ok) return named;
+  const { ids: all } = named.value;
+  const ids = all.slice(0, COMMITS_MAX);
   const search = createLandingSearch(session.runner);
   const [infos, pulls, landings] = await Promise.all([
     session.commits.read(worktree, ids),
@@ -49,8 +51,14 @@ export async function readLanded(
       pull: pulls.get(id) ?? pullAnswer(undefined),
     });
   }
+  const isInDoubt =
+    commits.some(({ way }) => way === 'absent') &&
+    (await readCutCommits(worktree)).size > 0;
   return {
     ok: true,
-    value: { into, commits, isCut: ids.length < all.value.length },
+    value: {
+      ...{ into, commits, isCut: ids.length < all.length },
+      isShallow: named.value.isShallow || isInDoubt,
+    },
   };
 }

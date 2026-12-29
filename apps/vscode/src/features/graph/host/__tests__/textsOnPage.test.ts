@@ -6,7 +6,7 @@ import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepos
 import type { GitRunner } from '@plumbline/tools/git';
 import { createGraphHost } from '../lib/createGraphHost';
 import type { HostMessage } from '../types/hostMessage';
-import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/tools/src/__tests__/helpers/addCommits';
 import { hostFixture } from './helpers/hostFixture';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));

@@ -54,13 +54,17 @@ describe('a text without its comments', () => {
   });
 
   it('has every token of the code, in real files', () => {
-    const root = path.resolve(__dirname, '../../../../..');
-    const files = fs
-      .readdirSync(root, { recursive: true, encoding: 'utf8' })
-      .filter((name) =>
-        /(features.pull-request.diff|tools.github).*\.ts$/.test(name),
-      );
-    expect(files.length).toBeGreaterThan(50);
+    const root = path.resolve(__dirname, '../../../../../..');
+    const files = ['features/src/pull-request/diff', 'tools/src/github']
+      .flatMap((folder) =>
+        fs
+          .readdirSync(path.join(root, folder), {
+            ...{ recursive: true, encoding: 'utf8' },
+          })
+          .map((name) => path.join(folder, name)),
+      )
+      .filter((name) => name.endsWith('.ts'));
+    expect(files.length).toBeGreaterThan(200);
     for (const name of files) {
       const text = fs.readFileSync(path.join(root, name), 'utf8');
       const rest = strip(text, name) ?? '';

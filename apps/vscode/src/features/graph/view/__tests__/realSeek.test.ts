@@ -1,6 +1,6 @@
 // filid:contract AC-graph-view-seek
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/tools/src/__tests__/helpers/addCommits';
 import { heldRows } from '#vscode/features/graph/host/__tests__/helpers/heldRows';
 import { pageFixture } from '#vscode/features/graph/host/__tests__/helpers/pageFixture';
 import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';

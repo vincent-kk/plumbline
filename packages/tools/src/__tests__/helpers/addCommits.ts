@@ -1,4 +1,4 @@
-import type { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import type { TestRepository } from './testRepository';
 
 /**
  * Adds many commits without a file to `main` in one call.

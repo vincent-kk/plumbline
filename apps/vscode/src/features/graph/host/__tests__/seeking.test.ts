@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RepoWorktree } from '@plumbline/tools/repo';
 import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
-import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/tools/src/__tests__/helpers/addCommits';
 import { FILTERS, FORM } from './helpers/everyRow';
 import { heldRows } from './helpers/heldRows';
 import type { CommitPlace } from '@plumbline/features/graph/data';

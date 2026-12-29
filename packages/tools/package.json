@@ -42,6 +42,7 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "esbuild": "catalog:",
+    "typescript": "catalog:",
     "vitest": "catalog:"
   }
 }

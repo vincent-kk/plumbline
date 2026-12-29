@@ -154,7 +154,7 @@ on the page. `pnpm run vscode check:github-send --rehearse right` shows it witho
 commit open, first alone and then while the graph is read again. It prints the frames that were late and
 how long the page took for each kind of message; the second hardly depends on what else the machine does.
 To compare it with an earlier commit, unpack that one and name the folder of its extension. What it is made of has to lie in `packages` of
-the same checkout, and a commit that has no `apps/vscode` cannot be measured:
+the same checkout, and a commit that has no `apps/vscode` or no `packages/tools` cannot be measured:
 
 ```sh
 mkdir -p out/measure/before

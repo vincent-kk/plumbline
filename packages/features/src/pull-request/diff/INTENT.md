@@ -9,7 +9,8 @@ comments alone. The rules are the cards `prd-1` to
 
 ## Always do
 
-- Run only for a pull request the user opened.- Compare the result with GitHub's counts and say when they differ: in a shallow clone, or
+- Run only for a pull request the user opened.
+- Compare the result with GitHub's counts and say when they differ: in a shallow clone, or
   after a forced push, git computes a wrong diff without an error.
 - Choose commits by the ids GitHub gave, checked, and never by a name from its answer.
 

@@ -14,7 +14,7 @@ product. The package is never published, and goes as source into the bundle of w
 ## Always do
 
 - Reach another module by its name and through its entry point; the lint refuses the rest.
-- Ask git, GitHub, the disk and the system by `@plumbline/tools`. A second way there would lack the pinned environment and the limits.
+- Ask git, GitHub and the system by `@plumbline/tools`. A second way there would lack the pinned environment and the limits.
 - Declare a package of somebody else in `dependencies`, with its version in the catalog of `pnpm-workspace.yaml`.
 
 ## Ask first

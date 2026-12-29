@@ -157,9 +157,9 @@ const NEVER = {
 };
 /** apps/cli/src/INTENT.md: it runs in a terminal, and needs nothing of the extension. */
 const OUTSIDE_CLI = {
-  regex: '^(vscode|plumbline)(/|$)',
+  regex: '^(vscode|plumbline|@plumbline/features)(/|$)',
   message:
-    'The command-line tool runs without an editor; what both products need goes to packages.',
+    'The command-line tool runs without an editor, and uses the tools alone.',
 };
 
 /**
@@ -434,6 +434,13 @@ export default tseslint.config(
   restrict(['**/*.ts'], [ENDING, ...ANYWHERE]),
   ...modulesIn('tools', 'tools', () => []),
   ...modulesIn('features', 'features', () => []),
+  // The tests of a whole package, which are in none of its modules.
+  ...['tools', 'features'].map((home) =>
+    restrict(
+      [`${folderOf(home)}/src/__tests__/**/*.ts`],
+      [ENDING, ...ANYWHERE, ...NEVER[home]],
+    ),
+  ),
   ...modulesIn('vscode', 'tools', (name) => [
     ...[FEATURES, EXTENSION],
     ...(VSCODE_OF_TOOL[name] ?? [VSCODE]),

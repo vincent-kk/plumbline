@@ -86,7 +86,7 @@ The cards `gv-6` to `gv-8` and `gv-11` to `gv-14`.
   its words tell that, so they are part of what an abort gives (`said`), and of no other one: a hook can speak in each.
 - A step that only makes objects can end in ways that it knows, as with a conflict. Any other end is a failure with the words
   of git, and nothing has changed.
-- When the window is gone, the call that git is at goes on as `git` tells it (`tools/git/DETAIL.md`), and no other
+- When the window is gone, the call that git is at goes on as `git` tells it (`packages/tools/src/git/DETAIL.md`), and no other
   call follows. What is found then:
 
   | Operation                                                                                                                                                       | When the window goes, and what is left                                                                                                              |

@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import * as path from 'node:path';
 import { expect, it } from 'vitest';
-import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/tools/src/__tests__/helpers/addCommits';
 import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 
 const TOOL = path.join(__dirname, '../measureGraphPage.mjs');

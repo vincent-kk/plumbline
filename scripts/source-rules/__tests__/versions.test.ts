@@ -32,5 +32,8 @@ describe('the versions of the packages', () => {
       expect(devDependencies['@plumbline/tools']).toBe('workspace:*');
       expect(Object.keys(dependencies).join()).not.toContain('@plumbline/');
     }
+    expect(
+      manifestOf('apps/vscode').devDependencies['@plumbline/features'],
+    ).toBe('workspace:*');
   });
 });

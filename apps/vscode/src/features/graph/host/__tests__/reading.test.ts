@@ -8,7 +8,7 @@ import { GitRunError } from '@plumbline/tools/git';
 import { requestOf } from '../lib/reading/requestOf';
 import type { GraphForm } from '../types/graphForm';
 import type { HostMessage } from '../types/hostMessage';
-import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/tools/src/__tests__/helpers/addCommits';
 import { FILTERS, FORM } from './helpers/everyRow';
 import { hostFixture } from './helpers/hostFixture';
 

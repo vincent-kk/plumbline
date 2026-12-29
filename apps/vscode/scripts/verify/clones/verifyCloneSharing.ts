@@ -6,6 +6,7 @@
 // because the layer clones nothing. The source is only read: A and B copy it with
 // `clone --no-local --no-hardlinks`, into a new folder of its own in the scratch folder, which is deleted at the end.
 // Usage: pnpm run vscode verify:clones --source <repository> --work <scratch folder>
+// The source needs more than 200 commits: the shallow clone of a shorter history lacks nothing and shares all entries.
 // Prints CLONES_OK when every sharing check holds.
 import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';

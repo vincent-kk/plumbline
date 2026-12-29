@@ -152,7 +152,8 @@ on the page. `pnpm run vscode check:github-send --rehearse right` shows it witho
 `pnpm run vscode measure:graph-page` scrolls the page of the graph over 94,000 made-up commits at row 50,000, with a
 commit open, first alone and then while the graph is read again. It prints the frames that were late and
 how long the page took for each kind of message; the second hardly depends on what else the machine does.
-To compare it with an earlier commit, unpack that one and name the folder of its extension, beside which its core has to lie:
+To compare it with an earlier commit, unpack that one and name the folder of its extension. What it is made of has to lie in `packages` of
+the same checkout, and a commit that has no `apps/vscode` cannot be measured:
 
 ```sh
 mkdir -p out/measure/before

@@ -19,7 +19,7 @@ const ENDING = {
 const ANYWHERE = [
   DEEP,
   {
-    regex: String.raw`^(\.\./)+(src|packages)(/|$)`,
+    regex: String.raw`^(\.\./)+(src|apps|packages)(/|$)`,
     message: DEEP.message,
   },
 ];
@@ -33,7 +33,7 @@ const EXTENSION = {
   message:
     'Only src/extension knows both tools and features; pass in what is needed.',
 };
-const APPS = {
+const FEATURES = {
   regex: String.raw`^(#\w+|@plumbline/core)/features/`,
   message: 'A tool knows no feature; pass in what is needed.',
 };
@@ -411,10 +411,10 @@ export default tseslint.config(
   forbid(['**/__tests__/**/*.ts'], [NO_CAST, NO_HTML_CAST]),
   restrict(['**/*.mjs'], ANYWHERE),
   restrict(['**/*.ts'], [ENDING, ...ANYWHERE]),
-  ...modulesIn('core', 'tools', () => [APPS]),
+  ...modulesIn('core', 'tools', () => [FEATURES]),
   ...modulesIn('core', 'features', () => []),
   ...modulesIn('vscode', 'tools', (name) => [
-    ...[APPS, EXTENSION],
+    ...[FEATURES, EXTENSION],
     ...(VSCODE_OF_TOOL[name] ?? [VSCODE]),
   ]),
   ...modulesIn('vscode', 'features', (name) => [

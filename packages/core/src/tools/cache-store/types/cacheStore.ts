@@ -13,7 +13,7 @@ export interface CacheStats {
 export interface CacheStore {
   /**
    * Reads an entry.
-   * @param namespace The area of the feature that wrote it, such as `blame`.
+   * @param namespace The area of the module that wrote it, such as `blame`.
    * @param key The key bytes; compared byte for byte.
    * @returns A copy of the value, or `undefined` for a miss or an entry that failed its check.
    */

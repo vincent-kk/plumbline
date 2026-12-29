@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Stores opaque byte entries by namespace and key for every feature that caches, and
+Stores opaque byte entries by namespace and key for every module that caches, and
 counts what it holds. It never reads an entry, never stores names or mail, and never
 drops an entry because of a repository event. The rules are
 the cards `cs-1` to `cs-11`; this file records only
@@ -25,4 +25,4 @@ the boundary.
 - Interpret, filter or rewrite an entry's bytes.
 - Forget entries on a commit, checkout or fetch; forgetting per event is
   `key-memory`'s job.
-- Keep a separate cache for one feature (card `cs-1`).
+- Keep a separate cache for one module (card `cs-1`).

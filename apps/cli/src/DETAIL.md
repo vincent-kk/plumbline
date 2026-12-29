@@ -16,7 +16,9 @@
   more. GitHub allows a number of questions an hour, which a whole history would use up, and `landed` walks once for each commit that is
   not on the line of the branch.
 - Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them there,
-  are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH.
+  are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH. When there is no
+  remote, or only paths and addresses that GitHub does not use, `why` is `no-github-remote`. The tracer has one word for this and for
+  `unsupported-host`, with a host only for the latter, and the program tells them apart by that: there is no server to sign in to.
 - The cache keeps which servers these are. So the next answer needs no `gh` for them, and `--offline` finds what is stored of them. A sign-in
   that ended since then shows as `auth-required` once something has to be asked, for nothing is sent without a token. When the extension
   clears old entries, such a note can go before the answers do; the next run that is not offline makes it again.
@@ -60,7 +62,7 @@
 
 - Ranges and names of all kinds, each commit once, asked in one request; a commit on no remote apart from one without a pull request, and
   from one that git failed for; an open pull request, which is not stored and so asked about again; no more commits than the limit; a reason
-  for a word that names no commit, or that git would take for an option.
+  for a word that names no commit, or that git would take for an option; a repository without a remote apart from one on another server.
 
 ### AC-cli-landed — the merges of a commit
 

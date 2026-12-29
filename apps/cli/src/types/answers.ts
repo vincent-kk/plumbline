@@ -9,8 +9,13 @@ export interface ToldPull {
   readonly state?: 'open' | 'closed' | 'merged';
 }
 
-/** Why nothing better is known: what the tracer tells, or that git gave no answer about the commit. */
-export type Reason = Circumstance | 'git-failed';
+/** Why nothing better is known: what the tracer tells, or what the program finds out besides. */
+export type Reason =
+  | Circumstance
+  /** git gave no answer about the commit. */
+  | 'git-failed'
+  /** There is no remote, or none whose address could be one of GitHub. */
+  | 'no-github-remote';
 
 /** What is known of the pull request of a commit. */
 export interface PullAnswer {

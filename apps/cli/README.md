@@ -85,6 +85,9 @@ npx skills add vincent-kk/plumbline
 commit. A pull request that was squashed or rebased brings its changes into the branch under other ids, so its own commits are `absent`
 although `pull` is merged. In a shallow clone, whose history is cut off, a commit can be `absent` although the branch has it.
 
+When the repository has no remote that can be on GitHub, `why` is `no-github-remote`. With a remote on another server it is
+`unsupported-host`.
+
 `pulls` and `landed` tell of 1000 commits at most, in the order asked and the newest of a range first; `isCut` says whether there are more.
 
 The program ends with 0 for an answer, with 1 when git fails or something is not there, and with 2 for a command that it does not understand.

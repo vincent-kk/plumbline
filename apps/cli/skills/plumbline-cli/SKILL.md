@@ -43,6 +43,7 @@ Run it in a folder of the repository.
     Tell the user, who can run `gh auth login`.
   - `not-on-remote`: the commit was never pushed, or its branch was deleted after a squash. See below.
   - `unreachable`: no network, or GitHub's limit is used up. Do not repeat it at once.
+  - `no-github-remote`: the repository has no remote that can be on GitHub, so there is nobody to ask.
 
 `landed` goes by the id of the commit. A pull request that was squashed or rebased brings its changes in under other ids, so `absent` does not
 prove that a change is missing:

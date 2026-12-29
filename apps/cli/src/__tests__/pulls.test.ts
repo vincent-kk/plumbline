@@ -89,6 +89,27 @@ describe('pulls', () => {
     expect(await groupOf('--offline')).toMatchObject(merged);
   });
 
+  it.each([
+    ['no remote', undefined, 'no-github-remote', /no remote that can be on/],
+    ['a folder as its remote', '/srv/r', 'no-github-remote', /no remote that/],
+    [
+      'a remote on another server',
+      'https://git.example/o/r',
+      'unsupported-host',
+      /its remote is not on github\.com/,
+    ],
+  ])('says why nobody can be asked with %s', async (_, url, why, reason) => {
+    commits(1);
+    const { repository } = program;
+    repository.run(['config', '--unset', 'remote.origin.url']);
+    if (url) repository.run(['config', 'remote.origin.url', url]);
+    const { answer } = await program.run('pulls', 'HEAD', '--json');
+    expect(JSON.parse(answer).groups).toMatchObject([
+      { certainty: 'unknown', why },
+    ]);
+    expect((await program.run('pulls', 'HEAD')).answer).toMatch(reason);
+  });
+
   it('tells that git failed where there is neither an answer nor a reason', () => {
     const none = { isStored: false } as const;
     for (const trace of [undefined, none]) {

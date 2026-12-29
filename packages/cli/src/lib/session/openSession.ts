@@ -16,13 +16,12 @@ import { createRepoLocator } from '@plumbline/core/tools/repo';
 import type { Session } from '../../types/session';
 import type { Surroundings } from '../../types/surroundings';
 import { failureOf } from '../failures/failureOf';
+import { findServers } from '../servers/findServers';
 
 /** The defaults of the extension. With others the two would have no entry of the cache in common. */
 const BLAME_SETTINGS = { detectMovedLines: true, useIgnoreRevsFile: true };
 /** The limits are settings of the extension, which are not known here: this program deletes nothing because of its own. */
 const NO_LIMITS = { maxBytes: Infinity, maxIdleMs: Infinity };
-/** Only github.com; an Enterprise server is known by a setting of the extension. */
-const HOSTS = { enterpriseHosts: [], sshHostAliases: {} };
 
 /**
  * Opens what a command needs, once git is known to be usable.
@@ -62,9 +61,11 @@ export async function openSession(
     },
     accountOf: () => undefined,
   });
+  let enterpriseHosts: readonly string[] = [];
   const tracer = createPullTracer({
     ...{ runner, store, client },
-    hosts: () => HOSTS,
+    // The aliases of SSH are a setting of the extension, which is not known here.
+    hosts: () => ({ enterpriseHosts, sshHostAliases: {} }),
     mayAsk: () => !isOffline,
     mailReader: () => undefined,
     nowSeconds: () => Date.now() / 1000,
@@ -83,6 +84,12 @@ export async function openSession(
         defersPartialClones: false,
       }),
       commits: createCommitInfoReader(runner),
+      learnServers: async (wt) => {
+        enterpriseHosts = await findServers(
+          { runner, store, client, isOffline },
+          wt,
+        );
+      },
       close: () => {
         tracer.dispose();
         client.dispose();

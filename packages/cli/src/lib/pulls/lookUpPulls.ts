@@ -12,10 +12,11 @@ const VIEW = 'command';
  * @returns What is known of each, once nothing more is on its way.
  */
 export async function lookUpPulls(
-  { tracer }: Pick<Session, 'tracer'>,
+  { learnServers, tracer }: Pick<Session, 'learnServers' | 'tracer'>,
   wt: RepoWorktree,
   commits: readonly Sha[],
 ): Promise<ReadonlyMap<Sha, PullAnswer>> {
+  if (commits.length > 0) await learnServers(wt);
   tracer.watch(VIEW, wt, commits);
   await tracer.settled(wt, commits);
   return new Map(

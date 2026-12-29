@@ -6,6 +6,7 @@ import type { PullPart } from '../../types/openedPull';
 import type { GithubClient, Question, RequestEnd } from '../../types/pulls';
 import type { GithubRepository } from '../../types/remote';
 import { createTokenMemory } from '../auth/createTokenMemory';
+import { isSignedInTo } from '../auth/isSignedInTo';
 import { askPullMarks } from '../reviewer/list/askPullMarks';
 import { askPulls } from '../reviewer/list/askPulls';
 import { askMorePull } from '../reviewer/opened/askMorePull';
@@ -113,6 +114,7 @@ export function createGithubClient(options: GithubClientOptions): GithubClient {
         options.writeRestMs ?? WRITE_REST_MS,
       ),
     authSource: tokens.sourceOf,
+    isSignedInTo: (host) => isSignedInTo(tokens, host),
     signIn: async (api) => (await tokens.signIn(api))?.source,
     forgetTokens: tokens.forget,
     sessionsChanged: tokens.sessionsChanged,

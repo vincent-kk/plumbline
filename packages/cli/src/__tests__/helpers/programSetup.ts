@@ -30,18 +30,22 @@ const pullOf = (number: number) => {
 };
 
 /**
- * A repository whose `origin` is `o/r` on github.com, with a made-up `gh` and a made-up GitHub, and the program over all of it. No
+ * A repository whose `origin` is `o/r` on a server, with a made-up `gh` and a made-up GitHub, and the program over all of it. No
  * program and no server of the machine is reached, and the cache is in a home folder of its own.
- * @param options.isSignedIn - Whether `gh` has a token.
+ * @param options.isSignedIn - Whether `gh` has a token for the server.
+ * @param options.origin - The address of `origin`, as somebody writes it.
+ * @param options.server - The server that `gh` may be signed in to.
  * @param options.isRefused - Whether GitHub hides the repository from this sign-in, as it does by 404.
  */
 export async function programSetup({
   isSignedIn = true,
   isRefused = false,
+  origin = 'https://github.com/o/r',
+  server: host = 'github.com',
 } = {}) {
   const repository = TestRepository.create();
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'plumbline-home-'));
-  const gh = fakeGh(isSignedIn ? { tokens: { 'github.com': 'token' } } : {});
+  const gh = fakeGh(isSignedIn ? { tokens: { [host]: 'token' } } : {});
   gh.onPath();
   /** What GitHub knows: the numbers of the pull requests by commit. */
   const numbers = new Map<string, readonly number[]>();
@@ -69,14 +73,22 @@ export async function programSetup({
     return { body: { data: { repository: found } } };
   };
   const server = await fakeGithub(answerTo);
-  repository.run(['config', 'remote.origin.url', 'https://github.com/o/r']);
+  repository.run(['config', 'remote.origin.url', origin]);
+  /** The servers that something was sent to. */
+  const asked = new Set<string>();
   // Where these are set, they and not the home folder say where the cache is: the first on Linux, the second on Windows.
   const environment = isolatedEnvironment({
     ...{ XDG_CACHE_HOME: home, LOCALAPPDATA: home },
   });
   const surroundings = {
     ...{ environment, home, version: '1.2.3' },
-    connection: { gh: gh.options(), addressesOf: () => server.addresses },
+    connection: {
+      gh: gh.options(),
+      addressesOf: (api: { host: string }) => {
+        asked.add(api.host);
+        return server.addresses;
+      },
+    },
   };
   /** Runs the program in a folder, and gives its end and what it said. */
   const runIn = async (folder: string, words: readonly string[]) => {
@@ -96,7 +108,10 @@ export async function programSetup({
     push: () =>
       repository.run(['update-ref', 'refs/remotes/origin/main', 'main']),
     requests: () => server.seen.length,
+    servers: () => [...asked],
     ghStarts: () => gh.calls().length,
+    /** Takes `gh` away with its tokens. */
+    signOut: () => gh.dispose(),
     /** Makes a clone beside the repository that lacks the older contents of the files. */
     partialClone: () => {
       const clone = repository.adopt('partial');

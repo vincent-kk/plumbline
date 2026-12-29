@@ -10,7 +10,7 @@ export interface GithubRepository {
 /** What a remote points to; it never holds the address. */
 export type RemoteTarget =
   | { readonly support: 'supported'; readonly repository: GithubRepository }
-  /** A host that is neither github.com nor registered; `gh` is not asked about it. */
+  /** A host that is neither github.com nor registered; nothing is looked up there. */
   | { readonly support: 'unsupported-host'; readonly host: string }
   /** An SSH host the user's SSH configuration may rename; a setting can map it. */
   | { readonly support: 'unresolved-alias'; readonly host: string }

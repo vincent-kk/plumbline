@@ -163,6 +163,12 @@ export interface GithubClient {
   ): Promise<Result<Writing | undefined, GithubFailure>>;
   /** Where the token in use for a host came from. */
   authSource(api: ApiHost): AuthSource | undefined;
+  /**
+   * Reads the token of a host that is not known to be GitHub, as a lookup would, and keeps it.
+   * @param host - The name that a remote has.
+   * @returns Whether it is a GitHub Enterprise server that `gh` is signed in to. Nothing is sent to it.
+   */
+  isSignedInTo(host: string): Promise<boolean>;
   /** Shows VS Code's sign-in dialog; for the user's sign-in command only. */
   signIn(api: ApiHost): Promise<AuthSource | undefined>;
   /** Forgets the tokens, so the next request reads them again. */

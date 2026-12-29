@@ -5,13 +5,15 @@ import type { PullAnswer, ToldPull } from '../../types/answers';
 const REASONS: Readonly<Record<NonNullable<PullAnswer['why']>, string>> = {
   'auth-required': 'GitHub needs a sign-in that may see the repository',
   'git-failed': 'git gave no answer',
-  'host-undecided': 'its remote is on no known host',
+  'host-undecided':
+    'its remote names neither github.com nor a server with a known sign-in of gh; it may be an alias of SSH',
   'looking-up': 'the lookup did not end',
   'not-looked-up': 'GitHub was not asked',
   'not-on-remote': 'it is on no remote',
   'remote-undecided': 'several remotes have it',
   unreachable: 'GitHub cannot be reached, or its limit is used up',
-  'unsupported-host': 'its remote is not on github.com',
+  'unsupported-host':
+    'its remote is not on github.com, and no sign-in of gh to its server is known',
 };
 
 const told = ({ number, state, title, url }: ToldPull) =>

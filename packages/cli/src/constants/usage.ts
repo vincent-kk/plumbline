@@ -10,7 +10,7 @@ export const USAGE = `Tells where code comes from, by pull request. Answers of G
   --offline         ask GitHub nothing; what is stored and the local history count
   --version, --help
 
-GitHub is asked with the sign-in of gh (gh auth login).
+GitHub is asked with the sign-in of gh: gh auth login, and for a GitHub Enterprise server gh auth login --hostname <server>.
 It ends with 0 for an answer, 1 when git fails or something is not there, and 2 for a command that is not understood.`;
 
 /** What is said after a fault in the command. */

@@ -15,11 +15,16 @@
 - `pulls` and `landed` answer for 1000 commits at most, in the order asked and the newest of a range first, and say in `isCut` that there are
   more. GitHub allows a number of questions an hour, which a whole history would use up, and `landed` walks once for each commit that is
   not on the line of the branch.
-- Only github.com is asked. An Enterprise server and an alias of SSH are known by settings of the extension, which are not read here; such
-  a remote is told as `unsupported-host`.
+- Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them there,
+  are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH.
+- The cache keeps which servers these are. So the next answer needs no `gh` for them, and `--offline` finds what is stored of them. A sign-in
+  that ended since then shows as `auth-required` once something has to be asked, for nothing is sent without a token. When the extension
+  clears old entries, such a note can go before the answers do; the next run that is not offline makes it again.
+- About any other host `gh` is asked in each run that is not offline, since the user may sign in at any time.
+- An alias of the SSH configuration, such as `git@work:o/r`, is not resolved: only a setting of the extension says what it stands for.
 - A partial clone is not completed: a file is answered for where nothing is missing, and else the program says which command fetches it.
-- The answer comes after ten seconds at the latest when `gh` waits, as for the keychain, but the process stays until `gh` has ended: it may be
-  refreshing a stored sign-in and is never stopped.
+- When `gh` waits, as for the keychain, nobody waits for it longer than ten seconds, or twice that when a remote is on a host that is not
+  known yet. The process stays until `gh` has ended: it may be refreshing a stored sign-in and is never stopped.
 - The proxy and the certificates of the system are those of Node, which takes them by options of its own (`README.md`). VS Code puts both
   in place for the extension, and nothing does here.
 - The bundle has the source of core and no package of somebody else. npm installs those from `dependencies`, and could not install core,
@@ -51,6 +56,12 @@
 ### AC-cli-landed — the merges of a commit
 
 - The merges with their ids, what is on the line of the branch itself, what the branch does not contain, and a branch that is not there.
+
+### AC-cli-servers — a remote that is not on github.com
+
+- A server that `gh` is signed in to is asked, however the address is written, with one start of `gh`; the next time none, also offline. After
+  the sign-in has ended, what is stored is still told. Nothing is sent to a server that `gh` is not signed in to, and offline `gh` is not
+  started for it.
 
 ### AC-cli-bundle — what npm installs
 

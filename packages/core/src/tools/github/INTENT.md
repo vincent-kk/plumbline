@@ -12,7 +12,8 @@ the addresses, gets a token for a host
 - Send a token only to the host that issued it and to that host's documented API address.
 - Check the server's certificate on every request, whatever the environment says.
 - Send what writes only with the token whose account the caller was just told, and never a second time.
-- Treat a host other than github.com as GitHub Enterprise only when the user registered it.
+- Treat a host other than github.com as GitHub Enterprise only when the user registered it: by a setting, or by signing in to it with
+  `gh`. A remote is written by others, and could else lead a token or a question to any server.
 
 ## Ask first
 

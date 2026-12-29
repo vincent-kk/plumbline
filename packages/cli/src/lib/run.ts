@@ -16,7 +16,7 @@ import { traceText } from './texts/traceText';
 import { readTrace } from './trace/readTrace';
 
 const SIGN_IN =
-  'GitHub gave no answer for some commits: gh is missing or not signed in, or its account may not see the repository. Run gh auth login, or use --offline.';
+  'GitHub gave no answer for some commits: gh is missing or not signed in, or its account may not see the repository. Run gh auth login, for a GitHub Enterprise server with --hostname, or use --offline.';
 const IS_CUT = `There are more commits; these are the first ${COMMITS_MAX}, in the order asked and the newest of a range first.`;
 
 /** Answers one command: as a value, as a text for a reader, and with what is known of each pull request in it. */

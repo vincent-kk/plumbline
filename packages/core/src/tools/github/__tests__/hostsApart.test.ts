@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createGithubClient } from '../lib/client/createGithubClient';
 import type { GithubRepository } from '../types/remote';
-import { commit } from './helpers/clientSetup';
+import { clientSetup, commit } from './helpers/clientSetup';
 import { fakeGh } from './helpers/fakeGh';
 import { fakeGithub } from './helpers/fakeGithub';
 
@@ -62,5 +62,33 @@ describe('one client for several hosts', () => {
       );
     }
     expect(gh.calls()).toHaveLength(HOSTS.length);
+  });
+
+  it('takes a server for one of the user when gh gives a token for it, and for nothing else', async () => {
+    const names = ['A.example', 'a.example:8443', 'unknown.example'];
+    // gh itself takes these for another host, and gives the token of that.
+    const others = [
+      ...['gist.github.com', 'github.com', 'x.github.localhost'],
+      ...['x.acme.ghe.com', 'a/b'],
+    ];
+    const setup = await clientSetup(() => ({ body: [] }), {
+      tokens: Object.fromEntries(
+        ['a.example', 'a.example:8443', ...others].map((host) => [host, host]),
+      ),
+    });
+    disposables.push(setup);
+    const { client, ghStarts, server } = setup;
+    const answers = [];
+    for (const host of [...names, ...others]) {
+      answers.push(await client.isSignedInTo(host));
+    }
+    expect(answers).toEqual([true, true, false, ...others.map(() => false)]);
+    expect(ghStarts()).toBe(names.length);
+    // The token is kept for the lookup that follows.
+    await client.pullsOfCommit(repositoryOn('a.example'), commit('a'));
+    expect(ghStarts()).toBe(names.length);
+    expect(server.seen.map((one) => one.headers.authorization)).toEqual([
+      'Bearer a.example',
+    ]);
   });
 });

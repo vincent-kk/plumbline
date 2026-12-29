@@ -14,6 +14,9 @@ the tests bind.
   option. The address itself is never part of the result.
 - `registeredHosts` is the one place that decides which entries of the user's list of
   Enterprise hosts can be used, so that the extension can name the others to the user.
+- `isSignedInTo` is for a program that has no such list, as the command-line tool. It takes a sign-in of `gh` for the registration, sends
+  nothing to the host, and keeps the token for the lookup that follows. `gh` takes a name below `github.com` or `github.localhost` for that
+  host, and one below a tenant of `ghe.com` for that tenant, and gives the token of that; such names are refused before it is asked.
 - `chooseRemote` chooses the remote to ask from the addresses alone: `upstream`, `origin`, then
   the only repository there is. It is here because both the lookup of a line's pull request and
   the pull request reviewer need the same choice; choosing by what a remote contains is
@@ -355,7 +358,8 @@ that no secret of its address is in a result.
 
 ### AC-github-hosts-apart — one client for several hosts
 
-- Each host, with its port, receives only the token `gh` gave for it.
+- Each host, with its port, receives only the token `gh` gave for it. A server is one of the user when `gh` has a token for it, which is
+  read once for that and for the lookup; `gh` is not asked about a name that it would take for another host.
 
 ### AC-github-cancellation — a cancelled lookup
 

@@ -1,11 +1,11 @@
 // Measures how long the page of the reviewer takes in a large pull request: for each press, each key and each message of
 // the host, and for the frames while its lists scroll. The pull request is made up, so that every machine measures the
 // same.
-// Usage: pnpm run measure:review-page [--source <checkout>] [--files 6106] [--folders 1334] [--commits 1554]
+// Usage: pnpm run vscode measure:review-page [--source <checkout>] [--files 6106] [--folders 1334] [--commits 1554]
 //          [--times 3] [--seconds 3] [--speed 3000]
 // `--source` measures the page of another checkout of this repository, such as an earlier commit, with the pull request
 // and the presses of this one. `--speed` is that of the scroll in pixels per second. It needs the browser of
-// `pnpm run preview:check`.
+// `pnpm run vscode preview:check`.
 // REVIEW_PAGE_TAKES tells how long the script of an act took and how long it was until it is seen, each as the median of
 // all runs, and REVIEW_PAGE_FRAMES the time between frames. Other work on the machine makes both longer; the load stands at
 // the end. It ends with REVIEW_PAGE_OK, or with REVIEW_PAGE_SLOW and what took too long.

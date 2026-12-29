@@ -2,7 +2,7 @@
 // local rules, without a network: 100 random commits off the main line of cli/cli and two
 // strata of 20 where the variants of the rule disagree. The commits and GitHub's stored
 // answers are in storedSample.json beside this file.
-// Usage: pnpm run verify:pr-rules --source <clone of cli/cli> --work <scratch folder>
+// Usage: pnpm run vscode verify:pr-rules --source <clone of cli/cli> --work <scratch folder>
 // The source is only read: it is copied with `clone --no-hardlinks --bare`, and the copy is
 // deleted at the end. Prints PR_RULES_OK when every bound holds and every commit gets the
 // answer that is stored with it.

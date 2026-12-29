@@ -1,5 +1,5 @@
 // Checks on the changes of a real repository that no line of code is told as a comment.
-// Usage: pnpm run verify:comments --folder <repository> [--changes 600] [--commits 4000] [--endings .ts,.tsx]
+// Usage: pnpm run vscode verify:comments --folder <repository> [--changes 600] [--commits 4000] [--endings .ts,.tsx]
 // It takes the newest changed files, judges them as the extension does, and makes in each old file only the
 // changes that are told as comments. esbuild, whose parser is not that of the judge, must then make the same
 // program of it, and the compiler the same declarations of a file in JavaScript. esbuild drops types, so every told line is also looked at by itself: one that does not look like a

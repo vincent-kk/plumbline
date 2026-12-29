@@ -1,6 +1,6 @@
 // Measurement of the pull request lookups against github.com: the same client,
 // requests and token as the extension, for the stored sample of cli/cli.
-// Usage: pnpm run measure:pulls (--real | --rehearse) --way <way> [--count 40]
+// Usage: pnpm run vscode measure:pulls (--real | --rehearse) --way <way> [--count 40]
 //   --way rest-1       one REST request at a time
 //   --way rest-8       REST requests, eight at a time
 //   --way graphql-<n>  GraphQL requests of n commits each, one at a time

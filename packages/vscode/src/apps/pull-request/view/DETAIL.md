@@ -24,7 +24,7 @@ way to be between them: to choose a pull request, with one of them beside the li
   folder, since a screen reader cannot count what is not there.
 - The pull requests to choose from are all on the page: they come by the page, and their rows are not of one height.
 - With 6,106 files in 1,334 folders and 1,554 commits, what a press or a message changes is seen within 50 ms, and no frame of
-  a scroll takes longer than 33 ms. `pnpm run measure:review-page` measures it.
+  a scroll takes longer than 33 ms. `pnpm run vscode measure:review-page` measures it.
 - A message that is being written is not disturbed: its cursor, its selection and the height of its field stay, and while a
   letter is put together from several keys, as in Korean, nothing is drawn until that letter is done.
 - What the host tells while the user holds a button down is known at once, and is drawn once the button is let go of (`createPressHold`). What the

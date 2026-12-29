@@ -1,5 +1,5 @@
 /* global getComputedStyle -- `runsOut` runs in the page */
-// `pnpm run scenes:real --repository cli/cli[,…] [--each 2]`, or `--again` alone: draws the hover
+// `pnpm run vscode scenes:real --repository cli/cli[,…] [--each 2]`, or `--again` alone: draws the hover
 // for lines of real public repositories and looks for what is wrong with it. It first collects the
 // lines (collect/collectCases.ts), which clones the repositories and asks GitHub without a
 // sign-in; `--again` draws what was collected before and leaves this machine alone. Everything
@@ -158,7 +158,7 @@ let verdict = 'REAL_SCENES_FAILED';
 try {
   if (![webBuild(), ...headlessBrowser()].every(({ isThere }) => isThere())) {
     throw new Error(
-      'Something is missing. Run `pnpm preview:setup`, then this.',
+      'Something is missing. Run `pnpm run vscode preview:setup`, then this.',
     );
   }
   if (!isAgain) {

@@ -4,7 +4,7 @@
 // back to its parent, and the pieces are compared with all rows placed at once.
 // The uncommitted changes are measured in a made repository, with a large folder git does not
 // track and with submodules. It prints numbers only: no path, name or title.
-// Usage: pnpm run measure:graph --source <repository> [--refs 10000] [--files 20000]
+// Usage: pnpm run vscode measure:graph --source <repository> [--refs 10000] [--files 20000]
 //          [--untracked 50000]
 // The source is only read: the measured repository is a `clone --no-hardlinks --bare` of it in a
 // temporary folder, which is deleted at the end. Prints GRAPH_OK when no line leads elsewhere.

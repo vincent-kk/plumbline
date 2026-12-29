@@ -1,6 +1,6 @@
 // Measurement of the readers of `packages/core/src/tools/blame-engine/history` that a view waits for: the files of a
 // commit, the commits of a line or of many, and a line before and after its commit. It prints numbers only: no path, title or name.
-// Usage: pnpm run measure:history --source <repository> [--commits 5000] [--samples 12]
+// Usage: pnpm run vscode measure:history --source <repository> [--commits 5000] [--samples 12]
 // The source is only read: the measured repository is a `clone --no-hardlinks --bare` of it in a
 // temporary folder, which is deleted at the end.
 import { spawnSync } from 'node:child_process';

@@ -44,7 +44,7 @@ const downloadWebBuild = () =>
 export const webBuild = () =>
   webBuildPart(WEB_FOLDER, VSCODE_COMMIT, downloadWebBuild);
 
-/** The browser of `pnpm preview:check`; a person opens the preview in a browser of their own. */
+/** The browser of `pnpm run vscode preview:check`; a person opens the preview in a browser of their own. */
 export function headlessBrowser() {
   // Playwright names the place of the full Chromium; the others lie beside it.
   const [cache = ''] = chromium.executablePath().split(`${path.sep}chromium-`);

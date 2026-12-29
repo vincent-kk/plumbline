@@ -4,7 +4,7 @@
 // then times a new store from creation to `ready` five times with the index files and
 // five times after deleting them. The file system cache is warm.
 // It works in a new folder of its own there, which is deleted at the end.
-// Usage: pnpm run measure scripts/measure/shard-index/measureIndexReady.ts --work <folder>
+// Usage: pnpm run vscode measure scripts/measure/shard-index/measureIndexReady.ts --work <folder>
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';

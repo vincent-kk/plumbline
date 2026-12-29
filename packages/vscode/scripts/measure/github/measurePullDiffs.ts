@@ -1,6 +1,6 @@
 // Comparison of the diffs of real pull requests with GitHub's counts: the same fetch, base and
 // diff as the extension, in a throwaway clone of cli/cli that is deleted at the end.
-// Usage: pnpm run measure:pull-diffs (--anonymous | --real | --rehearse) --step <step> [options]
+// Usage: pnpm run vscode measure:pull-diffs (--anonymous | --real | --rehearse) --step <step> [options]
 //   --step ids                 whether the server gives a commit by its id; no token, no `gh`
 //   --step diffs [--open 10] [--merged 10]
 //                              that many of the latest open and of the stored merged ones

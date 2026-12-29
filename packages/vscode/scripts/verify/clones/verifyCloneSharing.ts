@@ -5,7 +5,7 @@
 // Answers go through the src/ modules; the setup clones start git directly,
 // because the layer clones nothing. The source is only read: A and B copy it with
 // `clone --no-local --no-hardlinks`, into a new folder of its own in the scratch folder, which is deleted at the end.
-// Usage: pnpm run verify:clones --source <repository> --work <scratch folder>
+// Usage: pnpm run vscode verify:clones --source <repository> --work <scratch folder>
 // Prints CLONES_OK when every sharing check holds.
 import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';

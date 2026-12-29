@@ -18,7 +18,7 @@
 - `TURNING_STYLE` stands at the top of the style of a page. Within another rule its frames would be passed over.
 - An icon stands in the middle of its line by what the font draws of it and not by its box alone. The font draws some of them off the middle
   of their box, `cloud` by a sixteenth of its size, and such a one looks crooked beside a word although every rule of the page is right.
-  `ICON_SHIFT_STYLE` puts that right for every page, so no page moves an icon by itself. `pnpm run preview:check` finds one that is missing there.
+  `ICON_SHIFT_STYLE` puts that right for every page, so no page moves an icon by itself. `pnpm run vscode preview:check` finds one that is missing there.
 - `lineCounts` leaves out zero: in a list the eye looks for what changed, and most files have lines of one kind alone. Its colors have
   a part of the color of texts, which stands out more from the ground in each theme that VS Code comes with. `Commit Details` lists files
   in a tree of VS Code, which takes texts alone: there the signs and their order are the same, and zero is written.

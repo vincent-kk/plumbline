@@ -1,4 +1,4 @@
-// `pnpm preview`: shows the lenses in VS Code for the Web at an address of this machine, and
+// `pnpm run vscode preview`: shows the lenses in VS Code for the Web at an address of this machine, and
 // builds them again on every change; an open page tells of a new build. It opens no browser and
 // downloads nothing. Ctrl-C ends it.
 import { buildPreview } from './lib/build/buildPreview.mjs';
@@ -8,7 +8,7 @@ import { startServer } from './lib/startServer.mjs';
 
 if (!webBuild().isThere()) {
   console.error(
-    'VS Code for the Web is not there yet. Run `pnpm preview:setup` once, then this again.',
+    'VS Code for the Web is not there yet. Run `pnpm run vscode preview:setup` once, then this again.',
   );
   process.exit(1);
 }
@@ -45,6 +45,8 @@ console.log(
 await server.ended;
 if (!isStopping) {
   await stopWatching();
-  console.error('The server ended by itself. Run `pnpm preview` again.');
+  console.error(
+    'The server ended by itself. Run `pnpm run vscode preview` again.',
+  );
   process.exitCode = 1;
 }

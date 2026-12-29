@@ -19,7 +19,7 @@ export async function setUpParts(parts, say) {
       }
     } catch (error) {
       say(
-        `${title} could not be downloaded: ${error.message}\nCheck the network and the reason above, then run \`pnpm preview:setup\` again; it goes on where it stopped.`,
+        `${title} could not be downloaded: ${error.message}\nCheck the network and the reason above, then run \`pnpm run vscode preview:setup\` again; it goes on where it stopped.`,
       );
       return false;
     }

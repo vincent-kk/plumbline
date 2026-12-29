@@ -1,7 +1,7 @@
 // Reads the graph of a real public repository for the graph in the preview, which then has a scene of
 // it, and writes it to out/real-graph/graph.json. It has the names and titles of real people, so it
 // stays in `out/`, which git ignores.
-// Usage: pnpm run collect:graph --source <repository> [--remote origin]
+// Usage: pnpm run vscode collect:graph --source <repository> [--remote origin]
 // The source is only read. Of it come the branches of the one remote and the tags that begin with
 // `v`, never a branch, a stash or another remote of this machine. Prints GRAPH_COLLECTED.
 import { spawnSync } from 'node:child_process';

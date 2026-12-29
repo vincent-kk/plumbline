@@ -1,6 +1,6 @@
 // Measurement of what the extension does when a file is opened, when references change while files are open, and in very long
 // files. It prints numbers only: no path, title or name.
-// Usage: pnpm run measure:opening-files --source <repository> [--files 12] [--rounds 5]
+// Usage: pnpm run vscode measure:opening-files --source <repository> [--files 12] [--rounds 5]
 // To compare two versions, run it by turns in two checkouts. The source is only read: the measured repository is a
 // `clone --shared` of it in a temporary folder with some of its files checked out, which is deleted at the end.
 import * as fs from 'node:fs';

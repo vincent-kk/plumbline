@@ -1,4 +1,4 @@
-// `pnpm preview:setup`: downloads what the preview needs and is not there yet, then ends. It
+// `pnpm run vscode preview:setup`: downloads what the preview needs and is not there yet, then ends. It
 // starts no server and opens nothing. It may be stopped and run again at any time.
 import { headlessBrowser, webBuild } from './lib/parts/previewParts.mjs';
 import { setUpParts } from './lib/parts/setUpParts.mjs';

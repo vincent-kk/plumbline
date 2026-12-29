@@ -1,5 +1,5 @@
 // Measures the judgement of comments on a real repository, as a filter asks for it.
-// Usage: pnpm run measure:comments --folder <repository> [--commits 300]
+// Usage: pnpm run vscode measure:comments --folder <repository> [--commits 300]
 // It compares the newest commit with the one so many commits before it, takes 300 files of that and asks for all of
 // them at once. It prints how long that takes, how long the thread that asks is held up at most, and the memory of the
 // whole program before, with the compiler, and after its thread has ended. It reads the repository only.

@@ -1,4 +1,4 @@
-// The full kill test of the disk store (cards cs-10 and cs-11). Run: pnpm run verify:kill [--work <folder>].
+// The full kill test of the disk store (cards cs-10 and cs-11). Run: pnpm run vscode verify:kill [--work <folder>].
 // The quick round runs in `pnpm test`; this one runs 300 kills for each roll-over size of
 // 1, 4 and 16 MiB, without and with eviction, with values from 200 B to 4 MiB. It forks
 // its own bundle with `--kill-worker <json>` for each worker; it starts no git.

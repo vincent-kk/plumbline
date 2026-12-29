@@ -1,6 +1,6 @@
 // Check of the real GitHub: every question the extension asks, a few times each, about commits and
 // pull requests of the public cli/cli whose answers are known. One command, one line at the end.
-// Usage: pnpm run check:github [--pull <address>] [--out out/check-github] [--seconds 180] [--rehearse <case>]
+// Usage: pnpm run vscode check:github [--pull <address>] [--out out/check-github] [--seconds 180] [--rehearse <case>]
 // It runs `gh auth token` for github.com, so run it as it is only when you mean to.
 // `--pull` takes the address of a large pull request on github.com and asks only how its files come from the start and
 // from the end, with a request for each hundred of them.

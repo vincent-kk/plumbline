@@ -1,5 +1,5 @@
 // Measurement of the questions of the reviewer against github.com: the same client, requests and token as the extension.
-// Usage: pnpm run measure:review-questions (--real | --rehearse) [--repository cli/cli] [--pull <number>] [--rounds 7]
+// Usage: pnpm run vscode measure:review-questions (--real | --rehearse) [--repository cli/cli] [--pull <number>] [--rounds 7]
 // Each round asks every question once, one after another: the second page of the list, which is
 // the list alone, the first page with the numbers of the other lists,
 // the marks of its rows whole and each part of them alone, and a pull request that is opened. Without `--pull` the

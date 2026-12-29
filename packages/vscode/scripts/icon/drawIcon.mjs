@@ -1,5 +1,5 @@
-// `pnpm run draw:icon`: draws assets/plumbline.png, the picture of the extension in the list of extensions, from
-// plumbline.svg beside this file. It needs the browser of `pnpm run preview:setup`.
+// `pnpm run vscode draw:icon`: draws assets/plumbline.png, the picture of the extension in the list of extensions, from
+// plumbline.svg beside this file. It needs the browser of `pnpm run vscode preview:setup`.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { chromium } from 'playwright';

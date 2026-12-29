@@ -1,7 +1,7 @@
 // Measures whether the memory of a window goes on growing. A hidden window does in some minutes what a user does in hours:
 // it reads, edits and compares files, looks at histories, the graph and pull requests, and the repository changes
 // meanwhile. After each round all is cleared away that nobody holds, and what is left is written down.
-// Usage: pnpm run measure:memory [--minutes 15] [--source <repository>] [--only graph,pulls] [--explain] [--leak 100]
+// Usage: pnpm run vscode measure:memory [--minutes 15] [--source <repository>] [--only graph,pulls] [--explain] [--leak 100]
 // `--source` works in a copy of a repository on this machine, which is only read; without it a history of 12,000 commits
 // is made up. `--only` does some parts of a round alone: files, edits, histories, comparisons, repository, graph, pulls,
 // or `idle`, which does nothing and shows how much VS Code goes up and down by itself. `--explain` compares two snapshots

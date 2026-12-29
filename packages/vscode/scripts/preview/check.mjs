@@ -1,5 +1,5 @@
 /* global getComputedStyle, requestAnimationFrame -- what is given to `evaluate` runs in the page */
-// `pnpm preview:check [--scene <text>] [--theme <name>] [--width <pixels>]`: shows every scene in a browser without
+// `pnpm run vscode preview:check [--scene <text>] [--theme <name>] [--width <pixels>]`: shows every scene in a browser without
 // a window and checks that each has its text. It writes a picture of each to
 // out/preview/screens/ and ends by itself. No request leaves this machine.
 // With a theme, named by its id such as "Light 2026" or "Default High Contrast", the pictures go
@@ -49,7 +49,9 @@ const {
 }).values;
 const slug = (text) => text.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-');
 if (![webBuild(), ...headlessBrowser()].every(({ isThere }) => isThere())) {
-  console.error('Something is missing. Run `pnpm preview:setup`, then this.');
+  console.error(
+    'Something is missing. Run `pnpm run vscode preview:setup`, then this.',
+  );
   process.exit(1);
 }
 

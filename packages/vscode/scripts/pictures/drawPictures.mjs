@@ -1,4 +1,4 @@
-// `pnpm run draw:pictures [--only <name>]`: draws the pictures of the page in the marketplace anew, from the scenes of
+// `pnpm run vscode draw:pictures [--only <name>]`: draws the pictures of the page in the marketplace anew, from the scenes of
 // `scripts/preview` in a browser without a window, one after the other. It needs what `preview:setup` downloads. No request
 // leaves this machine, and it ends by itself.
 import * as fs from 'node:fs';
@@ -28,7 +28,9 @@ if (wanted.length === 0) {
   process.exit(1);
 }
 if (![webBuild(), ...headlessBrowser()].every(({ isThere }) => isThere())) {
-  console.error('Something is missing. Run `pnpm preview:setup`, then this.');
+  console.error(
+    'Something is missing. Run `pnpm run vscode preview:setup`, then this.',
+  );
   process.exit(1);
 }
 

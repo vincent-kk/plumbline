@@ -151,13 +151,13 @@ groups the tests bind.
 - One plumb bob is in all three pictures, so that the side bar and the list of extensions are read as one: beside lines of
   code for the first container, on a line that the arrow of a pull request comes to for the reviewer, and alone for the
   extension itself.
-- `assets/plumbline.png` is drawn from `scripts/icon/plumbline.svg` by `pnpm run draw:icon` and never changed by hand,
+- `assets/plumbline.png` is drawn from `scripts/icon/plumbline.svg` by `pnpm run vscode draw:icon` and never changed by hand,
   because the list of extensions takes no SVG. It has 256 pixels a side, twice the least that is asked for, for screens
   with a high resolution.
 - One icon, `github` of VS Code's own, stands for every press that opens a page of GitHub in the browser. GitHub asks that nobody alters its
   mark or joins it with something else, so no arrow stands in it: the name of the button says what opens. What tells the state of a pull request keeps the
   icon of that state, though a press on it can open its page.
-- The font of our own icons, `scripts/icon/font/plumbline-icons.ttf`, is made from the drawings beside it by `pnpm run draw:icon-font` and never
+- The font of our own icons, `scripts/icon/font/plumbline-icons.ttf`, is made from the drawings beside it by `pnpm run vscode draw:icon-font` and never
   changed by hand: the drawing is the one source. The manifest contributes each icon under the name of its drawing, for the
   hover and the bars of VS Code, and the pages load the same font. The names have small letters and dashes alone, since a hover draws no
   other ones.

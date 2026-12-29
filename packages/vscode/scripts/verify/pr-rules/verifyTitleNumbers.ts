@@ -1,7 +1,7 @@
 // Checks the rule for commits GitHub names no pull request for, whose title still names one, on a
 // public repository: is a commit that a merge made written at the time of that merge, and how many
 // commits are others than the merge made, as after the history was rewritten?
-// Usage: pnpm run verify:title-numbers --repository cli/cli [--pages 10]
+// Usage: pnpm run vscode verify:title-numbers --repository cli/cli [--pages 10]
 // It clones the commits only from github.com into a temporary folder that is deleted at the end,
 // and reads that many pages of a hundred closed pull requests from api.github.com, without a
 // sign-in. GitHub answers sixty requests an hour. It prints numbers only.

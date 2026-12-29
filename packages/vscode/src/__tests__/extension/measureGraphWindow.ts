@@ -1,5 +1,5 @@
 // Measures how a real repository opens in the graph in a real window. The page draws nothing, so what drawing takes is
-// not in the times; `pnpm run measure:graph-page --repository` tells of that.
+// not in the times; `pnpm run vscode measure:graph-page --repository` tells of that.
 import * as vscode from 'vscode';
 import { ROW_HEIGHT } from '#vscode/apps/graph/view/constants/sizes';
 import { drawingBytes } from './drawingBytes';

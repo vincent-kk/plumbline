@@ -1,4 +1,4 @@
-// `pnpm preview:clean`: deletes what `pnpm preview:setup` downloaded and what the preview built.
+// `pnpm run vscode preview:clean`: deletes what `pnpm run vscode preview:setup` downloaded and what the preview built.
 // It says each folder before it deletes it, and keeps a browser another project uses.
 import * as fs from 'node:fs';
 import { cleanParts } from './lib/parts/cleanParts.mjs';

@@ -1,11 +1,11 @@
 // Measures how evenly the page of the branch graph scrolls while a commit is open, first alone and then while the
 // graph is read again and its pieces and states come. The graph is made up, so that every machine measures the same.
-// Usage: pnpm run measure:graph-page [--source <checkout>] [--commits 94000] [--row 50000] [--times 5]
+// Usage: pnpm run vscode measure:graph-page [--source <checkout>] [--commits 94000] [--row 50000] [--times 5]
 //          [--seconds 3] [--every 100] [--speed 3000]
-//        pnpm run measure:graph-page --repository <folder> [--source <checkout>] [--times 5] [--only-opening | --seek 0.98 | --choose <branch>,<branch> [--choose-at 0.02] [--choose-open]]
+//        pnpm run vscode measure:graph-page --repository <folder> [--source <checkout>] [--times 5] [--only-opening | --seek 0.98 | --choose <branch>,<branch> [--choose-at 0.02] [--choose-open]]
 // `--source` measures the page of another checkout of this repository, such as a worktree of an earlier commit, with
 // the graph and the presses of this one. `--every` is the time between two pieces in milliseconds and `--speed` that
-// of the scroll in pixels per second. It needs the browser of `pnpm run preview:check`.
+// of the scroll in pixels per second. It needs the browser of `pnpm run vscode preview:check`.
 // `--repository` measures instead how a real one opens, with the host and git of the measured checkout behind the page;
 // see opening/measureOpening.mjs. It is only read. `--only-opening` leaves out what comes after all rows, to open it often.
 // `--seek` measures instead how long it takes to the commit with this part of the others above it.

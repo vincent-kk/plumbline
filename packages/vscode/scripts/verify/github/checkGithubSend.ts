@@ -1,7 +1,7 @@
 // Check of the real GitHub that WRITES to it: sends a review and marks of files to a pull request of the user, by the
 // code of the extension, and sees how GitHub answers.
-// Usage: pnpm run check:github-send --pull <address> [--in <folder>] [--other-commit] [--go]
-//        pnpm run check:github-send --rehearse <case>
+// Usage: pnpm run vscode check:github-send --pull <address> [--in <folder>] [--other-commit] [--go]
+//        pnpm run vscode check:github-send --rehearse <case>
 //   --pull          the address of an open pull request that you wrote
 //   --in            a clone of its repository; the folder of the call by default
 //   --other-commit  also sends a review for a commit that is not in the pull request

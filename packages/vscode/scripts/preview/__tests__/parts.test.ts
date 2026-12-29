@@ -69,7 +69,9 @@ describe('the downloads of the preview', () => {
       ];
       expect(await setUpParts(parts, say)).toBe(false);
       expect(has(`web/${BUILD}`)).toBe(false);
-      expect(said.join('\n')).toMatch(/no network[\s\S]*pnpm preview:setup/);
+      expect(said.join('\n')).toMatch(
+        /no network[\s\S]*pnpm run vscode preview:setup/,
+      );
     });
 
     it('is deleted without what else is in its folder', () => {

@@ -1,6 +1,6 @@
 // Checks the default of `plumbline.pullRequest.commentSyntax` against the tools of the languages: no code may be told as
 // a comment.
-// Usage: pnpm run verify:comment-syntax --language Go --folder <sources> [--files 400]
+// Usage: pnpm run vscode verify:comment-syntax --language Go --folder <sources> [--files 400]
 // Go, Python and "C and C++" are compared token by token with `go/scanner`, `tokenize` and the raw tokens of clang. For
 // Rust and Swift the comments are made blank, and the compiler must then print the same tree with the same places. The
 // comments that Rust and Swift give to the compiler as documentation are left as they are. The files are taken evenly

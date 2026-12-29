@@ -33,7 +33,7 @@ describe('the font of the own icons', () => {
     const icons = readIcons();
     expect(icons.length).toBeGreaterThan(0);
     const family = path.basename(FONT, '.ttf');
-    // `pnpm run draw:icon-font` makes it anew.
+    // `pnpm run vscode draw:icon-font` makes it anew.
     expect(fs.readFileSync(FONT).equals(makeIconFont(family, icons))).toBe(
       true,
     );

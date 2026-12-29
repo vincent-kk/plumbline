@@ -28,7 +28,11 @@
 
 ### AC-cli-arguments — the words of a command
 
-- A file with and without lines, also with a colon in its name, the options in any place, and a reason for all that is not understood.
+- The options in any place, and a reason for all that is not understood.
+
+### AC-cli-place — the file of a command
+
+- A file with and without lines, also with a colon in its name, and a reason for lines that cannot be.
 
 ### AC-cli-trace — the pull requests of lines
 

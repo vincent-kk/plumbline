@@ -9,17 +9,6 @@ const trace = (more: object) => ({
 });
 
 describe('the words of a command', () => {
-  it.each([
-    ['a.ts', { file: 'a.ts' }],
-    ['a.ts:7', { file: 'a.ts', lines: { from: 7, to: 7 } }],
-    ['a.ts:7-12', { file: 'a.ts', lines: { from: 7, to: 12 } }],
-    ['C:/a.ts:7', { file: 'C:/a.ts', lines: { from: 7, to: 7 } }],
-    ['C:/a.ts', { file: 'C:/a.ts' }],
-    ['a:b', { file: 'a:b' }],
-  ])('name a file with its lines: %s', (word, wanted) => {
-    expect(readCommand(['trace', word])).toEqual(trace(wanted));
-  });
-
   it('take the options in any place', () => {
     expect(readCommand(['--json', 'trace', 'a', '--offline'])).toEqual(
       trace({ file: 'a', isJson: true, isOffline: true }),
@@ -39,9 +28,6 @@ describe('the words of a command', () => {
     [[]],
     [['trace']],
     [['trace', 'a', 'b']],
-    [['trace', 'a:0']],
-    [['trace', 'a:5-4']],
-    [['trace', ':5']],
     [['pulls']],
     [['landed']],
     [['pulls', 'a', '--into', 'b']],

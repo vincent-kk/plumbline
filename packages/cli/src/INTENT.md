@@ -7,8 +7,7 @@ extension, so that what one of them asked GitHub is known to the other, and work
 
 ## Conventions
 
-- Each command reads in a unit of its own (`lib/trace`, `lib/pulls`, `lib/landed`) and gives a value. `lib/texts` makes the text of it, and
-  `--json` prints the value itself.
+- Each command reads in a unit of its own and gives a value. The text of it is made elsewhere, so that `--json` can print the value itself.
 
 ## Always do
 

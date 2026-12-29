@@ -34,6 +34,10 @@ import { createBlameAlone } from './helpers/createBlameAlone';
 import { decoded, seen } from './helpers/hoverValues';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));
+vi.mock('../constants/policy', async (load) => {
+  const { patientPolicy } = await import('./helpers/patientPolicy');
+  return patientPolicy(await load());
+});
 
 const NOW = 1_800_000_000;
 const MINUTE = 60;

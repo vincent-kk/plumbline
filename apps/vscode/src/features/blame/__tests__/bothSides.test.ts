@@ -33,6 +33,10 @@ import { decoded } from './helpers/hoverValues';
 import { gitUri, revisionOf } from './helpers/versionUris';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));
+vi.mock('../constants/policy', async (load) => {
+  const { patientPolicy } = await import('./helpers/patientPolicy');
+  return patientPolicy(await load());
+});
 
 const FIRST = 'one\ntwo\nthree\n';
 const SECOND = 'one\nTWO\nthree\n';

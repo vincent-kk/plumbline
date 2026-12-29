@@ -26,7 +26,8 @@ export function failureOf(error: GitError | BlameError): string {
     case BLAME_ERROR.deferredPartialClone:
     case BLAME_ERROR.fetchFailed:
     case GIT_ERROR.dataNotFetched:
-      return 'This is a partial clone that lacks what is needed. `git blame` on the file fetches it.';
+      // The options are those by which the engine blames; without them git reads less, and fetches less.
+      return 'This is a partial clone that lacks what is needed. `git blame -w -M` on the file fetches it. Where there is a .git-blame-ignore-revs, add `--ignore-revs-file .git-blame-ignore-revs`.';
     default:
       return `git gave no answer (${error.kind}).`;
   }

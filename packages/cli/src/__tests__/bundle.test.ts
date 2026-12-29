@@ -1,5 +1,6 @@
 // filid:contract AC-cli-bundle
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -62,6 +63,21 @@ describe('the program that npm installs', () => {
       repository.dispose();
     }
   });
+
+  it.each([
+    [['--help'], 0],
+    [['unknown'], 2],
+  ])(
+    'ends as always when nobody reads what it says: %j',
+    async (words, wanted) => {
+      const { outfile } = await bundle('src/index.ts', MANIFEST.dependencies);
+      const child = spawn(process.execPath, [outfile, ...words]);
+      child.stdout.destroy();
+      child.stderr.destroy();
+      const [code] = await once(child, 'exit');
+      expect(code).toBe(wanted);
+    },
+  );
 
   it('is not made while a package of somebody else is hidden in it, missing, or there for nothing', async () => {
     expect((await bundle(WITH_A_PACKAGE)).faults).toContainEqual(

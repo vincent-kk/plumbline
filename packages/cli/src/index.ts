@@ -6,12 +6,14 @@ import { run } from './lib/run';
 /** The version of package.json, which the build puts in. */
 declare const PLUMBLINE_VERSION: string;
 
-// Whoever reads the answer may have enough of it, as `head` has.
-process.stdout.on('error', (error: NodeJS.ErrnoException) => {
-  if (error.code !== 'EPIPE') {
-    throw error;
-  }
-});
+// Whoever reads may have enough of it, as `head` has. That is no failure of the program.
+for (const stream of [process.stdout, process.stderr]) {
+  stream.on('error', (error: NodeJS.ErrnoException) => {
+    if (error.code !== 'EPIPE') {
+      throw error;
+    }
+  });
+}
 
 void run(process.argv.slice(2), {
   environment: process.env,

@@ -71,5 +71,5 @@ history is cut off, a commit can be `absent` although the branch has it.
 
 `pulls` and `landed` tell of 1000 commits at most, in the order asked and the newest of a range first; `isCut` says whether there are more.
 
-The program ends with 0 for an answer, also when no pull request is known, with 1 when git fails or something is not there, and with 2 for a
-command that it does not understand.
+The program ends with 0 for an answer, with 1 when git fails or something is not there, and with 2 for a command that it does not understand.
+It is an answer as well that no pull request is known, also when git failed at that alone: `why` is `git-failed` then.

@@ -54,7 +54,7 @@ const requestsOf = (context: EngineContext): CommitBlame => ({
 });
 
 /**
- * Creates the blame engine. A partial clone defers every blame until the user's
+ * Creates the blame engine. Unless `defersPartialClones` is `false`, a partial clone defers every blame until the user's
  * `fetchAndBlame` unlocks the path (card `bl-10`); a saved file that differs from `head`
  * gets a working tree blame that is never stored (card `bl-11`); otherwise the key finds
  * a shared entry or a new blame is stored. Masked results (card `km-4`), the ignore file

@@ -2,8 +2,9 @@
 
 ## Requirements
 
-- An answer that no pull request is known is an answer: the program ends with 0. It ends with 1 when git fails or what was asked about is not
-  there, and with 2 for words that it does not understand, so that a script can tell its own fault from that of the repository.
+- An answer that no pull request is known is an answer: the program ends with 0, also when git failed at that alone (`git-failed`). It ends
+  with 1 when git fails else or what was asked about is not there, and with 2 for words that it does not understand, so that a script can
+  tell its own fault from that of the repository. Whoever stops reading, as `head` does, changes none of these.
 - With `--offline` neither `gh` nor a request is started.
 
 ## API Contracts
@@ -53,7 +54,7 @@
 
 ### AC-cli-bundle — what npm installs
 
-- The bundle answers as a process of its own with nothing beside it, and is not made while a package is hidden in it, missing in
+- The bundle answers as a process of its own with nothing beside it, ends with the same code when nobody reads, and is not made while a package is hidden in it, missing in
   `dependencies` or there for nothing.
 
 ## Last Updated

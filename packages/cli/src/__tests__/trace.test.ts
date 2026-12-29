@@ -90,12 +90,24 @@ describe('trace', () => {
 
     it('answers in a partial clone where nothing is missing, and says how to get what is', async () => {
       write();
+      const { repository } = program;
+      // git goes past this commit only with the options of the engine.
+      repository.write('file.txt', '  a\n  B\n  c\n  d\n');
+      repository.commit('Indent');
+      repository.write('file.txt', '  a\n  B\n  c!\n  d\n');
+      const other = repository.commit('Call');
+      repository.write('.git-blame-ignore-revs', `${other}\n`);
+      repository.commit('Ignore');
       const { root } = program.partialClone();
       const first = await program.runIn(root, ['trace', 'file.txt']);
       expect([first.code, first.answer]).toEqual([1, '']);
-      expect(first.told).toContain('`git blame` on the file fetches it');
-      // As the program says, by a git that may fetch.
-      program.repository.run(['blame', 'file.txt'], { cwd: root });
+      // What the program says is run as it stands, by a git that may fetch.
+      const [blame = '', more = ''] = [
+        ...first.told.matchAll(/`(?:git )?([^`]+)`/g),
+      ].map(([, words]) => words);
+      const words = `${blame} ${more} file.txt`.split(' ');
+      expect(words[0]).toBe('blame');
+      repository.run(words, { cwd: root });
       const second = await program.runIn(root, ['trace', 'file.txt']);
       expect(second.code).toBe(0);
       expect(second.answer).toContain('Change 2');

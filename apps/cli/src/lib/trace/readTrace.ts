@@ -3,9 +3,9 @@ import {
   groupsWithin,
   isUncommitted,
   type BlameGroup,
-} from '@plumbline/core/tools/blame-engine';
-import type { Result, Sha } from '@plumbline/core/tools/git';
-import { readHead } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/blame-engine';
+import type { Result, Sha } from '@plumbline/tools/git';
+import { readHead } from '@plumbline/tools/repo';
 import type { CommitOfLines, TraceAnswer } from '../../types/answers';
 import type { LineRange, TraceCommand } from '../../types/command';
 import type { Session } from '../../types/session';

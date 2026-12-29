@@ -3,8 +3,8 @@ import {
   type CommitText,
   type GraphHead,
   type GraphPiece,
-} from '@plumbline/core/features/graph/data';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/features/graph/data';
+import type { Sha } from '@plumbline/tools/git';
 import { LIMITS } from '../../constants/limits';
 import { POLICY } from '../../constants/policy';
 import type { HostMessage } from '../../types/hostMessage';

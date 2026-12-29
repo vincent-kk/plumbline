@@ -2,7 +2,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { needs } from '@plumbline/core/src/__tests__/helpers/needs';
+import { needs } from '@plumbline/tools/src/__tests__/helpers/needs';
 import { endWindows, runWindow } from '../runWindow.mjs';
 
 /** What each script begins with. */

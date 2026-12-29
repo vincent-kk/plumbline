@@ -1,6 +1,6 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { PullRequests } from '#vscode/tools/pull-words';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { HostMessage } from '../../types/hostMessage';
 import { knownPullOf } from './knownPullOf';
 

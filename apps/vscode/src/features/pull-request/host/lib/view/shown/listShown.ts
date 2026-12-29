@@ -1,4 +1,4 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import type {
   ListState,
   OpenState,

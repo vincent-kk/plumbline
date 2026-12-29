@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import { contentBytes } from '@plumbline/core/tools/blame-engine';
+import { contentBytes } from '@plumbline/tools/blame-engine';
 import type { StoreContext } from '../types/storeContext';
 import { priorityFor } from '../utils/editorPriority';
 import { fitsDocument } from '../utils/fitsDocument';

@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { escapeIcons, shownText } from '@plumbline/core/tools/safe-text';
+import { escapeIcons, shownText } from '@plumbline/tools/safe-text';
 import { DONE_SHOWN_MS, VIEW_TEXT } from '../../constants/view';
 import type { HostWindow } from '../../types/hostDeps';
 import type { Note } from '../../types/note';

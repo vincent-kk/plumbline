@@ -1,6 +1,6 @@
 // filid:contract AC-blame-view-hover-text
 import { describe, expect, it } from 'vitest';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { readLinks } from '#vscode/tools/commit-facts/lib/message/readLinks';
 import { commandLink } from '../lib/hover/markup/commandLink';
 import { codeLine } from '../lib/hover/markup/gates/codeLine';
@@ -10,7 +10,7 @@ import { nameToken } from '../lib/hover/markup/gates/nameToken';
 import { linkText } from '../lib/hover/text/linkText';
 import { messageBody } from '#vscode/tools/commit-facts/lib/message/messageBody';
 import { namedCommitIds } from '#vscode/tools/commit-facts/lib/message/namedCommitIds';
-import { HOSTILE_TEXTS } from '@plumbline/core/src/__tests__/helpers/hostileTexts';
+import { HOSTILE_TEXTS } from '@plumbline/tools/src/__tests__/helpers/hostileTexts';
 import { COMMIT, decoded, REPOSITORY } from './helpers/hoverValues';
 
 const SHORT = COMMIT.slice(0, 7);

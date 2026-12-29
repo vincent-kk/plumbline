@@ -1,6 +1,6 @@
 // filid:contract AC-cli-pulls
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
 import { pullAnswer } from '../lib/pulls/pullAnswer';
 import { programSetup } from './helpers/programSetup';
 

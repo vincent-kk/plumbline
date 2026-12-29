@@ -1,7 +1,7 @@
 // filid:contract AC-blame-view-unread
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameGroup } from '@plumbline/core/tools/blame-engine';
+import type { BlameGroup } from '@plumbline/tools/blame-engine';
 import { createRevisionProvider } from '#vscode/tools/revisions';
 import {
   fire,

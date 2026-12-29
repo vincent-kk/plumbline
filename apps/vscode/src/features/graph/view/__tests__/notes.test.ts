@@ -1,5 +1,5 @@
 // filid:contract AC-graph-view-notes
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import { describe, expect, it } from 'vitest';
 import { noteOf } from '../lib/operations/noteOf';
 import { outcomeOf, type Ended } from '../lib/operations/outcomeOf';

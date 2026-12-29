@@ -1,6 +1,6 @@
 import * as path from 'node:path';
-import type { Result } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Result } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { Session } from '../../types/session';
 import { failureOf } from '../failures/failureOf';
 

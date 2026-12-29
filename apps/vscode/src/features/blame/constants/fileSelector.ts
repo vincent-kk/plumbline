@@ -1,4 +1,4 @@
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 import { REVISION_SCHEME } from '#vscode/tools/revisions';
 
 /** The scheme by which VS Code's own git extension shows a file of a commit or of the index. */

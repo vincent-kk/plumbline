@@ -1,5 +1,5 @@
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import type { GitRunner } from '@plumbline/core/tools/git';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import type { GitRunner } from '@plumbline/tools/git';
 
 /** A runner whose rows can be made to stop in the middle, as those of a large repository take a while. */
 export function heldRows(): {

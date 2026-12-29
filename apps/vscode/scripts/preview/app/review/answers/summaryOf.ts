@@ -1,4 +1,4 @@
-import type { PullSummary } from '@plumbline/core/tools/github';
+import type { PullSummary } from '@plumbline/tools/github';
 import type { MadeUpPull } from '../madeUpPull';
 
 const DAY_SECONDS = 86_400;

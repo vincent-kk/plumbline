@@ -3,7 +3,7 @@ import {
   nameToken,
   piece,
   type Html,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { GLYPHS } from '../../constants/glyphs';
 
 /**

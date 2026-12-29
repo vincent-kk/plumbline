@@ -1,11 +1,8 @@
 import * as vscode from 'vscode';
-import {
-  type CommitInfo,
-  isUncommitted,
-} from '@plumbline/core/tools/blame-engine';
+import { type CommitInfo, isUncommitted } from '@plumbline/tools/blame-engine';
 import { COMMIT_TEXT } from '#vscode/tools/commit-facts';
-import type { Sha } from '@plumbline/core/tools/git';
-import { cutBeforeNumber } from '@plumbline/core/tools/safe-text';
+import type { Sha } from '@plumbline/tools/git';
+import { cutBeforeNumber } from '@plumbline/tools/safe-text';
 import { formatRelativeTime } from '#vscode/tools/time-words';
 import { PRESENTATION } from '../../constants/presentation';
 

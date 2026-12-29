@@ -45,7 +45,7 @@ describe('how the comments of the languages are written', () => {
   it('has the default that the tests of the comments use', () => {
     const fixture = path.join(
       __dirname,
-      '../../../../../packages/core/src/features/pull-request/diff/__tests__/fixtures/commentSyntax.json',
+      '../../../../../packages/features/src/pull-request/diff/__tests__/fixtures/commentSyntax.json',
     );
     expect(defaultInManifest()).toEqual(
       JSON.parse(fs.readFileSync(fixture, 'utf8')),

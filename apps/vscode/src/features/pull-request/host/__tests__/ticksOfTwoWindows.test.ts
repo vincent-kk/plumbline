@@ -1,8 +1,8 @@
 // filid:contract AC-pr-review-two-windows
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetHost } from '#vscode/__tests__/helpers/fakeVscode';
-import type { Writing } from '@plumbline/core/tools/github';
-import type { FileViewed } from '@plumbline/core/src/tools/github/types/openedPull';
+import type { Writing } from '@plumbline/tools/github';
+import type { FileViewed } from '@plumbline/tools/src/github/types/openedPull';
 import type { ReviewDependencies } from '../types/reviewDependencies';
 import type { UnsentFiles } from '../types/unsent';
 import {

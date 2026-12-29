@@ -3,25 +3,25 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import { countingRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
+import { countingRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
 import { FakeEditor } from '#vscode/__tests__/helpers/fakeEditor';
 import { resetHost, showEditors } from '#vscode/__tests__/helpers/fakeVscode';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import {
   createBlameEngine,
   isToBeCommitted,
   isUncommitted,
   readWriteTime,
-} from '@plumbline/core/tools/blame-engine';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
+} from '@plumbline/tools/blame-engine';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
 import {
   createRepoLocator,
   readFileMark,
   readHead,
   type RepoChange,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import { createDocumentStore } from '../lib/documents/createDocumentStore';
 import type { DocumentRecord } from '../types/documentRecord';
 

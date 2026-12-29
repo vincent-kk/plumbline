@@ -1,4 +1,4 @@
-import type { LineRange } from '@plumbline/core/features/pull-request/diff';
+import type { LineRange } from '@plumbline/features/pull-request/diff';
 import { firstFrom } from './firstFrom';
 
 /**

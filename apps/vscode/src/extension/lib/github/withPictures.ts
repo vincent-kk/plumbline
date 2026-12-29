@@ -3,7 +3,7 @@ import {
   type AuthorPictures,
   type AuthorPicturesOptions,
 } from '#vscode/tools/author-pictures';
-import type { PullTracer } from '@plumbline/core/tools/pr-trace';
+import type { PullTracer } from '@plumbline/tools/pr-trace';
 import type { PullRequests } from '#vscode/tools/pull-words';
 
 /** What the views use of it, and what the extension drives. */

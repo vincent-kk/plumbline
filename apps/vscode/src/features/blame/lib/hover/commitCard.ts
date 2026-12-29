@@ -1,5 +1,5 @@
 import { authorFigure } from '#vscode/tools/author-pictures';
-import { ELLIPSIS } from '@plumbline/core/tools/safe-text';
+import { ELLIPSIS } from '@plumbline/tools/safe-text';
 import { PRESENTATION } from '../../constants/presentation';
 import type { HoverCommit, HoverFrame } from '../../types/hoverCard';
 import type { Markup } from '../../types/markup';

@@ -1,7 +1,7 @@
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
-import type { Html } from '@plumbline/core/tools/safe-text';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
+import type { Html } from '@plumbline/tools/safe-text';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { ActName } from './pageMessage';
 
 /** What `Commit Details` would show of a commit now. */

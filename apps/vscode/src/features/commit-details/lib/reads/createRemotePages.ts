@@ -1,4 +1,4 @@
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { SideBarDependencies } from '../../types/sideBarDependencies';
 
 /** The pages of the repositories that the remotes of a worktree name. */

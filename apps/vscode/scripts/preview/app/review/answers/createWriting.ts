@@ -1,4 +1,4 @@
-import type { GithubClient, Writing } from '@plumbline/core/tools/github';
+import type { GithubClient, Writing } from '@plumbline/tools/github';
 import type { ReviewCase } from '../reviewCase';
 
 const REFUSED = {

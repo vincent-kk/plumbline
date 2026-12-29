@@ -2,11 +2,11 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { ROOT } from '../paths.mjs';
 
-const CORE = path.join(ROOT, '../../packages/core/src');
+const TOOLS = path.join(ROOT, '../../packages/tools/src');
 /** The files of the product that others take the place of, by the name of the file that does. */
 const REPLACED = {
-  'fileScheme.ts': path.join(CORE, 'tools/repo/constants/fileScheme.ts'),
-  'blobId.ts': path.join(CORE, 'tools/git/lib/objects/blobId.ts'),
+  'fileScheme.ts': path.join(TOOLS, 'repo/constants/fileScheme.ts'),
+  'blobId.ts': path.join(TOOLS, 'git/lib/objects/blobId.ts'),
 };
 export const SHIMS = path.join(ROOT, 'scripts/preview/app/shims');
 const NODE_STUB = 'node-stub';

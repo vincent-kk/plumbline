@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { FileBlame } from '@plumbline/core/tools/blame-engine';
+import type { FileBlame } from '@plumbline/tools/blame-engine';
 import { CODE_LENS_FORM, type CodeLensForm } from '../constants/codeLens';
 import type {
   BlamedDocument,

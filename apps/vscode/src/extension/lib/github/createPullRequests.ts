@@ -1,16 +1,16 @@
 import * as vscode from 'vscode';
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import type { CacheStore } from '@plumbline/core/tools/cache-store';
-import type { GitRunner } from '@plumbline/core/tools/git';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
+import type { CacheStore } from '@plumbline/tools/cache-store';
+import type { GitRunner } from '@plumbline/tools/git';
 import {
   createGithubClient,
   registeredHosts,
   type RequestEnd,
-} from '@plumbline/core/tools/github';
-import { requestBytes } from '@plumbline/core/tools/https-request';
+} from '@plumbline/tools/github';
+import { requestBytes } from '@plumbline/tools/https-request';
 import type { PullRequests } from '#vscode/tools/pull-words';
-import { createPullTracer } from '@plumbline/core/tools/pr-trace';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { createPullTracer } from '@plumbline/tools/pr-trace';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { GithubSettings } from '../settings/readGithubSettings';
 import { PUBLIC_HOST } from '../../constants/github';
 import { apiHostOf } from './apiHostOf';

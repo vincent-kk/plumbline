@@ -2,7 +2,7 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { PageChoices } from '#vscode/features/graph/host';
 import { describe, expect, it } from 'vitest';
 import { CONFIRMATIONS } from '../lib/operations/confirmations';

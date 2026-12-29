@@ -1,8 +1,4 @@
-import type {
-  PastReview,
-  SendFailure,
-  Writing,
-} from '@plumbline/core/tools/github';
+import type { PastReview, SendFailure, Writing } from '@plumbline/tools/github';
 import type { ReviewDependencies } from '../../types/reviewDependencies';
 import type { Verdict } from '../../types/toPage';
 import type { UnsentComment, UnsentOperation } from '../../types/unsent';

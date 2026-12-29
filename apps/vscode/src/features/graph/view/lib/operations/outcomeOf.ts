@@ -2,7 +2,7 @@ import type {
   Answer,
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { HostAnswer } from '#vscode/features/graph/host';
 import { OPERATION_NAMES } from '../../constants/operationNames';
 import type { NameOf } from '../../types/nameOf';

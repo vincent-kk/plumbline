@@ -1,8 +1,8 @@
 // filid:contract AC-blame-view-status-text
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameAnswer } from '@plumbline/core/tools/blame-engine';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { BlameAnswer } from '@plumbline/tools/blame-engine';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { createBlameAlone } from './helpers/createBlameAlone';
 import { commitText } from '../lib/status/commitText';
 import {

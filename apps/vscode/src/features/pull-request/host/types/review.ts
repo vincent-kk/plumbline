@@ -5,14 +5,14 @@ import type {
   PullReview,
   PullSummary,
   PullThread,
-} from '@plumbline/core/tools/github';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/github';
+import type { Sha } from '@plumbline/tools/git';
 import type {
   ChangedFile,
   PullDiff,
   PullDiffFailure,
-} from '@plumbline/core/features/pull-request/diff';
-import type { ListedCommit, RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/features/pull-request/diff';
+import type { ListedCommit, RepoWorktree } from '@plumbline/tools/repo';
 import type { ListShown } from './toPage';
 
 /** A repository on GitHub and the remote that leads to it. */

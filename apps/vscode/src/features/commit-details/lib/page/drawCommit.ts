@@ -4,7 +4,7 @@ import {
   piece,
   webAddress,
   type Html,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { AUTHOR_PICTURE } from '#vscode/tools/author-pictures';
 import { COMMIT_ACTS, COMMIT_TEXT, shortId } from '#vscode/tools/commit-facts';
 import type { ShownCommit } from '../../types/detailsModel';

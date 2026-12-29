@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
-import type { BlameAnswer } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { BlameAnswer } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 import { FILE_BLAME_STYLE } from '../../constants/fileBlame';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { BlameDependencies } from '../../types/blameDependencies';

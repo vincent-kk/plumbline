@@ -1,4 +1,4 @@
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 
 /** The kinds of change that are told apart, by git's letters. */
 export type FileKind = 'A' | 'M' | 'R' | 'D';

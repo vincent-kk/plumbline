@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { PageChoices as Choices } from '../../types/pageInput';
 import { wordOf } from './wordOf';
 import {

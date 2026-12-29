@@ -11,8 +11,8 @@ import {
   window,
   workspace,
 } from '#vscode/__tests__/helpers/fakeVscode';
-import { gitPath } from '@plumbline/core/src/__tests__/helpers/gitPath';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { gitPath } from '@plumbline/tools/src/__tests__/helpers/gitPath';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { createRepositories } from '../lib/graph/createRepositories';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));

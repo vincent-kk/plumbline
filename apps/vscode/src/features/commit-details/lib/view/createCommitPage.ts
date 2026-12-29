@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { ICON_FONTS } from '#vscode/tools/page-kit';
-import { writePage, type Html } from '@plumbline/core/tools/safe-text';
+import { writePage, type Html } from '@plumbline/tools/safe-text';
 import { SIDE_BAR_VIEW } from '../../constants/views';
 import type { PageContent, PageMessage } from '../../types/pageMessage';
 import { pageShell } from '../page/pageShell';

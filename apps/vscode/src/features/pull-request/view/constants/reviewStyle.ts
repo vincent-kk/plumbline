@@ -7,7 +7,7 @@ import {
   TURNING_STYLE,
 } from '#vscode/tools/page-kit';
 import { PULL_TEXT } from '#vscode/tools/pull-words';
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 import { ARRIVAL_MS } from './arrival';
 import { ROW_HEIGHT } from './sizes';
 

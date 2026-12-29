@@ -2,19 +2,19 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { isolatedEnvironment } from '@plumbline/core/src/__tests__/helpers/isolatedEnvironment';
-import { repositoryState } from '@plumbline/core/src/__tests__/helpers/repositoryState';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import { testWriter } from '@plumbline/core/src/__tests__/helpers/testWriter';
-import { createGraphActions } from '@plumbline/core/features/graph/actions';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { isolatedEnvironment } from '@plumbline/tools/src/__tests__/helpers/isolatedEnvironment';
+import { repositoryState } from '@plumbline/tools/src/__tests__/helpers/repositoryState';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { testWriter } from '@plumbline/tools/src/__tests__/helpers/testWriter';
+import { createGraphActions } from '@plumbline/features/graph/actions';
 import {
   createGitRunner,
   type GitRunner,
   type Sha,
-} from '@plumbline/core/tools/git';
-import { createChangeGate } from '@plumbline/core/tools/repo';
-import { untilOld } from '@plumbline/core/src/tools/repo/__tests__/helpers/untilOld';
+} from '@plumbline/tools/git';
+import { createChangeGate } from '@plumbline/tools/repo';
+import { untilOld } from '@plumbline/tools/src/repo/__tests__/helpers/untilOld';
 import { createCheckout } from '../lib/review/createCheckout';
 import type { CheckoutTarget } from '../types/checkout';
 

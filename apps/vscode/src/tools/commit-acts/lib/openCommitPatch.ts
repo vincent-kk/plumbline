@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import {
   permitFetch,
   REVISION_KIND,

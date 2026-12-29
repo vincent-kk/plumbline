@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { BlameGroup } from '@plumbline/core/tools/blame-engine';
+import type { BlameGroup } from '@plumbline/tools/blame-engine';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { shownEditor } from '../documents/utils/shownEditor';
 import { blameState } from '../rules/blameState';

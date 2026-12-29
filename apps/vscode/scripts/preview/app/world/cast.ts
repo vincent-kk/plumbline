@@ -1,5 +1,5 @@
-import { HOSTILE_TEXTS } from '@plumbline/core/src/__tests__/helpers/hostileTexts';
-import type { HistoryEntry } from '@plumbline/core/src/tools/blame-engine/history/types/history';
+import { HOSTILE_TEXTS } from '@plumbline/tools/src/__tests__/helpers/hostileTexts';
+import type { HistoryEntry } from '@plumbline/tools/src/blame-engine/history/types/history';
 
 /** The present of every scene: noon in UTC, so that a date is the same in most time zones. */
 export const NOW = Date.UTC(2026, 11, 22, 12) / 1000;

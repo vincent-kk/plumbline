@@ -3,8 +3,8 @@ import type {
   GithubFailure,
   GithubRepository,
   PullsAnswer,
-} from '@plumbline/core/tools/github';
-import type { Result } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/github';
+import type { Result } from '@plumbline/tools/git';
 
 /** Squash-merged pull requests of cli/cli from 2023 to 2026, and the commit each one became. */
 export const SQUASHED: ReadonlyMap<number, string> = new Map([

@@ -1,7 +1,7 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/src/features/graph/actions/types/operations';
+} from '@plumbline/features/src/graph/actions/types/operations';
 import type { MadeUpRepository } from '../data/madeUpRepository';
 import { ownCommits } from '../data/ownCommits';
 import { reached } from '../data/reached';

@@ -1,15 +1,15 @@
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
-import { createCommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import { parseChanges } from '@plumbline/core/tools/blame-engine/history';
+import { createCommitInfoReader } from '@plumbline/tools/blame-engine';
+import { parseChanges } from '@plumbline/tools/blame-engine/history';
 import { fakeCommitPieces } from '#vscode/features/commit-details/__tests__/helpers/fakeCommitPieces';
-import { createGraphActions } from '@plumbline/core/src/features/graph/actions/lib/createGraphActions';
-import { testWriter } from '@plumbline/core/src/__tests__/helpers/testWriter';
+import { createGraphActions } from '@plumbline/features/src/graph/actions/lib/createGraphActions';
+import { testWriter } from '@plumbline/tools/src/__tests__/helpers/testWriter';
 import {
   countingRunner,
   testRunner,
-} from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import type { GitError, GitRunner } from '@plumbline/core/tools/git';
-import type { RepoChange, RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import type { GitError, GitRunner } from '@plumbline/tools/git';
+import type { RepoChange, RepoWorktree } from '@plumbline/tools/repo';
 import { POLICY } from '../../constants/policy';
 import type { HostDeps } from '../../types/hostDeps';
 import type { Note, NoteAct } from '../../types/note';

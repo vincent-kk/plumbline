@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import type { FileBlame } from '@plumbline/core/tools/blame-engine';
+import type { FileBlame } from '@plumbline/tools/blame-engine';
 import { POLICY } from '#vscode/features/blame/constants/policy';
 import { moveTable } from '../../edits/moveTable';
 import type { TextChange } from '../../edits/toLineEdits';

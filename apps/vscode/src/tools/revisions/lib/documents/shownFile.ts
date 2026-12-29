@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import { REVISION_KIND } from '../../constants/revisionKinds';
 import { documentStates } from './documentStates';
 import { decodeRevisionQuery } from './revisionQuery';

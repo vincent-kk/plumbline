@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 
 /** What each operation is called when it runs or has ended, apart from the branch it is about. */
 export const OPERATION_NAMES: Readonly<Record<OperationName, string>> = {

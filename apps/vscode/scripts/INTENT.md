@@ -18,8 +18,8 @@ Builds, draws, measures and checks the extension. `docs/development.md` tells ho
 ## Always do
 
 - Start in `apps/vscode`, and write only below its `out/` or a temporary folder, but for the drawings that are committed.
-- Measure another checkout with the core that lies beside it (`measure/bundling/coreBeside.mjs`). With the core of this one the
-  numbers would tell of a mixture, and nothing would show it.
+- Measure another checkout with the tools and features of that checkout (`measure/bundling/packagesBeside.mjs`). With those of this one
+  the numbers would tell of a mixture, and nothing would show it.
 
 ## Ask first
 

@@ -1,7 +1,7 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { AskedChoices, AskedInputs } from '../../types/asked';
 import type { NameOf } from '../../types/nameOf';
 import type { Confirmation } from '../../types/confirmation';

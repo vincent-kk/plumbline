@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import { ICON_FONTS } from '#vscode/tools/page-kit';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
-import { writePage, type Html } from '@plumbline/core/tools/safe-text';
+import type { RepoWorktree } from '@plumbline/tools/repo';
+import { writePage, type Html } from '@plumbline/tools/safe-text';
 import { GRAPH_VIEW_TYPE, VIEW_TEXT } from '../../constants/view';
 import type { HostDeps } from '../../types/hostDeps';
 import type { HostMessage } from '../../types/hostMessage';

@@ -1,6 +1,6 @@
 // filid:contract AC-author-pictures-loading
 import { describe, expect, it, vi } from 'vitest';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { createAuthorPictures } from '../lib/createAuthorPictures';
 import { authorFigure } from '../lib/draw/authorFigure';
 import { framedImage } from '../lib/draw/framedImage';

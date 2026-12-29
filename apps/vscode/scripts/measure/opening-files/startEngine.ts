@@ -2,12 +2,12 @@ import * as path from 'node:path';
 import {
   createBlameEngine,
   createCommitInfoReader,
-} from '@plumbline/core/tools/blame-engine';
-import type { CacheStore } from '@plumbline/core/tools/cache-store';
+} from '@plumbline/tools/blame-engine';
+import type { CacheStore } from '@plumbline/tools/cache-store';
 import { createYouReader } from '#vscode/tools/commit-facts';
-import { createGitRunner, type Result } from '@plumbline/core/tools/git';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
-import { createRepoLocator, readUser } from '@plumbline/core/tools/repo';
+import { createGitRunner, type Result } from '@plumbline/tools/git';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
+import { createRepoLocator, readUser } from '@plumbline/tools/repo';
 import type { MeasuredCopy } from './copyRepository';
 
 /** Gives what a read found, or fails. */

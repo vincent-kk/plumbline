@@ -5,9 +5,9 @@ import type {
   BlameAnswer,
   BlameGroup,
   FileBlame,
-} from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { LocatedFile, RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
+import type { LocatedFile, RepoWorktree } from '@plumbline/tools/repo';
 import type { StatusText } from '../lib/rules/statusFor';
 
 /** What the lenses know of one open file document. */

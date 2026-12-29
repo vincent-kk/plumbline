@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
-import { webAddress } from '@plumbline/core/tools/safe-text';
-import { pullUrl, type PullListKind } from '@plumbline/core/tools/github';
+import { webAddress } from '@plumbline/tools/safe-text';
+import { pullUrl, type PullListKind } from '@plumbline/tools/github';
 import type { PageWay } from '#vscode/tools/revisions';
 import { HAS_FILES_CONTEXT_KEY } from '../constants/views';
 import type { OpenState, Place } from '../types/review';

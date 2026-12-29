@@ -1,5 +1,5 @@
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { ChangePlace } from '#vscode/tools/revisions';
 import type { LineStanding } from '#vscode/features/blame';
 

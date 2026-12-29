@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { FIRST_FORM } from '../constants/choices';
 import { LIMITS } from '../constants/limits';
 import { HOST_REFUSAL } from '../constants/refusals';

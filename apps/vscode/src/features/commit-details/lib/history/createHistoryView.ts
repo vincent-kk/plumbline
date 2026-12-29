@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { SIDE_BAR_POLICY } from '../../constants/policy';
 import type {
   HistoryChange,

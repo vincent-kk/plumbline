@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 
 /** Where a file is found: by its name on the disk, or in a worktree that is known. */
 export type FilePlace =

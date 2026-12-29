@@ -1,4 +1,4 @@
-import { isUncommitted } from '@plumbline/core/tools/blame-engine';
+import { isUncommitted } from '@plumbline/tools/blame-engine';
 import { PRESENTATION } from '../../constants/presentation';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { blameState } from '../rules/blameState';

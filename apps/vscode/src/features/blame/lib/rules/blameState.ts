@@ -1,4 +1,4 @@
-import type { FileBlame } from '@plumbline/core/tools/blame-engine';
+import type { FileBlame } from '@plumbline/tools/blame-engine';
 import { PRESENTATION } from '../../constants/presentation';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { shownTable } from './shownTable';

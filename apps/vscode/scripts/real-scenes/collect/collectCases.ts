@@ -9,9 +9,9 @@ import { spawn } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import type { BlameGroup } from '@plumbline/core/tools/blame-engine';
-import { createGitRunner } from '@plumbline/core/tools/git';
-import { isRepositoryName } from '@plumbline/core/src/tools/github/lib/remote/isRepositoryName';
+import type { BlameGroup } from '@plumbline/tools/blame-engine';
+import { createGitRunner } from '@plumbline/tools/git';
+import { isRepositoryName } from '@plumbline/tools/src/github/lib/remote/isRepositoryName';
 import { abortOnSignals } from '../../measure/github/abortOnSignals';
 import type { RealCase } from '../types/realCase';
 import {

@@ -4,18 +4,19 @@ From a fresh machine to a running extension. Every command runs in the root of t
 
 ## The packages
 
-| Folder          | Name              | What it is                                                                                             | Where it goes                         |
-| --------------- | ----------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------- |
-| `packages/core` | `@plumbline/core` | What needs no editor: `src/tools` reaches git, GitHub and the disk, `src/features` is shared behaviour | Into the bundle of whoever uses it    |
-| `apps/vscode`   | `plumbline`       | The extension: what is seen in VS Code, and its manifest                                               | The marketplace, and a file on GitHub |
-| `apps/cli`      | `@plumbline/cli`  | The command-line tool: `plumbline trace`, `pulls` and `landed`                                         | npm, once it is released              |
+| Folder              | Name                  | What it is                                                                           | Where it goes                         |
+| ------------------- | --------------------- | ------------------------------------------------------------------------------------ | ------------------------------------- |
+| `apps/vscode`       | `plumbline`           | The extension: what is seen in VS Code, and its manifest                             | The marketplace, and a file on GitHub |
+| `apps/cli`          | `@plumbline/cli`      | The command-line tool: `plumbline trace`, `pulls` and `landed`                       | npm, once it is released              |
+| `packages/tools`    | `@plumbline/tools`    | Access to git, GitHub, the disk and the systems, without an editor                   | Into the bundle of whoever uses it    |
+| `packages/features` | `@plumbline/features` | Behaviour that needs no editor: the data of the graph, the changes of a pull request | Into the bundle of whoever uses it    |
 
 What is released is in `apps`, and what only goes into it in `packages`.
 
 A script of the extension runs in its folder: `pnpm run vscode <script>`. A path that you give it is read from there, so give a whole one.
 A version that several packages ask for stands once, in the catalog of `pnpm-workspace.yaml`.
 
-`pnpm run bundle` makes the command-line tool too, and `pnpm run plumbline trace README.md:1-20 --offline` starts it. Its bundle holds core,
+`pnpm run bundle` makes the command-line tool too, and `pnpm run plumbline trace README.md:1-20 --offline` starts it. Its bundle holds the tools,
 which npm could not install, and no package of somebody else: those stand in its `dependencies`. The build says so when the two do not
 agree. Without `--offline` it asks GitHub with your sign-in and fills the cache of your extension.
 
@@ -46,7 +47,7 @@ The tests use two processor cores at most (`vitest.config.ts`), so that a run le
 quarter of an hour then. `--maxWorkers` changes that for one run.
 
 No test may pass or fail by how fast the machine is. To see that something does not become slow, count what it does, or hold
-its time for much against its time for little with `packages/core/src/__tests__/helpers/growthOf.ts`. To see that something does not wait,
+its time for much against its time for little with `packages/tools/src/__tests__/helpers/growthOf.ts`. To see that something does not wait,
 stop the clock with `vi.useFakeTimers()`, or look at the order in which things end. A limit in milliseconds only ends what hangs.
 
 `verify` ends with `VERIFY_OK`. When a test fails, its name and message are also in a new file in
@@ -197,7 +198,7 @@ change is and for its text, which is for users: what is other now and why it mat
 
 `pnpm run changeset:version` takes all of these files, raises the version in `apps/vscode/package.json` by the largest of them and puts the texts
 into the `CHANGELOG.md` beside it, which the marketplace shows. A file there names `plumbline` or `@plumbline/cli`, whichever changes for
-its users, also for a change of core, whose own version never moves. Both get the same version, whatever changed. It commits nothing. Commit what it changed as `chore: release <version>`.
+its users, also for a change in `packages`, whose versions never move. Both get the same version, whatever changed. It commits nothing. Commit what it changed as `chore: release <version>`.
 
 `pnpm run release` then says what it would do for that version and what is in the way, such as a change that is not committed. With
 `--go` it does it: it makes the package, pushes `master`, waits until the checks of that commit have passed on every system, and makes the tag
@@ -207,7 +208,7 @@ a stop; what is done is not done twice. It uses your sign-in of git and of `gh`.
 At the end it names the file for the marketplace, which is uploaded by hand on the page of the publisher.
 
 There is no command here for `changeset publish` or for npm. The extension does not belong there, since nothing could install it from
-there, and neither does core, which is nothing without a product around it: `"private": true` in their `package.json` keeps both away. The
+there, and neither do the packages in `packages`, which are nothing without a product around them: `"private": true` in their `package.json` keeps them away. The
 command-line tool is meant for npm. It is private as well until its first release, for which its name and the versions of Node that it
 runs with have to be settled.
 

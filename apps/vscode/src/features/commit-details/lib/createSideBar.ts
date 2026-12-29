@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { LineEdit } from '@plumbline/core/tools/blame-engine';
+import type { LineEdit } from '@plumbline/tools/blame-engine';
 import {
   COMMIT_ACTS,
   COMMIT_TEXT,
@@ -7,7 +7,7 @@ import {
 } from '#vscode/tools/commit-facts';
 import type { Blamed, CursorLine } from '#vscode/features/blame';
 import type { HistoryActs } from '../types/historyActs';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { SIDE_BAR_POLICY } from '../constants/policy';
 import { SIDE_BAR } from '../constants/presentation';
 import { SIDE_BAR_VIEW } from '../constants/views';

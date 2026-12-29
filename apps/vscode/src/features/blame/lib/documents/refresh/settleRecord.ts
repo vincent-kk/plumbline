@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import type { FileBlame } from '@plumbline/core/tools/blame-engine';
+import type { FileBlame } from '@plumbline/tools/blame-engine';
 import { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 import { movedAnswer } from '../unsaved/movedAnswer';

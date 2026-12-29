@@ -5,11 +5,11 @@ import type {
   OpenedPull,
   SendFailure,
   ViewedMark,
-} from '@plumbline/core/tools/github';
+} from '@plumbline/tools/github';
 import type {
   NewReview,
   ReviewComment,
-} from '@plumbline/core/src/tools/github/types/writing';
+} from '@plumbline/tools/src/github/types/writing';
 import { matchReview } from '#vscode/features/pull-request/host/lib/send/matchReview';
 import type { Places } from './choosePlaces';
 

@@ -1,14 +1,14 @@
-import type { Result } from '@plumbline/core/tools/git';
+import type { Result } from '@plumbline/tools/git';
 import type {
   GithubFailure,
   GithubRepository,
   PullFacts,
-} from '@plumbline/core/tools/github';
-import { API_HEADERS } from '@plumbline/core/src/tools/github/constants/api';
-import { createSender } from '@plumbline/core/src/tools/github/lib/client/createSender';
-import { classifyResponse } from '@plumbline/core/src/tools/github/lib/http/classifyResponse';
-import { parseJson } from '@plumbline/core/src/tools/github/lib/pulls/parseJson';
-import { readPullFacts } from '@plumbline/core/src/tools/github/lib/reviewer/readPullFacts';
+} from '@plumbline/tools/github';
+import { API_HEADERS } from '@plumbline/tools/src/github/constants/api';
+import { createSender } from '@plumbline/tools/src/github/lib/client/createSender';
+import { classifyResponse } from '@plumbline/tools/src/github/lib/http/classifyResponse';
+import { parseJson } from '@plumbline/tools/src/github/lib/pulls/parseJson';
+import { readPullFacts } from '@plumbline/tools/src/github/lib/reviewer/readPullFacts';
 
 /** A pull request as REST gives it, as far as it is read here. */
 interface RestPull {

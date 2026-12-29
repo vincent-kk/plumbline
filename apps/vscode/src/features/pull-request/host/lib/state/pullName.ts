@@ -1,4 +1,4 @@
-import { repositoryName } from '@plumbline/core/tools/github';
+import { repositoryName } from '@plumbline/tools/github';
 import type { OpenState } from '../../types/review';
 
 /** Names a pull request of a worktree, by which it is known in this window. */

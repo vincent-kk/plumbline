@@ -2,7 +2,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { registeredHosts } from '@plumbline/core/tools/github';
+import { registeredHosts } from '@plumbline/tools/github';
 import { readGithubSettings } from '../lib/settings/readGithubSettings';
 
 const read = (values: Record<string, unknown>) =>

@@ -1,4 +1,4 @@
-import type { GraphChanges } from '@plumbline/core/features/graph/data';
+import type { GraphChanges } from '@plumbline/features/graph/data';
 import { GRAPH_WORDS } from '../../constants/presentation';
 import { changesText } from '../words/changesText';
 import { element, icon } from '#vscode/tools/page-kit/elements';

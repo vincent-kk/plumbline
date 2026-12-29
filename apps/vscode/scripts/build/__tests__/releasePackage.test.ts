@@ -60,7 +60,7 @@ describe('what is released', () => {
       ).filter((name) => name.includes('node_modules/typescript/'));
     expect(inputsOf('src/extension/index.ts')).toEqual([]);
     const thread =
-      '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread';
+      '@plumbline/features/src/pull-request/diff/lib/comments/compiler/thread';
     expect(inputsOf(thread)).toHaveLength(1);
     const notice = fs.readFileSync(path.join(ROOT, 'NOTICE.md'), 'utf8');
     expect(notice).toContain(

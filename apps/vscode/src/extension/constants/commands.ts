@@ -1,4 +1,4 @@
-import { MINIMUM_GIT } from '@plumbline/core/tools/git';
+import { MINIMUM_GIT } from '@plumbline/tools/git';
 
 /** The commands the manifest contributes; `activate` registers each one by this id. */
 export const COMMANDS = {

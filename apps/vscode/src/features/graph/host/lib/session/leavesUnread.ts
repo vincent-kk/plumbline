@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { HostMessage } from '../../types/hostMessage';
 
 /** What the buttons for a remote begin. */

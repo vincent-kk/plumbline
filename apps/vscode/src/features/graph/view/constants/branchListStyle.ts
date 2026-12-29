@@ -1,4 +1,4 @@
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 
 /** The look of the list of branches below its button. It is a menu of the page, with a field above. */
 export const BRANCH_LIST_STYLE = piece`

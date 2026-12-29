@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 
 /** Tells whether no file is in sight because another tab is, such as a comparison. */
 export function isFileCovered(): boolean {

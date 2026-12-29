@@ -1,11 +1,11 @@
-import { bringHead } from '@plumbline/core/features/pull-request/diff';
+import { bringHead } from '@plumbline/features/pull-request/diff';
 import {
   readCheckedOut,
   remoteBranch,
   resolveCommit,
   type CheckedOut,
   type RepoWorktree,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import type {
   CheckoutDeps,
   CheckoutEnd,

@@ -1,11 +1,11 @@
-import { isUncommitted } from '@plumbline/core/tools/blame-engine';
+import { isUncommitted } from '@plumbline/tools/blame-engine';
 import type { CursorLine, LineStanding } from '../../types/cursorLine';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { resolveTarget, type ActionTarget } from '../commands/resolveTarget';
 import { whyNoCommit } from '../commands/whyNoCommit';
 import { shownFileEditor } from '../documents/utils/shownFileEditor';
 import { blameState } from '../rules/blameState';
-import { lineOrigin } from '@plumbline/core/tools/blame-engine/history';
+import { lineOrigin } from '@plumbline/tools/blame-engine/history';
 
 function standingOf(target: ActionTarget): LineStanding {
   const { document, group, record } = target;

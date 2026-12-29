@@ -1,7 +1,7 @@
 // filid:contract AC-revisions-in-place
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import { resetHost } from '#vscode/__tests__/helpers/fakeVscode';
 import { openChanges } from '../lib/changes/openChanges';
 import { openInPlaceOf } from '../lib/changes/openInPlaceOf';

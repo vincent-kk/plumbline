@@ -1,5 +1,5 @@
-import type { FileBlame } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { FileBlame } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 import type { LineSpan } from '../../types/lineSpan';
 
 /** Gives the commits of the lines in `spans`, each once, in the order of the lines. */

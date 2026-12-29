@@ -1,5 +1,5 @@
 import type { ACTS } from '../piece/constants/acts';
-import type { Html } from '@plumbline/core/tools/safe-text';
+import type { Html } from '@plumbline/tools/safe-text';
 
 /** An act that the page may name. */
 export type ActName = (typeof ACTS)[number];

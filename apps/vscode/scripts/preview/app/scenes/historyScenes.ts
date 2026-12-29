@@ -2,7 +2,7 @@ import {
   CIRCUMSTANCE_TRACES,
   GRADE_TRACES,
 } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { CAST, NOW, OWN_EMAIL } from '../world/cast';
 import type { World } from '../world/world';
 import { USUAL, withLean } from './rows';

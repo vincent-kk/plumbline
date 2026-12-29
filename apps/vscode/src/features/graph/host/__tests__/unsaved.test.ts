@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createHostWindow } from '../lib/view/createHostWindow';
 import { runsFixture } from './helpers/runsFixture';
 

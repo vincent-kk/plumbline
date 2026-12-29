@@ -2,7 +2,7 @@ import type {
   RepoChange,
   RepoWorktree,
   WorktreeWatch,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import type { BlameDependencies } from '../../types/blameDependencies';
 
 /** The log line of a watch that the system does not keep. */

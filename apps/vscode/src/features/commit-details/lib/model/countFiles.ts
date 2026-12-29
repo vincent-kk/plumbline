@@ -1,4 +1,4 @@
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import { COMMIT_ACTS, FILE_KIND } from '#vscode/tools/commit-facts';
 import { SIDE_BAR } from '../../constants/presentation';
 import type { ShownCommit } from '../../types/detailsModel';

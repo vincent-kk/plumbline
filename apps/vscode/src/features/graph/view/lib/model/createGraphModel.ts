@@ -1,9 +1,6 @@
-import type {
-  GraphChanges,
-  GraphRefs,
-} from '@plumbline/core/features/graph/data';
+import type { GraphChanges, GraphRefs } from '@plumbline/features/graph/data';
 import type { GraphState, HostMessage } from '#vscode/features/graph/host';
-import { ROW_FLAG } from '@plumbline/core/features/graph/data/constants/rowFlag';
+import { ROW_FLAG } from '@plumbline/features/graph/data/constants/rowFlag';
 import type { RefLabel } from '../../types/refLabel';
 import type { RowFacts, RowWords } from '../../types/row';
 import { refLabels } from '../labels/refLabels';

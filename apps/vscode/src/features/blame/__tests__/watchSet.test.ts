@@ -1,6 +1,6 @@
 // filid:contract AC-blame-view-watch-set
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RepoChange } from '@plumbline/core/tools/repo';
+import type { RepoChange } from '@plumbline/tools/repo';
 import { createWatchSet } from '../lib/documents/createWatchSet';
 import { WORKTREE } from '#vscode/__tests__/helpers/fakeDependencies';
 

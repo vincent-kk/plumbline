@@ -1,12 +1,12 @@
 // filid:contract AC-graph-host-seeking
 import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
+import type { RepoWorktree } from '@plumbline/tools/repo';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
 import { FILTERS, FORM } from './helpers/everyRow';
 import { heldRows } from './helpers/heldRows';
-import type { CommitPlace } from '@plumbline/core/features/graph/data';
+import type { CommitPlace } from '@plumbline/features/graph/data';
 import { createSeeking } from '../lib/session/createSeeking';
 import type { HostMessage } from '../types/hostMessage';
 import { pageFixture } from './helpers/pageFixture';

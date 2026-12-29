@@ -2,8 +2,8 @@ import type {
   Answer,
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/features/graph/actions';
+import type { Sha } from '@plumbline/tools/git';
 import type { HostAnswer } from '../../types/hostMessage';
 
 /** Which branches their remotes have no more, by their whole names here, with the commits where those led then. */

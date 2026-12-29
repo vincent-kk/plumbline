@@ -5,9 +5,9 @@
 // with NO_WRITE_WAITS or with what waited. It starts no `ssh` and reaches no network.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import { testWriter } from '@plumbline/core/src/__tests__/helpers/testWriter';
-import type { WriteCall } from '@plumbline/core/src/tools/git/types/writeCall';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { testWriter } from '@plumbline/tools/src/__tests__/helpers/testWriter';
+import type { WriteCall } from '@plumbline/tools/src/git/types/writeCall';
 
 /** Longer than any of the calls needs. */
 const LIMIT_MS = 5_000;

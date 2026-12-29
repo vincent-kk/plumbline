@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { POLICY } from '../../constants/policy';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { BlameDependencies } from '../../types/blameDependencies';

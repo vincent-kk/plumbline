@@ -1,7 +1,7 @@
 // filid:contract AC-pr-review-limit
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { ChangedFile } from '@plumbline/core/features/pull-request/diff';
+import type { ChangedFile } from '@plumbline/features/pull-request/diff';
 import {
   resetHost,
   window as host,

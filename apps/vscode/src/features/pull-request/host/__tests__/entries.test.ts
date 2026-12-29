@@ -1,7 +1,7 @@
 // filid:contract AC-pr-review-entries
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import { readPullUrl } from '@plumbline/core/tools/github';
+import { readPullUrl } from '@plumbline/tools/github';
 import type { ReviewDependencies } from '../types/reviewDependencies';
 import {
   openedOf,

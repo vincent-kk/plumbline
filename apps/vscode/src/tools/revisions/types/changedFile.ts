@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 
 /** A file that differs between two commits, as far as its documents need it. */
 export interface ChangedFile {

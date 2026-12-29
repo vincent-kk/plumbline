@@ -1,19 +1,19 @@
 // filid:contract AC-graph-host-next
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ROW_FLAG } from '@plumbline/core/features/graph/data';
+import { ROW_FLAG } from '@plumbline/features/graph/data';
 import {
   NARROW_DETAILS_HEIGHT,
   ROW_HEIGHT,
   ROWS_BESIDE,
 } from '#vscode/features/graph/view/constants/sizes';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createRowTeller, type RowTeller } from '../lib/graph/createRowTeller';
 import { reachedFrom } from '../lib/graph/reachedFrom';
 import { createReading } from '../lib/reading/createReading';
 import { requestOf } from '../lib/reading/requestOf';
 import { POLICY } from '../constants/policy';
 import type { HostMessage } from '../types/hostMessage';
-import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
 import { FILTERS, FORM } from './helpers/everyRow';
 import { hostFixture } from './helpers/hostFixture';
 import { idOf, line, piecesOf, type Row } from './helpers/piecesOf';

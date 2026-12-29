@@ -1,6 +1,6 @@
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import { createKeptReads, valueOf } from '#vscode/tools/commit-facts';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { SIDE_BAR } from '../../constants/presentation';
 import type { CommitSubject } from '../../types/subject';
 import type { SideBarDependencies } from '../../types/sideBarDependencies';

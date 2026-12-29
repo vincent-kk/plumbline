@@ -2,7 +2,7 @@ import type {
   OperationName,
   Operations,
   Refusal,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { PageChoices } from '#vscode/features/graph/host';
 import { BAR_WORDS } from '../../constants/barWords';
 import { REFUSALS } from '../../constants/refusals';

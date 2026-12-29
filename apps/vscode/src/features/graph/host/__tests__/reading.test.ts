@@ -1,14 +1,14 @@
 // filid:contract AC-graph-host-reading
 import * as fs from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createReading, type Reading } from '../lib/reading/createReading';
-import { GitRunError } from '@plumbline/core/tools/git';
+import { GitRunError } from '@plumbline/tools/git';
 import { requestOf } from '../lib/reading/requestOf';
 import type { GraphForm } from '../types/graphForm';
 import type { HostMessage } from '../types/hostMessage';
-import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
 import { FILTERS, FORM } from './helpers/everyRow';
 import { hostFixture } from './helpers/hostFixture';
 

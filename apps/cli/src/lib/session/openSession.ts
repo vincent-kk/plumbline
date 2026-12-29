@@ -2,17 +2,17 @@ import * as os from 'node:os';
 import {
   createBlameEngine,
   createCommitInfoReader,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import {
   openCacheStore,
   resolveCacheFolder,
-} from '@plumbline/core/tools/cache-store';
-import { createGitRunner, type Result } from '@plumbline/core/tools/git';
-import { createGithubClient } from '@plumbline/core/tools/github';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
-import { systemKind, usualPlaces } from '@plumbline/core/tools/platform';
-import { createPullTracer } from '@plumbline/core/tools/pr-trace';
-import { createRepoLocator } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/cache-store';
+import { createGitRunner, type Result } from '@plumbline/tools/git';
+import { createGithubClient } from '@plumbline/tools/github';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
+import { systemKind, usualPlaces } from '@plumbline/tools/platform';
+import { createPullTracer } from '@plumbline/tools/pr-trace';
+import { createRepoLocator } from '@plumbline/tools/repo';
 import type { Session } from '../../types/session';
 import type { Surroundings } from '../../types/surroundings';
 import { failureOf } from '../failures/failureOf';

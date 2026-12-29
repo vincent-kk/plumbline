@@ -4,8 +4,8 @@ import {
   CIRCUMSTANCE_TRACES,
   GRADE_TRACES,
 } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import type { Circumstance, PullTrace } from '@plumbline/core/tools/pr-trace';
-import type { PullGrade } from '@plumbline/core/src/tools/pr-trace/types/pullTrace';
+import type { Circumstance, PullTrace } from '@plumbline/tools/pr-trace';
+import type { PullGrade } from '@plumbline/tools/src/pr-trace/types/pullTrace';
 import { detailsModel } from '../lib/model/detailsModel';
 import type { DetailsFacts } from '../types/detailsFacts';
 import { COMMIT, factsOf, fileOf, NOW } from './helpers/facts';

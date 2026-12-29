@@ -1,4 +1,4 @@
-import type { PastReview } from '@plumbline/core/tools/github';
+import type { PastReview } from '@plumbline/tools/github';
 import { CLOCK_DIFFERENCE } from '../../constants/sending';
 import type { ReviewAttempt } from '../../types/unsent';
 import { plainText } from '../unsent/plainText';

@@ -4,7 +4,7 @@ import {
   type CommitInfo,
   isUncommitted,
   lineGroup,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import { authorsTitle } from '../lib/authorsTitle';
 import { symbolCommits } from '../lib/symbolCommits';
 import { createReadNames } from '../lib/createReadNames';

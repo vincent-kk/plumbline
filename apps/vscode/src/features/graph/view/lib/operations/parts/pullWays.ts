@@ -1,4 +1,4 @@
-import type { Operations } from '@plumbline/core/features/graph/actions';
+import type { Operations } from '@plumbline/features/graph/actions';
 import type { PageChoices } from '#vscode/features/graph/host';
 import { quoted } from '#vscode/features/graph/view/lib/words/quoted';
 import type { Option } from '#vscode/features/graph/view/types/confirmation';

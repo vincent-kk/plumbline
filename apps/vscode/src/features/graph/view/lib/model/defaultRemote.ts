@@ -1,4 +1,4 @@
-import type { GraphRefs } from '@plumbline/core/features/graph/data';
+import type { GraphRefs } from '@plumbline/features/graph/data';
 
 /**
  * Gives the remote that a tag goes to: the one that the current branch follows, else the first.

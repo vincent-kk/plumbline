@@ -1,4 +1,4 @@
-import type { ChangeGate, RepoWorktree } from '@plumbline/core/tools/repo';
+import type { ChangeGate, RepoWorktree } from '@plumbline/tools/repo';
 
 /**
  * Keeps the changes of a repository from the views while several operations run in it. Each holds it too, and the views are

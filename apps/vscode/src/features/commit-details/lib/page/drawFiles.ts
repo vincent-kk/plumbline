@@ -3,7 +3,7 @@ import {
   nameToken,
   piece,
   type Html,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { TIME_WORDS } from '#vscode/tools/time-words';
 import { FILE_KINDS, type FileKind } from '#vscode/tools/commit-facts';
 import { SIDE_BAR } from '../../constants/presentation';

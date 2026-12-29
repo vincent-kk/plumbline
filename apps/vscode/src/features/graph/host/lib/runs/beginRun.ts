@@ -2,7 +2,7 @@ import type {
   OperationName,
   Operations,
   Preview,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { HostDeps } from '../../types/hostDeps';
 import type { HostAnswer } from '../../types/hostMessage';
 import { answerForPage } from './answerForPage';

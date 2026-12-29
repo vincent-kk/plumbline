@@ -1,7 +1,4 @@
-import type {
-  GraphPiece,
-  GraphRefs,
-} from '@plumbline/core/features/graph/data';
+import type { GraphPiece, GraphRefs } from '@plumbline/features/graph/data';
 import type { HostMessage } from '#vscode/features/graph/host';
 import type { RowPiece } from '../../types/placedRows';
 import type { Commits } from './laneRows';

@@ -1,4 +1,4 @@
-import type { GraphHead } from '@plumbline/core/features/graph/data';
+import type { GraphHead } from '@plumbline/features/graph/data';
 import { named } from './named';
 
 /** Names the current branch, or `HEAD` when it is on none. */

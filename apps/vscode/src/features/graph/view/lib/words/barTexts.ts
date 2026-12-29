@@ -1,4 +1,4 @@
-import type { GraphHead } from '@plumbline/core/features/graph/data';
+import type { GraphHead } from '@plumbline/features/graph/data';
 import { BAR_WORDS } from '../../constants/barWords';
 import { counted } from './counted';
 import { headName } from './headName';

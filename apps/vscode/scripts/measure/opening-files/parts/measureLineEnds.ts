@@ -1,7 +1,7 @@
 import { performance } from 'node:perf_hooks';
-import { lineGroup } from '@plumbline/core/tools/blame-engine';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import { readHead } from '@plumbline/core/tools/repo';
+import { lineGroup } from '@plumbline/tools/blame-engine';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import { readHead } from '@plumbline/tools/repo';
 import type { MeasuredCopy } from '../copyRepository';
 import { spread } from '../spread';
 import { startEngine, valueOf } from '../startEngine';

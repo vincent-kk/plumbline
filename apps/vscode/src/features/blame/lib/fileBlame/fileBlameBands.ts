@@ -2,8 +2,8 @@ import {
   isUncommitted,
   type CommitInfo,
   type FileBlame,
-} from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 import { FILE_BLAME } from '../../constants/fileBlame';
 import type { LineSpan } from '../../types/lineSpan';
 import { ageBand } from './ageBand';

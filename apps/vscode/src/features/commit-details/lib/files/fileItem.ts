@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { hasText } from '#vscode/tools/revisions';
 import { UNCOUNTED } from '#vscode/tools/commit-facts';
 import { SIDE_BAR } from '../../constants/presentation';

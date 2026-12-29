@@ -3,7 +3,7 @@ import type {
   HoverFrame,
 } from '#vscode/features/blame/types/hoverCard';
 import type { Markup } from '#vscode/features/blame/types/markup';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import {
   canLookUp,

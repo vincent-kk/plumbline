@@ -1,13 +1,6 @@
-import {
-  GIT_ERROR,
-  MINIMUM_GIT,
-  type GitError,
-} from '@plumbline/core/tools/git';
-import { KEY_ERROR } from '@plumbline/core/tools/key-memory';
-import {
-  BLAME_ERROR,
-  type BlameError,
-} from '@plumbline/core/tools/blame-engine';
+import { GIT_ERROR, MINIMUM_GIT, type GitError } from '@plumbline/tools/git';
+import { KEY_ERROR } from '@plumbline/tools/key-memory';
+import { BLAME_ERROR, type BlameError } from '@plumbline/tools/blame-engine';
 
 /**
  * Says in a sentence why git gave no answer. What git itself wrote is not repeated: it can hold an address with a password.

@@ -1,4 +1,4 @@
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { PullThread } from '@plumbline/tools/github';
 import { SENT_STAYS_SECONDS } from '../../constants/sending';
 
 /**

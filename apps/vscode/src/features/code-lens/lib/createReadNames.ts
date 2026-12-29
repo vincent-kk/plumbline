@@ -1,5 +1,5 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 import type { BlamedDocument } from '#vscode/features/blame';
 
 /** The names the code lenses of each open document read, for when the lenses are listed again. */

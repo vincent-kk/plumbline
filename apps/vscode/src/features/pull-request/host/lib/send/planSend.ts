@@ -1,6 +1,6 @@
-import type { Sha } from '@plumbline/core/tools/git';
-import type { ViewedMark } from '@plumbline/core/tools/github';
-import type { PullDiff } from '@plumbline/core/features/pull-request/diff';
+import type { Sha } from '@plumbline/tools/git';
+import type { ViewedMark } from '@plumbline/tools/github';
+import type { PullDiff } from '@plumbline/features/pull-request/diff';
 import type { ReviewAttempt, Unsent } from '../../types/unsent';
 import { sentText } from '../unsent/sentText';
 import { hasWords, NO_WORDS } from '../unsent/words';

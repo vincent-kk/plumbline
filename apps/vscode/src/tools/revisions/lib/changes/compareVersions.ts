@@ -1,6 +1,6 @@
 import type * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { REVISION_KIND } from '../../constants/revisionKinds';
 import { comparedUri } from '../documents/comparedUri';
 import { emptyDocument } from '../documents/emptyDocument';

@@ -2,7 +2,7 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import { describe, expect, it } from 'vitest';
 import { outcomeOf, type Ended } from '../lib/operations/outcomeOf';
 import { END_CASES } from './helpers/ends';

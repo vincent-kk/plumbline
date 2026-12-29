@@ -1,5 +1,5 @@
 // filid:contract AC-graph-view-menus
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import { describe, expect, it } from 'vitest';
 import type { KnownPull } from '#vscode/features/graph/host';
 import { PULL_TEXT } from '#vscode/tools/pull-words';

@@ -1,5 +1,5 @@
 import type { GraphColumns, PageMessage } from '#vscode/features/graph/host';
-import { ROW_FLAG } from '@plumbline/core/features/graph/data/constants/rowFlag';
+import { ROW_FLAG } from '@plumbline/features/graph/data/constants/rowFlag';
 import { BAR_WORDS } from '../../constants/barWords';
 import { labelRoom } from '../labels/labelRoom';
 import type { GraphModel } from '../model/createGraphModel';

@@ -1,8 +1,8 @@
-import type { EndableOperation } from '@plumbline/core/features/graph/actions';
+import type { EndableOperation } from '@plumbline/features/graph/actions';
 import type {
   GraphChanges,
   GraphOperation,
-} from '@plumbline/core/features/graph/data';
+} from '@plumbline/features/graph/data';
 import type { Standing } from '#vscode/features/graph/view/types/standing';
 import { counted } from '../../words/counted';
 

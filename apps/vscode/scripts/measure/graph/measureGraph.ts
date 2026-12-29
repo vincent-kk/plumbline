@@ -15,15 +15,15 @@ import * as path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
-import { createCommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import { readGraphChanges } from '@plumbline/core/src/features/graph/data/lib/changes/readGraphChanges';
-import { chooseRefs } from '@plumbline/core/src/features/graph/data/lib/refs/chooseRefs';
-import { readGraphRefs } from '@plumbline/core/src/features/graph/data/lib/refs/readGraphRefs';
-import { readGraphRows } from '@plumbline/core/src/features/graph/data/lib/rows/readGraphRows';
+import { createCommitInfoReader } from '@plumbline/tools/blame-engine';
+import { readGraphChanges } from '@plumbline/features/src/graph/data/lib/changes/readGraphChanges';
+import { chooseRefs } from '@plumbline/features/src/graph/data/lib/refs/chooseRefs';
+import { readGraphRefs } from '@plumbline/features/src/graph/data/lib/refs/readGraphRefs';
+import { readGraphRows } from '@plumbline/features/src/graph/data/lib/rows/readGraphRows';
 import type {
   GraphOrder,
   GraphPiece,
-} from '@plumbline/core/src/features/graph/data/types/graphRows';
+} from '@plumbline/features/src/graph/data/types/graphRows';
 import { checkLanes } from '#vscode/features/graph/view/__tests__/helpers/checkLanes';
 import type { Commits } from '#vscode/features/graph/view/__tests__/helpers/laneRows';
 import { place } from '#vscode/features/graph/view/__tests__/helpers/place';
@@ -36,8 +36,8 @@ import {
   createGitRunner,
   type GitError,
   type Result,
-} from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 const option = (name: string, fallback?: string) => {
   const index = process.argv.indexOf(`--${name}`);

@@ -1,4 +1,4 @@
-import { OBJECT_ID } from '@plumbline/core/tools/git';
+import { OBJECT_ID } from '@plumbline/tools/git';
 import { REVISION_KIND } from '../../constants/revisionKinds';
 
 /**

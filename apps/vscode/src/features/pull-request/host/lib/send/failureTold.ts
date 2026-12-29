@@ -1,5 +1,5 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
-import type { SendFailure } from '@plumbline/core/tools/github';
+import { cleanText } from '@plumbline/tools/safe-text';
+import type { SendFailure } from '@plumbline/tools/github';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import type { Told } from '../../types/toPage';
 import { githubProblem } from '../state/githubProblem';

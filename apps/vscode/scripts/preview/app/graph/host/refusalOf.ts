@@ -1,7 +1,4 @@
-import type {
-  OperationName,
-  Refusal,
-} from '@plumbline/core/features/graph/actions';
+import type { OperationName, Refusal } from '@plumbline/features/graph/actions';
 import type { MadeUpRepository } from '../data/madeUpRepository';
 import type { Asked } from './asked';
 

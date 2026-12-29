@@ -1,4 +1,4 @@
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import { hasText } from '#vscode/tools/revisions';
 import { LIMITS } from '../../constants/limits';
 import type { FileList } from '../../types/hostMessage';

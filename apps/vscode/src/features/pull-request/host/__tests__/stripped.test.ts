@@ -18,7 +18,7 @@ import {
 import type {
   CommentJudge,
   CommentVerdict,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import {
   createStripped,
   type Strippable,

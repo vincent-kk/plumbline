@@ -1,5 +1,5 @@
 import type { FileKind, TextPart } from '#vscode/tools/commit-facts';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { PullWords } from '#vscode/tools/pull-words';
 
 /** An icon with what it says. */

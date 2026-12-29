@@ -1,9 +1,9 @@
 // filid:contract AC-commit-details-view
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
-import type { GitError, Result } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
+import type { GitError, Result } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import {
   fakeDependencies,
   WORKTREE,

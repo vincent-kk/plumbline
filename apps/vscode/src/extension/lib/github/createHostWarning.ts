@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { registeredHosts } from '@plumbline/core/tools/github';
+import { registeredHosts } from '@plumbline/tools/github';
 import { COMMAND_TEXT } from '../../constants/commands';
 
 /**

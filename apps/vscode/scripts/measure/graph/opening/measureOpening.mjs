@@ -24,11 +24,11 @@ import { GRAPH_PAGE, graphPageShell } from '../bundling/graphPageShell.mjs';
 
 const HOST_PARTS = {
   'measured:host': 'src/features/graph/host/lib/createGraphHost.ts',
-  'measured:git': '../../packages/core/src/tools/git/index.ts',
-  'measured:commits': '../../packages/core/src/tools/blame-engine/index.ts',
+  'measured:git': '../../packages/tools/src/git/index.ts',
+  'measured:commits': '../../packages/tools/src/blame-engine/index.ts',
   'measured:store':
-    '../../packages/core/src/tools/cache-store/lib/memory/createMemoryCacheStore.ts',
-  'measured:tracer': '../../packages/core/src/tools/pr-trace/index.ts',
+    '../../packages/tools/src/cache-store/lib/memory/createMemoryCacheStore.ts',
+  'measured:tracer': '../../packages/tools/src/pr-trace/index.ts',
 };
 /** The places of the graph that are gone to, as parts of its height. */
 const SOON = [0.5, 0.9, 0.2];

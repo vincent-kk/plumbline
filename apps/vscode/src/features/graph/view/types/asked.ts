@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { PageChoices, PageInputs } from '#vscode/features/graph/host';
 
 /** Commits that become one, or one that stays by itself, the oldest first. */

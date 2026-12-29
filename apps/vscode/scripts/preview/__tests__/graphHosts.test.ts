@@ -11,8 +11,8 @@ import {
 } from '#vscode/features/graph/host/constants/choices';
 import { pageFixture } from '#vscode/features/graph/host/__tests__/helpers/pageFixture';
 import { window as fakeWindow } from '#vscode/__tests__/helpers/fakeVscode';
-import { needs } from '@plumbline/core/src/__tests__/helpers/needs';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { needs } from '@plumbline/tools/src/__tests__/helpers/needs';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import type { HostChoice } from '../app/graph/host/createGraphHost';
 import { bothPages, NUMBER, type Page } from './helpers/bothPages';
 

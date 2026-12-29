@@ -2,8 +2,8 @@ import type {
   GithubFailure,
   PullNext,
   PullPieces,
-} from '@plumbline/core/tools/github';
-import type { Result } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/github';
+import type { Result } from '@plumbline/tools/git';
 import type { Unexpected } from '#vscode/features/pull-request/host/types/review';
 import { KEPT } from '#vscode/features/pull-request/host/constants/kept';
 import { keepLast } from '../../keepLast';

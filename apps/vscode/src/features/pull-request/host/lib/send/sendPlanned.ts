@@ -1,8 +1,4 @@
-import type {
-  Arrived,
-  SendFailure,
-  Writing,
-} from '@plumbline/core/tools/github';
+import type { Arrived, SendFailure, Writing } from '@plumbline/tools/github';
 import type { ReadPull, SendingParts } from '../../types/sending';
 import type { UnsentOperation } from '../../types/unsent';
 import { afterMarks } from './afterMarks';

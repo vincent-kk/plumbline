@@ -1,6 +1,6 @@
-import type { LineOrigin } from '@plumbline/core/tools/blame-engine/history';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { LocatedFile, RepoWorktree } from '@plumbline/core/tools/repo';
+import type { LineOrigin } from '@plumbline/tools/blame-engine/history';
+import type { Sha } from '@plumbline/tools/git';
+import type { LocatedFile, RepoWorktree } from '@plumbline/tools/repo';
 import type { StatusText } from '../lib/rules/statusFor';
 
 /** What is known of the commit of a line, or what stands in the way of one. */

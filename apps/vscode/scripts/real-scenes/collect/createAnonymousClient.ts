@@ -1,19 +1,19 @@
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { Result } from '@plumbline/core/tools/git';
-import type { GithubClient, GithubFailure } from '@plumbline/core/tools/github';
+import type { Result } from '@plumbline/tools/git';
+import type { GithubClient, GithubFailure } from '@plumbline/tools/github';
 import {
   API_HEADERS,
   GITHUB_API,
-} from '@plumbline/core/src/tools/github/constants/api';
-import { askRest } from '@plumbline/core/src/tools/github/lib/client/askRest';
-import { createSender } from '@plumbline/core/src/tools/github/lib/client/createSender';
-import type { Ask } from '@plumbline/core/src/tools/github/lib/client/sendWithToken';
-import type { ApiResponse } from '@plumbline/core/tools/https-request';
-import { classifyResponse } from '@plumbline/core/src/tools/github/lib/http/classifyResponse';
-import { parseJson } from '@plumbline/core/src/tools/github/lib/pulls/parseJson';
-import { readRestPulls } from '@plumbline/core/src/tools/github/lib/pulls/readRestPulls';
+} from '@plumbline/tools/src/github/constants/api';
+import { askRest } from '@plumbline/tools/src/github/lib/client/askRest';
+import { createSender } from '@plumbline/tools/src/github/lib/client/createSender';
+import type { Ask } from '@plumbline/tools/src/github/lib/client/sendWithToken';
+import type { ApiResponse } from '@plumbline/tools/https-request';
+import { classifyResponse } from '@plumbline/tools/src/github/lib/http/classifyResponse';
+import { parseJson } from '@plumbline/tools/src/github/lib/pulls/parseJson';
+import { readRestPulls } from '@plumbline/tools/src/github/lib/pulls/readRestPulls';
 
 /** The answers that stay true and are kept. */
 const KEPT = [200, 404, 422];

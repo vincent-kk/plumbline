@@ -1,4 +1,4 @@
-import type { Circumstance, PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { Circumstance, PullTrace } from '@plumbline/tools/pr-trace';
 
 /** The circumstances in which asking GitHub again does nothing: it runs, or nobody can be asked. */
 const POINTLESS: readonly Circumstance[] = [

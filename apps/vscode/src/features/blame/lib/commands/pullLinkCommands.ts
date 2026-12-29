@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { BlameDependencies } from '../../types/blameDependencies';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { COMMIT_ACTS } from '#vscode/tools/commit-facts';
 import { PRESENTATION } from '../../constants/presentation';
 import { PULL_TEXT } from '#vscode/tools/pull-words';

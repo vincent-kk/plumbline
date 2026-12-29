@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { LineRange } from '@plumbline/core/features/pull-request/diff';
+import type { LineRange } from '@plumbline/features/pull-request/diff';
 import { MOST_COMMENT_CHARACTERS } from '../../constants/commentLimit';
 import { KEPT } from '../../constants/kept';
 import { REVIEW_TEXT } from '../../constants/presentation';

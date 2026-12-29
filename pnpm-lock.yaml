@@ -29,9 +29,12 @@ importers:
       '@eslint/js':
         specifier: ^9.13.0
         version: 9.39.5
-      '@plumbline/core':
+      '@plumbline/features':
         specifier: workspace:*
-        version: link:packages/core
+        version: link:packages/features
+      '@plumbline/tools':
+        specifier: workspace:*
+        version: link:packages/tools
       '@stylistic/eslint-plugin':
         specifier: ^2.9.0
         version: 2.13.0(eslint@9.39.5)(typescript@5.9.3)
@@ -56,9 +59,9 @@ importers:
 
   apps/cli:
     devDependencies:
-      '@plumbline/core':
+      '@plumbline/tools':
         specifier: workspace:*
-        version: link:../../packages/core
+        version: link:../../packages/tools
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
@@ -74,9 +77,12 @@ importers:
 
   apps/vscode:
     devDependencies:
-      '@plumbline/core':
+      '@plumbline/features':
         specifier: workspace:*
-        version: link:../../packages/core
+        version: link:../../packages/features
+      '@plumbline/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
@@ -111,11 +117,26 @@ importers:
         specifier: 'catalog:'
         version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
 
-  packages/core:
+  packages/features:
     dependencies:
+      '@plumbline/tools':
+        specifier: workspace:*
+        version: link:../tools
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.25.12
+      vitest:
+        specifier: 'catalog:'
+        version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
+
+  packages/tools:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

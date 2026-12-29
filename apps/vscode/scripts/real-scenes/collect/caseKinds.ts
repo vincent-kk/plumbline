@@ -1,4 +1,4 @@
-import { readTitleNumber } from '@plumbline/core/src/tools/pr-trace/lib/rules/readTitleNumber';
+import { readTitleNumber } from '@plumbline/tools/src/pr-trace/lib/rules/readTitleNumber';
 
 /** A commit of the history, as far as a case is chosen by it. */
 export interface LoggedCommit {

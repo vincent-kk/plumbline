@@ -1,4 +1,4 @@
-import type { FileBlame } from '@plumbline/core/tools/blame-engine';
+import type { FileBlame } from '@plumbline/tools/blame-engine';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { partialTable } from './partialTable';
 

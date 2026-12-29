@@ -1,6 +1,6 @@
 // filid:contract AC-author-pictures-load
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { requestBytes } from '@plumbline/core/tools/https-request';
+import type { requestBytes } from '@plumbline/tools/https-request';
 import { loadPicture } from '../lib/load/loadPicture';
 
 const HOSTS = [

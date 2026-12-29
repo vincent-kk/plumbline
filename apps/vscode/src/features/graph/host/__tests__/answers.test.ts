@@ -1,10 +1,10 @@
 // filid:contract AC-graph-host-answers
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { FIRST_COLUMNS, FIRST_FILTERS, FIRST_FORM } from '../constants/choices';
-import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
 import { pageFixture } from './helpers/pageFixture';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));

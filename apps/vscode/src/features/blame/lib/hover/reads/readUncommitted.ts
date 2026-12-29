@@ -1,8 +1,8 @@
 import { authorFigure } from '#vscode/tools/author-pictures';
-import { BLAME_SOURCE } from '@plumbline/core/tools/blame-engine';
+import { BLAME_SOURCE } from '@plumbline/tools/blame-engine';
 import { COMMIT_TEXT } from '#vscode/tools/commit-facts';
-import type { LineOrigin } from '@plumbline/core/tools/blame-engine/history';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { LineOrigin } from '@plumbline/tools/blame-engine/history';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { POLICY } from '#vscode/features/blame/constants/policy';
 import type { BlameDependencies } from '#vscode/features/blame/types/blameDependencies';
 import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';

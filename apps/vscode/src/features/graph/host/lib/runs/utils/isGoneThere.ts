@@ -1,4 +1,4 @@
-import type { Operations } from '@plumbline/core/features/graph/actions';
+import type { Operations } from '@plumbline/features/graph/actions';
 import type { GoneBranches } from '../learnGone';
 
 type To = Operations['push-branch']['facts']['to'];

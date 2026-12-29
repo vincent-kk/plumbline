@@ -1,11 +1,11 @@
 // filid:contract AC-extension-commit-message
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { Result } from '@plumbline/core/tools/git';
-import type { ModelFailure } from '@plumbline/core/tools/text-model';
-import type { ModelChoice } from '@plumbline/core/src/tools/text-model/types/textModel';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import type { Result } from '@plumbline/tools/git';
+import type { ModelFailure } from '@plumbline/tools/text-model';
+import type { ModelChoice } from '@plumbline/tools/src/text-model/types/textModel';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { chooseModel } from '../lib/commit-message/chooseModel';
 import { createMessageWriter } from '../lib/commit-message/createMessageWriter';
 import { failureText } from '../lib/commit-message/failureText';

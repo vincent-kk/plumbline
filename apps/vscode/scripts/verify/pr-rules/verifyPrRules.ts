@@ -10,9 +10,9 @@ import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { createGitRunner } from '@plumbline/core/tools/git';
-import { createLocalRules } from '@plumbline/core/src/tools/pr-trace/lib/rules/createLocalRules';
-import type { LocalAnswer } from '@plumbline/core/src/tools/pr-trace/types/localAnswer';
+import { createGitRunner } from '@plumbline/tools/git';
+import { createLocalRules } from '@plumbline/tools/src/pr-trace/lib/rules/createLocalRules';
+import type { LocalAnswer } from '@plumbline/tools/src/pr-trace/types/localAnswer';
 
 /** The commit of cli/cli the sample was taken at. */
 const BASE = 'c74e78b8edd6d50cc41e4db2be4865513e43ee9b';

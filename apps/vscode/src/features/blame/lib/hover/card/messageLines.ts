@@ -3,7 +3,7 @@ import type {
   HoverFrame,
 } from '#vscode/features/blame/types/hoverCard';
 import type { Markup } from '#vscode/features/blame/types/markup';
-import { cleanText, ELLIPSIS, upTo } from '@plumbline/core/tools/safe-text';
+import { cleanText, ELLIPSIS, upTo } from '@plumbline/tools/safe-text';
 import { COMMIT_TEXT } from '#vscode/tools/commit-facts';
 import { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import { commandLink } from '../markup/commandLink';

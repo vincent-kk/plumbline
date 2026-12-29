@@ -1,9 +1,9 @@
 import {
   readGraphChanges,
   readGraphRefs,
-} from '@plumbline/core/features/graph/data';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import type { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+} from '@plumbline/features/graph/data';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import type { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import type { MadeUpRepository } from '../../app/graph/data/madeUpRepository';
 
 /** Gives what the made-up host needs to show the same commits and references as the real one. */

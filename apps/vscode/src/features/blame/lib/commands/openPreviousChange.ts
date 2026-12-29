@@ -4,7 +4,7 @@ import { COMMIT_ACTS } from '#vscode/tools/commit-facts';
 import type { BlameDependencies } from '../../types/blameDependencies';
 import type { CommittedTarget } from './resolveCommitted';
 import { changeTitle } from '#vscode/tools/commit-acts';
-import { lineOrigin } from '@plumbline/core/tools/blame-engine/history';
+import { lineOrigin } from '@plumbline/tools/blame-engine/history';
 
 /**
  * Opens VS Code's diff of a line's file at the previous commit, under its previous

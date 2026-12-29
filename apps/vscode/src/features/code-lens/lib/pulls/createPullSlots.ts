@@ -1,5 +1,5 @@
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { CODE_LENS_POLICY } from '../../constants/codeLens';
 import type { CodeLensDependencies } from '../../types/codeLensDependencies';
 import type { LineSpan } from '#vscode/features/blame';

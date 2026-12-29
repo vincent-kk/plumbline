@@ -3,8 +3,8 @@ import {
   GIT_SUBCOMMAND,
   isNo,
   type GitRunner,
-} from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { GoneBranches } from '../runs/learnGone';
 
 /**

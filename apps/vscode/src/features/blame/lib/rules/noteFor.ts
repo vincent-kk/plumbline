@@ -1,7 +1,7 @@
 import {
   IGNORE_FILE_USE,
   type BlameAnswer,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import { PRESENTATION } from '../../constants/presentation';
 import type { StatusText } from './statusFor';
 

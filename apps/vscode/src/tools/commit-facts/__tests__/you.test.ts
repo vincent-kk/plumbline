@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import type {
   CommitInfo,
   CommitInfoReader,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import { createYouReader } from '../lib/authors/createYouReader';
 import type { LensDependencies } from '#vscode/extension/types/lensDependencies';
-import { cutColumns } from '@plumbline/core/tools/safe-text';
+import { cutColumns } from '@plumbline/tools/safe-text';
 import { cutName } from '../lib/authors/cutName';
 import { nameInLine } from '../lib/authors/nameInLine';
 import { ownName } from '../lib/authors/ownName';

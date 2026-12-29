@@ -1,11 +1,7 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { nameInLine } from '#vscode/tools/commit-facts';
-import {
-  cleanText,
-  cutColumns,
-  escapeIcons,
-} from '@plumbline/core/tools/safe-text';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import { cleanText, cutColumns, escapeIcons } from '@plumbline/tools/safe-text';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { PRESENTATION } from '../../constants/presentation';
 import { broughtBy, PULL_TEXT } from '#vscode/tools/pull-words';
 import { authorAndTime } from '../format/authorAndTime';

@@ -1890,7 +1890,8 @@
     ]
   },
   "devDependencies": {
-    "@plumbline/core": "workspace:*",
+    "@plumbline/features": "workspace:*",
+    "@plumbline/tools": "workspace:*",
     "@types/node": "catalog:",
     "@types/vscode": "^1.85.0",
     "@vscode/codicons": "0.0.44",

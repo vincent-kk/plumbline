@@ -1,4 +1,4 @@
-import type { ChangedFile } from '@plumbline/core/features/pull-request/diff';
+import type { ChangedFile } from '@plumbline/features/pull-request/diff';
 import { hasText } from '#vscode/tools/revisions';
 import type {
   Filter,

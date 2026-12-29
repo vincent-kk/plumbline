@@ -1,6 +1,6 @@
 // filid:contract AC-pull-words-circumstances
 import { describe, expect, it } from 'vitest';
-import type { Circumstance } from '@plumbline/core/tools/pr-trace';
+import type { Circumstance } from '@plumbline/tools/pr-trace';
 import { circumstanceRow } from '../lib/circumstanceRow';
 import { CIRCUMSTANCE_TRACES } from './helpers/pullTraces';
 

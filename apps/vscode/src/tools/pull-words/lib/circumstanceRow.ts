@@ -1,4 +1,4 @@
-import type { Circumstance, PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { Circumstance, PullTrace } from '@plumbline/tools/pr-trace';
 import type { PullRow } from '#vscode/tools/pull-words/types/pullRow';
 import { PULL_TEXT } from '#vscode/tools/pull-words/constants/pullText';
 import { formatClock } from '#vscode/tools/time-words';

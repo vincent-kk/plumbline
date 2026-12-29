@@ -1,7 +1,7 @@
 // filid:contract AC-graph-host-places
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { GraphHead } from '@plumbline/core/features/graph/data';
-import { graphRowsOf } from '@plumbline/core/src/features/graph/data/__tests__/helpers/graphRowsOf';
+import type { GraphHead } from '@plumbline/features/graph/data';
+import { graphRowsOf } from '@plumbline/features/src/graph/data/__tests__/helpers/graphRowsOf';
 import { createRowTeller, type RowTeller } from '../lib/graph/createRowTeller';
 import { joinPieces } from '../lib/graph/joinPieces';
 import type { HostMessage } from '../types/hostMessage';

@@ -1,4 +1,4 @@
-import type { GitError } from '@plumbline/core/tools/git';
+import type { GitError } from '@plumbline/tools/git';
 import type { Problem, Unexpected } from '../../types/review';
 
 /** Makes the problem of a git call that failed. */

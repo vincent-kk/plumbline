@@ -1,4 +1,4 @@
-import { cleanName } from '@plumbline/core/tools/safe-text';
+import { cleanName } from '@plumbline/tools/safe-text';
 import { inQuotes } from './inQuotes';
 
 /** Writes the name of a branch, a tag or a remote in a sentence, or its whole name without the folder. */

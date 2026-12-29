@@ -1,6 +1,6 @@
 // filid:contract AC-code-lens-pulls
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { createPullSlots } from '../lib/pulls/createPullSlots';
 import { pullSlot } from '../lib/pulls/pullSlot';
 import { WORKTREE } from '#vscode/__tests__/helpers/fakeDependencies';

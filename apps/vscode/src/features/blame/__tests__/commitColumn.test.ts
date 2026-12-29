@@ -1,10 +1,7 @@
 // filid:contract AC-blame-view-commit-column
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type {
-  BlameAnswer,
-  CommitInfo,
-} from '@plumbline/core/tools/blame-engine';
+import type { BlameAnswer, CommitInfo } from '@plumbline/tools/blame-engine';
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
 import {
   answerOf,

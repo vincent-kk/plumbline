@@ -1,9 +1,9 @@
 import {
   readGraphTexts,
   type CommitText,
-} from '@plumbline/core/features/graph/data';
-import type { GitError, Result } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/features/graph/data';
+import type { GitError, Result } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { POLICY } from '../../constants/policy';
 import type { HostDeps } from '../../types/hostDeps';
 import type { HostMessage } from '../../types/hostMessage';

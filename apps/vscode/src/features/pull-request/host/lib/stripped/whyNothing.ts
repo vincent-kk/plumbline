@@ -1,4 +1,4 @@
-import type { CommentJudge } from '@plumbline/core/features/pull-request/diff';
+import type { CommentJudge } from '@plumbline/features/pull-request/diff';
 import { REVIEW_TEXT } from '../../constants/presentation';
 
 /**

@@ -1,7 +1,7 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { PageChoices } from '#vscode/features/graph/host';
 import { commitName } from '../../lib/words/commitName';
 import type { AskedInputs } from '../../types/asked';

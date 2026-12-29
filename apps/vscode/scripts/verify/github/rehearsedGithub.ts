@@ -3,13 +3,13 @@ import {
   reviewAnswers,
   type ReviewedPull,
 } from '#vscode/__tests__/extension/reviewAnswers';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
 import {
   fakeGithub,
   type FakeAnswer,
   type SeenRequest,
-} from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
-import { pageOf } from '@plumbline/core/src/tools/github/__tests__/helpers/pageOf';
+} from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
+import { pageOf } from '@plumbline/tools/src/github/__tests__/helpers/pageOf';
 import { SQUASHED } from '../../measure/github/askSquashedHeads';
 import type { StoredCommit } from './createChecks';
 

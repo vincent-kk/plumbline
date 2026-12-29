@@ -1,7 +1,7 @@
 // filid:contract AC-pr-review-old-tabs
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CommentJudge } from '@plumbline/core/features/pull-request/diff';
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { CommentJudge } from '@plumbline/features/pull-request/diff';
+import type { PullThread } from '@plumbline/tools/github';
 import {
   fire,
   resetHost,

@@ -1,7 +1,7 @@
 // filid:contract AC-blame-view-store-overtaken
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameError } from '@plumbline/core/tools/blame-engine';
+import type { BlameError } from '@plumbline/tools/blame-engine';
 import { createActiveFetcher } from '../lib/documents/createActiveFetcher';
 import { currentStatus } from '../lib/status/currentStatus';
 import { answerOf } from '#vscode/__tests__/helpers/fakeDependencies';

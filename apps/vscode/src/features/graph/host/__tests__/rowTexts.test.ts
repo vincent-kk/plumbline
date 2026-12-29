@@ -1,7 +1,7 @@
 // filid:contract AC-graph-host-texts
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 import { createHeldGraph } from '../lib/graph/createHeldGraph';
 import { createRowTexts } from '../lib/rows/createRowTexts';
 import type { HostMessage } from '../types/hostMessage';

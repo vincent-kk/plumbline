@@ -1,10 +1,7 @@
 // filid:contract AC-extension-commit-details-views
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type {
-  BlameAnswer,
-  BlameEngine,
-} from '@plumbline/core/tools/blame-engine';
+import type { BlameAnswer, BlameEngine } from '@plumbline/tools/blame-engine';
 import { resolveCommitLink } from '#vscode/features/blame/lib/commands/resolveCommitLink';
 import { createLenses } from '#vscode/extension/lib/lenses/createLenses';
 import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';

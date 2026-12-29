@@ -1,4 +1,4 @@
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** A pull request by its page, and the worktree it is opened for. */
 export interface PullPage {

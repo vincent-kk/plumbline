@@ -1,4 +1,4 @@
-import type { RepoChange } from '@plumbline/core/tools/repo';
+import type { RepoChange } from '@plumbline/tools/repo';
 
 /** What a test in a real window reads of one document. */
 export interface DocumentSnapshot {

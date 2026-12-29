@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { ICON_FONTS } from '#vscode/tools/page-kit';
-import { writePage } from '@plumbline/core/tools/safe-text';
+import { writePage } from '@plumbline/tools/safe-text';
 import { FOCUS_SUFFIX, REVIEWER_VIEW } from '../../constants/views';
 import type { ReviewDependencies } from '../../types/reviewDependencies';
 import type { ToHost } from '../../types/toHost';

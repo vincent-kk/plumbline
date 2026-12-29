@@ -1,7 +1,7 @@
 import type * as vscode from 'vscode';
 import { LINE_HISTORY_LIMIT } from '#vscode/tools/commit-facts';
-import { contentBytes } from '@plumbline/core/tools/blame-engine';
-import { cleanText, cutColumns } from '@plumbline/core/tools/safe-text';
+import { contentBytes } from '@plumbline/tools/blame-engine';
+import { cleanText, cutColumns } from '@plumbline/tools/safe-text';
 import type {
   Blamed,
   BlamedDocument,

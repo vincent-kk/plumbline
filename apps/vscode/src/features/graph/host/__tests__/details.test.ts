@@ -1,8 +1,8 @@
 // filid:contract AC-graph-host-details
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createDetails, type Details } from '../lib/details/createDetails';
 import type { HostMessage } from '../types/hostMessage';
 import { hostFixture } from './helpers/hostFixture';

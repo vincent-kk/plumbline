@@ -1,20 +1,20 @@
 import type { FilesView } from '#vscode/tools/page-kit';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import type {
   Answer,
   OperationName,
   Operations,
   Refusal,
   RunningStep,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type {
   GraphChanges,
   GraphPiece,
   GraphRefs,
-} from '@plumbline/core/features/graph/data';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
-import type { Html } from '@plumbline/core/tools/safe-text';
-import type { GitError, Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/features/graph/data';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
+import type { Html } from '@plumbline/tools/safe-text';
+import type { GitError, Sha } from '@plumbline/tools/git';
 import type { LIMITS } from '../constants/limits';
 import type { HOST_REFUSAL } from '../constants/refusals';
 import type { GraphColumns, GraphFilters, GraphForm } from './graphForm';

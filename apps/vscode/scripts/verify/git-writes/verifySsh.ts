@@ -4,9 +4,9 @@
 // It reaches github.com without a key, and writes to a repository of its own in the temporary folder
 // only. With `--remote` it also fetches from that address with the keys and settings of the user,
 // which must be a small repository. It prints no address, no name and nothing that git said.
-import { testWriter } from '@plumbline/core/src/__tests__/helpers/testWriter';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import { readMissingAccess } from '@plumbline/core/tools/git';
+import { testWriter } from '@plumbline/tools/src/__tests__/helpers/testWriter';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { readMissingAccess } from '@plumbline/tools/git';
 
 const LIMIT_MS = 30_000;
 const PUBLIC = 'ssh://git@github.com/octocat/Hello-World.git';

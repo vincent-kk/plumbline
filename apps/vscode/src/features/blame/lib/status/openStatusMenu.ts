@@ -4,7 +4,7 @@ import type { DocumentRecord } from '../../types/documentRecord';
 import type { StatusScreen } from '../../types/blameDependencies';
 import { shownEditor } from '../documents/utils/shownEditor';
 import { shownFileEditor } from '../documents/utils/shownFileEditor';
-import { statusLine } from '@plumbline/core/tools/safe-text';
+import { statusLine } from '@plumbline/tools/safe-text';
 import type { StatusText } from '../rules/statusFor';
 import { currentStatus } from './currentStatus';
 import { isBlamed } from './isBlamed';

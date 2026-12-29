@@ -1,5 +1,5 @@
 import { shortId } from '#vscode/tools/commit-facts';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import {
   isWhole,
   openChanges,

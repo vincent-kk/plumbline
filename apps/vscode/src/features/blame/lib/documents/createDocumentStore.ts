@@ -1,11 +1,11 @@
 import * as vscode from 'vscode';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { BlameSnapshot } from '../../types/blameSnapshot';
 import { BLAME_PRIORITY } from '../../constants/blamePriority';
 import { POLICY } from '../../constants/policy';
 import type { TextChange } from '../edits/toLineEdits';
-import { errorName } from '@plumbline/core/tools/safe-text';
+import { errorName } from '@plumbline/tools/safe-text';
 import { createBlameScheduler } from '../schedule/createBlameScheduler';
 import { createRecheckScheduler } from './createRecheckScheduler';
 import { createWatchSet } from './createWatchSet';

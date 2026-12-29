@@ -1,4 +1,4 @@
-import type { CommitText } from '@plumbline/core/features/graph/data';
+import type { CommitText } from '@plumbline/features/graph/data';
 import type { RowText, RowTexts } from '../../types/hostMessage';
 import { rowTextOf } from './rowTextOf';
 

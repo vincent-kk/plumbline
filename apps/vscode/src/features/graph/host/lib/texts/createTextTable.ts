@@ -1,5 +1,5 @@
-import type { CommitText } from '@plumbline/core/features/graph/data';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { CommitText } from '@plumbline/features/graph/data';
+import type { Sha } from '@plumbline/tools/git';
 import type { HeldGraph } from '../graph/createHeldGraph';
 import { commitsOfRows } from './commitsOfRows';
 

@@ -1,7 +1,7 @@
 // filid:contract AC-extension-github
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ApiHost } from '@plumbline/core/tools/github';
-import type { AuthSource } from '@plumbline/core/src/tools/github/types/auth';
+import type { ApiHost } from '@plumbline/tools/github';
+import type { AuthSource } from '@plumbline/tools/src/github/types/auth';
 import { connectionFor } from '../lib/github/connectionFor';
 import { createBuiltInSignIn } from '../lib/github/createBuiltInSignIn';
 import { createHostWarning } from '../lib/github/createHostWarning';

@@ -1,7 +1,7 @@
 // filid:contract AC-graph-host-runs
 import * as fs from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { runsFixture } from './helpers/runsFixture';
 
 describe('an operation that the page asks for', () => {

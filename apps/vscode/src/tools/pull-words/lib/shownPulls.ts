@@ -1,4 +1,4 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 
 /** A pull request to tell of; the repository of its number may not be known yet. */
 export type ShownPull = Omit<NonNullable<PullTrace['pulls']>[number], 'url'> & {

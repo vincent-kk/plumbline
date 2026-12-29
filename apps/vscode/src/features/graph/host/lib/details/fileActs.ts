@@ -1,8 +1,8 @@
 import * as vscode from 'vscode';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import { changeTitle } from '#vscode/tools/commit-acts';
 import { openChange, openVersion, type Span } from '#vscode/tools/revisions';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { PageMessage } from '../../types/pageMessage';
 
 type Act = Extract<PageMessage, { readonly kind: 'file' }>['act'];

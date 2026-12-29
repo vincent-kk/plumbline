@@ -1,14 +1,14 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import type { GitRunner } from '@plumbline/core/tools/git';
+import type { GitRunner } from '@plumbline/tools/git';
 import {
   readCandidates,
   readPullUrl,
   type GithubClient,
   type RemoteHosts,
-} from '@plumbline/core/tools/github';
-import { readCommitFiles } from '@plumbline/core/tools/blame-engine/history';
+} from '@plumbline/tools/github';
+import { readCommitFiles } from '@plumbline/tools/blame-engine/history';
 import { createReviewer, type Reviewer } from '#vscode/features/pull-request';
 import {
   changedLines,
@@ -17,13 +17,13 @@ import {
   openPullDiff,
   readChanges,
   visibleFiles,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import {
   FILE_SCHEME,
   listCommits,
   type RepoLocator,
   type RepoWorktree,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import { SETTINGS_SECTION } from '../../constants/settings';
 import { folderProbes } from '../repositories/folderProbes';
 import { probeIn } from '../repositories/probeIn';

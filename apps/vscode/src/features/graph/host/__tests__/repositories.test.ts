@@ -1,6 +1,6 @@
 // filid:contract AC-graph-host-repositories
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { pageFixture } from './helpers/pageFixture';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));

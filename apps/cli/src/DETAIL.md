@@ -27,8 +27,8 @@
   known yet. The process stays until `gh` has ended: it may be refreshing a stored sign-in and is never stopped.
 - The proxy and the certificates of the system are those of Node, which takes them by options of its own (`README.md`). VS Code puts both
   in place for the extension, and nothing does here.
-- The bundle has the source of core and no package of somebody else. npm installs those from `dependencies`, and could not install core,
-  which is private. The build fails when the two do not agree.
+- The bundle has the source of `packages/tools` and no package of somebody else. npm installs those from `dependencies`, and could not
+  install the tools, which are private. The build fails when the two do not agree.
 
 ## Acceptance Criteria
 

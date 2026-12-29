@@ -1,7 +1,7 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 
 /** What git finds a repository by: a folder, or a file in a worktree and a submodule. */
 const GIT = '.git';

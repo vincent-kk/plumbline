@@ -1,4 +1,4 @@
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { requestOf } from '../../lib/reading/requestOf';
 import type { GraphFilters, GraphForm } from '../../types/graphForm';
 

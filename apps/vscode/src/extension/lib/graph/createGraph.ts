@@ -1,10 +1,7 @@
 import { createGraphTab, GRAPH_STYLE } from '#vscode/features/graph';
-import { readChanges } from '@plumbline/core/features/pull-request/diff';
-import type { GitRunner } from '@plumbline/core/tools/git';
-import {
-  optimizeRepository,
-  type ChangeGate,
-} from '@plumbline/core/tools/repo';
+import { readChanges } from '@plumbline/features/pull-request/diff';
+import type { GitRunner } from '@plumbline/tools/git';
+import { optimizeRepository, type ChangeGate } from '@plumbline/tools/repo';
 import { SCREENS } from '../../constants/screens';
 
 type TabOptions = Parameters<typeof createGraphTab>[0];

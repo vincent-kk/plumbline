@@ -1,6 +1,6 @@
 // filid:contract AC-blame-view-hover-circumstances
 import { describe, expect, it } from 'vitest';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { pullLines } from '../lib/hover/card/pullLines';
 import { soonLookedUp } from '../lib/pulls/soonLookedUp';
 import type { HoverCommit } from '../types/hoverCard';

@@ -1,4 +1,4 @@
-import type { GraphHead } from '@plumbline/core/features/graph/data';
+import type { GraphHead } from '@plumbline/features/graph/data';
 import type { GraphFilters } from '#vscode/features/graph/host';
 import { BAR_WORDS } from '../../constants/barWords';
 import type { IconName, Turning } from '#vscode/tools/page-kit';

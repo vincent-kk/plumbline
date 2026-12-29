@@ -1,4 +1,4 @@
-import { shiftBlame, type FileBlame } from '@plumbline/core/tools/blame-engine';
+import { shiftBlame, type FileBlame } from '@plumbline/tools/blame-engine';
 import { blameLineCount } from './blameLineCount';
 import { toLineEdits, type TextChange } from './toLineEdits';
 

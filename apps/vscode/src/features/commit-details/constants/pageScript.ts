@@ -1,4 +1,4 @@
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 
 /**
  * Runs in the page of `Commit Details`. It puts the pieces of the host in place, keeps for one commit what

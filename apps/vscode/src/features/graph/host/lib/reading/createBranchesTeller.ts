@@ -1,5 +1,5 @@
-import type { GraphRefs } from '@plumbline/core/features/graph/data';
-import { REF_FOLDER } from '@plumbline/core/features/graph/data';
+import type { GraphRefs } from '@plumbline/features/graph/data';
+import { REF_FOLDER } from '@plumbline/features/graph/data';
 import type { HostMessage, ListedBranch } from '../../types/hostMessage';
 
 type Branches = Extract<HostMessage, { kind: 'branches' }>;

@@ -1,4 +1,4 @@
-import { createPieceBuilder } from '@plumbline/core/src/features/graph/data/lib/rows/createPieceBuilder';
+import { createPieceBuilder } from '@plumbline/features/src/graph/data/lib/rows/createPieceBuilder';
 
 /** A commit by a number, those before it, and a sum of `ROW_FLAG`. */
 export type Row = readonly [number, readonly number[], number?];

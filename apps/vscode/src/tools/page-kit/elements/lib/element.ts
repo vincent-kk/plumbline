@@ -1,4 +1,4 @@
-import { shownText } from '@plumbline/core/tools/safe-text';
+import { shownText } from '@plumbline/tools/safe-text';
 import { GLYPHS, type IconName } from '../../constants/glyphs';
 
 /** What an element may have; a text of somebody else gets in only as a child or an attribute. */

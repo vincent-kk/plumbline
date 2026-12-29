@@ -3,18 +3,18 @@ import type { LineSpan } from './lineSpan';
 import type {
   BlameEngine,
   CommitInfoReader,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import type { FileBlameStyle } from '../constants/fileBlame';
 import type { ActionCommands } from './actionCommands';
 import type { PullCommands } from './pullCommands';
 import type { PullRequests } from '#vscode/tools/pull-words';
-import type { GitError, Result, Sha } from '@plumbline/core/tools/git';
+import type { GitError, Result, Sha } from '@plumbline/tools/git';
 import type {
   RepoChange,
   RepoLocator,
   RepoWorktree,
   WorktreeWatch,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 
 /** A feature that has a place of its own in the window, as the list of the status bar offers it. */
 export interface StatusScreen {

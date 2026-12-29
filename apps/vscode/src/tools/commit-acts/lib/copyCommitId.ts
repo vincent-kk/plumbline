@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import { COMMIT_ACTS, shortId } from '#vscode/tools/commit-facts';
 
 /** Puts the whole id of a commit on the clipboard, and says so in the status bar. */

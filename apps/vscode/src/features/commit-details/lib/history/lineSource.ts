@@ -1,4 +1,4 @@
-import type { LineOrigin } from '@plumbline/core/tools/blame-engine/history';
+import type { LineOrigin } from '@plumbline/tools/blame-engine/history';
 import { COMMIT_READS, LINE_HISTORY_LIMIT } from '#vscode/tools/commit-facts';
 import { SIDE_BAR } from '../../constants/presentation';
 import type { HistorySource, NoHistory } from '../../types/history';

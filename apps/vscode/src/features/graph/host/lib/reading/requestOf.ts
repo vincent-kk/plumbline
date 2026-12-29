@@ -1,5 +1,5 @@
-import type { GraphRequest } from '@plumbline/core/features/graph/data';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { GraphRequest } from '@plumbline/features/graph/data';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { GraphFilters, GraphForm } from '../../types/graphForm';
 
 /** Makes what is read of what the user chose. */

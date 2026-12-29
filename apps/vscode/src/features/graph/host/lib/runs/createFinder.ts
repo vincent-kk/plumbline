@@ -1,4 +1,4 @@
-import type { GraphRefs } from '@plumbline/core/features/graph/data';
+import type { GraphRefs } from '@plumbline/features/graph/data';
 import { HOST_REFUSAL } from '../../constants/refusals';
 import type { HostRefusal, ListedBranch } from '../../types/hostMessage';
 import type { AskedRow } from '../../types/pageInput';

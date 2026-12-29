@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { PageChoices, PageMessage } from '#vscode/features/graph/host';
 
 type Without<T> = T extends unknown ? Omit<T, 'token' | 'request'> : never;

@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { fire } from '#vscode/__tests__/helpers/fakeVscode';
-import type { GitError, Result } from '@plumbline/core/tools/git';
+import type { GitError, Result } from '@plumbline/tools/git';
 import { REVISION_KIND } from '../constants/revisionKinds';
 import { createRevisionProvider } from '../lib/documents/createRevisionProvider';
 import { revisionUri } from '../lib/documents/revisionUri';

@@ -1,6 +1,6 @@
 import { shortId } from '#vscode/tools/commit-facts';
-import type { CheckedOut } from '@plumbline/core/tools/repo';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import type { CheckedOut } from '@plumbline/tools/repo';
+import { cleanText } from '@plumbline/tools/safe-text';
 import type { PlaceBefore } from '../../types/checkout';
 import type { OpenState } from '../../types/review';
 import type { BranchButton } from '../../types/toPage';

@@ -1,4 +1,4 @@
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 
 /**
  * Ends the rule by which a page loads the font of our own icons. Both fonts have the name `codicon` there, so that an icon is drawn

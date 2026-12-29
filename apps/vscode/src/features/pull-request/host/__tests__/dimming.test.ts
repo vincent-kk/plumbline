@@ -9,7 +9,7 @@ import {
   workspace,
 } from '#vscode/__tests__/helpers/fakeVscode';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
-import type { CommentVerdict } from '@plumbline/core/features/pull-request/diff';
+import type { CommentVerdict } from '@plumbline/features/pull-request/diff';
 import { createDimming, type Dimming } from '../lib/dimming/createDimming';
 import { judgeOnly, reviewSetup } from './helpers/reviewSetup';
 

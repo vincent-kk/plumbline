@@ -1,10 +1,10 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import {
   canLookUp,
   circumstanceRow,
   PULL_TEXT,
 } from '#vscode/tools/pull-words';
-import { keepIconSpace, statusLine } from '@plumbline/core/tools/safe-text';
+import { keepIconSpace, statusLine } from '@plumbline/tools/safe-text';
 
 /** The pull request in a code lens (card `len-25`). */
 export interface PullSlot {

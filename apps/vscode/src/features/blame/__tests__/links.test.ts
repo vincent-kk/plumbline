@@ -1,7 +1,7 @@
 // filid:contract AC-blame-view-links
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameAnswer } from '@plumbline/core/tools/blame-engine';
+import type { BlameAnswer } from '@plumbline/tools/blame-engine';
 import { createBlameAlone } from './helpers/createBlameAlone';
 import {
   answerOf,

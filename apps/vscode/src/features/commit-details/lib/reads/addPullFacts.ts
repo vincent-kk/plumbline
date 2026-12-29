@@ -1,4 +1,4 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { pullFacts } from '#vscode/tools/pull-words';
 import type { DetailsFacts } from '../../types/detailsFacts';
 import type { CommitSubject } from '../../types/subject';

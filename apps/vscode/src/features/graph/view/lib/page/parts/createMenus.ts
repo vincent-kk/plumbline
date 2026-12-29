@@ -1,4 +1,4 @@
-import type { GraphRefs } from '@plumbline/core/features/graph/data';
+import type { GraphRefs } from '@plumbline/features/graph/data';
 import type { MenuItem } from '#vscode/features/graph/view/types/menuItem';
 import type { NameOf } from '#vscode/features/graph/view/types/nameOf';
 import type { Point } from '#vscode/features/graph/view/types/point';

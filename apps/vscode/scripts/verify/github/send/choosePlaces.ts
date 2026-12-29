@@ -1,10 +1,10 @@
-import type { GitRunner } from '@plumbline/core/tools/git';
-import type { ReviewComment } from '@plumbline/core/src/tools/github/types/writing';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { GitRunner } from '@plumbline/tools/git';
+import type { ReviewComment } from '@plumbline/tools/src/github/types/writing';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import {
   changedLines,
   type ChangedFile,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 
 /** The lines around a change that count as part of it. */
 const AROUND = 3;

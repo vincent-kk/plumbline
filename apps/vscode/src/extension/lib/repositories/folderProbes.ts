@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 import { probeIn } from './probeIn';
 
 /** Gives one such file for each folder of the window that is on the disk. */

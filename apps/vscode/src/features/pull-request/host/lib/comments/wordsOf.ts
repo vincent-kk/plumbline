@@ -1,4 +1,4 @@
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { PullThread } from '@plumbline/tools/github';
 import { plainText } from '../unsent/plainText';
 
 /** Gives what a conversation begins with as one text, by which that of a comment that was sent is known again at GitHub. */

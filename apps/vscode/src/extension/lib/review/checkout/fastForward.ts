@@ -1,9 +1,9 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import {
   readCheckedOut,
   resolveCommit,
   type RepoWorktree,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import type {
   CheckoutDeps,
   CheckoutEnd,

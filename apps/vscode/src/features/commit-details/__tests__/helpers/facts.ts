@@ -1,5 +1,5 @@
 import { WORKTREE } from '#vscode/__tests__/helpers/fakeDependencies';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import type { DetailsFacts } from '../../types/detailsFacts';
 
 /** The present of every made-up fact: December 22, 2026, at noon. */

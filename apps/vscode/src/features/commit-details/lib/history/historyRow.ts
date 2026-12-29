@@ -1,8 +1,5 @@
-import {
-  readTitleNumber,
-  type PullTrace,
-} from '@plumbline/core/tools/pr-trace';
-import { cleanText, upTo } from '@plumbline/core/tools/safe-text';
+import { readTitleNumber, type PullTrace } from '@plumbline/tools/pr-trace';
+import { cleanText, upTo } from '@plumbline/tools/safe-text';
 import { datedAge, formatShortAge } from '#vscode/tools/time-words';
 import {
   containingPull,

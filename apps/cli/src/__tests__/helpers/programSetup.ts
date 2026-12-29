@@ -1,19 +1,19 @@
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { isolatedEnvironment } from '@plumbline/core/src/__tests__/helpers/isolatedEnvironment';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
+import { isolatedEnvironment } from '@plumbline/tools/src/__tests__/helpers/isolatedEnvironment';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
 import {
   fakeGithub,
   type FakeAnswer,
   type SeenRequest,
-} from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+} from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 import {
   openCacheStore,
   resolveCacheFolder,
-} from '@plumbline/core/tools/cache-store';
-import { systemKind } from '@plumbline/core/tools/platform';
+} from '@plumbline/tools/cache-store';
+import { systemKind } from '@plumbline/tools/platform';
 import { run } from '../../lib/run';
 
 const MERGED = '2026-01-02T03:04:05Z';

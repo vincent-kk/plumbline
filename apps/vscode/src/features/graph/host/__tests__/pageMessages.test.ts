@@ -1,6 +1,6 @@
 // filid:contract AC-graph-host-messages
 import { describe, expect, it, vi } from 'vitest';
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import { readPageMessage } from '../lib/messages/readPageMessage';
 import type { GraphForm } from '../types/graphForm';
 import type { PageChoices, PageInputs } from '../types/pageInput';

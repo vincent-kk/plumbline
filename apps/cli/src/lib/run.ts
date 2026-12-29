@@ -1,4 +1,4 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { EXIT } from '../constants/exitCodes';
 import { COMMITS_MAX } from '../constants/limits';
 import { SEE_HELP, USAGE } from '../constants/usage';

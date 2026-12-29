@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { resetHost } from '#vscode/__tests__/helpers/fakeVscode';
-import type { FileViewed } from '@plumbline/core/src/tools/github/types/openedPull';
+import type { FileViewed } from '@plumbline/tools/src/github/types/openedPull';
 import {
   changed,
   diffOf,

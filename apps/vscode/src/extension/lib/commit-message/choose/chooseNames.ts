@@ -1,7 +1,4 @@
-import {
-  modelFamilies,
-  type TextModel,
-} from '@plumbline/core/tools/text-model';
+import { modelFamilies, type TextModel } from '@plumbline/tools/text-model';
 import { MESSAGE_TEXT } from '#vscode/extension/constants/commitMessage';
 import { askNames, type ModelNames } from './askNames';
 import { chooseEffort } from './chooseEffort';

@@ -1,4 +1,4 @@
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { Place } from '../../types/review';
 import type { ReviewDependencies } from '../../types/reviewDependencies';
 import { findPlaces } from './findPlaces';

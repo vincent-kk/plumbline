@@ -1,7 +1,7 @@
 // filid:contract AC-commit-details-history-rest
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { FileHistory } from '@plumbline/core/tools/blame-engine/history';
+import type { FileHistory } from '@plumbline/tools/blame-engine/history';
 import {
   fakeDependencies,
   WORKTREE,

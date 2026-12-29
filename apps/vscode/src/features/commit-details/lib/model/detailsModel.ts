@@ -1,4 +1,4 @@
-import { cleanText, upTo } from '@plumbline/core/tools/safe-text';
+import { cleanText, upTo } from '@plumbline/tools/safe-text';
 import { datedAge } from '#vscode/tools/time-words';
 import {
   COMMIT_TEXT,

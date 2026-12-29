@@ -1,7 +1,7 @@
 // filid:contract AC-extension-optimize
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { GitError, GitRunner, Result } from '@plumbline/core/tools/git';
-import type { RepoLocator } from '@plumbline/core/tools/repo';
+import type { GitError, GitRunner, Result } from '@plumbline/tools/git';
+import type { RepoLocator } from '@plumbline/tools/repo';
 import { registerOptimizeCommand } from '../lib/commands/registerOptimizeCommand';
 
 const host = vi.hoisted(() => ({

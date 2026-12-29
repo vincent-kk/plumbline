@@ -1,4 +1,4 @@
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import type { OpenedPull } from '@plumbline/tools/github';
 import type { MadeUpPull } from '../madeUpPull';
 import { USER } from '../pulls';
 import { diffOf } from './diffOf';

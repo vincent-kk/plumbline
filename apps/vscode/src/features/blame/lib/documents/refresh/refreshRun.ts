@@ -1,7 +1,7 @@
 import type * as vscode from 'vscode';
-import type { CommitBlame } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { LocatedFile } from '@plumbline/core/tools/repo';
+import type { CommitBlame } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
+import type { LocatedFile } from '@plumbline/tools/repo';
 import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 
 /** One refresh of a document from the point its file and HEAD are known. */

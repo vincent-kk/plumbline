@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { COMMIT_ACTS, type CommitSources } from '#vscode/tools/commit-facts';
-import type { RepoLocator } from '@plumbline/core/tools/repo';
+import type { RepoLocator } from '@plumbline/tools/repo';
 import { openOtherPage, type PageWay } from '#vscode/tools/revisions';
 import { cutCommitUri, readCutCommit } from './files/cutCommitUri';
 import { readComparison } from './files/readComparison';

@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
-import type { OperationName } from '@plumbline/core/features/graph/actions';
-import type { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import type { OperationName } from '@plumbline/features/graph/actions';
+import type { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createReading } from '../../lib/reading/createReading';
 import type { RunWord } from '../../lib/runs/askAboutRun';
 import { createRuns } from '../../lib/runs/createRuns';

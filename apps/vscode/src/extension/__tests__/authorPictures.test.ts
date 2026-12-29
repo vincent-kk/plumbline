@@ -17,7 +17,7 @@ import {
 } from '#vscode/__tests__/helpers/fakeVscode';
 import { authorFigure } from '#vscode/tools/author-pictures/lib/draw/authorFigure';
 import { framedImage } from '#vscode/tools/author-pictures/lib/draw/framedImage';
-import type { BytesResponse } from '@plumbline/core/src/tools/https-request/lib/requestBytes';
+import type { BytesResponse } from '@plumbline/tools/src/https-request/lib/requestBytes';
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
 import { withPictures } from '../lib/github/withPictures';
 import { createLenses } from '../lib/lenses/createLenses';

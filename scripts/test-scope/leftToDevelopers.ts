@@ -5,17 +5,19 @@
  * named and watched, and one test of each part that is left out here.
  */
 export const LEFT_TO_DEVELOPERS = {
-  core: [
+  tools: [
+    'src/blame-engine/__tests__/!(blameEngine).test.ts',
+    'src/blame-engine/history/**',
+    'src/git/__tests__/noTidying.test.ts',
+    'src/git/__tests__/write/writeNames.test.ts',
+    'src/key-memory/__tests__/keyMemoryHeadMove.test.ts',
+    'src/pr-trace/__tests__/!(pullTracer).test.ts',
+  ],
+  features: [
     'src/__tests__/backgroundCalls.test.ts',
-    'src/features/graph/actions/__tests__/!(engine|switchBranch).test.ts',
-    'src/features/graph/data/__tests__/!(watchedReads).test.ts',
-    'src/features/pull-request/diff/**',
-    'src/tools/blame-engine/__tests__/!(blameEngine).test.ts',
-    'src/tools/blame-engine/history/**',
-    'src/tools/git/__tests__/noTidying.test.ts',
-    'src/tools/git/__tests__/write/writeNames.test.ts',
-    'src/tools/key-memory/__tests__/keyMemoryHeadMove.test.ts',
-    'src/tools/pr-trace/__tests__/!(pullTracer).test.ts',
+    'src/graph/actions/__tests__/!(engine|switchBranch).test.ts',
+    'src/graph/data/__tests__/!(watchedReads).test.ts',
+    'src/pull-request/diff/**',
   ],
   cli: [],
   vscode: [

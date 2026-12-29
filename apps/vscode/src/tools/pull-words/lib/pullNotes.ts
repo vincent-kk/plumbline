@@ -1,4 +1,4 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { PULL_TEXT } from '../constants/pullText';
 
 /** Says below the pull requests of a commit that there is none, and which other number the history names. */

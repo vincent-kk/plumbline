@@ -1,7 +1,7 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import type { CommitReader } from '#vscode/tools/commit-facts';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { CommitSubject } from '../../types/subject';
 import type { FileReads } from './createFileReads';
 

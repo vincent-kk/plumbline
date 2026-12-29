@@ -4,7 +4,7 @@ import {
   ICON_SHIFT_STYLE,
   TURNING_STYLE,
 } from '#vscode/tools/page-kit';
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 import { PAGE_STYLE } from '#vscode/features/commit-details/piece';
 import { BRANCH_LIST_STYLE } from './branchListStyle';
 import { NARROW_LIST } from './sizes';

@@ -1,5 +1,5 @@
 import { CODE_LENS_TEXT } from '../constants/codeLens';
-import { escapeIcons } from '@plumbline/core/tools/safe-text';
+import { escapeIcons } from '@plumbline/tools/safe-text';
 import type { SymbolSummary } from './symbolSummary';
 
 /**

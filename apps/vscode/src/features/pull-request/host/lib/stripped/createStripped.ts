@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import type {
   CommentJudge,
   WithoutComments,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import { compare } from '#vscode/tools/revisions';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import {

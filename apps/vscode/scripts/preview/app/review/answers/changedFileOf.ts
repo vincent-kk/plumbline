@@ -1,5 +1,5 @@
-import type { ChangedFile } from '@plumbline/core/features/pull-request/diff';
-import { comparisonOf } from '@plumbline/core/src/features/pull-request/diff/__tests__/helpers/comparisonOf';
+import type { ChangedFile } from '@plumbline/features/pull-request/diff';
+import { comparisonOf } from '@plumbline/features/src/pull-request/diff/__tests__/helpers/comparisonOf';
 import type { MadeUpFile } from '../madeUpPull';
 
 const MODE = '100644';

@@ -1,4 +1,4 @@
-import type { Result } from '@plumbline/core/tools/git';
+import type { Result } from '@plumbline/tools/git';
 import type { Unexpected } from '../../types/review';
 
 /**

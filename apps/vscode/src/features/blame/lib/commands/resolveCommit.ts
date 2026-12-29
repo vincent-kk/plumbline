@@ -1,7 +1,7 @@
-import { isUncommitted } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
-import { lineOrigin } from '@plumbline/core/tools/blame-engine/history';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { isUncommitted } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
+import { lineOrigin } from '@plumbline/tools/blame-engine/history';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { ChangePlace } from '#vscode/tools/revisions';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { resolveCommitLink } from './resolveCommitLink';

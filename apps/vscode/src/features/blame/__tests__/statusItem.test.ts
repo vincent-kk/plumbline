@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameError } from '@plumbline/core/tools/blame-engine';
+import type { BlameError } from '@plumbline/tools/blame-engine';
 import {
   CAN_SHOW_COMMITS_CONTEXT_KEY,
   SHOWS_COMMITS_CONTEXT_KEY,

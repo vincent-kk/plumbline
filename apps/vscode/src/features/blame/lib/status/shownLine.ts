@@ -1,6 +1,6 @@
-import { isUncommitted } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { isUncommitted } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { shownEditor } from '../documents/utils/shownEditor';
 import { blameState } from '../rules/blameState';

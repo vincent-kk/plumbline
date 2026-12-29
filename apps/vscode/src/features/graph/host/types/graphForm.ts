@@ -1,4 +1,4 @@
-import type { GraphOrder } from '@plumbline/core/features/graph/data';
+import type { GraphOrder } from '@plumbline/features/graph/data';
 
 /** The filters, which are kept for each repository (card `gv-3`). */
 export interface GraphFilters {

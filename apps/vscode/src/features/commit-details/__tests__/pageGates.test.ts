@@ -1,6 +1,6 @@
 // filid:contract AC-commit-details-gates
 import { describe, expect, it } from 'vitest';
-import { HOSTILE_TEXTS } from '@plumbline/core/src/__tests__/helpers/hostileTexts';
+import { HOSTILE_TEXTS } from '@plumbline/tools/src/__tests__/helpers/hostileTexts';
 import { detailsModel } from '../lib/model/detailsModel';
 import { detailsPage } from '../lib/page/detailsPage';
 import { factsOf, NOW } from './helpers/facts';

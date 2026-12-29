@@ -1,4 +1,4 @@
-import type { Refusal } from '@plumbline/core/features/graph/actions';
+import type { Refusal } from '@plumbline/features/graph/actions';
 import type { HostRefusal } from '#vscode/features/graph/host';
 
 /** Said of a pull that a fetch or another change overtook; it reads what is there now when it is done again. */

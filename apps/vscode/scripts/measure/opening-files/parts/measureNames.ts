@@ -1,8 +1,8 @@
 import { performance } from 'node:perf_hooks';
 import { symbolCommits } from '#vscode/features/code-lens/lib/symbolCommits';
-import type { FileBlame } from '@plumbline/core/tools/blame-engine';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import { readHead, type RepoWorktree } from '@plumbline/core/tools/repo';
+import type { FileBlame } from '@plumbline/tools/blame-engine';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import { readHead, type RepoWorktree } from '@plumbline/tools/repo';
 import type { MeasuredCopy } from '../copyRepository';
 import { spread } from '../spread';
 import { startEngine, valueOf } from '../startEngine';

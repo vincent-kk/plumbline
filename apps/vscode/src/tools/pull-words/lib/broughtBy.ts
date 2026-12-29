@@ -1,4 +1,4 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { PULL_TEXT } from '../constants/pullText';
 import { containingPull } from './containingPull';
 import type { ShownPull } from './shownPulls';

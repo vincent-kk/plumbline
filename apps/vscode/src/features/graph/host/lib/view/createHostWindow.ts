@@ -1,8 +1,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { searchPathOnly, systemKind } from '@plumbline/core/tools/platform';
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { searchPathOnly, systemKind } from '@plumbline/tools/platform';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 import { VIEW_TEXT } from '../../constants/view';
 import type { HostWindow } from '../../types/hostDeps';
 import { showNote, type NoteLog } from './showNote';

@@ -1,4 +1,4 @@
-import type { Result } from '@plumbline/core/tools/git';
+import type { Result } from '@plumbline/tools/git';
 import { COMMITS_MAX } from '../../constants/limits';
 import type { PullsAnswer } from '../../types/answers';
 import type { PullsCommand } from '../../types/command';

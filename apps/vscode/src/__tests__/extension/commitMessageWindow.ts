@@ -4,8 +4,8 @@ import * as assert from 'node:assert/strict';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { installProgram } from '@plumbline/core/src/__tests__/helpers/installProgram';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { installProgram } from '@plumbline/tools/src/__tests__/helpers/installProgram';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { open, pause, readUntil } from './windowHelpers';
 
 /** The part of the interface of the Git extension that is used here. */

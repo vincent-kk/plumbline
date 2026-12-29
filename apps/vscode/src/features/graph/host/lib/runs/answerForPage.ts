@@ -2,7 +2,7 @@ import type {
   Answer,
   OperationName,
   TypedCommand,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import { LIMITS } from '../../constants/limits';
 import type { HostAnswer } from '../../types/hostMessage';
 import type { HostDeps } from '../../types/hostDeps';

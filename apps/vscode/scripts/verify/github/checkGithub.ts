@@ -15,14 +15,14 @@ import {
   readPullUrl,
   type GithubFailure,
   type GithubRepository,
-} from '@plumbline/core/tools/github';
-import { createTokenMemory } from '@plumbline/core/src/tools/github/lib/auth/createTokenMemory';
-import { apiAddresses } from '@plumbline/core/src/tools/github/lib/client/apiAddresses';
-import { createSender } from '@plumbline/core/src/tools/github/lib/client/createSender';
-import { sendWithToken } from '@plumbline/core/src/tools/github/lib/client/sendWithToken';
+} from '@plumbline/tools/github';
+import { createTokenMemory } from '@plumbline/tools/src/github/lib/auth/createTokenMemory';
+import { apiAddresses } from '@plumbline/tools/src/github/lib/client/apiAddresses';
+import { createSender } from '@plumbline/tools/src/github/lib/client/createSender';
+import { sendWithToken } from '@plumbline/tools/src/github/lib/client/sendWithToken';
 import { abortOnSignals } from '../../measure/github/abortOnSignals';
 import { ownGh } from '../../measure/github/ownGh';
-import { writeReport } from '@plumbline/core/src/__tests__/helpers/writeReport';
+import { writeReport } from '@plumbline/tools/src/__tests__/helpers/writeReport';
 import { createChecks, type Outcome, type StoredCommit } from './createChecks';
 import { fileEndChecks } from './fileEndChecks';
 import { rehearsedGithub, REHEARSALS } from './rehearsedGithub';

@@ -1,6 +1,6 @@
 // filid:contract AC-graph-view-pressing
 import { describe, expect, it } from 'vitest';
-import type { Operations } from '@plumbline/core/features/graph/actions';
+import type { Operations } from '@plumbline/features/graph/actions';
 import { operatingFixture } from './helpers/operating';
 
 const REFUSED = {

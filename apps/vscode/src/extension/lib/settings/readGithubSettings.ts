@@ -1,4 +1,4 @@
-import type { RemoteHosts } from '@plumbline/core/tools/github';
+import type { RemoteHosts } from '@plumbline/tools/github';
 import { SETTING_KEY } from '../../constants/settings';
 import type { SettingsSource } from './readSettings';
 

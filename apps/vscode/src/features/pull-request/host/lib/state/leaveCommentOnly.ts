@@ -1,8 +1,8 @@
 import type {
   CommentJudge,
   ChangedFile,
-} from '@plumbline/core/features/pull-request/diff';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/features/pull-request/diff';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** What a filter leaves. */
 export interface LeftFiles {

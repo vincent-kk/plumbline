@@ -1,4 +1,4 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 
 /**
  * Gives the trace to show for a commit whose lookup begins in a moment, for a view that cannot be

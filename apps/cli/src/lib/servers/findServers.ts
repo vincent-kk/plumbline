@@ -1,11 +1,11 @@
-import type { CacheStore } from '@plumbline/core/tools/cache-store';
-import type { GitRunner } from '@plumbline/core/tools/git';
+import type { CacheStore } from '@plumbline/tools/cache-store';
+import type { GitRunner } from '@plumbline/tools/git';
 import {
   listRemotes,
   readRemote,
   type GithubClient,
-} from '@plumbline/core/tools/github';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/github';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** The cache has an entry here for each server that `gh` was signed in to; its key is the name, and its value says nothing. */
 const NAMESPACE = 'enterprise-server';

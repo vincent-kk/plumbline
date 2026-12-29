@@ -1,6 +1,6 @@
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import type { GitUser, RepoWorktree } from '@plumbline/core/tools/repo';
-import type { GitError, Result, Sha } from '@plumbline/core/tools/git';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
+import type { GitUser, RepoWorktree } from '@plumbline/tools/repo';
+import type { GitError, Result, Sha } from '@plumbline/tools/git';
 import { ownName } from './ownName';
 import { withYou } from './withYou';
 

@@ -1,15 +1,15 @@
 // filid:contract AC-extension-message-keys
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { FakeAnswer } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+import type { FakeAnswer } from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 import {
   fakeServer,
   KEY,
-} from '@plumbline/core/src/tools/text-model/__tests__/helpers/fakeServer';
-import { createAnthropicModel } from '@plumbline/core/src/tools/text-model/lib/anthropic/createAnthropicModel';
-import { createOpenaiModel } from '@plumbline/core/src/tools/text-model/lib/openai/createOpenaiModel';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+} from '@plumbline/tools/src/text-model/__tests__/helpers/fakeServer';
+import { createAnthropicModel } from '@plumbline/tools/src/text-model/lib/anthropic/createAnthropicModel';
+import { createOpenaiModel } from '@plumbline/tools/src/text-model/lib/openai/createOpenaiModel';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { KEY_PLACE } from '../constants/commitMessage';
 import { createMessageWriter } from '../lib/commit-message/createMessageWriter';
 import { modelOf } from '../lib/commit-message/modelOf';

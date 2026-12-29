@@ -1,8 +1,8 @@
 import type {
   FileHistory,
   LineChange,
-} from '@plumbline/core/tools/blame-engine/history';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/blame-engine/history';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** One commit in the history of a file or a line; the line is there in the history of one. */
 export type HistoryChange = FileHistory['entries'][number] &

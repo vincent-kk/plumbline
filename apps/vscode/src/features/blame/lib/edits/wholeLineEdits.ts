@@ -1,4 +1,4 @@
-import type { LineEdit } from '@plumbline/core/tools/blame-engine';
+import type { LineEdit } from '@plumbline/tools/blame-engine';
 import { fromBottom } from './fromBottom';
 import { toLineEdits, type TextChange } from './toLineEdits';
 

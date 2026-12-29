@@ -4,8 +4,8 @@ import type { PullRequests } from '#vscode/tools/pull-words/types/pullRequests';
 import {
   merged,
   tracerFixture,
-} from '@plumbline/core/src/tools/pr-trace/__tests__/helpers/tracerFixture';
-import { watchedCommit } from '@plumbline/core/src/tools/pr-trace/__tests__/helpers/watchedCommit';
+} from '@plumbline/tools/src/pr-trace/__tests__/helpers/tracerFixture';
+import { watchedCommit } from '@plumbline/tools/src/pr-trace/__tests__/helpers/watchedCommit';
 import { createMenuPull } from '../lib/pulls/createMenuPull';
 import type { HostMessage } from '../types/hostMessage';
 

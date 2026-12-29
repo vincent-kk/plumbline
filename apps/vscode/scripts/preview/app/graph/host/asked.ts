@@ -1,8 +1,8 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/src/features/graph/actions/types/operations';
-import type { RewritePlan } from '@plumbline/core/src/features/graph/actions/types/rewritePlan';
+} from '@plumbline/features/src/graph/actions/types/operations';
+import type { RewritePlan } from '@plumbline/features/src/graph/actions/types/rewritePlan';
 import type { RowGroup } from '#vscode/features/graph/host/types/pageInput';
 import type { MadeUpCommit, MadeUpRepository } from '../data/madeUpRepository';
 

@@ -1,6 +1,6 @@
-import type { ThreadComment } from '@plumbline/core/tools/github';
+import type { ThreadComment } from '@plumbline/tools/github';
 import * as vscode from 'vscode';
-import { shownText } from '@plumbline/core/tools/safe-text';
+import { shownText } from '@plumbline/tools/safe-text';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import { COMMENTS } from '../../constants/views';
 import type { UnsentComment } from '../../types/unsent';

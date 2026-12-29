@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import {
   permitFetch,
   REVISION_KIND,
@@ -7,7 +7,7 @@ import {
   selectOnceRead,
 } from '#vscode/tools/revisions';
 import { shortId } from '#vscode/tools/commit-facts';
-import { lineOrigin } from '@plumbline/core/tools/blame-engine/history';
+import { lineOrigin } from '@plumbline/tools/blame-engine/history';
 import type { CommittedTarget } from './resolveCommitted';
 
 /** The VS Code command that opens a document under a title of our own. */

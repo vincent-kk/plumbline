@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { TargetKind } from '#vscode/features/graph/view/constants/menu';
 import type { MenuItem } from '#vscode/features/graph/view/types/menuItem';
 import type { MenuNeeds } from '#vscode/features/graph/view/types/menuNeeds';

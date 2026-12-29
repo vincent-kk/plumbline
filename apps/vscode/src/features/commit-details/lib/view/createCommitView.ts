@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import type { CommitReader } from '#vscode/tools/commit-facts';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { SIDE_BAR } from '../../constants/presentation';
 import { PIN_STATE, PINNED_KEY, SIDE_BAR_VIEW } from '../../constants/views';
 import type { DetailsModel } from '../../types/detailsModel';

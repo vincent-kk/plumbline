@@ -1,5 +1,5 @@
-import { readPicture, type ApiHost } from '@plumbline/core/tools/github';
-import type { requestBytes } from '@plumbline/core/tools/https-request';
+import { readPicture, type ApiHost } from '@plumbline/tools/github';
+import type { requestBytes } from '@plumbline/tools/https-request';
 import { AUTHOR_PICTURE } from '../../constants/authorPicture';
 import { PICTURE_HEADERS, PICTURE_LIMITS } from '../../constants/loading';
 import { imageKind } from './imageKind';

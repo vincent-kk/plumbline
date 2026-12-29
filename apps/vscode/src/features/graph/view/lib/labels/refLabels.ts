@@ -1,4 +1,4 @@
-import type { GraphRefs } from '@plumbline/core/features/graph/data';
+import type { GraphRefs } from '@plumbline/features/graph/data';
 import type { RefLabel } from '../../types/refLabel';
 import { named } from '../words/named';
 import { quoted } from '../words/quoted';

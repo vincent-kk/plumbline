@@ -1,4 +1,4 @@
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { PullThread } from '@plumbline/tools/github';
 import { wordsOf } from './wordsOf';
 
 /** A conversation made of a comment that was sent, until GitHub tells of it itself. */

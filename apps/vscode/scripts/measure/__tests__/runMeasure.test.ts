@@ -3,8 +3,8 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { needs } from '@plumbline/core/src/__tests__/helpers/needs';
-import { temporaryEnvironment } from '@plumbline/core/src/__tests__/helpers/temporaryEnvironment';
+import { needs } from '@plumbline/tools/src/__tests__/helpers/needs';
+import { temporaryEnvironment } from '@plumbline/tools/src/__tests__/helpers/temporaryEnvironment';
 
 const RUNNER = path.join(__dirname, '../runMeasure.mjs');
 const FOLDER = /^plumbline-measure-/;

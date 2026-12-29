@@ -1,9 +1,5 @@
-import type { Result } from '@plumbline/core/tools/git';
-import type {
-  OpenedPull,
-  PullFacts,
-  PullNext,
-} from '@plumbline/core/tools/github';
+import type { Result } from '@plumbline/tools/git';
+import type { OpenedPull, PullFacts, PullNext } from '@plumbline/tools/github';
 import { KEPT } from '../../constants/kept';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import { SENT_STAYS_SECONDS } from '../../constants/sending';

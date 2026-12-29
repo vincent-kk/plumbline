@@ -1,4 +1,4 @@
-import type { WriteRecord } from '@plumbline/core/tools/git';
+import type { WriteRecord } from '@plumbline/tools/git';
 
 /**
  * Formats a log line of a call that changed a repository for the user, who can read there what was run. The

@@ -4,7 +4,7 @@ import * as path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { fire } from '#vscode/__tests__/helpers/fakeVscode';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createGraphItem } from '../lib/graph/createGraphItem';
 import { hasRepository } from '../lib/graph/hasRepository';
 

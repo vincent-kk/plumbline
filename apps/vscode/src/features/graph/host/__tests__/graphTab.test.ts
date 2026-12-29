@@ -2,9 +2,9 @@
 import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { POLICY } from '../constants/policy';
 import { createGraphTab, type GraphTab } from '../lib/view/createGraphTab';
 import { createHostWindow } from '../lib/view/createHostWindow';

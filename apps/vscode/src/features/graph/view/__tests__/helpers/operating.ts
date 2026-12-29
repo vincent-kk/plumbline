@@ -1,7 +1,7 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import { expect } from 'vitest';
 import { createSpeaker } from '../../lib/model/createSpeaker';
 import { createOperations } from '../../lib/operations/createOperations';

@@ -1,5 +1,5 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import { cleanText } from '@plumbline/tools/safe-text';
+import type { OpenedPull } from '@plumbline/tools/github';
 import type { PullAbout } from '#vscode/features/pull-request/host/types/toPage';
 import { accountText } from '../../accounts/accountText';
 

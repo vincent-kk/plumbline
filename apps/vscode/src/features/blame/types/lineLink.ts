@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 
 /** The argument of a command that acts on a line of a document. */
 export interface LineLink {

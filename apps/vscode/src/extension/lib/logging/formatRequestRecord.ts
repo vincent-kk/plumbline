@@ -1,4 +1,4 @@
-import type { RequestEnd } from '@plumbline/core/tools/github';
+import type { RequestEnd } from '@plumbline/tools/github';
 
 /** The status field of a request that got no response. */
 const NO_STATUS = 'none';

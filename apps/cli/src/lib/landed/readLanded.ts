@@ -1,5 +1,5 @@
-import { createLandingSearch } from '@plumbline/core/tools/pr-trace';
-import type { Result } from '@plumbline/core/tools/git';
+import { createLandingSearch } from '@plumbline/tools/pr-trace';
+import type { Result } from '@plumbline/tools/git';
 import { COMMITS_MAX } from '../../constants/limits';
 import type { LandedAnswer, LandedCommit } from '../../types/answers';
 import type { LandedCommand } from '../../types/command';

@@ -1,4 +1,4 @@
-import type { GitRunner } from '@plumbline/core/tools/git';
+import type { GitRunner } from '@plumbline/tools/git';
 import { pacedChunks, type StreamPace } from './utils/pacedChunks';
 
 /**

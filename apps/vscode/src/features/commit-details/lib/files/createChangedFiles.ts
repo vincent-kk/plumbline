@@ -1,7 +1,7 @@
 import { fileTree } from '#vscode/tools/page-kit';
 import * as vscode from 'vscode';
 import { openCommit } from '#vscode/tools/commit-acts';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { SIDE_BAR } from '../../constants/presentation';
 import { HAS_COMMIT_KEY, SIDE_BAR_VIEW } from '../../constants/views';
 import type { FileNode, FilesModel } from '../../types/filesModel';

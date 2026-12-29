@@ -5,7 +5,7 @@ import type {
 import type { Markup } from '#vscode/features/blame/types/markup';
 import { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import { AUTHOR_PICTURE } from '#vscode/tools/author-pictures';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { COMMIT_TEXT, cutName } from '#vscode/tools/commit-facts';
 import { datedAge } from '#vscode/tools/time-words';
 import { escapeText } from '../markup/gates/escapeText';

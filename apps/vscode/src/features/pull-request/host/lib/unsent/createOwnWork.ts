@@ -1,5 +1,5 @@
-import type { Sha } from '@plumbline/core/tools/git';
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import type { Sha } from '@plumbline/tools/git';
+import type { OpenedPull } from '@plumbline/tools/github';
 import type { OpenState, Place } from '../../types/review';
 import type {
   Unsent,

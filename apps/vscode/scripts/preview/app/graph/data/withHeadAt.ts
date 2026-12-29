@@ -1,4 +1,4 @@
-import { REF_FOLDER } from '@plumbline/core/src/features/graph/data/constants/refFolders';
+import { REF_FOLDER } from '@plumbline/features/src/graph/data/constants/refFolders';
 import type { MadeUpRepository } from './madeUpRepository';
 
 /**

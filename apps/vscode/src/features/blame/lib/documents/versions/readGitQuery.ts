@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { OBJECT_ID } from '@plumbline/core/tools/git';
+import { OBJECT_ID } from '@plumbline/tools/git';
 import type { VersionSource } from '#vscode/features/blame/types/documentSource';
 
 /** What VS Code's git extension writes for the text of the index; the second one is `HEAD` for a file that is not staged. */

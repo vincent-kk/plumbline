@@ -1,4 +1,4 @@
-import { escapeHtml, piece, type Html } from '@plumbline/core/tools/safe-text';
+import { escapeHtml, piece, type Html } from '@plumbline/tools/safe-text';
 import { SIDE_BAR } from '../../constants/presentation';
 import type { DetailsModel } from '../../types/detailsModel';
 import { drawCommit } from './drawCommit';

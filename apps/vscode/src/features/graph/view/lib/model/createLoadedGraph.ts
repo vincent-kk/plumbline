@@ -1,7 +1,4 @@
-import type {
-  GraphChanges,
-  GraphPiece,
-} from '@plumbline/core/features/graph/data';
+import type { GraphChanges, GraphPiece } from '@plumbline/features/graph/data';
 import type { GraphState } from '#vscode/features/graph/host';
 import type { PlacedRows } from '../../types/placedRows';
 import { createPlacedRows } from '../rows/createPlacedRows';

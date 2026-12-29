@@ -1,5 +1,5 @@
 import { PULL_TEXT } from '#vscode/tools/pull-words';
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 import { FILE_KINDS } from '#vscode/tools/commit-facts';
 import { colorRules } from '#vscode/tools/page-kit';
 

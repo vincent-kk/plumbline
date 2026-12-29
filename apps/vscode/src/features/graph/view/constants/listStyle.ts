@@ -1,4 +1,4 @@
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 import { ROW_HEIGHT } from './sizes';
 
 /**

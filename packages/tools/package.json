@@ -1,0 +1,47 @@
+{
+  "name": "@plumbline/tools",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "imports": {
+    "#tools/blame-engine": "./src/blame-engine/index.ts",
+    "#tools/blame-engine/history": "./src/blame-engine/history/index.ts",
+    "#tools/cache-store": "./src/cache-store/index.ts",
+    "#tools/cache-store/shard-store": "./src/cache-store/shard-store/index.ts",
+    "#tools/git": "./src/git/index.ts",
+    "#tools/github": "./src/github/index.ts",
+    "#tools/https-request": "./src/https-request/index.ts",
+    "#tools/key-memory": "./src/key-memory/index.ts",
+    "#tools/platform": "./src/platform/index.ts",
+    "#tools/pr-trace": "./src/pr-trace/index.ts",
+    "#tools/repo": "./src/repo/index.ts",
+    "#tools/safe-text": "./src/safe-text/index.ts",
+    "#tools/text-model": "./src/text-model/index.ts",
+    "#tools/*": "./src/*.ts"
+  },
+  "exports": {
+    "./blame-engine": "./src/blame-engine/index.ts",
+    "./blame-engine/history": "./src/blame-engine/history/index.ts",
+    "./cache-store": "./src/cache-store/index.ts",
+    "./git": "./src/git/index.ts",
+    "./git/constants/unusableGit": "./src/git/constants/unusableGit.ts",
+    "./github": "./src/github/index.ts",
+    "./https-request": "./src/https-request/index.ts",
+    "./key-memory": "./src/key-memory/index.ts",
+    "./platform": "./src/platform/index.ts",
+    "./pr-trace": "./src/pr-trace/index.ts",
+    "./repo": "./src/repo/index.ts",
+    "./safe-text": "./src/safe-text/index.ts",
+    "./text-model": "./src/text-model/index.ts",
+    "./src/*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc -p tsconfig.json",
+    "test": "pnpm -w run test --project tools"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "esbuild": "catalog:",
+    "vitest": "catalog:"
+  }
+}

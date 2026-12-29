@@ -1,4 +1,4 @@
-import { GIT_ERROR, type GitError } from '@plumbline/core/tools/git';
+import { GIT_ERROR, type GitError } from '@plumbline/tools/git';
 import { REVISION_TEXT } from '../../constants/presentation';
 
 /** The failures by which git says that it lacks the commit or the file. */

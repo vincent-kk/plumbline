@@ -2,7 +2,7 @@ import {
   BLAME_SOURCE,
   type BlameAnswer,
   type FileBlame,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 
 /**
  * Gives an answer for a text that was edited since: its table after the edits, and what else is still true of it.

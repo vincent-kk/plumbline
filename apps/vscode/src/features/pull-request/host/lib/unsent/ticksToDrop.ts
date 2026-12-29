@@ -1,5 +1,5 @@
-import type { ChangedFile } from '@plumbline/core/features/pull-request/diff';
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import type { ChangedFile } from '@plumbline/features/pull-request/diff';
+import type { OpenedPull } from '@plumbline/tools/github';
 import type { UnsentTick } from '../../types/unsent';
 
 /** The ticks that wait for nothing any more, by path. */

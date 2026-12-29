@@ -1,7 +1,7 @@
 import { COMMIT_READS } from '#vscode/tools/commit-facts/constants/commitReads';
 import type { CommitSources } from '#vscode/tools/commit-facts/types/commitHistory';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { createKeptReads } from './createKeptReads';
 import { startCommitReads, type CommitReads } from './startCommitReads';
 

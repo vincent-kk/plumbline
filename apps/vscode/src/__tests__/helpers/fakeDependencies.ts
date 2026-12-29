@@ -4,9 +4,9 @@ import type {
   BlameEngine,
   BlameError,
   BlameGroup,
-} from '@plumbline/core/tools/blame-engine';
-import type { Result, Sha } from '@plumbline/core/tools/git';
-import type { RepoChange, RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/blame-engine';
+import type { Result, Sha } from '@plumbline/tools/git';
+import type { RepoChange, RepoWorktree } from '@plumbline/tools/repo';
 import type { LensDependencies } from '#vscode/extension/types/lensDependencies';
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
 

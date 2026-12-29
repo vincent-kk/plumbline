@@ -15,8 +15,7 @@ const ENDED_BY_TIME: readonly string[] = [
     'compiler/syntax/readBySyntax.ts',
     'compiler/syntax/syntaxRules.ts',
   ].map(
-    (file) =>
-      `packages/core/src/features/pull-request/diff/lib/comments/${file}`,
+    (file) => `packages/features/src/pull-request/diff/lib/comments/${file}`,
   ),
 ];
 

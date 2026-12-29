@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import { BLAME_SOURCE } from '@plumbline/core/tools/blame-engine';
+import { BLAME_SOURCE } from '@plumbline/tools/blame-engine';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { BlameDependencies } from '../../types/blameDependencies';
 import { createRecheckMemory, type RecheckMemory } from './createRecheckMemory';

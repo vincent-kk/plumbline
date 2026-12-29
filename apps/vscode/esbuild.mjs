@@ -56,7 +56,7 @@ async function main() {
     esbuild.context({
       ...host,
       entryPoints: [
-        '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread',
+        '@plumbline/features/src/pull-request/diff/lib/comments/compiler/thread',
       ],
       outfile: 'dist/comments.js',
     }),

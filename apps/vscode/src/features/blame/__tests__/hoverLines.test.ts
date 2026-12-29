@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   growthOf,
   TOO_FAST,
-} from '@plumbline/core/src/__tests__/helpers/growthOf';
+} from '@plumbline/tools/src/__tests__/helpers/growthOf';
 import { readLinks } from '#vscode/tools/commit-facts/lib/message/readLinks';
-import { cutColumns } from '@plumbline/core/src/tools/safe-text/lib/columns/cutColumns';
+import { cutColumns } from '@plumbline/tools/src/safe-text/lib/columns/cutColumns';
 import { cutText } from '../lib/hover/text/cutText';
 import { linkText } from '../lib/hover/text/linkText';
 import { splitParts } from '../lib/hover/text/splitParts';

@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { CommentVerdict } from '@plumbline/core/src/features/pull-request/diff/types/commentVerdict';
+import type { CommentVerdict } from '@plumbline/features/src/pull-request/diff/types/commentVerdict';
 import { createDimming } from '#vscode/features/pull-request/host/lib/dimming/createDimming';
 import { createFileWay } from '#vscode/features/pull-request/host/lib/open/createFileWay';
 import { createStripped } from '#vscode/features/pull-request/host/lib/stripped/createStripped';

@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pageFixture } from '#vscode/features/graph/host/__tests__/helpers/pageFixture';
 import type { GraphFilters } from '#vscode/features/graph/host';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createRepositoryFacts } from '../lib/model/createRepositoryFacts';
 import { viewMenu } from '../lib/operations/menus/viewMenu';
 

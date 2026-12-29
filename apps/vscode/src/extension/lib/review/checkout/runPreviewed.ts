@@ -2,7 +2,7 @@ import {
   redactSecrets,
   type GitError,
   type Result,
-} from '@plumbline/core/tools/git';
+} from '@plumbline/tools/git';
 import type {
   CheckoutEnd,
   GraphAnswer,

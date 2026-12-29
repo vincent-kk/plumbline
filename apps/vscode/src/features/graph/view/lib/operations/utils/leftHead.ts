@@ -1,4 +1,4 @@
-import type { GraphHead } from '@plumbline/core/features/graph/data';
+import type { GraphHead } from '@plumbline/features/graph/data';
 import type { FoundAgain } from '#vscode/features/graph/view/types/outcome';
 import type { NameOf } from '#vscode/features/graph/view/types/nameOf';
 

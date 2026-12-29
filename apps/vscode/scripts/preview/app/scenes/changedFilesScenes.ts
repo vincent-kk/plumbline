@@ -1,4 +1,4 @@
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import type { World } from '../world/world';
 import { withLean } from './rows';
 import type { Scene } from './scene';

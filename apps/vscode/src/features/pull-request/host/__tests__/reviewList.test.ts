@@ -1,8 +1,8 @@
 // filid:contract AC-pr-review-list
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { GithubFailure, PullList } from '@plumbline/core/tools/github';
-import type { Result } from '@plumbline/core/tools/git';
+import type { GithubFailure, PullList } from '@plumbline/tools/github';
+import type { Result } from '@plumbline/tools/git';
 import type { ToHost } from '../types/toHost';
 import {
   COUNTS,

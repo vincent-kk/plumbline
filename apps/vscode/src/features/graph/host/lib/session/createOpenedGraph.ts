@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
-import { whereIsCommit } from '@plumbline/core/features/graph/data';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoChange, RepoWorktree } from '@plumbline/core/tools/repo';
+import { whereIsCommit } from '@plumbline/features/graph/data';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoChange, RepoWorktree } from '@plumbline/tools/repo';
 import { FIRST_FORM } from '../../constants/choices';
 import { HOST_REFUSAL } from '../../constants/refusals';
 import type { GraphFilters, GraphForm } from '../../types/graphForm';

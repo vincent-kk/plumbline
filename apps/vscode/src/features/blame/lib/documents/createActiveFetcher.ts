@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { BLAME_ERROR } from '@plumbline/core/tools/blame-engine';
+import { BLAME_ERROR } from '@plumbline/tools/blame-engine';
 import { PRESENTATION } from '../../constants/presentation';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { BlameDependencies } from '../../types/blameDependencies';

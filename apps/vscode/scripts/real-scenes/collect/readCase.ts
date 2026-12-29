@@ -4,24 +4,19 @@ import {
   createBlameEngine,
   createCommitInfoReader,
   type BlameGroup,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import {
   readCommitBody,
   readLineDiff,
   resolveCommitId,
-} from '@plumbline/core/tools/blame-engine/history';
-import { lineOrigin } from '@plumbline/core/src/tools/blame-engine/history/lib/lineOrigin';
+} from '@plumbline/tools/blame-engine/history';
+import { lineOrigin } from '@plumbline/tools/src/blame-engine/history/lib/lineOrigin';
 import { namedCommitIds } from '#vscode/tools/commit-facts/lib/message/namedCommitIds';
-import { createPullTracer } from '@plumbline/core/tools/pr-trace';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import type {
-  GitError,
-  GitRunner,
-  Result,
-  Sha,
-} from '@plumbline/core/tools/git';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
-import { createRepoLocator, readHead } from '@plumbline/core/tools/repo';
+import { createPullTracer } from '@plumbline/tools/pr-trace';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import type { GitError, GitRunner, Result, Sha } from '@plumbline/tools/git';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
+import { createRepoLocator, readHead } from '@plumbline/tools/repo';
 import { COMMIT_READS } from '#vscode/tools/commit-facts/constants/commitReads';
 import type { RealCase } from '../types/realCase';
 

@@ -2,7 +2,7 @@ import {
   followsOtherRemote,
   remoteBranch,
   type CheckedOut,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import type { OpenState } from '../../types/review';
 import { targetOf } from './targetOf';
 

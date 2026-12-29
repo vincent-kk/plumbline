@@ -1,4 +1,4 @@
-import { judgeTitle } from '@plumbline/core/src/tools/pr-trace/lib/titles/judgeTitle';
+import { judgeTitle } from '@plumbline/tools/src/pr-trace/lib/titles/judgeTitle';
 import type { MergedRestPull } from '../../measure/github/anonymousPulls';
 
 /** A commit whose title names a pull request. */

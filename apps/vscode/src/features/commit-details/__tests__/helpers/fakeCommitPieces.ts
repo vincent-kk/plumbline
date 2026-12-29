@@ -1,5 +1,5 @@
-import { piece } from '@plumbline/core/tools/safe-text';
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+import { piece } from '@plumbline/tools/safe-text';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import type { CommitPieces } from '../../types/commitPieces';
 
 type OnPiece = Parameters<CommitPieces['open']>[2];

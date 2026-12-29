@@ -1,8 +1,8 @@
 // filid:contract AC-graph-host-remote-work
 import * as fs from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { OperationName } from '@plumbline/core/features/graph/actions';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import type { OperationName } from '@plumbline/features/graph/actions';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import type { PageChoices, PageInputs } from '../types/pageInput';
 import { pageFixture } from './helpers/pageFixture';
 

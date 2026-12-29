@@ -1,7 +1,7 @@
 import type {
   BlameError,
   CommitInfoReader,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import type {
   CommitFiles,
   CommitFilesOptions,
@@ -13,9 +13,9 @@ import type {
   LineOrigin,
   LinePlace,
   PresentLines,
-} from '@plumbline/core/tools/blame-engine/history';
-import type { GitError, Result, Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/blame-engine/history';
+import type { GitError, Result, Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { RevisionSource } from '#vscode/tools/revisions';
 
 /** Reads what commits did, through the git runner; the extension wires it. */

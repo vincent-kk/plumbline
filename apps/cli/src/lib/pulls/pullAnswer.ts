@@ -1,4 +1,4 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import type { PullAnswer, ToldPull } from '../../types/answers';
 
 /** Gives what the program tells of a trace. One that has neither an answer nor a reason was left by a git that failed. */

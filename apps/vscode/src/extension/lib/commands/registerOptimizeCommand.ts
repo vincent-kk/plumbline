@@ -1,14 +1,10 @@
 import * as vscode from 'vscode';
-import {
-  GIT_ERROR,
-  type GitError,
-  type GitRunner,
-} from '@plumbline/core/tools/git';
+import { GIT_ERROR, type GitError, type GitRunner } from '@plumbline/tools/git';
 import {
   FILE_SCHEME,
   optimizeRepository,
   type RepoLocator,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import { COMMAND_TEXT, COMMANDS } from '../../constants/commands';
 
 /** The message of a failed run: why git cannot be used, or the failure's kind. */

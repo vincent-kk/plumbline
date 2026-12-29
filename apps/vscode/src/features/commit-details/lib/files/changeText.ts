@@ -1,5 +1,5 @@
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { hasText } from '#vscode/tools/revisions';
 import { SIDE_BAR } from '../../constants/presentation';
 

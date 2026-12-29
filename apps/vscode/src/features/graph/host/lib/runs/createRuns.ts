@@ -1,8 +1,8 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/features/graph/actions';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { HOST_REFUSAL } from '../../constants/refusals';
 import type { HostDeps } from '../../types/hostDeps';
 import type { HostMessage, HostRefusal } from '../../types/hostMessage';

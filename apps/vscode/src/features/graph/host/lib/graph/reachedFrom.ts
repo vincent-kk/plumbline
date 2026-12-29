@@ -1,5 +1,5 @@
-import { ROW_FLAG } from '@plumbline/core/features/graph/data';
-import type { Sha } from '@plumbline/core/tools/git';
+import { ROW_FLAG } from '@plumbline/features/graph/data';
+import type { Sha } from '@plumbline/tools/git';
 import type { HeldGraph } from './createHeldGraph';
 
 /**

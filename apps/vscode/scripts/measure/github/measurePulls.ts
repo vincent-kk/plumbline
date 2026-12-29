@@ -18,13 +18,13 @@ import {
   reviewAnswers,
   type ReviewedPull,
 } from '#vscode/__tests__/extension/reviewAnswers';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
-import { fakeGithub } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
+import { fakeGithub } from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 import {
   createGithubClient,
   type GithubFailure,
   type GithubRepository,
-} from '@plumbline/core/tools/github';
+} from '@plumbline/tools/github';
 import { abortOnSignals } from './abortOnSignals';
 import { askSquashedHeads, SQUASHED } from './askSquashedHeads';
 import { ownGh } from './ownGh';

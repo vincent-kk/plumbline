@@ -1,12 +1,12 @@
 // filid:contract AC-graph-host-heard
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGraphModel } from '#vscode/features/graph/view/lib/model/createGraphModel';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import type { GitRunner } from '@plumbline/core/tools/git';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import type { GitRunner } from '@plumbline/tools/git';
 import { createGraphHost } from '../lib/createGraphHost';
 import type { HostMessage } from '../types/hostMessage';
-import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
 import { hostFixture } from './helpers/hostFixture';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));

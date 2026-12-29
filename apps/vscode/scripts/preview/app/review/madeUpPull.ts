@@ -1,9 +1,9 @@
-import type { CommentVerdict } from '@plumbline/core/features/pull-request/diff';
+import type { CommentVerdict } from '@plumbline/features/pull-request/diff';
 import type {
   OpenedPull,
   PullListKind,
   PullReview,
-} from '@plumbline/core/tools/github';
+} from '@plumbline/tools/github';
 
 /** A file of a made-up pull request, with both of its texts; a side is missing where the file is not there. */
 export interface MadeUpFile {

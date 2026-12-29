@@ -23,7 +23,7 @@ on:
         description: Every unit test, not only the essential ones; most of an hour on Windows
         type: boolean
       tests:
-        description: Only these unit tests, such as packages/core/src/tools/git, or window tests, such as --only-graph; empty for all
+        description: Only these unit tests, such as packages/tools/src/git, or window tests, such as --only-graph; empty for all
         type: string
 
 permissions:

@@ -6,8 +6,8 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import * as esbuild from 'esbuild';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { isolatedEnvironment } from '@plumbline/core/src/__tests__/helpers/isolatedEnvironment';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { isolatedEnvironment } from '@plumbline/tools/src/__tests__/helpers/isolatedEnvironment';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { bundleOptions } from '../../scripts/build/bundleOptions.mjs';
 import { faultsOf } from '../../scripts/build/faultsOf.mjs';
 
@@ -15,9 +15,9 @@ const ROOT = path.resolve(__dirname, '../..');
 const MANIFEST = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'),
 );
-/** The thread that judges comments brings the compiler of TypeScript. */
+/** The thread that judges comments brings the compiler of TypeScript. The program has no features, so it is named by its path. */
 const WITH_A_PACKAGE =
-  '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread';
+  '../../packages/features/src/pull-request/diff/lib/comments/compiler/thread.ts';
 
 describe('the program that npm installs', () => {
   let folder: string;

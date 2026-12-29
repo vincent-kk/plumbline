@@ -1,5 +1,5 @@
-import type { TypedCommand } from '@plumbline/core/features/graph/actions';
-import { shellKind, type SystemKind } from '@plumbline/core/tools/platform';
+import type { TypedCommand } from '@plumbline/features/graph/actions';
+import { shellKind, type SystemKind } from '@plumbline/tools/platform';
 
 /** A line feed would start the command, and other letters like it do what nobody reads. */
 const UNREADABLE = /\p{Cc}/u;

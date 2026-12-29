@@ -1,4 +1,4 @@
-import type { RepoChange } from '@plumbline/core/tools/repo';
+import type { RepoChange } from '@plumbline/tools/repo';
 
 /** What is to be read again: what a change may have changed, or all of it. */
 export type Due = RepoChange | 'all';

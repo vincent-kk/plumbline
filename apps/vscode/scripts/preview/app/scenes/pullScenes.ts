@@ -6,7 +6,7 @@ import type {
   Circumstance,
   PullGrade,
   PullTrace,
-} from '@plumbline/core/src/tools/pr-trace/types/pullTrace';
+} from '@plumbline/tools/src/pr-trace/types/pullTrace';
 import { NOW } from '../world/cast';
 import { USUAL } from './rows';
 import type { Scene } from './scene';

@@ -1,11 +1,11 @@
 // filid:contract AC-graph-view-menu-pull
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { CIRCUMSTANCE_TRACES } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
+import { addCommits } from '@plumbline/features/src/graph/data/__tests__/helpers/addCommits';
 import { ROW_HEIGHT } from '#vscode/features/graph/view/constants/sizes';
 import { env } from '#vscode/__tests__/helpers/fakeVscode';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import type { FakeElement } from './helpers/fakePage';
 import { realPage } from './helpers/realPage';
 

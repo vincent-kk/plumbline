@@ -1,4 +1,4 @@
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
 import type { CodeLensForm } from '../constants/codeLens';
 import type { PullRequests } from '#vscode/tools/pull-words';
 

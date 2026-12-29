@@ -21,24 +21,20 @@ import {
   reviewAnswers,
   type ReviewedPull,
 } from '#vscode/__tests__/extension/reviewAnswers';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import {
-  createGitRunner,
-  GIT_FETCH,
-  type Result,
-} from '@plumbline/core/tools/git';
-import { startGit } from '@plumbline/core/src/tools/git/lib/process/startGit';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
-import { fakeGithub } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { createGitRunner, GIT_FETCH, type Result } from '@plumbline/tools/git';
+import { startGit } from '@plumbline/tools/src/git/lib/process/startGit';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
+import { fakeGithub } from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 import {
   createGithubClient,
   type GithubFailure,
   type GithubRepository,
   type PullFacts,
-} from '@plumbline/core/tools/github';
-import { GITHUB_API } from '@plumbline/core/src/tools/github/constants/api';
-import { openPullDiff } from '@plumbline/core/features/pull-request/diff';
-import { fetchFailure } from '@plumbline/core/src/features/pull-request/diff/lib/fetch/fetchFailure';
+} from '@plumbline/tools/github';
+import { GITHUB_API } from '@plumbline/tools/src/github/constants/api';
+import { openPullDiff } from '@plumbline/features/pull-request/diff';
+import { fetchFailure } from '@plumbline/features/src/pull-request/diff/lib/fetch/fetchFailure';
 import { abortOnSignals } from './abortOnSignals';
 import { anonymousAnswers } from './anonymousAnswers';
 import { createAnonymousPulls } from './anonymousPulls';

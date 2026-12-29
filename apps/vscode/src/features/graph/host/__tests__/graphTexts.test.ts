@@ -1,13 +1,9 @@
 // filid:contract AC-graph-host-ahead
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import {
-  GitRunError,
-  type GitRunner,
-  type Sha,
-} from '@plumbline/core/tools/git';
-import { collectGarbage } from '@plumbline/core/src/__tests__/helpers/collectGarbage';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
+import { GitRunError, type GitRunner, type Sha } from '@plumbline/tools/git';
+import { collectGarbage } from '@plumbline/tools/src/__tests__/helpers/collectGarbage';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
 import { POLICY } from '../constants/policy';
 import { createHeldGraph, type HeldGraph } from '../lib/graph/createHeldGraph';
 import {

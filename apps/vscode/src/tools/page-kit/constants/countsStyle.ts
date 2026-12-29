@@ -1,4 +1,4 @@
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 
 /**
  * The look of `lineCounts`. Its class is none of those of `Commit Details`, whose piece stands in the graph too. A part of the color of

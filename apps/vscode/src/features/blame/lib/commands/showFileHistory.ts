@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { LocatedFile } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { LocatedFile } from '@plumbline/tools/repo';
 import {
   COMMIT_TEXT,
   shortId,
@@ -8,7 +8,7 @@ import {
 } from '#vscode/tools/commit-facts';
 import { PRESENTATION } from '../../constants/presentation';
 import type { BlameDependencies } from '../../types/blameDependencies';
-import { escapeIcons } from '@plumbline/core/tools/safe-text';
+import { escapeIcons } from '@plumbline/tools/safe-text';
 import { authorAndTime } from '../format/authorAndTime';
 import { openCommit } from '#vscode/tools/commit-acts';
 

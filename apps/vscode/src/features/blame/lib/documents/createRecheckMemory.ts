@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 
 /** What a recheck is of; other options of the blame have an entry of their own in the cache. */
 export type RecheckSlot = readonly [

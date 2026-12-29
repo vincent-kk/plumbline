@@ -3,7 +3,7 @@ import { askPages } from '#vscode/__tests__/extension/askPages';
 import { drawingBytes } from '#vscode/__tests__/extension/drawingBytes';
 import { evaluateInPages } from '#vscode/__tests__/extension/evaluateInPages';
 import { pause, snapshot } from '#vscode/__tests__/extension/windowHelpers';
-import { collectGarbage } from '@plumbline/core/src/__tests__/helpers/collectGarbage';
+import { collectGarbage } from '@plumbline/tools/src/__tests__/helpers/collectGarbage';
 import type { Reading } from '../types';
 
 /** What Node still waits for, by its own names, and how it is told. */

@@ -1,5 +1,5 @@
 // filid:contract AC-graph-view-unsaved
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import { describe, expect, it } from 'vitest';
 import { withUnsaved } from '../lib/operations/withUnsaved';
 import { FACT_CASES, idAt } from './helpers/facts';

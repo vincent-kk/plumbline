@@ -1,4 +1,4 @@
-// Measurement of the readers of `packages/core/src/tools/blame-engine/history` that a view waits for: the files of a
+// Measurement of the readers of `packages/tools/src/blame-engine/history` that a view waits for: the files of a
 // commit, the commits of a line or of many, and a line before and after its commit. It prints numbers only: no path, title or name.
 // Usage: pnpm run vscode measure:history --source <repository> [--commits 5000] [--samples 12]
 // The source is only read: the measured repository is a `clone --no-hardlinks --bare` of it in a
@@ -8,11 +8,11 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { createGitRunner } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
-import { readCommitFiles } from '@plumbline/core/src/tools/blame-engine/history/lib/readCommitFiles';
-import { readLineDiff } from '@plumbline/core/src/tools/blame-engine/history/lib/readLineDiff';
-import { readLineHistory } from '@plumbline/core/src/tools/blame-engine/history/lib/readLineHistory';
+import { createGitRunner } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
+import { readCommitFiles } from '@plumbline/tools/src/blame-engine/history/lib/readCommitFiles';
+import { readLineDiff } from '@plumbline/tools/src/blame-engine/history/lib/readLineDiff';
+import { readLineHistory } from '@plumbline/tools/src/blame-engine/history/lib/readLineHistory';
 
 const option = (name: string, fallback?: string) => {
   const index = process.argv.indexOf(`--${name}`);

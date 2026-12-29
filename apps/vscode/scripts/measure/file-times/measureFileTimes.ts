@@ -17,12 +17,12 @@ import * as path from 'node:path';
 import {
   createCommitInfoReader,
   type FileBlame,
-} from '@plumbline/core/tools/blame-engine';
-import { runStreamedBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runStreamedBlame';
-import { blameOptionsFor } from '@plumbline/core/src/tools/blame-engine/lib/options/blameOptionsFor';
-import { createGitRunner, type GitRunner } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/blame-engine';
+import { runStreamedBlame } from '@plumbline/tools/src/blame-engine/lib/engine/runStreamedBlame';
+import { blameOptionsFor } from '@plumbline/tools/src/blame-engine/lib/options/blameOptionsFor';
+import { createGitRunner, type GitRunner } from '@plumbline/tools/git';
 import { fileBlameBands } from '#vscode/features/blame/lib/fileBlame/fileBlameBands';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** The default options: `-w -M` and no ignore file. */
 const OPTIONS = blameOptionsFor(

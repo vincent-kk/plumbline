@@ -1,9 +1,9 @@
-import type { LineDiff } from '@plumbline/core/tools/blame-engine/history';
+import type { LineDiff } from '@plumbline/tools/blame-engine/history';
 import type { Markup } from '#vscode/features/blame/types/markup';
 import { codeLine } from '../markup/gates/codeLine';
 import { markup } from '../markup/gates/markup';
 import { joinMarkup } from '../markup/joinMarkup';
-import { cutColumns } from '@plumbline/core/tools/safe-text';
+import { cutColumns } from '@plumbline/tools/safe-text';
 
 /** Characters of a line that are looked at for each column that is shown. */
 const LOOKED_AT = 4;

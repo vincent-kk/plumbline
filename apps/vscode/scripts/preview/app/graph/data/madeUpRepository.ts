@@ -1,5 +1,5 @@
-import type { GraphChanges } from '@plumbline/core/src/features/graph/data/types/graphChanges';
-import type { GraphRefs } from '@plumbline/core/src/features/graph/data/types/graphRefs';
+import type { GraphChanges } from '@plumbline/features/src/graph/data/types/graphChanges';
+import type { GraphRefs } from '@plumbline/features/src/graph/data/types/graphRefs';
 import type { Distance } from '../types';
 
 /** A made-up commit. */

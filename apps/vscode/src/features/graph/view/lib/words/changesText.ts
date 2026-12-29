@@ -1,4 +1,4 @@
-import type { GraphChanges } from '@plumbline/core/features/graph/data';
+import type { GraphChanges } from '@plumbline/features/graph/data';
 import { GRAPH_WORDS } from '../../constants/presentation';
 
 /** Counts what is not committed, the files in conflict first. */

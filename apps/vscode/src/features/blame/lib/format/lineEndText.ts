@@ -1,6 +1,6 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { nameInLine } from '#vscode/tools/commit-facts';
-import { cutColumns } from '@plumbline/core/tools/safe-text';
+import { cutColumns } from '@plumbline/tools/safe-text';
 import { PRESENTATION } from '../../constants/presentation';
 import { authorAndTime } from './authorAndTime';
 

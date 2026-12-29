@@ -1,4 +1,4 @@
-import { errorName } from '@plumbline/core/tools/safe-text';
+import { errorName } from '@plumbline/tools/safe-text';
 
 /** Said when what listens to the changes of a repository throws. */
 const FAULT = 'a change of a repository could not be told of';

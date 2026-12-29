@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import type { PullRequests } from '#vscode/tools/pull-words';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /**
  * Opens the page of a commit's pull request in the browser. The state of an open one is asked for again, as after

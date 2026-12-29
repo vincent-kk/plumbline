@@ -1,8 +1,5 @@
-import { GIT_SUBCOMMAND, type GitRunner } from '@plumbline/core/tools/git';
-import {
-  followsOtherRemote,
-  type RepoWorktree,
-} from '@plumbline/core/tools/repo';
+import { GIT_SUBCOMMAND, type GitRunner } from '@plumbline/tools/git';
+import { followsOtherRemote, type RepoWorktree } from '@plumbline/tools/repo';
 
 /**
  * Tells whether a local branch follows one of another remote, so that it only has the name of the one that is looked for.

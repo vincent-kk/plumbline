@@ -1,5 +1,5 @@
 import { GRADE_TRACES } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import type { CodeLensForm } from '#vscode/features/code-lens/constants/codeLens';
 import { OWN_EMAIL } from '../world/cast';
 import type { Row } from '../world/world';

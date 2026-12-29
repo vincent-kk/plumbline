@@ -1,4 +1,4 @@
-import type { PullListKind } from '@plumbline/core/tools/github';
+import type { PullListKind } from '@plumbline/tools/github';
 
 /** What was done with the reviewer before anybody looks at it, and how git and GitHub answer it. */
 export interface ReviewCase {

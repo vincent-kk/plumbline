@@ -6,7 +6,7 @@ import {
   resetHost,
   window as host,
 } from '#vscode/__tests__/helpers/fakeVscode';
-import type { ChangedFile } from '@plumbline/core/features/pull-request/diff';
+import type { ChangedFile } from '@plumbline/features/pull-request/diff';
 import {
   BASE,
   changed,

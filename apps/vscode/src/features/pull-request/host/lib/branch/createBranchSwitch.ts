@@ -1,4 +1,4 @@
-import type { CheckedOut, RepoWorktree } from '@plumbline/core/tools/repo';
+import type { CheckedOut, RepoWorktree } from '@plumbline/tools/repo';
 import type { CheckoutEnd, PlaceBefore } from '../../types/checkout';
 import type { OpenState } from '../../types/review';
 import type { ReviewDependencies } from '../../types/reviewDependencies';

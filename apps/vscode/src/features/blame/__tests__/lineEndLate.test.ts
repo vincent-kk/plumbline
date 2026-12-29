@@ -1,6 +1,6 @@
 // filid:contract AC-blame-view-line-end-late
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { createLineEndLens } from '../lib/lineEnd/createLineEndLens';
 import type { DocumentRecord } from '../types/documentRecord';
 import {

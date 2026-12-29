@@ -1,5 +1,5 @@
 // filid:contract AC-graph-view-words
-import type { GraphRefs } from '@plumbline/core/features/graph/data';
+import type { GraphRefs } from '@plumbline/features/graph/data';
 import { describe, expect, it } from 'vitest';
 import { labelRoom } from '../lib/labels/labelRoom';
 import { refLabels } from '../lib/labels/refLabels';

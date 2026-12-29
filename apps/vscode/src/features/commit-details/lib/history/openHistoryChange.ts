@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { changeTitle, openCommit } from '#vscode/tools/commit-acts';
 import { compareVersions } from '#vscode/tools/revisions';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { SIDE_BAR } from '../../constants/presentation';
 import type { HistoryChange } from '../../types/history';
 import type { SideBarDependencies } from '../../types/sideBarDependencies';

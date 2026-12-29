@@ -5,15 +5,15 @@ import {
   createBlameEngine,
   isToBeCommitted,
   readWriteTime,
-} from '@plumbline/core/tools/blame-engine';
+} from '@plumbline/tools/blame-engine';
 import {
   openCacheStore,
   resolveCacheFolder,
-} from '@plumbline/core/tools/cache-store';
-import { createGitRunner, createGitWriter } from '@plumbline/core/tools/git';
-import { readCandidates, repositoryUrl } from '@plumbline/core/tools/github';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
-import { systemKind, usualLineRatio } from '@plumbline/core/tools/platform';
+} from '@plumbline/tools/cache-store';
+import { createGitRunner, createGitWriter } from '@plumbline/tools/git';
+import { readCandidates, repositoryUrl } from '@plumbline/tools/github';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
+import { systemKind, usualLineRatio } from '@plumbline/tools/platform';
 import { createLenses } from '../lenses/createLenses';
 import {
   FILES_VIEW_MODE,
@@ -22,7 +22,7 @@ import {
   SETTINGS_SECTION,
   WATCHED_SETTINGS,
 } from '../../constants/settings';
-import { createGraphActions } from '@plumbline/core/features/graph/actions';
+import { createGraphActions } from '@plumbline/features/graph/actions';
 import { REVIEW_STYLE } from '#vscode/features/pull-request';
 import {
   createChangeGate,
@@ -31,7 +31,7 @@ import {
   readFileMark,
   readHead,
   readUser,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import {
   COMMANDS,
   CODE_LENS_COMMANDS,
@@ -83,7 +83,7 @@ import {
   readLineHistory,
   createRevisionFileReader,
   resolveCommitId,
-} from '@plumbline/core/tools/blame-engine/history';
+} from '@plumbline/tools/blame-engine/history';
 
 /** The name of the output channel the extension logs to. */
 const LOG_CHANNEL_NAME = 'Plumbline';

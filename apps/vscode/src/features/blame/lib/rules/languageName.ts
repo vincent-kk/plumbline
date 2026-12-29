@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { shownText } from '@plumbline/core/tools/safe-text';
+import { shownText } from '@plumbline/tools/safe-text';
 
 /** What an extension says of a language that it brings, as far as it says so. */
 interface Contributed {

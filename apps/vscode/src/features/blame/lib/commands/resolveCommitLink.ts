@@ -1,5 +1,5 @@
-import { OBJECT_ID, type Sha } from '@plumbline/core/tools/git';
-import type { LocatedFile } from '@plumbline/core/tools/repo';
+import { OBJECT_ID, type Sha } from '@plumbline/tools/git';
+import type { LocatedFile } from '@plumbline/tools/repo';
 import type { DocumentRecord } from '../../types/documentRecord';
 
 /**

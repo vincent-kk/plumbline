@@ -5,16 +5,9 @@ import * as vscode from 'vscode';
 import { createDocumentStore } from '#vscode/features/blame/lib/documents/createDocumentStore';
 import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
-import {
-  isToBeCommitted,
-  readWriteTime,
-} from '@plumbline/core/tools/blame-engine';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import {
-  readFileMark,
-  readHead,
-  type RepoChange,
-} from '@plumbline/core/tools/repo';
+import { isToBeCommitted, readWriteTime } from '@plumbline/tools/blame-engine';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import { readFileMark, readHead, type RepoChange } from '@plumbline/tools/repo';
 import type { MeasuredCopy } from './copyRepository';
 import { startEngine } from './startEngine';
 

@@ -1,4 +1,4 @@
-import type { Circumstance, Landing } from '@plumbline/core/tools/pr-trace';
+import type { Circumstance, Landing } from '@plumbline/tools/pr-trace';
 import type { LineRange } from './command';
 
 /** One pull request, by what is known of it. */

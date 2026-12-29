@@ -1,4 +1,4 @@
-import { piece } from '@plumbline/core/tools/safe-text';
+import { piece } from '@plumbline/tools/safe-text';
 
 /**
  * Turns the icon of what is on its way, unless the user wants less motion: the system says it in one way, and the setting

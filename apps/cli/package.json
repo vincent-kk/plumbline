@@ -39,7 +39,7 @@
     "test": "pnpm -w run test --project cli"
   },
   "devDependencies": {
-    "@plumbline/core": "workspace:*",
+    "@plumbline/tools": "workspace:*",
     "@types/node": "catalog:",
     "esbuild": "catalog:",
     "typescript": "catalog:",

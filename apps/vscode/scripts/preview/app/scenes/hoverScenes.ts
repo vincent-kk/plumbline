@@ -2,9 +2,9 @@ import {
   CIRCUMSTANCE_TRACES,
   GRADE_TRACES,
 } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import { HOSTILE_TEXTS } from '@plumbline/core/src/__tests__/helpers/hostileTexts';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
-import type { PullDetail } from '@plumbline/core/src/tools/pr-trace/types/pullTrace';
+import { HOSTILE_TEXTS } from '@plumbline/tools/src/__tests__/helpers/hostileTexts';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
+import type { PullDetail } from '@plumbline/tools/src/pr-trace/types/pullTrace';
 import { NOW, OWN_EMAIL, type CastName } from '../world/cast';
 import { SHOWN_FIGURE, SHOWN_SAMPLE, SAMPLE_PICTURE } from '../world/pictures';
 import type { World } from '../world/world';

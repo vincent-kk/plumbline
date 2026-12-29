@@ -5,7 +5,7 @@ import {
   type GithubFailure,
   type PullListKind,
   type Wait,
-} from '@plumbline/core/tools/github';
+} from '@plumbline/tools/github';
 import type { ListState, Place, Unexpected } from '../../types/review';
 import type { ReviewDependencies } from '../../types/reviewDependencies';
 import { attempt } from './attempt';

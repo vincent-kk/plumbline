@@ -1,5 +1,5 @@
-import { blobId, type GitError } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { blobId, type GitError } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { COMMIT_LIMIT_MIB } from '../../constants/commitLimit';
 import { REVISION_TEXT } from '../../constants/presentation';
 import { REVISION_KIND } from '../../constants/revisionKinds';

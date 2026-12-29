@@ -1,16 +1,13 @@
-import type {
-  BlameError,
-  BlameGroup,
-} from '@plumbline/core/tools/blame-engine';
+import type { BlameError, BlameGroup } from '@plumbline/tools/blame-engine';
 import type {
   CommitFiles,
   LineDiff,
   LineHistory,
-} from '@plumbline/core/tools/blame-engine/history';
-import type { GitError } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/blame-engine/history';
+import type { GitError } from '@plumbline/tools/git';
 import type { CodeLensForm } from '#vscode/features/code-lens/constants/codeLens';
 import type { FileBlameStyle } from '#vscode/features/blame/constants/fileBlame';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import type { CastName } from './cast';
 
 /** Lines in a row that one commit changed last; the last row takes the rest of the file. */

@@ -1,13 +1,13 @@
 import type { Uri } from 'vscode';
 import { COMMIT_ACTS, shortId } from '#vscode/tools/commit-facts';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import {
   changeSides,
   compare,
   emptyDocument,
   hasText,
 } from '#vscode/tools/revisions';
-import type { ChangedFile } from '@plumbline/core/features/pull-request/diff';
+import type { ChangedFile } from '@plumbline/features/pull-request/diff';
 import type { JudgedFiles, Place } from '../../types/review';
 import type { Pair } from './pairOf';
 

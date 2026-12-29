@@ -1,4 +1,4 @@
-import type { CommitText } from '@plumbline/core/features/graph/data';
+import type { CommitText } from '@plumbline/features/graph/data';
 import { LIMITS } from '../../constants/limits';
 import type { RowText } from '../../types/hostMessage';
 import { cutText } from '../rows/cutText';

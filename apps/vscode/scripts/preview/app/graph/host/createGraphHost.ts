@@ -1,15 +1,15 @@
 import {
   PIECE_ROWS,
   ROWS_AROUND_HEAD,
-} from '@plumbline/core/src/features/graph/data/constants/pieces';
-import { ROW_FLAG } from '@plumbline/core/features/graph/data/constants/rowFlag';
-import { chooseRefs } from '@plumbline/core/src/features/graph/data/lib/refs/chooseRefs';
-import { createPieceBuilder } from '@plumbline/core/src/features/graph/data/lib/rows/createPieceBuilder';
-import { firstSeenRows } from '@plumbline/core/src/features/graph/data/lib/rows/firstSeenRows';
+} from '@plumbline/features/src/graph/data/constants/pieces';
+import { ROW_FLAG } from '@plumbline/features/graph/data/constants/rowFlag';
+import { chooseRefs } from '@plumbline/features/src/graph/data/lib/refs/chooseRefs';
+import { createPieceBuilder } from '@plumbline/features/src/graph/data/lib/rows/createPieceBuilder';
+import { firstSeenRows } from '@plumbline/features/src/graph/data/lib/rows/firstSeenRows';
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type {
   GraphFilters,
   GraphForm,

@@ -1,7 +1,7 @@
 import type * as vscode from 'vscode';
 import type { ReviewDependencies } from '#vscode/features/pull-request/host/types/reviewDependencies';
 import { REVIEW_STYLE } from '#vscode/features/pull-request/view';
-import { readPullUrl } from '@plumbline/core/tools/github';
+import { readPullUrl } from '@plumbline/tools/github';
 import { tellNotHere } from '../tellNotHere';
 import { NOW } from '../world/cast';
 import { changedFileOf } from './answers/changedFileOf';

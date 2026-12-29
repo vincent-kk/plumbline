@@ -1,8 +1,5 @@
 import type * as vscode from 'vscode';
-import type {
-  Change,
-  LineRange,
-} from '@plumbline/core/features/pull-request/diff';
+import type { Change, LineRange } from '@plumbline/features/pull-request/diff';
 import type { Pair } from '../open/pairOf';
 
 /** Gives the side of a change that is in this document of the comparison. */

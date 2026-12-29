@@ -3,11 +3,11 @@
 ## Requirements
 
 - What holds for the source of every package, such as what an entry point may export, is in `scripts/DETAIL.md`, and what a call
-  without a user action may do is in `packages/core/src/DETAIL.md`.
+  without a user action may do is in `packages/tools/src/DETAIL.md`.
 
 ## API Contracts
 
-- The bundle holds all that the extension runs, core and the compiler of TypeScript included, since its package has no `node_modules`.
+- The bundle holds all that the extension runs, what is in `packages` and the compiler of TypeScript included, since its package has no `node_modules`.
   That is why the manifest has only `devDependencies`: a name in `dependencies` would promise what nobody installs.
 - The page of the product and its licence have their one home at the top of the repository, where GitHub shows them. The build copies
   both beside the manifest, where the program that makes the package looks for them; git ignores the copies.

@@ -13,9 +13,9 @@ import type * as Esbuild from 'esbuild';
 import {
   createCommentJudge,
   createCompilerThread,
-} from '@plumbline/core/features/pull-request/diff';
-import { readChanges } from '@plumbline/core/src/features/pull-request/diff/lib/changes/readChanges';
-import { createGitRunner } from '@plumbline/core/tools/git';
+} from '@plumbline/features/pull-request/diff';
+import { readChanges } from '@plumbline/features/src/pull-request/diff/lib/changes/readChanges';
+import { createGitRunner } from '@plumbline/tools/git';
 
 const FILES = 300;
 /** Loaded while it runs, since it cannot be part of a file that it makes itself. */
@@ -97,7 +97,7 @@ async function main(): Promise<void> {
   const file = path.join(folder, 'comments.js');
   buildSync({
     entryPoints: [
-      '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread',
+      '@plumbline/features/src/pull-request/diff/lib/comments/compiler/thread',
     ],
     ...{ bundle: true, minify: true, platform: 'node', outfile: file },
   });

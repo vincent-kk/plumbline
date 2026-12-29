@@ -1,4 +1,4 @@
-import type { PullDiffFailure } from '@plumbline/core/features/pull-request/diff';
+import type { PullDiffFailure } from '@plumbline/features/pull-request/diff';
 import type { Problem, Unexpected } from '../../types/review';
 import { githubProblem } from './githubProblem';
 

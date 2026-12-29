@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 import type { StoreContext } from '../types/storeContext';
 import { isVisible } from '../utils/isVisible';

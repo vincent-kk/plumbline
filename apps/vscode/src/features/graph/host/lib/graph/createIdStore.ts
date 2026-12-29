@@ -1,5 +1,5 @@
-import type { GraphPiece } from '@plumbline/core/features/graph/data';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { GraphPiece } from '@plumbline/features/graph/data';
+import type { Sha } from '@plumbline/tools/git';
 
 /** The ids of the commits of one graph, by the numbers that its pieces give them. */
 export interface IdStore {

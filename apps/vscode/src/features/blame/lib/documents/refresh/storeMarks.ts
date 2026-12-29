@@ -1,4 +1,4 @@
-import type { BlameAnswer } from '@plumbline/core/tools/blame-engine';
+import type { BlameAnswer } from '@plumbline/tools/blame-engine';
 import { BLAME_PRIORITY } from '#vscode/features/blame/constants/blamePriority';
 import type { StoreContext } from '../types/storeContext';
 import { schedulerKeys } from '../utils/schedulerKeys';

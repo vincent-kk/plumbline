@@ -4,7 +4,7 @@ import type {
   ChangedFile,
   CommentJudge,
   CommentVerdict,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import { judgeFilters } from '../lib/state/judgeFilters';
 import type { Comparison, Filter } from '../types/review';
 import { BASE, changed, HEAD, UPSTREAM, WORKTREE } from './helpers/reviewSetup';

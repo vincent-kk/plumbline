@@ -1,10 +1,10 @@
 // filid:contract AC-blame-view-hover-card
 import { describe, expect, it } from 'vitest';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { commitCard } from '../lib/hover/commitCard';
 import { uncommittedCard } from '../lib/hover/uncommittedCard';
 import type { HoverCommit, HoverFrame } from '../types/hoverCard';
-import { HOSTILE_TEXTS } from '@plumbline/core/src/__tests__/helpers/hostileTexts';
+import { HOSTILE_TEXTS } from '@plumbline/tools/src/__tests__/helpers/hostileTexts';
 import { COMMIT_ACTS } from '#vscode/tools/commit-facts/constants/commitActs';
 import {
   commitOf,

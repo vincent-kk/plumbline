@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { escapeIcons, messageText } from '@plumbline/core/tools/safe-text';
+import { escapeIcons, messageText } from '@plumbline/tools/safe-text';
 import { BRIEFLY_MS } from '../constants/briefly';
 
 /**

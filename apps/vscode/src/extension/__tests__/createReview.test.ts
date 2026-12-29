@@ -9,10 +9,10 @@ import {
   showEditors,
   workspace,
 } from '#vscode/__tests__/helpers/fakeVscode';
-import type { GitRunner } from '@plumbline/core/tools/git';
-import type { OpenedPull, PullSummary } from '@plumbline/core/tools/github';
-import type { PullDiff } from '@plumbline/core/features/pull-request/diff';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { GitRunner } from '@plumbline/tools/git';
+import type { OpenedPull, PullSummary } from '@plumbline/tools/github';
+import type { PullDiff } from '@plumbline/features/pull-request/diff';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { createReview } from '../lib/review/createReview';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));
@@ -26,7 +26,7 @@ const seen = vi.hoisted(() => {
   };
   return { facts, rules: [] as (readonly string[])[] };
 });
-vi.mock('@plumbline/core/tools/github', async (original) => ({
+vi.mock('@plumbline/tools/github', async (original) => ({
   ...(await original<object>()),
   // Each worktree has one remote, whose owner is named like its folder.
   readCandidates: async (_runner: unknown, { root }: RepoWorktree) => {
@@ -39,7 +39,7 @@ vi.mock('@plumbline/core/tools/github', async (original) => ({
     return { ok: true, value: { candidates: [one], choice } };
   },
 }));
-vi.mock('@plumbline/core/features/pull-request/diff', () => ({
+vi.mock('@plumbline/features/pull-request/diff', () => ({
   createCommentJudge: () => ({ dispose: () => undefined }),
   createCompilerThread: () => undefined,
   toCommentSyntax: () => ({ wrong: [] }),

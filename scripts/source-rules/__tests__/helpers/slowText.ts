@@ -1,6 +1,6 @@
 import * as vm from 'node:vm';
 import type { ProductPattern } from './productPatterns';
-import { workedMs } from '@plumbline/core/src/__tests__/helpers/workedMs';
+import { workedMs } from '@plumbline/tools/src/__tests__/helpers/workedMs';
 
 type Pattern = Pick<ProductPattern, 'source' | 'flags'>;
 

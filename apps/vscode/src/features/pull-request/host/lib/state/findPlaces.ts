@@ -1,5 +1,5 @@
-import { repositoryName } from '@plumbline/core/tools/github';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { repositoryName } from '@plumbline/tools/github';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { Place, Problem } from '../../types/review';
 import type { ReviewDependencies } from '../../types/reviewDependencies';
 import { attempt } from './attempt';

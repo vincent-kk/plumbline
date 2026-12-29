@@ -2,7 +2,7 @@ import type * as vscode from 'vscode';
 import { POLICY } from '#vscode/features/blame/constants/policy';
 import { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 import { hasNoHistory } from '../../rules/hasNoHistory';
 import { statusFor } from '../../rules/statusFor';
 import type { StoreContext } from '../types/storeContext';

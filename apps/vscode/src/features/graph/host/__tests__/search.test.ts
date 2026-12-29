@@ -1,7 +1,7 @@
 // filid:contract AC-graph-host-search
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as texts from '@plumbline/core/src/features/graph/data/lib/texts/readGraphTexts';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import * as texts from '@plumbline/features/src/graph/data/lib/texts/readGraphTexts';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createHeldGraph } from '../lib/graph/createHeldGraph';
 import { createReading, type Reading } from '../lib/reading/createReading';
 import { createSearch, type GraphSearch } from '../lib/search/createSearch';

@@ -3,7 +3,7 @@
 import type {
   FakeAnswer,
   SeenRequest,
-} from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+} from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 
 /** A pull request into `main`. */
 export interface SaidPull {

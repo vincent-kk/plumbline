@@ -1,4 +1,4 @@
-import type { LineEdit } from '@plumbline/core/tools/blame-engine';
+import type { LineEdit } from '@plumbline/tools/blame-engine';
 import { fromBottom } from './fromBottom';
 
 /** A change of a VS Code change event, without the `vscode` types. */

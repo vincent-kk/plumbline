@@ -7,9 +7,9 @@
 // from all that the folder has. It prints numbers, and the first lines that are wrong.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { CommentSyntax } from '@plumbline/core/src/features/pull-request/diff/types/commentSyntax';
-import { lineStartsOf } from '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/lineStartsOf';
-import { readBySyntax } from '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/syntax/readBySyntax';
+import type { CommentSyntax } from '@plumbline/features/src/pull-request/diff/types/commentSyntax';
+import { lineStartsOf } from '@plumbline/features/src/pull-request/diff/lib/comments/compiler/lineStartsOf';
+import { readBySyntax } from '@plumbline/features/src/pull-request/diff/lib/comments/compiler/syntax/readBySyntax';
 import { REFERENCES } from './readReference';
 import { hasTree, readTree } from './readTree';
 

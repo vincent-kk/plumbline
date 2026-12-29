@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { TestModule } from 'vitest/node';
-import { leaveOut } from '@plumbline/core/src/__tests__/helpers/leaveOut';
+import { leaveOut } from '@plumbline/tools/src/__tests__/helpers/leaveOut';
 import { createLeftOutReport } from '../createLeftOutReport';
 
 /** The name of a test as the one way to leave it out makes it. */

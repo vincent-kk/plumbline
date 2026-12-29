@@ -1,10 +1,10 @@
 import type { CommitHistory } from '#vscode/tools/commit-facts';
 import type { FilesView } from '#vscode/tools/page-kit';
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
 import type { Uri } from 'vscode';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { PullRequests } from '#vscode/tools/pull-words';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** What the views of the side bar use. */
 export interface SideBarDependencies {

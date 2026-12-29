@@ -1,5 +1,5 @@
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import type { ReadMails } from '@plumbline/core/tools/pr-trace';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
+import type { ReadMails } from '@plumbline/tools/pr-trace';
 
 /** Reads the mail addresses of the authors of commits with their names, which are in memory for most of them. */
 export const readMails =

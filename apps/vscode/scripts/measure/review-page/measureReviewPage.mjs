@@ -15,7 +15,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
-import { coreBeside } from '../bundling/coreBeside.mjs';
+import { packagesBeside } from '../bundling/packagesBeside.mjs';
 import { madeUpBody, madeUpCommits, madeUpFiles } from './madeUpPull.mts';
 
 const ROOT = path.join(import.meta.dirname, '../../..');
@@ -73,7 +73,7 @@ async function bundle(entry, format) {
     ...{ bundle: true, platform: 'browser', target: 'es2022', format },
     logLevel: 'warning',
     plugins: [
-      coreBeside(source),
+      packagesBeside(source),
       {
         name: 'measured',
         setup: (build) =>

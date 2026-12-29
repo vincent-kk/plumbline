@@ -1,5 +1,5 @@
 import { changeTitle } from '#vscode/tools/commit-acts';
-import { lineOrigin } from '@plumbline/core/tools/blame-engine/history';
+import { lineOrigin } from '@plumbline/tools/blame-engine/history';
 import { compareVersions } from '#vscode/tools/revisions';
 import type { CommittedTarget } from './resolveCommitted';
 

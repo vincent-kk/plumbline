@@ -13,14 +13,14 @@ import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { runBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runBlame';
-import { runStreamedBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runStreamedBlame';
-import { encodeEntry } from '@plumbline/core/src/tools/blame-engine/lib/entry/encodeEntry';
-import { blameOptionsFor } from '@plumbline/core/src/tools/blame-engine/lib/options/blameOptionsFor';
-import { createGitRunner, type GitRunner } from '@plumbline/core/tools/git';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
-import { readLastChange } from '@plumbline/core/src/tools/key-memory/lib/key/readLastChange';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { runBlame } from '@plumbline/tools/src/blame-engine/lib/engine/runBlame';
+import { runStreamedBlame } from '@plumbline/tools/src/blame-engine/lib/engine/runStreamedBlame';
+import { encodeEntry } from '@plumbline/tools/src/blame-engine/lib/entry/encodeEntry';
+import { blameOptionsFor } from '@plumbline/tools/src/blame-engine/lib/options/blameOptionsFor';
+import { createGitRunner, type GitRunner } from '@plumbline/tools/git';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
+import { readLastChange } from '@plumbline/tools/src/key-memory/lib/key/readLastChange';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { mulberry32, sample, SEED } from './seededSample';
 
 /** The options of a first blame: `-w -M` and no ignore file. */

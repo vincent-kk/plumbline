@@ -1,4 +1,4 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import type { ToldCommit } from '../../types/answers';
 
 /** As many digits as name one commit in a very large repository. */

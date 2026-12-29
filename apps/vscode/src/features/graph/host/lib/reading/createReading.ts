@@ -3,14 +3,14 @@ import {
   readDistance,
   readGraphChanges,
   type GraphRequest,
-} from '@plumbline/core/features/graph/data';
-import { GIT_ERROR } from '@plumbline/core/tools/git';
-import { listRemotes } from '@plumbline/core/tools/github';
+} from '@plumbline/features/graph/data';
+import { GIT_ERROR } from '@plumbline/tools/git';
+import { listRemotes } from '@plumbline/tools/github';
 import {
   hasCommitGraph,
   type RepoChange,
   type RepoWorktree,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import type { HostDeps } from '../../types/hostDeps';
 import type { GraphState, HostMessage } from '../../types/hostMessage';
 import { createRowTeller, type RowTeller } from '../graph/createRowTeller';

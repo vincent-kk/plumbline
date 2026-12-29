@@ -1,6 +1,6 @@
 // How the graph of a window follows a branch and its remote: what a terminal does with them, and a branch that is gone there.
 import * as assert from 'node:assert/strict';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { until, type Message, type openGraph } from './openGraph';
 
 type Page = Awaited<ReturnType<typeof openGraph>>;

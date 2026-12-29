@@ -4,9 +4,9 @@ import { createRequire } from 'node:module';
 import * as path from 'node:path';
 
 const ROOT = path.join(import.meta.dirname, '../..');
-/** Core brings the compiler that is in `dist/comments.js`, so its texts are those of the package that core has. */
+/** The features bring the compiler that is in `dist/comments.js`, so its texts are those of the package that they have. */
 const { resolve } = createRequire(
-  path.join(ROOT, '../../packages/core/package.json'),
+  path.join(ROOT, '../../packages/features/package.json'),
 );
 /** NOTICE.md tells whose it is. */
 const PACKAGE = path.dirname(resolve('typescript/package.json'));

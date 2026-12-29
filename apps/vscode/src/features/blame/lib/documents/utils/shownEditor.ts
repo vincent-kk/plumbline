@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 import { lastShownEditor } from './lastShownEditor';
 
 /**

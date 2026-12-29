@@ -1,7 +1,7 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { Confirmation } from '../../types/confirmation';
 
 /** Those that nobody is asked about (card `gv-8`), as long as there is nothing to choose. */

@@ -17,9 +17,9 @@ interface Use {
 /** The files that a package names, by the name that an import has for each. */
 type Names = Readonly<Record<string, string>>;
 
-const CORE = '@plumbline/core';
-const CORE_FOLDER = 'packages/core';
-/** The pattern of core for tests and scripts, which lint refuses in product code. */
+/** An import of a package of ours, with its folder in `packages` and what it is asked for. */
+const OURS = /^@plumbline\/(\w+)\/(.*)$/;
+/** The pattern of these packages for tests and scripts, which lint refuses in product code. */
 const EVERY_FILE = './src/*';
 const manifestOf = (
   folder: string,
@@ -28,7 +28,12 @@ const manifestOf = (
 const IMPORTS = new Map(
   PACKAGES.map((folder) => [folder, manifestOf(folder).imports]),
 );
-const EXPORTS = manifestOf(CORE_FOLDER).exports ?? {};
+const EXPORTS = new Map(
+  PACKAGES.flatMap((folder) => {
+    const { exports } = manifestOf(folder);
+    return exports === undefined ? [] : [[folder, exports] as const];
+  }),
+);
 /** The folder of the package that a file is in, from the top. */
 const packageOf = (file: string) => file.split('/').slice(0, 2).join('/');
 
@@ -51,13 +56,13 @@ const targetOf = (user: string, specifier: string): string => {
     const folder = `${file}/index.ts`;
     return fs.existsSync(path.join(ROOT, folder)) ? folder : `${file}.ts`;
   }
-  const isOfCore = specifier.startsWith(`${CORE}/`);
-  const file = isOfCore
-    ? fileOf(EXPORTS, specifier.replace(CORE, '.'))
-    : fileOf(IMPORTS.get(own)!, specifier);
-  return file === undefined
-    ? specifier
-    : path.posix.join(isOfCore ? CORE_FOLDER : own, file);
+  const [, name, asked] = OURS.exec(specifier) ?? [];
+  const folder = name === undefined ? own : `packages/${name}`;
+  const file =
+    name === undefined
+      ? fileOf(IMPORTS.get(own)!, specifier)
+      : fileOf(EXPORTS.get(folder) ?? {}, `./${asked}`);
+  return file === undefined ? specifier : path.posix.join(folder, file);
 };
 
 const PRODUCT = productFiles();
@@ -99,13 +104,15 @@ const usesOf = ({ file: user, text }: (typeof PRODUCT)[number]): Use[] =>
 
 const uses = PRODUCT.map((one) => ({ file: one.file, uses: usesOf(one) }));
 const entryPoints = uses.filter(({ file }) =>
-  /^\w+\/\w+\/src\/(?:tools|features)\/.*\/index\.ts$/.test(file),
+  /^(?:apps\/\w+\/src\/(?:tools|features)|packages\/\w+\/src)\/.*\/index\.ts$/.test(
+    file,
+  ),
 );
 
 describe('the entry points', () => {
   it('are found, with the users of their names', () => {
     expect(entryPoints.map(({ file }) => file)).toContain(
-      'packages/core/src/tools/git/index.ts',
+      'packages/tools/src/git/index.ts',
     );
     expect(entryPoints.map(({ file }) => file)).toContain(
       'apps/vscode/src/features/graph/index.ts',
@@ -141,16 +148,19 @@ describe('the entry points', () => {
     expect(nameless).toEqual([]);
   });
 
-  it('are what core gives out, and each of them is used by a product', () => {
+  it('are what a package gives out, and each of them is used by another one', () => {
     const wanted = new Set(
-      uses
-        .filter(({ file }) => packageOf(file) !== CORE_FOLDER)
-        .flatMap((one) => one.uses)
-        .map(({ target }) => target),
+      uses.flatMap((one) =>
+        one.uses
+          .map(({ target }) => target)
+          .filter((target) => packageOf(target) !== packageOf(one.file)),
+      ),
     );
-    const listed = Object.entries(EXPORTS)
-      .filter(([name]) => name !== EVERY_FILE)
-      .map(([, file]) => path.posix.join(CORE_FOLDER, file));
+    const listed = [...EXPORTS].flatMap(([folder, names]) =>
+      Object.entries(names)
+        .filter(([name]) => name !== EVERY_FILE)
+        .map(([, file]) => path.posix.join(folder, file)),
+    );
     expect(listed.length).toBeGreaterThan(10);
     expect(listed.filter((file) => !wanted.has(file))).toEqual([]);
   });

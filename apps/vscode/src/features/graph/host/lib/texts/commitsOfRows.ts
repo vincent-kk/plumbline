@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { HeldGraph } from '../graph/createHeldGraph';
 
 /**

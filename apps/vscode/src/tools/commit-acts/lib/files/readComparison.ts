@@ -1,9 +1,9 @@
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import { shortId, type CommitSources } from '#vscode/tools/commit-facts';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { Span } from '#vscode/tools/revisions';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 
 /** What a commit changed, as it is opened. */
 export interface CommitComparison {

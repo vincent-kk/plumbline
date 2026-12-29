@@ -1,4 +1,4 @@
-import type { GraphHead } from '@plumbline/core/features/graph/data';
+import type { GraphHead } from '@plumbline/features/graph/data';
 import type { HeldGraph } from './createHeldGraph';
 
 /**

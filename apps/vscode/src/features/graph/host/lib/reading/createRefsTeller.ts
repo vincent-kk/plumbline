@@ -1,4 +1,4 @@
-import type { ChosenRefs, Distance } from '@plumbline/core/features/graph/data';
+import type { ChosenRefs, Distance } from '@plumbline/features/graph/data';
 import type { HostMessage } from '../../types/hostMessage';
 
 /** Tells the page the references, with what is known of them besides. */

@@ -1,4 +1,4 @@
-import type { GitError, Result } from '@plumbline/core/tools/git';
+import type { GitError, Result } from '@plumbline/tools/git';
 
 /**
  * Gives what a read finds.

@@ -1,6 +1,6 @@
 // Vitest calls what this gives at the end of a run (vitest.config.ts, "reporters").
 import type { Reporter, TestModule } from 'vitest/node';
-import { writeReport } from '@plumbline/core/src/__tests__/helpers/writeReport';
+import { writeReport } from '@plumbline/tools/src/__tests__/helpers/writeReport';
 
 /** The names of a module's failed tests with their messages, and what failed outside of them. */
 const failuresOf = (module: TestModule): string[] => [

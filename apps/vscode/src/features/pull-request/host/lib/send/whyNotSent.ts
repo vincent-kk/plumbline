@@ -1,4 +1,4 @@
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import type { OpenedPull } from '@plumbline/tools/github';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import type { UnsentDraft } from '../../types/unsent';
 

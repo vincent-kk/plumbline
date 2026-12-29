@@ -1,7 +1,7 @@
-import type { Result } from '@plumbline/core/tools/git';
-import type { GithubFailure } from '@plumbline/core/tools/github';
-import { askQuery } from '@plumbline/core/src/tools/github/lib/client/askQuery';
-import type { Endpoint } from '@plumbline/core/src/tools/github/lib/client/endpoint';
+import type { Result } from '@plumbline/tools/git';
+import type { GithubFailure } from '@plumbline/tools/github';
+import { askQuery } from '@plumbline/tools/src/github/lib/client/askQuery';
+import type { Endpoint } from '@plumbline/tools/src/github/lib/client/endpoint';
 import type { Check, Outcome } from './createChecks';
 
 /** A page of the files of a pull request. */

@@ -3,7 +3,7 @@ import {
   nameToken,
   piece,
   type Html,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 
 /**
  * Writes the style of kinds that have a color of the theme, such as the states of a pull request: a rule for each, by a class

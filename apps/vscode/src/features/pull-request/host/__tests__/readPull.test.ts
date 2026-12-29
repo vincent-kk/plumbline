@@ -1,7 +1,7 @@
 // filid:contract AC-pr-review-pull
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { OpenedPull } from '@plumbline/core/tools/github';
-import type { PullDiffFailure } from '@plumbline/core/features/pull-request/diff';
+import type { OpenedPull } from '@plumbline/tools/github';
+import type { PullDiffFailure } from '@plumbline/features/pull-request/diff';
 import {
   BASE,
   changed,

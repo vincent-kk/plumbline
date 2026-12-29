@@ -1,7 +1,7 @@
 // filid:contract AC-pr-review-renewed
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { PullThread } from '@plumbline/tools/github';
 import type { ReviewDependencies } from '../types/reviewDependencies';
 import { FACTS, openedOf, reviewSetup } from './helpers/reviewSetup';
 

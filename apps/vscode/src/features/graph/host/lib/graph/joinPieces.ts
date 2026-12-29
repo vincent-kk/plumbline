@@ -1,4 +1,4 @@
-import type { GraphPiece } from '@plumbline/core/features/graph/data';
+import type { GraphPiece } from '@plumbline/features/graph/data';
 
 /**
  * Puts one list of numbers behind another.

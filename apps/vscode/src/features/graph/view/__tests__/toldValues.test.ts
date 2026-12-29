@@ -1,5 +1,5 @@
 // filid:contract AC-graph-view-told
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { PageChoices } from '#vscode/features/graph/host';
 import { describe, expect, it } from 'vitest';
 import { REFUSALS } from '../constants/refusals';

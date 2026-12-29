@@ -1,4 +1,4 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { openOtherPage, type PageWay } from '#vscode/tools/revisions';
 import { REVIEW_TEXT } from '#vscode/features/pull-request/host/constants/presentation';
 import type { ReviewDependencies } from '#vscode/features/pull-request/host/types/reviewDependencies';

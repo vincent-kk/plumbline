@@ -1,4 +1,4 @@
-import { nameToken, piece } from '@plumbline/core/tools/safe-text';
+import { nameToken, piece } from '@plumbline/tools/safe-text';
 import type { IconName } from './glyphs';
 
 /**

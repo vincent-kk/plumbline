@@ -13,18 +13,18 @@
 // Its report is a JSON file with counts, times and GitHub's words for a refusal: no token, account, address or title. The
 // newest twenty stay. Ctrl-C ends it before the next request; marks that were not taken back by then stay.
 import * as path from 'node:path';
-import { createGitRunner } from '@plumbline/core/tools/git';
+import { createGitRunner } from '@plumbline/tools/git';
 import {
   createGithubClient,
   readCandidates,
   readPullUrl,
   repositoryName,
-} from '@plumbline/core/tools/github';
-import { openPullDiff } from '@plumbline/core/features/pull-request/diff';
-import { createRepoLocator } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/github';
+import { openPullDiff } from '@plumbline/features/pull-request/diff';
+import { createRepoLocator } from '@plumbline/tools/repo';
 import { abortOnSignals } from '../../measure/github/abortOnSignals';
 import { ownGh } from '../../measure/github/ownGh';
-import { writeReport } from '@plumbline/core/src/__tests__/helpers/writeReport';
+import { writeReport } from '@plumbline/tools/src/__tests__/helpers/writeReport';
 import { choosePlaces } from './send/choosePlaces';
 import {
   REHEARSALS,

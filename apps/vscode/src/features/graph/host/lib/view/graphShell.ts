@@ -7,7 +7,7 @@ import {
   styleAddress,
   type Html,
   type PolicyPlaces,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { VIEW_TEXT } from '../../constants/view';
 
 /** What the empty page of the graph loads. */

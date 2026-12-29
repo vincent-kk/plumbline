@@ -1,4 +1,4 @@
-import { GIT_UNUSABLE } from '@plumbline/core/tools/git';
+import { GIT_UNUSABLE } from '@plumbline/tools/git';
 import { PULL_TEXT } from '#vscode/tools/pull-words';
 
 /**

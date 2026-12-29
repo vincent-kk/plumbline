@@ -3,7 +3,7 @@ import type {
   Change,
   CommentVerdict,
   LineRange,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import { pairKey } from '../open/pairKey';
 import type { Pair } from '../open/pairOf';

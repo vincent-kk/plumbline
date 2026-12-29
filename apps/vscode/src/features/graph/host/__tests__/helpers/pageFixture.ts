@@ -1,5 +1,5 @@
-import type { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import type { GitRunner } from '@plumbline/core/tools/git';
+import type { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import type { GitRunner } from '@plumbline/tools/git';
 import { createGraphHost } from '../../lib/createGraphHost';
 import type { HostMessage } from '../../types/hostMessage';
 import { hostFixture } from './hostFixture';

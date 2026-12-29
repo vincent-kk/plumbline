@@ -10,15 +10,15 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { createRequire } from 'node:module';
 import type * as Esbuild from 'esbuild';
-import { createSideReader } from '@plumbline/core/src/features/pull-request/diff/lib/comments/contents/createSideReader';
-import { createCommentJudge } from '@plumbline/core/src/features/pull-request/diff/lib/comments/createCommentJudge';
-import { createCompilerThread } from '@plumbline/core/src/features/pull-request/diff/lib/comments/thread/createCompilerThread';
+import { createSideReader } from '@plumbline/features/src/pull-request/diff/lib/comments/contents/createSideReader';
+import { createCommentJudge } from '@plumbline/features/src/pull-request/diff/lib/comments/createCommentJudge';
+import { createCompilerThread } from '@plumbline/features/src/pull-request/diff/lib/comments/thread/createCompilerThread';
 import type {
   CommentJudge,
   CommentVerdict,
-} from '@plumbline/core/src/features/pull-request/diff/types/commentVerdict';
-import type { ChangedFile } from '@plumbline/core/src/features/pull-request/diff/types/pullDiff';
-import { createGitRunner } from '@plumbline/core/tools/git';
+} from '@plumbline/features/src/pull-request/diff/types/commentVerdict';
+import type { ChangedFile } from '@plumbline/features/src/pull-request/diff/types/pullDiff';
+import { createGitRunner } from '@plumbline/tools/git';
 import { declarationsOf } from './declarationsOf';
 import { looksLikeComment } from './looksLikeComment';
 
@@ -152,7 +152,7 @@ async function main(): Promise<void> {
   const thread = path.join(folder, 'comments.js');
   buildSync({
     entryPoints: [
-      '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread',
+      '@plumbline/features/src/pull-request/diff/lib/comments/compiler/thread',
     ],
     ...{ bundle: true, minify: true, platform: 'node', outfile: thread },
   });

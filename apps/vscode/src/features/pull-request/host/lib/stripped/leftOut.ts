@@ -1,7 +1,7 @@
 import type {
   CommentJudge,
   WithoutComments,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 
 /**
  * Gives both texts without their comments when something was left out and they differ. Else there is nothing to show but the

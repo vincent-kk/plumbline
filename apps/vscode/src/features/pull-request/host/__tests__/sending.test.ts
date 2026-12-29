@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { resetHost } from '#vscode/__tests__/helpers/fakeVscode';
-import { readPullUrl, type PastReview } from '@plumbline/core/tools/github';
+import { readPullUrl, type PastReview } from '@plumbline/tools/github';
 import { CLOCK_DIFFERENCE } from '../constants/sending';
 import type { ReviewDependencies } from '../types/reviewDependencies';
 import type { UnsentOperation } from '../types/unsent';

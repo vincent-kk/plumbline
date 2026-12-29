@@ -6,9 +6,9 @@ import { fork } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import type { KillWorkerConfig } from '@plumbline/core/src/tools/cache-store/shard-store/__tests__/helpers/killConfig';
-import { runKillRound } from '@plumbline/core/src/tools/cache-store/shard-store/__tests__/helpers/runKillRound';
-import { startKillWorker } from '@plumbline/core/src/tools/cache-store/shard-store/__tests__/helpers/startKillWorker';
+import type { KillWorkerConfig } from '@plumbline/tools/src/cache-store/shard-store/__tests__/helpers/killConfig';
+import { runKillRound } from '@plumbline/tools/src/cache-store/shard-store/__tests__/helpers/runKillRound';
+import { startKillWorker } from '@plumbline/tools/src/cache-store/shard-store/__tests__/helpers/startKillWorker';
 
 const MIB = 1024 * 1024;
 const VALUES = {

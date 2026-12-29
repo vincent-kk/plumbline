@@ -13,19 +13,16 @@ import * as path from 'node:path';
 import {
   createBlameEngine,
   type FileBlame,
-} from '@plumbline/core/tools/blame-engine';
-import { runBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runBlame';
-import { sameTable } from '@plumbline/core/src/tools/blame-engine/lib/engine/sameTable';
-import { serializeKey } from '@plumbline/core/src/tools/blame-engine/lib/entry/serializeKey';
-import { blameOptionsFor } from '@plumbline/core/src/tools/blame-engine/lib/options/blameOptionsFor';
-import { hashIgnoreRevsFile } from '@plumbline/core/src/tools/blame-engine/lib/options/hashIgnoreRevsFile';
-import { createDiskCacheStore } from '@plumbline/core/src/tools/cache-store/shard-store/lib/store/createDiskCacheStore';
-import { createGitRunner } from '@plumbline/core/tools/git';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
-import {
-  createRepoLocator,
-  type RepoWorktree,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/blame-engine';
+import { runBlame } from '@plumbline/tools/src/blame-engine/lib/engine/runBlame';
+import { sameTable } from '@plumbline/tools/src/blame-engine/lib/engine/sameTable';
+import { serializeKey } from '@plumbline/tools/src/blame-engine/lib/entry/serializeKey';
+import { blameOptionsFor } from '@plumbline/tools/src/blame-engine/lib/options/blameOptionsFor';
+import { hashIgnoreRevsFile } from '@plumbline/tools/src/blame-engine/lib/options/hashIgnoreRevsFile';
+import { createDiskCacheStore } from '@plumbline/tools/src/cache-store/shard-store/lib/store/createDiskCacheStore';
+import { createGitRunner } from '@plumbline/tools/git';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
+import { createRepoLocator, type RepoWorktree } from '@plumbline/tools/repo';
 import { mulberry32, SEED } from '../samples/seededSample';
 
 const option = (name: string) => {

@@ -1,7 +1,7 @@
 // Made-up answers of the tracer, one per grade and circumstance, so that anything that
 // draws a pull request can be tried in every state without git or GitHub.
-import type { Circumstance, PullTrace } from '@plumbline/core/tools/pr-trace';
-import type { PullGrade } from '@plumbline/core/src/tools/pr-trace/types/pullTrace';
+import type { Circumstance, PullTrace } from '@plumbline/tools/pr-trace';
+import type { PullGrade } from '@plumbline/tools/src/pr-trace/types/pullTrace';
 
 const HOST = 'github.com';
 const REPOSITORY = 'https://github.com/o/r';

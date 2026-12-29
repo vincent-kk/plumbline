@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { messageText } from '@plumbline/core/tools/safe-text';
+import { messageText } from '@plumbline/tools/safe-text';
 
 /**
  * Tells the user something in a message. It can have the words of a program and the names of files.

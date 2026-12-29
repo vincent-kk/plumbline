@@ -11,7 +11,7 @@ import * as https from 'node:https';
 import * as net from 'node:net';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { createSender } from '@plumbline/core/src/tools/github/lib/client/createSender';
+import { createSender } from '@plumbline/tools/src/github/lib/client/createSender';
 import { readUntil } from './windowHelpers';
 
 /** The variable that turns certificate checks off for a whole process. */

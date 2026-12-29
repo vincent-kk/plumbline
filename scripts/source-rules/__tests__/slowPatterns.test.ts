@@ -1,7 +1,7 @@
 // filid:contract AC-scripts-patterns
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SYNTAX } from '@plumbline/core/src/features/pull-request/diff/__tests__/helpers/defaultSyntax';
+import { DEFAULT_SYNTAX } from '@plumbline/features/src/pull-request/diff/__tests__/helpers/defaultSyntax';
 import {
   productPatterns,
   type ProductPattern,
@@ -35,7 +35,7 @@ describe('the regular expressions of the product', () => {
       expect(patterns.length).toBeGreaterThan(100);
       // One that is built of texts is among them.
       expect(patterns.map(({ at }) => at)).toContain(
-        'packages/core/src/tools/cache-store/shard-store/lib/files/parseTempFileName.ts',
+        'packages/tools/src/cache-store/shard-store/lib/files/parseTempFileName.ts',
       );
       expect(await slowOf(patterns)).toEqual([]);
     },

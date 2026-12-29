@@ -4,7 +4,7 @@ import * as path from 'node:path';
 /** The top of the repository, from which every path here is told. */
 export const ROOT = path.resolve(__dirname, '../../../..');
 
-/** The folders of all packages, from the top: what is released is in `apps`, and core in `packages`. */
+/** The folders of all packages, from the top: what is released is in `apps`, and what goes into it in `packages`. */
 export const PACKAGES: readonly string[] = ['apps', 'packages'].flatMap(
   (parent) =>
     fs

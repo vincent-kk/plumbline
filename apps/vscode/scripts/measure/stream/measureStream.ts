@@ -13,12 +13,12 @@ import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { runBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runBlame';
-import { runStreamedBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runStreamedBlame';
-import { encodeEntry } from '@plumbline/core/src/tools/blame-engine/lib/entry/encodeEntry';
-import { blameOptionsFor } from '@plumbline/core/src/tools/blame-engine/lib/options/blameOptionsFor';
-import { createGitRunner } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { runBlame } from '@plumbline/tools/src/blame-engine/lib/engine/runBlame';
+import { runStreamedBlame } from '@plumbline/tools/src/blame-engine/lib/engine/runStreamedBlame';
+import { encodeEntry } from '@plumbline/tools/src/blame-engine/lib/entry/encodeEntry';
+import { blameOptionsFor } from '@plumbline/tools/src/blame-engine/lib/options/blameOptionsFor';
+import { createGitRunner } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { mulberry32, sample, SEED } from '../../verify/samples/seededSample';
 
 /** The default options: `-w -M` and no ignore file. */

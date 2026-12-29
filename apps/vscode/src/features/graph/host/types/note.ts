@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 
 /** An operation that a button beside a note begins. */
 export type NoteOperation =

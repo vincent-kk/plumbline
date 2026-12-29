@@ -1,5 +1,5 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { PULL_TEXT } from '../constants/pullText';
 import { formatRelativeTime } from '#vscode/tools/time-words';
 import type { ShownPull } from './shownPulls';

@@ -1,4 +1,4 @@
-import type { BlameGroup, FileBlame } from '@plumbline/core/tools/blame-engine';
+import type { BlameGroup, FileBlame } from '@plumbline/tools/blame-engine';
 
 /** How many lines of a made-up file follow each other from one commit. */
 const GROUP = 5;

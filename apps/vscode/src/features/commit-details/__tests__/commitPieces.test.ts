@@ -6,7 +6,7 @@ import {
   WORKTREE,
 } from '#vscode/__tests__/helpers/fakeDependencies';
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import type { LensDependencies } from '#vscode/extension/types/lensDependencies';
 import { createCommitPieces } from '../lib/view/createCommitPieces';
 import type { CommitPiece } from '../types/commitPieces';

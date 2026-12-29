@@ -1,9 +1,6 @@
-import type {
-  GraphChanges,
-  GraphRefs,
-} from '@plumbline/core/features/graph/data';
+import type { GraphChanges, GraphRefs } from '@plumbline/features/graph/data';
 import type { GraphState, HostMessage } from '#vscode/features/graph/host';
-import { GIT_UNUSABLE } from '@plumbline/core/tools/git/constants/unusableGit';
+import { GIT_UNUSABLE } from '@plumbline/tools/git/constants/unusableGit';
 import { BAR_WORDS } from '../../constants/barWords';
 import type { Standing } from '../../types/standing';
 import { pendingStanding } from './standing/pendingStanding';

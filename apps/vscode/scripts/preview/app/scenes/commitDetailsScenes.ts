@@ -1,13 +1,13 @@
-import { HOSTILE_TEXTS } from '@plumbline/core/src/__tests__/helpers/hostileTexts';
+import { HOSTILE_TEXTS } from '@plumbline/tools/src/__tests__/helpers/hostileTexts';
 import {
   CIRCUMSTANCE_TRACES,
   GRADE_TRACES,
 } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import type {
   PullDetail,
   PullTrace,
-} from '@plumbline/core/src/tools/pr-trace/types/pullTrace';
+} from '@plumbline/tools/src/pr-trace/types/pullTrace';
 import { NOW, OWN_EMAIL } from '../world/cast';
 import {
   LOST_PICTURE,

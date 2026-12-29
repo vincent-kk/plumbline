@@ -1,5 +1,5 @@
-import { ROW_FLAG, type GraphPiece } from '@plumbline/core/features/graph/data';
-import type { Sha } from '@plumbline/core/tools/git';
+import { ROW_FLAG, type GraphPiece } from '@plumbline/features/graph/data';
+import type { Sha } from '@plumbline/tools/git';
 import { createIdStore } from './createIdStore';
 
 /** One row, as far as the host needs it. */

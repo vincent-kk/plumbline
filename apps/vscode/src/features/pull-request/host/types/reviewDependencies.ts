@@ -1,4 +1,4 @@
-import type { GitError, Result, Sha } from '@plumbline/core/tools/git';
+import type { GitError, Result, Sha } from '@plumbline/tools/git';
 import type {
   Candidates,
   GithubClient,
@@ -8,10 +8,10 @@ import type {
   PullList,
   PullListKind,
   readPullUrl,
-} from '@plumbline/core/tools/github';
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
+} from '@plumbline/tools/github';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
 import type { FilesView } from '#vscode/tools/page-kit';
-import type { Html } from '@plumbline/core/tools/safe-text';
+import type { Html } from '@plumbline/tools/safe-text';
 import type {
   AskedPull,
   ChangedFile,
@@ -19,8 +19,8 @@ import type {
   LineRange,
   openPullDiff,
   PullDiffFailure,
-} from '@plumbline/core/features/pull-request/diff';
-import type { ListedCommit, RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/features/pull-request/diff';
+import type { ListedCommit, RepoWorktree } from '@plumbline/tools/repo';
 import type * as vscode from 'vscode';
 import type { Checkout } from './checkout';
 import type { Comparison, Filter } from './review';

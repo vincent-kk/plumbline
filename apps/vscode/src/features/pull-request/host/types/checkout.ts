@@ -1,10 +1,10 @@
-import type { GitError, Result, Sha } from '@plumbline/core/tools/git';
-import type { PullFacts } from '@plumbline/core/tools/github';
-import type { CheckedOut, RepoWorktree } from '@plumbline/core/tools/repo';
+import type { GitError, Result, Sha } from '@plumbline/tools/git';
+import type { PullFacts } from '@plumbline/tools/github';
+import type { CheckedOut, RepoWorktree } from '@plumbline/tools/repo';
 import type {
   AskedPull,
   PullDiffFailure,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import type { REVIEW_TEXT } from '../constants/presentation';
 
 /** Where a press on the button goes. */

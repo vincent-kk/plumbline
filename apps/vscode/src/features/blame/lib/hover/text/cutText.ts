@@ -1,4 +1,4 @@
-import { ELLIPSIS } from '@plumbline/core/tools/safe-text';
+import { ELLIPSIS } from '@plumbline/tools/safe-text';
 import { keepText } from './keepText';
 import { textWidth } from './textWidth';
 

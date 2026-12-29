@@ -1,4 +1,4 @@
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 
 /**
  * A repository on `main` with a branch `topic` that follows `o/topic`, and somebody else who pushes there. Both have a line

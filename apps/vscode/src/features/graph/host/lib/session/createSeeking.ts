@@ -1,5 +1,5 @@
-import type { CommitPlace } from '@plumbline/core/features/graph/data';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { CommitPlace } from '@plumbline/features/graph/data';
+import type { Sha } from '@plumbline/tools/git';
 import type { GraphState, HostMessage, SeekEnd } from '../../types/hostMessage';
 import type { HeldGraph } from '../graph/createHeldGraph';
 

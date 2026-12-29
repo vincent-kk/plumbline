@@ -1,5 +1,5 @@
 import type { Uri } from 'vscode';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { ChangedFile } from '../../types/changedFile';
 import type { PageRange, PageWay } from '../../types/filePage';
 import type { Span } from './changeSides';

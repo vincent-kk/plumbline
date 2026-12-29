@@ -4,9 +4,9 @@
 import * as assert from 'node:assert/strict';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
-import { fakeGithub } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
+import { fakeGithub } from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { pullAnswers, type SaidPull } from './pullAnswers';
 import {
   documentOf,

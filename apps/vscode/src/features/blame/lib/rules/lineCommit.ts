@@ -1,5 +1,5 @@
-import { type FileBlame, lineGroup } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+import { type FileBlame, lineGroup } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 
 /**
  * Finds the commit of a line in a table whose groups are in final line order.

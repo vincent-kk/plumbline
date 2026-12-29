@@ -2,7 +2,7 @@ import type { DocumentRecord } from '../../types/documentRecord';
 import type { Blame } from '../../types/blame';
 import type { BlameDependencies } from '../../types/blameDependencies';
 import { openFileAtCommit } from './openFileAtCommit';
-import { isUncommitted } from '@plumbline/core/tools/blame-engine';
+import { isUncommitted } from '@plumbline/tools/blame-engine';
 import { openPreviousChange } from './openPreviousChange';
 import { openUncommittedChange } from './openUncommittedChange';
 import { resolveCommitted } from './resolveCommitted';

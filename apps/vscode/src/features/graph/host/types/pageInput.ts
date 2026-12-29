@@ -1,8 +1,8 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/features/graph/actions';
+import type { Sha } from '@plumbline/tools/git';
 
 /** An operation that needs nothing but its name. */
 type None = Readonly<Record<never, never>>;

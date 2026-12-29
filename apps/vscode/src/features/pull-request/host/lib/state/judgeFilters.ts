@@ -1,7 +1,7 @@
 import type {
   ChangedFile,
   CommentJudge,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import type {
   Comparison,
   FilterOutcome,

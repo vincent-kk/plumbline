@@ -1,6 +1,6 @@
 // filid:contract AC-graph-host-opening
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { FIRST_COLUMNS, FIRST_FILTERS, FIRST_FORM } from '../constants/choices';
 import { LIMITS } from '../constants/limits';
 import { pageFixture } from './helpers/pageFixture';

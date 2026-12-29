@@ -1,6 +1,6 @@
-import type { Operations } from '@plumbline/core/features/graph/actions';
+import type { Operations } from '@plumbline/features/graph/actions';
 import type { OutcomeButton } from '#vscode/features/graph/view/types/outcome';
-import { cleanName } from '@plumbline/core/tools/safe-text';
+import { cleanName } from '@plumbline/tools/safe-text';
 import { named } from '../../words/named';
 import type { Told } from '../doneTexts';
 

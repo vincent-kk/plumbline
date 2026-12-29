@@ -2,8 +2,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { resetHost } from '#vscode/__tests__/helpers/fakeVscode';
-import type { OpenedPull } from '@plumbline/core/tools/github';
-import type { CheckedOut, RepoWorktree } from '@plumbline/core/tools/repo';
+import type { OpenedPull } from '@plumbline/tools/github';
+import type { CheckedOut, RepoWorktree } from '@plumbline/tools/repo';
 import type {
   Checkout,
   CheckoutEnd,

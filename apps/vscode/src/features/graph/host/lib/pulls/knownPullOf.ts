@@ -1,4 +1,4 @@
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { canLookUp } from '#vscode/tools/pull-words';
 import type { KnownPull } from '../../types/hostMessage';
 

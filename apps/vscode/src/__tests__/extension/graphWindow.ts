@@ -4,7 +4,7 @@ import * as assert from 'node:assert/strict';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { checkRemoteWork } from './graphCheck/checkRemoteWork';
 import { openGraph, until, type Message } from './graphCheck/openGraph';
 import { numbered, open, pause } from './windowHelpers';

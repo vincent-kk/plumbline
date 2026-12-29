@@ -1,6 +1,6 @@
-import type { Sha } from '@plumbline/core/tools/git';
-import type { ApiHost } from '@plumbline/core/tools/github';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { ApiHost } from '@plumbline/tools/github';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { PICTURE_LIMITS } from '../constants/loading';
 import { authorFigure } from './draw/authorFigure';
 import { framedImage } from './draw/framedImage';

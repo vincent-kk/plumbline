@@ -1,6 +1,6 @@
 import type * as vscode from 'vscode';
-import { GIT_SUBCOMMAND } from '@plumbline/core/tools/git';
-import { readCheckedOut, type RepoWorktree } from '@plumbline/core/tools/repo';
+import { GIT_SUBCOMMAND } from '@plumbline/tools/git';
+import { readCheckedOut, type RepoWorktree } from '@plumbline/tools/repo';
 import type { Checkout, CheckoutDeps } from '../../types/checkout';
 import { goBack } from './checkout/goBack';
 import { goToPull } from './checkout/goToPull';

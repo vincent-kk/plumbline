@@ -1,4 +1,4 @@
-import { repositoryName } from '@plumbline/core/tools/github';
+import { repositoryName } from '@plumbline/tools/github';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import type { Place } from '../../types/review';
 import type { ReviewDependencies } from '../../types/reviewDependencies';

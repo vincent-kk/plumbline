@@ -4,11 +4,11 @@
 
 Shows the commits of a repository as a graph and changes the repository from there. It is one product of four parts:
 `data` reads, `actions` changes, `host` stands behind the page, and `view` draws it. The first two need no editor and are in
-`packages/core/src/features/graph/`.
+`packages/features/src/graph/`.
 
 ## Always do
 
-- Give out only what `extension` needs to make the tab of the graph; it takes the operations from core itself. The parts are the
+- Give out only what `extension` needs to make the tab of the graph; it takes the operations from `packages/features` itself. The parts are the
   matter of the graph alone, and use each other by their own entry points.
 
 ## Ask first

@@ -1,5 +1,5 @@
-import type { GitError, Result, Sha } from '@plumbline/core/tools/git';
-import type { RepoLocator, RepoWorktree } from '@plumbline/core/tools/repo';
+import type { GitError, Result, Sha } from '@plumbline/tools/git';
+import type { RepoLocator, RepoWorktree } from '@plumbline/tools/repo';
 
 /** How a document is read. */
 interface ReadPermit {

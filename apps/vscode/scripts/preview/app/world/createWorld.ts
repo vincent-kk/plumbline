@@ -5,11 +5,11 @@ import type {
   CommitFile,
   FileHistory,
   LineHistory,
-} from '@plumbline/core/tools/blame-engine/history';
+} from '@plumbline/tools/blame-engine/history';
 import { LINE_HISTORY_LIMIT } from '#vscode/tools/commit-facts/constants/historyLimit';
 import { withPictures } from '#vscode/extension/lib/github/withPictures';
 import type { LensDependencies } from '#vscode/extension/types/lensDependencies';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import {
   COMMANDS,
   CODE_LENS_COMMANDS,

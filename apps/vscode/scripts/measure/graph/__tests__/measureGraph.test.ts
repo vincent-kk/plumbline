@@ -5,8 +5,8 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { temporaryEnvironment } from '@plumbline/core/src/__tests__/helpers/temporaryEnvironment';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { temporaryEnvironment } from '@plumbline/tools/src/__tests__/helpers/temporaryEnvironment';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 
 const RUNNER = path.join(__dirname, '../../runMeasure.mjs');
 const TOOL = path.join(__dirname, '../measureGraph.ts');

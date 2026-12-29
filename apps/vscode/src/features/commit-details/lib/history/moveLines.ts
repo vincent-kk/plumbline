@@ -1,4 +1,4 @@
-import type { LineEdit } from '@plumbline/core/tools/blame-engine';
+import type { LineEdit } from '@plumbline/tools/blame-engine';
 import type { FunctionLink } from '#vscode/features/blame';
 
 /** The first and the last line of something in a document, counted from 0. */

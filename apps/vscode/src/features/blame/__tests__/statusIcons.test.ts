@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import { GIT_UNUSABLE } from '@plumbline/core/tools/git/constants/unusableGit';
+import { GIT_UNUSABLE } from '@plumbline/tools/git/constants/unusableGit';
 import { CODE_LENS_TEXT } from '#vscode/features/code-lens/constants/codeLens';
 import { COMMIT_ACTS } from '#vscode/tools/commit-facts/constants/commitActs';
 import { COMMIT_TEXT } from '#vscode/tools/commit-facts/constants/commitText';
@@ -14,10 +14,10 @@ import { SIDE_BAR } from '#vscode/features/commit-details/constants/presentation
 import { BLAME_DEFERRED_CONTEXT_KEY } from '../constants/contextKeys';
 import { showFileHistory } from '../lib/commands/showFileHistory';
 import { createFileBlameLens } from '../lib/fileBlame/createFileBlameLens';
-import { escapeIcons } from '@plumbline/core/src/tools/safe-text/lib/icons/escapeIcons';
-import { statusLine } from '@plumbline/core/src/tools/safe-text/lib/icons/statusLine';
+import { escapeIcons } from '@plumbline/tools/src/safe-text/lib/icons/escapeIcons';
+import { statusLine } from '@plumbline/tools/src/safe-text/lib/icons/statusLine';
 import { lineCommit } from '../lib/rules/lineCommit';
-import { lineGroup } from '@plumbline/core/src/tools/blame-engine/lib/lineGroup';
+import { lineGroup } from '@plumbline/tools/src/blame-engine/lib/lineGroup';
 import {
   fakeDependencies,
   WORKTREE,

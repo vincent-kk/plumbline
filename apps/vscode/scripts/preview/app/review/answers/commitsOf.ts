@@ -1,4 +1,4 @@
-import type { ListedCommit } from '@plumbline/core/tools/repo';
+import type { ListedCommit } from '@plumbline/tools/repo';
 import type { MadeUpPull } from '../madeUpPull';
 
 const DAY_SECONDS = 86_400;

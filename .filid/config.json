@@ -33,11 +33,14 @@
   },
   "resolution": {
     "aliases": [
-      { "from": "#core/*", "to": "packages/core/src/*" },
+      { "from": "#tools/*", "to": "packages/tools/src/*" },
+      { "from": "#features/*", "to": "packages/features/src/*" },
       { "from": "#vscode/*", "to": "apps/vscode/src/*" },
       { "from": "#cli/*", "to": "apps/cli/src/*" },
-      { "from": "@plumbline/core/src/*", "to": "packages/core/src/*" },
-      { "from": "@plumbline/core/*", "to": "packages/core/src/*" }
+      { "from": "@plumbline/tools/src/*", "to": "packages/tools/src/*" },
+      { "from": "@plumbline/tools/*", "to": "packages/tools/src/*" },
+      { "from": "@plumbline/features/src/*", "to": "packages/features/src/*" },
+      { "from": "@plumbline/features/*", "to": "packages/features/src/*" }
     ]
   },
   "rules": {},

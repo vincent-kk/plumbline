@@ -1,4 +1,4 @@
-import { cleanName } from '@plumbline/core/tools/safe-text';
+import { cleanName } from '@plumbline/tools/safe-text';
 import type { RefLabel } from '../../types/refLabel';
 import { element, icon } from '#vscode/tools/page-kit/elements';
 

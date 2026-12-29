@@ -1,6 +1,6 @@
 import * as esbuild from 'esbuild';
 import * as path from 'node:path';
-import { coreBeside } from '../../bundling/coreBeside.mjs';
+import { packagesBeside } from '../../bundling/packagesBeside.mjs';
 
 const ROOT = path.join(import.meta.dirname, '../../../..');
 
@@ -35,7 +35,7 @@ export async function bundleMeasured(source, entry, { format, measured = {} }) {
       : [path.join(ROOT, 'scripts/preview/app/shims/buffer.ts')],
     logLevel: 'warning',
     plugins: [
-      coreBeside(source),
+      packagesBeside(source),
       {
         name: 'measured',
         setup: (build) => {

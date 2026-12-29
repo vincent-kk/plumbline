@@ -1,6 +1,6 @@
-import type { PullTracer } from '@plumbline/core/tools/pr-trace';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { PullTracer } from '@plumbline/tools/pr-trace';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** What a view tells beside its commits. */
 export type ShownDetails = NonNullable<Parameters<PullTracer['watch']>[3]>;

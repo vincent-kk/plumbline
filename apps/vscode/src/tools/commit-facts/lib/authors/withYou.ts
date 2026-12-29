@@ -1,4 +1,4 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { ownName } from './ownName';
 
 /**

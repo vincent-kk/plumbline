@@ -11,7 +11,7 @@
 ## API Contracts
 
 - `source-rules/` judges the source of all packages at once. A rule that each package held for itself would say nothing of a new
-  package, and what crosses two of them, such as an entry point of core and its users, belongs to neither.
+  package, and what crosses two of them, such as an entry point of `packages/tools` and its users, belongs to neither.
 - One run of Vitest at the top has the tests of all packages. A run for each package would bring its own workers, and together they
   would take more of the machine than `vitest.config.ts` allows.
 
@@ -20,7 +20,7 @@
 ### AC-scripts-process-starts — what starts a process
 
 - In product code only `startChild.ts` of `tools/platform` imports `child_process` for more than its types, and only the three files that
-  `packages/core/src/INTENT.md` names take `startChild`.
+  `packages/tools/src/INTENT.md` names take `startChild`.
 
 ### AC-scripts-system-knowledge — what knows the system
 
@@ -29,9 +29,9 @@
 
 ### AC-scripts-entry-points — what the entry points export
 
-- Every name of every entry point under `tools/` and `features/` is imported or passed on by
+- Every name of every entry point in `packages`, and under `tools/` and `features/` of the extension, is imported or passed on by
   product code outside its module.
-- Every entry point has its name in the `imports` of its package, every one that core lists in `exports` is used by a product, and every
+- Every entry point has its name in the `imports` of its package, every one that is listed in `exports` is used by another package, and every
   import is found. A folder without a name would be missed by this very test.
 
 ### AC-scripts-patterns — regular expressions
@@ -43,8 +43,8 @@
 
 ### AC-scripts-versions — the versions of the packages
 
-- The products have one version, which `fixed` of the changesets holds together, and core stays at 0.0.0. Each product has core in
-  `devDependencies` alone: what is published would else name a package that nobody can install.
+- The products have one version, which `fixed` of the changesets holds together, and what is in `packages` stays at 0.0.0. Each product
+  has that in `devDependencies` alone: what is published would else name a package that nobody can install.
 
 ### AC-scripts-left-out-way — the one way to leave a test out
 

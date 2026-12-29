@@ -1,10 +1,10 @@
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
 import {
   fakeGithub,
   type FakeAnswer,
   type SeenRequest,
-} from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+} from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 
 /** What a rehearsal can meet. */
 export const REHEARSALS = [

@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import { pageFixture } from '#vscode/features/graph/host/__tests__/helpers/pageFixture';
 import { ROW_HEIGHT } from '#vscode/features/graph/view/constants/sizes';
-import type { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import type { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createGraphPage } from '../../createGraphPage';
 import { FAKE_BROWSER, FakeElement } from './fakePage';
 

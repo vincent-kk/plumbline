@@ -55,7 +55,8 @@ export default defineConfig({
       createLeftOutReport((line) => console.log(line)),
     ],
     projects: [
-      project('core', 'packages/core', 'src/**/__tests__/**/*.test.ts'),
+      project('tools', 'packages/tools', 'src/**/__tests__/**/*.test.ts'),
+      project('features', 'packages/features', 'src/**/__tests__/**/*.test.ts'),
       project('cli', 'apps/cli', 'src/**/__tests__/**/*.test.ts'),
       project(
         'vscode',

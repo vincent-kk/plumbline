@@ -1,6 +1,6 @@
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { LIMITS } from '../../constants/limits';
 import type { HostMessage } from '../../types/hostMessage';
 import type { HeldGraph } from '../graph/createHeldGraph';

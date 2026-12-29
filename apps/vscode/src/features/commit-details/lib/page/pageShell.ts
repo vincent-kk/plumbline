@@ -10,7 +10,7 @@ import {
   styleAddress,
   type Html,
   type PolicyPlaces,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { PAGE_SCRIPT } from '../../constants/pageScript';
 import { PAGE_STYLE } from '../../piece/constants/pageStyle';
 

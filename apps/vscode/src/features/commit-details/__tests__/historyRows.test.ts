@@ -8,10 +8,10 @@ import {
 import {
   growthOf,
   TOO_FAST,
-} from '@plumbline/core/src/__tests__/helpers/growthOf';
+} from '@plumbline/tools/src/__tests__/helpers/growthOf';
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
 import { GRADE_TRACES } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
 import { createHistoryActs } from '../lib/history/createHistoryActs';
 import type { HistoryView } from '../lib/history/createHistoryView';
 import { historyItem } from '../lib/history/historyItem';

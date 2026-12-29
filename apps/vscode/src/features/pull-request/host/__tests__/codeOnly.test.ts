@@ -12,7 +12,7 @@ import * as vscode from 'vscode';
 import type {
   CommentJudge,
   WithoutComments,
-} from '@plumbline/core/features/pull-request/diff';
+} from '@plumbline/features/pull-request/diff';
 import { resetHost } from '#vscode/__tests__/helpers/fakeVscode';
 import { comparisonTabs } from './helpers/comparisonTabs';
 import { changed, diffOf, HEAD, reviewSetup } from './helpers/reviewSetup';

@@ -1,7 +1,7 @@
 // filid:contract AC-extension-function-history
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameAnswer } from '@plumbline/core/tools/blame-engine';
+import type { BlameAnswer } from '@plumbline/tools/blame-engine';
 import { createLenses } from '#vscode/extension/lib/lenses/createLenses';
 import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';
 import {

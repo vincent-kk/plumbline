@@ -1,4 +1,4 @@
-import type { OpenedPull, ViewedMark } from '@plumbline/core/tools/github';
+import type { OpenedPull, ViewedMark } from '@plumbline/tools/github';
 import type { UnsentComment } from '../../types/unsent';
 import { withoutTwice, type SentThread } from '../comments/withoutTwice';
 import { wordsOf } from '../comments/wordsOf';

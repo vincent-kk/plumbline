@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import { type BlameGroup, lineGroup } from '@plumbline/core/tools/blame-engine';
+import { type BlameGroup, lineGroup } from '@plumbline/tools/blame-engine';
 import type { DocumentRecord } from '../../types/documentRecord';
 import { countedLines } from '../documents/utils/countedLines';
 import { blameState } from './blameState';

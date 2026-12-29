@@ -1,6 +1,6 @@
-import type { ChangeCounts } from '@plumbline/core/features/pull-request/diff';
-import { cleanText } from '@plumbline/core/tools/safe-text';
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import type { ChangeCounts } from '@plumbline/features/pull-request/diff';
+import { cleanText } from '@plumbline/tools/safe-text';
+import type { OpenedPull } from '@plumbline/tools/github';
 import { REVIEW_TEXT } from '#vscode/features/pull-request/host/constants/presentation';
 import type { OpenState } from '#vscode/features/pull-request/host/types/review';
 import type { Unsent } from '#vscode/features/pull-request/host/types/unsent';

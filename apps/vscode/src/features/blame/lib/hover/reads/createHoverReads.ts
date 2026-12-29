@@ -1,10 +1,10 @@
 import type {
   LineDiff,
   LineOrigin,
-} from '@plumbline/core/tools/blame-engine/history';
+} from '@plumbline/tools/blame-engine/history';
 import { POLICY } from '#vscode/features/blame/constants/policy';
 import type { BlameDependencies } from '#vscode/features/blame/types/blameDependencies';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import {
   type CommitReader,
   type CommitReads,

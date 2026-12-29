@@ -5,7 +5,7 @@ import {
   FILE_SCHEME,
   type RepoLocator,
   type RepoWorktree,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import { folderProbes } from '../repositories/folderProbes';
 
 /** One that was deleted since is still known to the locator. */

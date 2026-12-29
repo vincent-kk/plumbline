@@ -1,11 +1,11 @@
 // filid:contract AC-extension-picture-requests
 import { beforeEach, expect, it, vi } from 'vitest';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
 import { WORKTREE } from '#vscode/__tests__/helpers/fakeDependencies';
 import { authorFigure } from '#vscode/tools/author-pictures/lib/draw/authorFigure';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import { requestBytes } from '@plumbline/core/tools/https-request';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import { requestBytes } from '@plumbline/tools/https-request';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { createPullRequests } from '../lib/github/createPullRequests';
 
 const tracer = vi.hoisted(() => ({
@@ -17,7 +17,7 @@ vi.mock('vscode', () => ({
     onDidChangeSessions: () => ({ dispose: () => undefined }),
   },
 }));
-vi.mock('@plumbline/core/tools/pr-trace', () => ({
+vi.mock('@plumbline/tools/pr-trace', () => ({
   createPullTracer: ({ onChange }: { onChange: typeof tracer.change }) => {
     tracer.change = onChange;
     return {
@@ -29,7 +29,7 @@ vi.mock('@plumbline/core/tools/pr-trace', () => ({
     };
   },
 }));
-vi.mock('@plumbline/core/tools/https-request', async (original) => ({
+vi.mock('@plumbline/tools/https-request', async (original) => ({
   ...(await original<object>()),
   requestBytes: vi.fn(),
 }));

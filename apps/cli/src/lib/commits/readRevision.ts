@@ -1,5 +1,5 @@
-import type { Result, Sha } from '@plumbline/core/tools/git';
-import { resolveCommit, type RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Result, Sha } from '@plumbline/tools/git';
+import { resolveCommit, type RepoWorktree } from '@plumbline/tools/repo';
 import type { Session } from '../../types/session';
 import { failureOf } from '../failures/failureOf';
 

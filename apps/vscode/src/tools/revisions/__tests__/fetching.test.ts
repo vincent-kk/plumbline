@@ -6,11 +6,11 @@ import * as vscode from 'vscode';
 import {
   createRevisionFileReader,
   readCommitPatch,
-} from '@plumbline/core/tools/blame-engine/history';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
+} from '@plumbline/tools/blame-engine/history';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
 import { fire, resetHost } from '#vscode/__tests__/helpers/fakeVscode';
-import { gitPath } from '@plumbline/core/src/__tests__/helpers/gitPath';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { gitPath } from '@plumbline/tools/src/__tests__/helpers/gitPath';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { REVISION_KIND } from '../constants/revisionKinds';
 import { createRevisionProvider } from '../lib/documents/createRevisionProvider';
 import { permitFetch } from '../lib/documents/permitFetch';

@@ -1,9 +1,6 @@
-import {
-  BLAME_ERROR,
-  type BlameError,
-} from '@plumbline/core/tools/blame-engine';
-import { GIT_ERROR, type GitError } from '@plumbline/core/tools/git';
-import { KEY_ERROR } from '@plumbline/core/tools/key-memory';
+import { BLAME_ERROR, type BlameError } from '@plumbline/tools/blame-engine';
+import { GIT_ERROR, type GitError } from '@plumbline/tools/git';
+import { KEY_ERROR } from '@plumbline/tools/key-memory';
 import { PRESENTATION } from '../../constants/presentation';
 
 /** A status bar text, the reason shown in its tooltip, and its built-in codicon. */

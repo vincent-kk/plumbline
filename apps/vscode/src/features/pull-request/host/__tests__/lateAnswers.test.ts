@@ -1,6 +1,6 @@
 // filid:contract AC-pr-review-late-answers
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import type { OpenedPull } from '@plumbline/tools/github';
 import {
   changed,
   diffOf,

@@ -6,8 +6,8 @@ import {
   type BlameError,
   type BlameGroup,
   type CommitBlame,
-} from '@plumbline/core/tools/blame-engine';
-import type { Result } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/blame-engine';
+import type { Result } from '@plumbline/tools/git';
 import { BEFORE, CAST } from './cast';
 import type { World } from './world';
 

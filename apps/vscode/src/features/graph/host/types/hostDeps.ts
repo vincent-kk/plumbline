@@ -1,22 +1,17 @@
 import type { Memento } from 'vscode';
-import type { CommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import type { CommitPieces } from '#vscode/features/commit-details';
 import type { PullRequests } from '#vscode/tools/pull-words';
 import type { FilesView } from '#vscode/tools/page-kit';
-import type { GraphActions } from '@plumbline/core/features/graph/actions';
-import type {
-  GitError,
-  GitRunner,
-  Result,
-  Sha,
-} from '@plumbline/core/tools/git';
-import type { SystemKind } from '@plumbline/core/tools/platform';
+import type { GraphActions } from '@plumbline/features/graph/actions';
+import type { GitError, GitRunner, Result, Sha } from '@plumbline/tools/git';
+import type { SystemKind } from '@plumbline/tools/platform';
 import type {
   RepoChange,
   RepoWorktree,
   WorktreeWatch,
-} from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/repo';
 import type { Note, NoteAct } from './note';
 
 /** What the host has VS Code do. */

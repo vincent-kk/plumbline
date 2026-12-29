@@ -1,6 +1,6 @@
 import { COMMIT_TEXT } from '#vscode/tools/commit-facts';
 import { formatRelativeTime } from '#vscode/tools/time-words';
-import { keepIconSpace, statusLine } from '@plumbline/core/tools/safe-text';
+import { keepIconSpace, statusLine } from '@plumbline/tools/safe-text';
 import type { SymbolSummary } from './symbolSummary';
 
 /**

@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { AskedChoices, AskedInputs } from '../../types/asked';
 import type { Confirmation } from '../../types/confirmation';
 import type { NameOf } from '../../types/nameOf';

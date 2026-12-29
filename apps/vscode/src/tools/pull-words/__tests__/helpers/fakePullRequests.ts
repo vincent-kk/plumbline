@@ -1,6 +1,6 @@
-import type { Sha } from '@plumbline/core/tools/git';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { PullRequests } from '../../types/pullRequests';
 
 /** Pull requests that know what the test puts in `traces`, and record every call. */

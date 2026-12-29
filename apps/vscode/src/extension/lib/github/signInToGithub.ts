@@ -1,8 +1,5 @@
 import * as vscode from 'vscode';
-import {
-  registeredHosts,
-  type GithubClient,
-} from '@plumbline/core/tools/github';
+import { registeredHosts, type GithubClient } from '@plumbline/tools/github';
 import { COMMAND_TEXT } from '../../constants/commands';
 import { PUBLIC_HOST } from '../../constants/github';
 import { apiHostOf } from './apiHostOf';

@@ -1,8 +1,8 @@
 // filid:contract AC-pr-review-comment-places
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { LineRange } from '@plumbline/core/features/pull-request/diff';
-import { stripComments } from '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/stripComments';
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { LineRange } from '@plumbline/features/pull-request/diff';
+import { stripComments } from '@plumbline/features/src/pull-request/diff/lib/comments/compiler/stripComments';
+import type { PullThread } from '@plumbline/tools/github';
 import { changed, HEAD } from './helpers/reviewSetup';
 import { createComments } from '../lib/comments/createComments';
 import { boxesFixture } from './helpers/boxesFixture';

@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { CommitActName } from '#vscode/features/commit-details';
 import type { GraphColumns, GraphFilters, GraphForm } from './graphForm';
 import type { Note } from './note';

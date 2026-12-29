@@ -1,7 +1,7 @@
 import { performance } from 'node:perf_hooks';
 import { symbolCommits } from '#vscode/features/code-lens/lib/symbolCommits';
 import { symbolSummary } from '#vscode/features/code-lens/lib/symbolSummary';
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { spread } from '../spread';
 import { commitAt, madeUpTable } from './madeUpTable';
 

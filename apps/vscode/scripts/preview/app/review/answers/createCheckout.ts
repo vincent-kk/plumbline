@@ -3,7 +3,7 @@ import type {
   CheckoutEnd,
   PlaceBefore,
 } from '#vscode/features/pull-request/host/types/checkout';
-import type { CheckedOut } from '@plumbline/core/tools/repo';
+import type { CheckedOut } from '@plumbline/tools/repo';
 import type { ReviewCase } from '../reviewCase';
 
 /** What git says when it would write over a change. */

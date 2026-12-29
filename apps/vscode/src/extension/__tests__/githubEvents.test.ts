@@ -1,7 +1,7 @@
 // filid:contract AC-extension-github-events
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
 import { createPullRequests } from '../lib/github/createPullRequests';
 import { concernsGithub } from '../lib/settings/concernsGithub';
 
@@ -23,7 +23,7 @@ vi.mock('vscode', () => ({
     showInformationMessage: () => undefined,
   },
 }));
-vi.mock('@plumbline/core/tools/github', async (original) => ({
+vi.mock('@plumbline/tools/github', async (original) => ({
   ...(await original<object>()),
   createGithubClient: () => ({
     sessionsChanged: () => seen.calls.push('sessions'),
@@ -36,7 +36,7 @@ vi.mock('@plumbline/core/tools/github', async (original) => ({
     dispose: () => undefined,
   }),
 }));
-vi.mock('@plumbline/core/tools/pr-trace', () => ({
+vi.mock('@plumbline/tools/pr-trace', () => ({
   createPullTracer: () => ({
     forget: () => seen.calls.push('answers'),
     dispose: () => undefined,

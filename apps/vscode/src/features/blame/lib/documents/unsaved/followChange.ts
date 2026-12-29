@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import { BLAME_SOURCE } from '@plumbline/core/tools/blame-engine';
+import { BLAME_SOURCE } from '@plumbline/tools/blame-engine';
 import { POLICY } from '#vscode/features/blame/constants/policy';
 import type { TextChange } from '../../edits/toLineEdits';
 import type { StoreContext } from '../types/storeContext';

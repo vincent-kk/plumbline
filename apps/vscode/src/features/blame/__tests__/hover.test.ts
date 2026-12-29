@@ -1,10 +1,10 @@
 // filid:contract AC-blame-view-hover
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameGroup } from '@plumbline/core/tools/blame-engine';
+import type { BlameGroup } from '@plumbline/tools/blame-engine';
 import type { FileBlameStyle } from '../constants/fileBlame';
 import { createBlameAlone } from './helpers/createBlameAlone';
-import type { LineOrigin } from '@plumbline/core/tools/blame-engine/history';
+import type { LineOrigin } from '@plumbline/tools/blame-engine/history';
 import {
   answerOf,
   fakeDependencies,

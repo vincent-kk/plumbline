@@ -1,4 +1,4 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { REVIEW_TEXT } from '../../constants/presentation';
 import type { CheckoutEnd } from '../../types/checkout';
 import type { Told } from '../../types/toPage';

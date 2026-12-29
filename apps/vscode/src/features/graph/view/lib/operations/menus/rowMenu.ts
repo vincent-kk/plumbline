@@ -1,4 +1,4 @@
-import { ROW_FLAG } from '@plumbline/core/features/graph/data/constants/rowFlag';
+import { ROW_FLAG } from '@plumbline/features/graph/data/constants/rowFlag';
 import type { MenuItem } from '#vscode/features/graph/view/types/menuItem';
 import type {
   CompareNeeds,

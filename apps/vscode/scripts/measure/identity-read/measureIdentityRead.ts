@@ -1,5 +1,5 @@
 // Measurement of names and summaries: the cost of reading author names and commit summaries when they are shown instead of cached.
-// Every measured git process goes through the invocation layer of packages/core/src/tools/git. The setup steps
+// Every measured git process goes through the invocation layer of packages/tools/src/git. The setup steps
 // (`clone` and writing `mailmap.file`) are the one exception: the layer does not offer
 // them (card git-10), so setupGit starts git directly for those.
 // Usage: node scripts/measure/runMeasure.mjs scripts/measure/identity-read/measureIdentityRead.ts \
@@ -11,8 +11,8 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { createGitRunner } from '@plumbline/core/tools/git';
-import type { RunOptions } from '@plumbline/core/src/tools/git/types/gitRunner';
+import { createGitRunner } from '@plumbline/tools/git';
+import type { RunOptions } from '@plumbline/tools/src/git/types/gitRunner';
 
 type GraphState = 'none' | 'graph' | 'bloom';
 type Command = 'log' | 'cat-file';

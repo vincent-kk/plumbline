@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { Verdict } from './toPage';
 
 /** The pull request that unsent work belongs to, and the user who did it. */

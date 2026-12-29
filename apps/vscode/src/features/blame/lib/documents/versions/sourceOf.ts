@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import { FILE_SCHEME } from '@plumbline/core/tools/repo';
+import { FILE_SCHEME } from '@plumbline/tools/repo';
 import { shownFile } from '#vscode/tools/revisions';
 import { GIT_SCHEME } from '#vscode/features/blame/constants/fileSelector';
 import type { DocumentSource } from '#vscode/features/blame/types/documentSource';

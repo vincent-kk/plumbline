@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
-import { isUncommitted } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { LocatedFile } from '@plumbline/core/tools/repo';
+import { isUncommitted } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
+import type { LocatedFile } from '@plumbline/tools/repo';
 import { PRESENTATION } from '../../constants/presentation';
 import type { DocumentRecord } from '../../types/documentRecord';
 import type { BlameDependencies } from '../../types/blameDependencies';

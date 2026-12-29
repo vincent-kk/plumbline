@@ -1,8 +1,8 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { namedCommitIds } from '#vscode/tools/commit-facts/lib/message/namedCommitIds';
 import type { CommitSources } from '#vscode/tools/commit-facts/types/commitHistory';
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { COMMIT_READS } from '#vscode/tools/commit-facts/constants/commitReads';
 import type { ReadOptions } from './createKeptReads';
 import { valueOf } from './valueOf';

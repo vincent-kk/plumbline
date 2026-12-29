@@ -1,7 +1,7 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
-import type { CommitFiles } from '@plumbline/core/tools/blame-engine/history';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
+import type { CommitFiles } from '@plumbline/tools/blame-engine/history';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
+import type { Sha } from '@plumbline/tools/git';
 import type { CommitSubject } from './subject';
 
 /** What is known of the commit that is shown; what could not be read is missing. */

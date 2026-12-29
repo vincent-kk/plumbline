@@ -1,11 +1,11 @@
 // filid:contract AC-graph-view-real
-import { actionsFixture } from '@plumbline/core/src/features/graph/actions/__tests__/helpers/actionsFixture';
+import { actionsFixture } from '@plumbline/features/src/graph/actions/__tests__/helpers/actionsFixture';
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { PageChoices } from '#vscode/features/graph/host';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { CONFIRMATIONS } from '../lib/operations/confirmations';
 import { noteOf } from '../lib/operations/noteOf';

@@ -1,6 +1,6 @@
 import { describe, expect } from 'vitest';
-import { inTerminal } from '@plumbline/core/src/__tests__/helpers/inTerminal';
-import { needs } from '@plumbline/core/src/__tests__/helpers/needs';
+import { inTerminal } from '@plumbline/tools/src/__tests__/helpers/inTerminal';
+import { needs } from '@plumbline/tools/src/__tests__/helpers/needs';
 
 describe('writes started from a terminal', () => {
   needs('terminal').it(

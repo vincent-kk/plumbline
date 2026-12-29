@@ -1,4 +1,4 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import type { FileNode, FilesView } from '../types/fileNode';
 
 /** Makes a label of a name; one of line ends alone would leave the row empty. */

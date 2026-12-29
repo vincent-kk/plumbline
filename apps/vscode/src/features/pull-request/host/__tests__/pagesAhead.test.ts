@@ -1,10 +1,6 @@
 // filid:contract AC-pr-review-pages-ahead
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type {
-  PullNext,
-  PullPieces,
-  PullThread,
-} from '@plumbline/core/tools/github';
+import type { PullNext, PullPieces, PullThread } from '@plumbline/tools/github';
 import { createPagesAhead } from '../lib/state/pages/createPagesAhead';
 import type { ReviewDependencies } from '../types/reviewDependencies';
 import {

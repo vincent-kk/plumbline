@@ -8,12 +8,12 @@
 // `--rehearse` uses a fake `gh` and a fake server on this machine instead. It prints numbers only: no token, no account
 // and no answer text.
 import { performance } from 'node:perf_hooks';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
-import { fakeGithub } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
+import { fakeGithub } from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 import {
   createGithubClient,
   type GithubRepository,
-} from '@plumbline/core/tools/github';
+} from '@plumbline/tools/github';
 import { abortOnSignals } from './abortOnSignals';
 import { ownGh } from './ownGh';
 

@@ -2,8 +2,8 @@ import * as vscode from 'vscode';
 import type {
   ChangedFile,
   LineRange,
-} from '@plumbline/core/features/pull-request/diff';
-import type { PullThread } from '@plumbline/core/tools/github';
+} from '@plumbline/features/pull-request/diff';
+import type { PullThread } from '@plumbline/tools/github';
 import { wholeTitle } from '#vscode/tools/revisions';
 import { KEPT } from '../../constants/kept';
 import { REVIEW_TEXT } from '../../constants/presentation';

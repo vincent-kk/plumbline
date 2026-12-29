@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { PageMessage } from '../../types/pageMessage';
 import { CHOICE_READERS } from './choiceReaders';
 import { FIELD, SAID } from './fields';

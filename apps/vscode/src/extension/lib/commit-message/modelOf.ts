@@ -1,11 +1,11 @@
-import { usualPlaces, type SystemKind } from '@plumbline/core/tools/platform';
+import { usualPlaces, type SystemKind } from '@plumbline/tools/platform';
 import {
   createAnthropicModel,
   createClaudeModel,
   createCodexModel,
   createOpenaiModel,
   type TextModel,
-} from '@plumbline/core/tools/text-model';
+} from '@plumbline/tools/text-model';
 import { PROVIDER } from '../../constants/commitMessage';
 import type {
   MessageSettings,

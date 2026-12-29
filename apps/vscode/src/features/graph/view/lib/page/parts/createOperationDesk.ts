@@ -1,4 +1,4 @@
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import type { HostMessage } from '#vscode/features/graph/host';
 import { OPERATION_NAMES } from '#vscode/features/graph/view/constants/operationNames';
 import type { AskedOrder } from '#vscode/features/graph/view/types/asked';

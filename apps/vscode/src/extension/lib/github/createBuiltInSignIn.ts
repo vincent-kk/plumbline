@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { BuiltInSignIn } from '@plumbline/core/tools/github';
+import type { BuiltInSignIn } from '@plumbline/tools/github';
 import {
   ENTERPRISE_SERVER_SETTINGS,
   SIGN_IN_SCOPES,

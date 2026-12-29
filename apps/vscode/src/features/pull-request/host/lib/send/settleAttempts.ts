@@ -1,4 +1,4 @@
-import type { Writing } from '@plumbline/core/tools/github';
+import type { Writing } from '@plumbline/tools/github';
 import type { ReadPull, SendingParts } from '../../types/sending';
 import type { ReviewAttempt } from '../../types/unsent';
 import { matchReview } from './matchReview';

@@ -1,4 +1,4 @@
-import type { ModelFailure, TextModel } from '@plumbline/core/tools/text-model';
+import type { ModelFailure, TextModel } from '@plumbline/tools/text-model';
 import {
   KEY_PLACE,
   MESSAGE_TEXT,

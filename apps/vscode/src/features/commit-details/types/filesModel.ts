@@ -1,7 +1,7 @@
 import type {
   CommitFile,
   CommitFiles,
-} from '@plumbline/core/tools/blame-engine/history';
+} from '@plumbline/tools/blame-engine/history';
 import type { FileNode as FileNodeOf } from '#vscode/tools/page-kit';
 import type { CommitSubject } from './subject';
 

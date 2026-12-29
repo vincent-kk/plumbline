@@ -1,4 +1,4 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import type { ToldCommit } from '../../types/answers';
 
 /** Gives a commit as the program tells it. A commit that git has no names for keeps its id alone. */

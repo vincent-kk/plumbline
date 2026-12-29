@@ -6,12 +6,13 @@ What the code does not tell. How to set up and run is in [docs/development.md](d
 
 What is released is in `apps`, and what only goes into it in `packages`.
 
-- `packages/core`: what needs no editor, in `src/tools` (access to git, GitHub, the cache, systems) and `src/features` (shared behaviour).
-  Private; its source goes into the bundles of the products. Others import `@plumbline/core/tools/…` and `@plumbline/core/features/…`.
+- `packages/tools`: access to git, GitHub, the cache and the systems, as `@plumbline/tools/…`. It knows no feature.
+- `packages/features`: behaviour that needs no editor, as `@plumbline/features/…`. It stands on the tools.
+- Both are private, and their source goes into the bundles of the products.
 - `apps/vscode`: the extension, whose `package.json` is its manifest. Its scripts run as `pnpm run vscode <script>`, from its folder.
-- `apps/cli`: the command-line tool, for what `git` and `gh` do not do in one call. It bundles core and no package of somebody else;
+- `apps/cli`: the command-line tool, for what `git` and `gh` do not do in one call. It bundles the tools and no package of somebody else;
   those go into its `dependencies`.
-- Core knows no product, and the products do not know each other. A new package of somebody else gets its version in the catalog of
+- What is in `packages` knows no product, and the products do not know each other. A new package of somebody else gets its version in the catalog of
   `pnpm-workspace.yaml`.
 
 ## Concepts

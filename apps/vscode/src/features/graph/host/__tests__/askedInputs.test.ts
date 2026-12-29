@@ -1,7 +1,7 @@
 // filid:contract AC-graph-host-asked
 import { describe, expect, it } from 'vitest';
-import { ROW_FLAG } from '@plumbline/core/features/graph/data';
-import type { OperationName } from '@plumbline/core/features/graph/actions';
+import { ROW_FLAG } from '@plumbline/features/graph/data';
+import type { OperationName } from '@plumbline/features/graph/actions';
 import { createHeldGraph } from '../lib/graph/createHeldGraph';
 import { createFinder, NotTold, type Finder } from '../lib/runs/createFinder';
 import { INPUT_MAKERS } from '../lib/runs/inputMakers';

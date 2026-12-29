@@ -1,5 +1,5 @@
-import type { Running } from '@plumbline/core/features/graph/actions';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Running } from '@plumbline/features/graph/actions';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { HostMessage } from '#vscode/features/graph/host/types/hostMessage';
 import type { GoneBranches } from '../learnGone';
 

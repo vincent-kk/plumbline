@@ -1,12 +1,12 @@
 // filid:contract AC-blame-view-edits
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { blameLineCount } from '../lib/edits/blameLineCount';
-import { contentBytes } from '@plumbline/core/src/tools/blame-engine/lib/edit/contentBytes';
+import { contentBytes } from '@plumbline/tools/src/blame-engine/lib/edit/contentBytes';
 import { moveTable } from '../lib/edits/moveTable';
 import { toLineEdits } from '../lib/edits/toLineEdits';
 import { fitsDocument } from '../lib/documents/utils/fitsDocument';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 
 vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));
 

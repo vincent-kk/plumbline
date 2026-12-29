@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 import * as vscode from 'vscode';
 import { createDocumentStore } from '../../lib/documents/createDocumentStore';
 import type { DocumentRecord } from '../../types/documentRecord';
-import type { BlameAnswer } from '@plumbline/core/tools/blame-engine';
+import type { BlameAnswer } from '@plumbline/tools/blame-engine';
 import {
   answerOf,
   fakeDependencies,

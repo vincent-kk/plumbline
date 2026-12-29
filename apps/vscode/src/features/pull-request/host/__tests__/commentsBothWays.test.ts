@@ -1,7 +1,7 @@
 // filid:contract AC-pr-review-comments-both-ways
 import { afterEach, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { PullThread } from '@plumbline/tools/github';
 import {
   fire,
   resetHost,

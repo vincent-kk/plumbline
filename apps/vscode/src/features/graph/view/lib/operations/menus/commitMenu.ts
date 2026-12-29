@@ -1,4 +1,4 @@
-import { cleanName } from '@plumbline/core/tools/safe-text';
+import { cleanName } from '@plumbline/tools/safe-text';
 import type {
   MenuEntry,
   MenuItem,

@@ -1,6 +1,6 @@
-import { isUncommitted } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { isUncommitted } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
+import { cleanText } from '@plumbline/tools/safe-text';
 import { COMMIT_ACTS, COMMIT_TEXT, shortId } from '#vscode/tools/commit-facts';
 
 /**

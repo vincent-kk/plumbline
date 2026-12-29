@@ -1,5 +1,5 @@
-import type { Environment } from '@plumbline/core/tools/platform';
-import type { GithubClientOptions } from '@plumbline/core/tools/github';
+import type { Environment } from '@plumbline/tools/platform';
+import type { GithubClientOptions } from '@plumbline/tools/github';
 
 /** What the program takes from the process that it runs in, so that a test can give something else. */
 export interface Surroundings {

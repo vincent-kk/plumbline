@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   fakeGithub,
   type FakeAnswer,
-} from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
-import type { GithubRepository } from '@plumbline/core/tools/github';
+} from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
+import type { GithubRepository } from '@plumbline/tools/github';
 import { createAnonymousPulls } from '../anonymousPulls';
 
 const REPOSITORY: GithubRepository = {

@@ -1,7 +1,7 @@
 // filid:contract AC-pr-review-repository
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { ReviewDependencies } from '../types/reviewDependencies';
 import { ORIGIN, reviewSetup, UPSTREAM } from './helpers/reviewSetup';
 

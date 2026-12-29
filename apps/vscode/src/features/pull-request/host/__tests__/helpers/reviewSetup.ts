@@ -1,15 +1,11 @@
 import * as vscode from 'vscode';
-import type {
-  OpenedPull,
-  PullFacts,
-  PullList,
-} from '@plumbline/core/tools/github';
+import type { OpenedPull, PullFacts, PullList } from '@plumbline/tools/github';
 import type {
   ChangedFile,
   CommentJudge,
   PullDiff,
-} from '@plumbline/core/features/pull-request/diff';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/features/pull-request/diff';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { createReviewer } from '../../lib/createReviewer';
 import type { Filter } from '../../types/review';
 import type { ReviewDependencies } from '../../types/reviewDependencies';

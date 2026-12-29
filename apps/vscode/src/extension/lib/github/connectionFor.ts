@@ -1,5 +1,5 @@
-import type { GithubClientOptions } from '@plumbline/core/tools/github';
-import { usualPlaces, type SystemKind } from '@plumbline/core/tools/platform';
+import type { GithubClientOptions } from '@plumbline/tools/github';
+import { usualPlaces, type SystemKind } from '@plumbline/tools/platform';
 import { TEST_CONNECTION_VARIABLES } from '../../constants/github';
 import { createBuiltInSignIn } from './createBuiltInSignIn';
 

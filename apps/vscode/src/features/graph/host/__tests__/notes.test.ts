@@ -1,10 +1,10 @@
 // filid:contract AC-graph-host-notes
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { showNote } from '../lib/view/showNote';
 import type { Note } from '../types/note';
-import { collectGarbage } from '@plumbline/core/src/__tests__/helpers/collectGarbage';
+import { collectGarbage } from '@plumbline/tools/src/__tests__/helpers/collectGarbage';
 import { createRuns } from '../lib/runs/createRuns';
 import { createChoices } from '../lib/session/createChoices';
 import { createOpenedGraph } from '../lib/session/createOpenedGraph';

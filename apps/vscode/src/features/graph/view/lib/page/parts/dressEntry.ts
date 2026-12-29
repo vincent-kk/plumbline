@@ -1,6 +1,6 @@
 import type { MenuEntry } from '#vscode/features/graph/view/types/menuItem';
 import { element, icon } from '#vscode/tools/page-kit/elements';
-import { shownText } from '@plumbline/core/tools/safe-text';
+import { shownText } from '@plumbline/tools/safe-text';
 
 /** Writes an entry of a menu into its button, in the place of what was there; the button stays, and with it the focus. */
 export function dressEntry(

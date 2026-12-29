@@ -1,4 +1,4 @@
-import { ROW_FLAG } from '@plumbline/core/features/graph/data/constants/rowFlag';
+import { ROW_FLAG } from '@plumbline/features/graph/data/constants/rowFlag';
 
 /** From the middle of a mark to its outer edge. */
 const REACH = 4;

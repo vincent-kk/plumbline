@@ -4,11 +4,11 @@
 
 Shows the pull requests of a repository, opens the changes of one beside each other, and sends a review of it. It is one
 product of three parts: `diff` finds the changes with local git, `host` stands behind the page and in the editors, and `view`
-draws the page. `diff` needs no editor and is in `packages/core/src/features/pull-request/`.
+draws the page. `diff` needs no editor and is in `packages/features/src/pull-request/`.
 
 ## Always do
 
-- Give out only what `extension` needs to make the reviewer. It takes the changes of two commits from core itself, also for the
+- Give out only what `extension` needs to make the reviewer. It takes the changes of two commits from `packages/features` itself, also for the
   graph. The parts use each other by their own entry points.
 
 ## Ask first

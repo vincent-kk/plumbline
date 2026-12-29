@@ -1,5 +1,5 @@
-import type { PullDiff } from '@plumbline/core/features/pull-request/diff';
-import type { OpenedPull } from '@plumbline/core/tools/github';
+import type { PullDiff } from '@plumbline/features/pull-request/diff';
+import type { OpenedPull } from '@plumbline/tools/github';
 import type { OwnWork } from '../lib/unsent/createOwnWork';
 import type { OpenPull } from '../lib/state/createOpenPull';
 import type { OpenState } from './review';

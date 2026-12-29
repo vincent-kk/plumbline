@@ -1,7 +1,7 @@
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
-import type { LineDiff } from '@plumbline/core/tools/blame-engine/history';
-import type { PullTrace } from '@plumbline/core/tools/pr-trace';
-import type { Sha } from '@plumbline/core/tools/git';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
+import type { LineDiff } from '@plumbline/tools/blame-engine/history';
+import type { PullTrace } from '@plumbline/tools/pr-trace';
+import type { Sha } from '@plumbline/tools/git';
 import type { FileTools } from '../lib/hover/card/fileTools';
 import type { ActionCommands } from './actionCommands';
 import type { LineLink } from './lineLink';

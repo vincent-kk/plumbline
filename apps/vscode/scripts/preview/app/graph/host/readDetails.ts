@@ -1,4 +1,4 @@
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import { detailsModel } from '#vscode/features/commit-details/lib/model/detailsModel';
 import { detailsPage } from '#vscode/features/commit-details/lib/page/detailsPage';
 import type { ContainingPull } from '../data/pullsByCommit';

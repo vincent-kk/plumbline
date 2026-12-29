@@ -2,7 +2,7 @@ import type {
   OpenedPull,
   PullPieces,
   PullThread,
-} from '@plumbline/core/tools/github';
+} from '@plumbline/tools/github';
 import { withoutTwice } from '../../comments/withoutTwice';
 import type { KnownPull } from '#vscode/features/pull-request/host/types/review';
 

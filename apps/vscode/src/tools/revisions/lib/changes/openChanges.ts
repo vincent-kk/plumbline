@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { ChangePlace } from '../../types/changePlace';
 import { permitFetch } from '../documents/permitFetch';
 import { changeSides, type Span } from './changeSides';

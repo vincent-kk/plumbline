@@ -1,4 +1,4 @@
-import { limitSeconds, type GithubFailure } from '@plumbline/core/tools/github';
+import { limitSeconds, type GithubFailure } from '@plumbline/tools/github';
 import type { Problem, Unexpected } from '../../types/review';
 
 /**

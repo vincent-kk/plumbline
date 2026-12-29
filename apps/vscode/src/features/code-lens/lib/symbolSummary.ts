@@ -2,9 +2,9 @@ import {
   type FileBlame,
   groupsWithin,
   isUncommitted,
-} from '@plumbline/core/tools/blame-engine';
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 
 /** What a symbol's code lenses say. */
 export interface SymbolSummary {

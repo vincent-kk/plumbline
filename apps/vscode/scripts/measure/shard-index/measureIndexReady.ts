@@ -9,11 +9,11 @@ import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { createAppender } from '@plumbline/core/src/tools/cache-store/shard-store/lib/append/createAppender';
-import { listFolder } from '@plumbline/core/src/tools/cache-store/shard-store/lib/files/listFolder';
-import { shardFileName } from '@plumbline/core/src/tools/cache-store/shard-store/lib/format/shardFileName';
-import { indexShard } from '@plumbline/core/src/tools/cache-store/shard-store/lib/index/indexShard';
-import { createDiskCacheStore } from '@plumbline/core/src/tools/cache-store/shard-store/lib/store/createDiskCacheStore';
+import { createAppender } from '@plumbline/tools/src/cache-store/shard-store/lib/append/createAppender';
+import { listFolder } from '@plumbline/tools/src/cache-store/shard-store/lib/files/listFolder';
+import { shardFileName } from '@plumbline/tools/src/cache-store/shard-store/lib/format/shardFileName';
+import { indexShard } from '@plumbline/tools/src/cache-store/shard-store/lib/index/indexShard';
+import { createDiskCacheStore } from '@plumbline/tools/src/cache-store/shard-store/lib/store/createDiskCacheStore';
 
 const at = process.argv.indexOf('--work');
 const parent = path.resolve(at > 0 ? process.argv[at + 1]! : os.tmpdir());

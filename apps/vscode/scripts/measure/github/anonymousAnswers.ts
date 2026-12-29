@@ -2,7 +2,7 @@ import type { ReviewedPull } from '#vscode/__tests__/extension/reviewAnswers';
 import type {
   FakeAnswer,
   SeenRequest,
-} from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+} from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
 
 /** The requests the fake GitHub says are left. */
 const LEFT = 40;

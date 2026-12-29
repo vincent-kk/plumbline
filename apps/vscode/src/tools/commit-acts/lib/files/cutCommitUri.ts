@@ -1,5 +1,5 @@
 import type * as vscode from 'vscode';
-import { OBJECT_ID, type Sha } from '@plumbline/core/tools/git';
+import { OBJECT_ID, type Sha } from '@plumbline/tools/git';
 import { cutName, type PageRange, readCutName } from '#vscode/tools/revisions';
 import { CUT_COMMIT_SCHEME } from '../../constants/cutCommitScheme';
 

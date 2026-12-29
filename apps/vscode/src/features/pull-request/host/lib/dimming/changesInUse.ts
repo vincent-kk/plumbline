@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { Change } from '@plumbline/core/features/pull-request/diff';
+import type { Change } from '@plumbline/features/pull-request/diff';
 import type { Pair } from '../open/pairOf';
 import { pairKey } from '../open/pairKey';
 import { comparedIn } from './comparedIn';

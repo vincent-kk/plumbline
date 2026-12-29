@@ -4,7 +4,7 @@ import * as vscode from 'vscode';
 import type {
   CommitFile,
   CommitFiles,
-} from '@plumbline/core/tools/blame-engine/history';
+} from '@plumbline/tools/blame-engine/history';
 import {
   drawComparison,
   showComparison,

@@ -1,7 +1,4 @@
-import {
-  contentBytes,
-  type BlameEngine,
-} from '@plumbline/core/tools/blame-engine';
+import { contentBytes, type BlameEngine } from '@plumbline/tools/blame-engine';
 import type { StoreContext } from '../types/storeContext';
 import type { RefreshRun } from '../refresh/refreshRun';
 import { priorityFor } from '../utils/editorPriority';

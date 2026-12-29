@@ -1,6 +1,6 @@
 // filid:contract AC-graph-host-branches
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
+import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
 import { createReading, type Reading } from '../lib/reading/createReading';
 import { requestOf } from '../lib/reading/requestOf';
 import type { GraphFilters, GraphForm } from '../types/graphForm';

@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { encodeRevisionQuery, type RevisionQuery } from './revisionQuery';
 import { REVISION_SCHEME } from './revisionUri';
 

@@ -1,7 +1,7 @@
 // filid:contract AC-extension-no-commit
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { BlameGroup } from '@plumbline/core/tools/blame-engine';
+import type { BlameGroup } from '@plumbline/tools/blame-engine';
 import { resetHost, showEditors } from '#vscode/__tests__/helpers/fakeVscode';
 import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';
 import { createLenses } from '../lib/lenses/createLenses';

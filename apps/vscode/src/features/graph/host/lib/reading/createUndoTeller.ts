@@ -1,6 +1,6 @@
-import type { GraphActions } from '@plumbline/core/features/graph/actions';
-import type { GraphHead } from '@plumbline/core/features/graph/data';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { GraphActions } from '@plumbline/features/graph/actions';
+import type { GraphHead } from '@plumbline/features/graph/data';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { HostMessage } from '../../types/hostMessage';
 
 /** Tells the page whether the last rewrite can be taken back. */

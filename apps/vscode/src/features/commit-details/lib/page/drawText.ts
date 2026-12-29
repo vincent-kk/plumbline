@@ -1,11 +1,11 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import { COMMIT_ACTS, type TextPart } from '#vscode/tools/commit-facts';
 import {
   escapeHtml,
   piece,
   webAddress,
   type Html,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { drawButton } from './drawButton';
 
 /**

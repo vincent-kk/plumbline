@@ -1,5 +1,5 @@
-import type { Sha } from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { Sha } from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { emptyDocument } from '../documents/emptyDocument';
 import { changeSides, type Span } from './changeSides';
 import { compare } from './compare';

@@ -1,4 +1,4 @@
-import type { BlameGroup, FileBlame } from '@plumbline/core/tools/blame-engine';
+import type { BlameGroup, FileBlame } from '@plumbline/tools/blame-engine';
 
 /** The last table of each list of groups. A drawing asks for it several times, and only a part of them follows an arrival. */
 const made = new WeakMap<

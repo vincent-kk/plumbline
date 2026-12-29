@@ -1,10 +1,10 @@
 // filid:contract AC-extension-gh-sign-in
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
-import { fakeGithub } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
-import { historyFixture } from '@plumbline/core/src/tools/pr-trace/__tests__/helpers/historyFixture';
+import { testRunner } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import { fakeGh } from '@plumbline/tools/src/github/__tests__/helpers/fakeGh';
+import { fakeGithub } from '@plumbline/tools/src/github/__tests__/helpers/fakeGithub';
+import { historyFixture } from '@plumbline/tools/src/pr-trace/__tests__/helpers/historyFixture';
 import { createPullRequests } from '../lib/github/createPullRequests';
 
 vi.mock('vscode', () => ({

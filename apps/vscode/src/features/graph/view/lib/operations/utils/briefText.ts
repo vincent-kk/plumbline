@@ -1,4 +1,4 @@
-import { ELLIPSIS } from '@plumbline/core/tools/safe-text';
+import { ELLIPSIS } from '@plumbline/tools/safe-text';
 import type { Outcome } from '#vscode/features/graph/view/types/outcome';
 import { shortId } from '#vscode/tools/commit-facts';
 

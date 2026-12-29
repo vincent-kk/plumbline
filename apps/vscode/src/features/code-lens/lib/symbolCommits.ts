@@ -2,8 +2,8 @@ import {
   type FileBlame,
   groupsWithin,
   isUncommitted,
-} from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 
 /**
  * Gives the commits of a symbol's lines, each once; none when no line is committed.

@@ -1,6 +1,6 @@
 // filid:contract AC-graph-host-rows
 import { describe, expect, it } from 'vitest';
-import { ROW_FLAG } from '@plumbline/core/features/graph/data';
+import { ROW_FLAG } from '@plumbline/features/graph/data';
 import { createHeldGraph } from '../lib/graph/createHeldGraph';
 import { ownRows } from '../lib/graph/ownRows';
 import { idOf as id, piecesOf, type Row } from './helpers/piecesOf';

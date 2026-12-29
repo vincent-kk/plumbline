@@ -1,4 +1,4 @@
-import type { GraphChanges } from '@plumbline/core/features/graph/data';
+import type { GraphChanges } from '@plumbline/features/graph/data';
 import { counted } from '../../words/counted';
 
 /** Says how many tracked files have changes that are not committed; nothing when none has. */

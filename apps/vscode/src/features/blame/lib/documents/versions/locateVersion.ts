@@ -1,4 +1,4 @@
-import type { RepoLocator } from '@plumbline/core/tools/repo';
+import type { RepoLocator } from '@plumbline/tools/repo';
 import type { FilePlace } from '#vscode/features/blame/types/documentSource';
 
 /**

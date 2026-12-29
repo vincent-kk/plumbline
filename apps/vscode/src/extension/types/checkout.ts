@@ -1,7 +1,7 @@
-import type { createGraphActions } from '@plumbline/core/features/graph/actions';
+import type { createGraphActions } from '@plumbline/features/graph/actions';
 import type { createReviewer } from '#vscode/features/pull-request';
-import type { GitRunner, GitWriter } from '@plumbline/core/tools/git';
-import type { ChangeGate } from '@plumbline/core/tools/repo';
+import type { GitRunner, GitWriter } from '@plumbline/tools/git';
+import type { ChangeGate } from '@plumbline/tools/repo';
 
 /** What the reviewer needs to check something out. */
 export type Checkout = Parameters<typeof createReviewer>[0]['checkout'];

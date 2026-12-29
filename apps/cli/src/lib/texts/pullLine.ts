@@ -1,4 +1,4 @@
-import { cleanText } from '@plumbline/core/tools/safe-text';
+import { cleanText } from '@plumbline/tools/safe-text';
 import type { PullAnswer, ToldPull } from '../../types/answers';
 
 /** Why nothing better is known, by `why` of the answer. */

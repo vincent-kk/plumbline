@@ -1,4 +1,4 @@
-import type { Sha } from '@plumbline/core/tools/git';
+import type { Sha } from '@plumbline/tools/git';
 import type { LinkPlaces } from '../../types/linkPlaces';
 
 /** A piece of a text somebody else wrote: plain, or with an address or a commit to open. */

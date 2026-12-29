@@ -1,7 +1,4 @@
-import type {
-  OperationName,
-  Preview,
-} from '@plumbline/core/features/graph/actions';
+import type { OperationName, Preview } from '@plumbline/features/graph/actions';
 import type { PageChoices } from '../../types/pageInput';
 import { CHOICE_CAUSES } from './choiceCauses';
 

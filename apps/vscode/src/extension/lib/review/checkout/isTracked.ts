@@ -2,8 +2,8 @@ import {
   GIT_OPTION,
   GIT_SUBCOMMAND,
   type GitRunner,
-} from '@plumbline/core/tools/git';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+} from '@plumbline/tools/git';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** Gives what stands for the `*` of a pattern in a name, or nothing when the name is another one. */
 const matchOf = (pattern: string, name: string): string | undefined => {

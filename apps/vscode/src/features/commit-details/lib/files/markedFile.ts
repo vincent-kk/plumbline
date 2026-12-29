@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
+import type { CommitFile } from '@plumbline/tools/blame-engine/history';
 import { FILE_KIND } from '#vscode/tools/commit-facts';
 import { MARKED_SCHEME } from './fileMarks';
 

@@ -1,7 +1,7 @@
 // filid:contract AC-blame-view-file-blame
 import { describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
 import { ageBand } from '../lib/fileBlame/ageBand';
 import { createFileBlameLens } from '../lib/fileBlame/createFileBlameLens';
 import { fileBlameBands } from '../lib/fileBlame/fileBlameBands';

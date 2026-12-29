@@ -1,4 +1,4 @@
-import { WIDE } from '@plumbline/core/tools/safe-text';
+import { WIDE } from '@plumbline/tools/safe-text';
 
 /** Widths in parts of the letters' size, by the first pattern that fits; estimated by eye. */
 const WIDTHS: readonly (readonly [RegExp, number])[] = [

@@ -1,6 +1,6 @@
 // filid:contract AC-pr-review-sent-threads
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { PullThread } from '@plumbline/core/tools/github';
+import type { PullThread } from '@plumbline/tools/github';
 import { withArrived } from '../lib/send/withArrived';
 import { withPage } from '../lib/state/pages/withPage';
 import type { ReviewDependencies } from '../types/reviewDependencies';

@@ -1,4 +1,4 @@
-import { ROW_FLAG } from '@plumbline/core/features/graph/data/constants/rowFlag';
+import { ROW_FLAG } from '@plumbline/features/graph/data/constants/rowFlag';
 import { ROW_HEIGHT } from '../../constants/sizes';
 import type { PlacedRows } from '../../types/placedRows';
 import type { Gap, RowRange } from '../../types/rowPlace';

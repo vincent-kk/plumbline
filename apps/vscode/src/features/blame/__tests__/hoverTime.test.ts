@@ -1,9 +1,9 @@
 // filid:contract AC-blame-view-hover-time
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import type { CommitInfo } from '@plumbline/core/tools/blame-engine';
-import type { LineDiff } from '@plumbline/core/tools/blame-engine/history';
-import type { GitError, Result, Sha } from '@plumbline/core/tools/git';
+import type { CommitInfo } from '@plumbline/tools/blame-engine';
+import type { LineDiff } from '@plumbline/tools/blame-engine/history';
+import type { GitError, Result, Sha } from '@plumbline/tools/git';
 import {
   fire,
   resetHost,
@@ -11,7 +11,7 @@ import {
 } from '#vscode/__tests__/helpers/fakeVscode';
 import { POLICY } from '../constants/policy';
 import { createBlameAlone } from './helpers/createBlameAlone';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { createCommitReads } from '#vscode/tools/commit-facts/lib/reads/createCommitReads';
 import { createHoverReads } from '../lib/hover/reads/createHoverReads';
 import { within } from '../lib/hover/reads/within';

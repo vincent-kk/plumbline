@@ -7,7 +7,7 @@ import {
   styleAddress,
   type Html,
   type PolicyPlaces,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { REVIEW_TEXT } from '../../constants/presentation';
 
 /** What the empty page of the reviewer loads. */

@@ -1,5 +1,5 @@
-import type { LineEdit } from '@plumbline/core/tools/blame-engine';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { LineEdit } from '@plumbline/tools/blame-engine';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** What the blame tells of, to whoever shows something beside it. */
 export type BlameChange =

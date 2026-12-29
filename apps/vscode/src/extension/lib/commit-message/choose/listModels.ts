@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { TextModel } from '@plumbline/core/tools/text-model';
+import type { TextModel } from '@plumbline/tools/text-model';
 import {
   MESSAGE_TEXT,
   PROVIDER_NAME,

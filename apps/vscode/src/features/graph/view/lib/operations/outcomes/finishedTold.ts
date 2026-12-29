@@ -2,7 +2,7 @@ import type {
   OperationName,
   Operations,
   StepName,
-} from '@plumbline/core/features/graph/actions';
+} from '@plumbline/features/graph/actions';
 import type { NameOf } from '#vscode/features/graph/view/types/nameOf';
 import { named } from '../../words/named';
 import { quoted } from '../../words/quoted';

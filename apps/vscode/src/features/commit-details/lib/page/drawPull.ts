@@ -4,7 +4,7 @@ import {
   piece,
   webAddress,
   type Html,
-} from '@plumbline/core/tools/safe-text';
+} from '@plumbline/tools/safe-text';
 import { PULL_TEXT } from '#vscode/tools/pull-words';
 import type { ShownPull } from '../../types/detailsModel';
 import { drawButton } from './drawButton';

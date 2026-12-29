@@ -1,11 +1,11 @@
-import type { Result, Sha } from '@plumbline/core/tools/git';
+import type { Result, Sha } from '@plumbline/tools/git';
 import type {
   GithubClient,
   GithubFailure,
   GithubRepository,
   PullRequestRef,
   PullsAnswer,
-} from '@plumbline/core/tools/github';
+} from '@plumbline/tools/github';
 import {
   askSquashedHeads,
   SQUASHED,

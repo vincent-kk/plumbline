@@ -1,5 +1,5 @@
-import type { PullDiff } from '@plumbline/core/features/pull-request/diff';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import type { PullDiff } from '@plumbline/features/pull-request/diff';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import type { Comparison, Problem } from '../../types/review';
 import type { ReviewDependencies } from '../../types/reviewDependencies';
 import { KEPT } from '../../constants/kept';

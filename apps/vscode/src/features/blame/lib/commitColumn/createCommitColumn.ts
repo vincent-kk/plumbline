@@ -3,8 +3,8 @@ import {
   type CommitInfo,
   type FileBlame,
   isUncommitted,
-} from '@plumbline/core/tools/blame-engine';
-import type { Sha } from '@plumbline/core/tools/git';
+} from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 import { FILE_BLAME } from '../../constants/fileBlame';
 import type { BlameDependencies } from '../../types/blameDependencies';
 import type { DocumentRecord } from '../../types/documentRecord';

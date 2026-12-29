@@ -11,17 +11,17 @@ import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { BLAME_NAMESPACE } from '@plumbline/core/src/tools/blame-engine/constants/blameFormat';
-import { createCommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import { decodeEntry } from '@plumbline/core/src/tools/blame-engine/lib/entry/decodeEntry';
-import { encodeEntry } from '@plumbline/core/src/tools/blame-engine/lib/entry/encodeEntry';
-import { serializeKey } from '@plumbline/core/src/tools/blame-engine/lib/entry/serializeKey';
-import { runBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runBlame';
-import { blameOptionsFor } from '@plumbline/core/src/tools/blame-engine/lib/options/blameOptionsFor';
-import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
-import { createGitRunner } from '@plumbline/core/tools/git';
-import { createKeyMemory } from '@plumbline/core/tools/key-memory';
-import type { RepoWorktree } from '@plumbline/core/tools/repo';
+import { BLAME_NAMESPACE } from '@plumbline/tools/src/blame-engine/constants/blameFormat';
+import { createCommitInfoReader } from '@plumbline/tools/blame-engine';
+import { decodeEntry } from '@plumbline/tools/src/blame-engine/lib/entry/decodeEntry';
+import { encodeEntry } from '@plumbline/tools/src/blame-engine/lib/entry/encodeEntry';
+import { serializeKey } from '@plumbline/tools/src/blame-engine/lib/entry/serializeKey';
+import { runBlame } from '@plumbline/tools/src/blame-engine/lib/engine/runBlame';
+import { blameOptionsFor } from '@plumbline/tools/src/blame-engine/lib/options/blameOptionsFor';
+import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
+import { createGitRunner } from '@plumbline/tools/git';
+import { createKeyMemory } from '@plumbline/tools/key-memory';
+import type { RepoWorktree } from '@plumbline/tools/repo';
 import { mulberry32, sample, SEED } from '../../verify/samples/seededSample';
 
 /** The options of a first blame: `-w -M` and no ignore file. */

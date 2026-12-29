@@ -1,4 +1,4 @@
-import type { PullDiff } from '@plumbline/core/features/pull-request/diff';
+import type { PullDiff } from '@plumbline/features/pull-request/diff';
 import type { MadeUpPull } from '../madeUpPull';
 import { changedFileOf } from './changedFileOf';
 

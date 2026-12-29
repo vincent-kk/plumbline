@@ -1,7 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import type { RepoChange } from '@plumbline/core/tools/repo';
+import type { RepoChange } from '@plumbline/tools/repo';
 import type { MeasuredCopy } from '../copyRepository';
 import { openStore } from '../openStore';
 import { spread } from '../spread';

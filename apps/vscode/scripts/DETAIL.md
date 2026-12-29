@@ -9,7 +9,7 @@
 
 - `build/` writes `dist/` and the copies of the page and of the licence, and is started by `esbuild.mjs` alone. What the package holds is
   told by `.vscodeignore`: a new file beside the manifest is in the package until it is named there.
-- The licence of the compiler is taken from the package that core has. With one that is found from here, the text could be that of
+- The licence of the compiler is taken from the package that `packages/features` has. With one that is found from here, the text could be that of
   another version than the compiler in the bundle.
 
 ## Acceptance Criteria

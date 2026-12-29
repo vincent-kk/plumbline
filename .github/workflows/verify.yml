@@ -1,7 +1,7 @@
-# Runs what can go otherwise on another system than the one of the developer: the essential unit tests and those in a real window, and
-# of these only the ones that the change can break. Types, format, lint and all unit tests run on the machine of the developer
-# before a push (`pnpm run verify`). A run is to end within ten minutes, so the parts of a slow system run side by side. Every step
-# calls a script that also runs there; no test logic lives here.
+# Runs what can go otherwise on another system than the one of the developer: the essential unit tests and those in a real window,
+# and of these only the ones that the change can break. Types, format, lint and the other unit tests run on the machine of the
+# developer before a push (`pnpm run verify`). A run is to end within ten minutes, so the parts of a slow system run side by side.
+# Every step calls a script that also runs there; no test logic lives here.
 name: Verify
 
 on:

@@ -29,18 +29,20 @@ agree. Without `--offline` it asks GitHub with your sign-in and fills the cache 
 | pnpm | 10.33.0               | Named in `package.json`; it reads `pnpm-workspace.yaml`, which refuses packages younger than seven days                                 |
 | git  | 2.50.0 or later       | The extension refuses an older one, because the tests ran with no older one; the tests start real git. On Windows it is Git for Windows |
 
-The extension is developed on macOS, and `pnpm run verify` there checks types, format and lint and runs every unit test. Run it before
-you push, since GitHub does none of the first three. GitHub runs only what can go otherwise on another system, which is the essential unit
-tests and the tests in a real window, and of these only the ones that the change can break (`.github/workflows/verify.yml`), on Linux and
-Windows. On `master` it runs all of them, on macOS too, while the version of the extension has no tag, which is before a release. A run is
-to end within ten minutes: `scripts/ci/plan/jobsFor.mjs` says what runs on which machine, and a system that takes longer gets one more.
+The extension is developed on macOS, and `pnpm run verify` there checks types, format and lint and runs the unit tests that the change can
+break. Run it before you push, since GitHub does none of the first three. GitHub runs only what can go otherwise on another system, which
+is the essential unit tests and the tests in a real window, and of these only the ones that the change can break
+(`.github/workflows/verify.yml`), on Linux and Windows. On `master` it runs all of them, on macOS too, while the version of the extension
+has no tag, which is before a release. A run is to end within ten minutes: `scripts/ci/plan/jobsFor.mjs` says what runs on which machine,
+and a system that takes longer gets one more.
 
-`pnpm run test:related` runs the same choice on your machine: the unit tests that import a file which changed since the branch left
-`origin/master`, or that open one by its path. `--since=<commit>` compares with another commit. When only documents changed, no test runs.
-`scripts/test-scope/leftToDevelopers.ts` names what GitHub leaves out in any case;
-`PLUMBLINE_TESTS=essential pnpm test` runs the rest as GitHub does before a release. `gh workflow run verify.yml` starts that by hand, and with
-`-f every-test=true` all unit tests, which takes longer than ten minutes. The window tests also use `openssl`, and on Linux they need a virtual display (`xvfb`). The tests need no GitHub account and no `gh`: they
-answer themselves from a server of your machine.
+`pnpm run test:related` makes that choice for `verify` and for GitHub: the unit tests that import a file which changed since the branch
+left `origin/master`, or that open one by its path. `--since=<commit>` compares with another commit. When only documents changed, no test
+runs. `pnpm test` runs every one, whatever changed. `scripts/test-scope/leftToDevelopers.ts` names what GitHub leaves out in any case,
+before a release too, so that a mistake of the choice there is found by `pnpm test` alone; `PLUMBLINE_TESTS=essential pnpm test` runs the
+rest as GitHub does before a release. `gh workflow run verify.yml` starts that by hand, and with `-f every-test=true` all unit tests,
+which takes longer than ten minutes. The window tests also use `openssl`, and on Linux they need a virtual display (`xvfb`). The tests
+need no GitHub account and no `gh`: they answer themselves from a server of your machine.
 
 ## Once
 
@@ -66,7 +68,8 @@ is in the summary of the job, and the files are kept with the run.
 
 | Command                                    | What it does                                                                                                                                          |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run verify`                          | Everything a commit must pass: install, types, format, lint, tests, bundle                                                                            |
+| `pnpm run verify`                          | Everything a commit must pass: install, types, format, lint, related tests, bundle                                                                    |
+| `pnpm test`                                | Every unit test, whatever changed                                                                                                                     |
 | `pnpm test apps/vscode/src/features/blame` | The tests of one folder                                                                                                                               |
 | `pnpm run test:related`                    | The tests that the change of this branch can break, with what is not committed                                                                        |
 | `pnpm run test:apple-git`                  | The tests with the git of Apple. `PLUMBLINE_TEST_GIT` names the folder of any other; the first line says which one runs                               |

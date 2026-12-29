@@ -17,7 +17,9 @@
 - What gives the same answer on every system, such as types, format, lint and the rules of `source-rules/`, is left to `pnpm run verify`.
   GitHub runs what can go otherwise on another system, and of that only what the change can break, so that a run ends within ten minutes.
 - A release is the backstop of that choice: while the version of the extension has no tag, `master` runs every essential test, on macOS
-  too. A mistake of the choice, or a run of `master` that failed and was passed over, is found there and not by a user.
+  too. A mistake of the choice, or a run of `master` that failed and was passed over, is found there and not by a user. The tests that
+  GitHub leaves out have no such backstop but `pnpm test`: `pnpm run verify` makes the same choice as GitHub, so that nobody waits for tests
+  that a change cannot break.
 - A run on another branch than `master` compares with the point at which the branch left it. A newer push ends the run of the older one, so
   what changed since the last push alone would leave tests out that never ran to their end.
 

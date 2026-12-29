@@ -26,9 +26,9 @@ What is released is in `apps`, and what only goes into it in `packages`.
 
 ## Commands
 
-- `pnpm run verify`: all that a push has to pass. GitHub runs only the essential tests that a change can break, and neither types, format
-  nor lint, so nothing else runs the others.
-- `pnpm run test:related`: the unit tests that the change of the branch can break, while you work.
+- `pnpm run verify`: all that a push has to pass. Of the unit tests it runs those that what is not pushed can break. GitHub runs only the
+  essential ones of these, and neither types, format nor lint, so nothing else runs the others.
+- `pnpm test`: every unit test, a quarter of an hour. No push needs it.
 - `pnpm run vscode preview:check --scene "<part of a title>"`: draws scenes in a hidden browser and checks them, after a change of looks.
 - `pnpm run test:extension`: hidden windows of the real VS Code. It refuses to start in the sandbox of an agent; run it outside.
 - `pnpm run changeset:add` asks questions, so write the file in `.changeset/` by hand: one for each change that a user notices, in the same commit.

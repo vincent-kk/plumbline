@@ -7,7 +7,7 @@ From a fresh machine to a running extension. Every command runs in the root of t
 | Folder              | Name                  | What it is                                                                           | Where it goes                         |
 | ------------------- | --------------------- | ------------------------------------------------------------------------------------ | ------------------------------------- |
 | `apps/vscode`       | `plumbline`           | The extension: what is seen in VS Code, and its manifest                             | The marketplace, and a file on GitHub |
-| `apps/cli`          | `@plumbline/cli`      | The command-line tool: `plumbline trace`, `pulls` and `landed`                       | npm, once it is released              |
+| `apps/cli`          | `plumbline-cli`       | The command-line tool: `plumbline trace`, `pulls` and `landed`                       | npm, once it is released              |
 | `packages/tools`    | `@plumbline/tools`    | Access to git, GitHub, the disk and the systems, without an editor                   | Into the bundle of whoever uses it    |
 | `packages/features` | `@plumbline/features` | Behaviour that needs no editor: the data of the graph, the changes of a pull request | Into the bundle of whoever uses it    |
 
@@ -197,7 +197,7 @@ change is and for its text, which is for users: what is other now and why it mat
 | `patch` | A fault is gone                                                              |
 
 `pnpm run changeset:version` takes all of these files, raises the version in `apps/vscode/package.json` by the largest of them and puts the texts
-into the `CHANGELOG.md` beside it, which the marketplace shows. A file there names `plumbline` or `@plumbline/cli`, whichever changes for
+into the `CHANGELOG.md` beside it, which the marketplace shows. A file there names `plumbline` or `plumbline-cli`, whichever changes for
 its users, also for a change in `packages`, whose versions never move. Both get the same version, whatever changed. It commits nothing. Commit what it changed as `chore: release <version>`.
 
 `pnpm run release` then says what it would do for that version and what is in the way, such as a change that is not committed. With
@@ -209,8 +209,9 @@ At the end it names the file for the marketplace, which is uploaded by hand on t
 
 There is no command here for `changeset publish` or for npm. The extension does not belong there, since nothing could install it from
 there, and neither do the packages in `packages`, which are nothing without a product around them: `"private": true` in their `package.json` keeps them away. The
-command-line tool is meant for npm. It is private as well until its first release, for which its name and the versions of Node that it
-runs with have to be settled.
+command-line tool is meant for npm. It is private as well until its first release, for which the versions of Node that it runs with have to
+be settled. It is `plumbline-cli` there, since `plumbline` belongs to somebody else on npm; its command is `plumbline`. The extension keeps
+the name `plumbline` in its `package.json`: with another one the marketplace takes it for another extension, and nobody gets an update.
 
 ## Marks in the code
 

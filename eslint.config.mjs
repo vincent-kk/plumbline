@@ -39,18 +39,19 @@ const FEATURES = {
 };
 /** packages/tools/src/INTENT.md: whoever uses the tools comes from outside, and they know none of them. */
 const OUTSIDE_TOOLS = {
-  regex: '^(vscode$|plumbline$|@plumbline/|#(features|vscode|cli)/)',
+  regex: '^(vscode$|plumbline(-cli)?(/|$)|@plumbline/|#(features|vscode|cli)/)',
   message:
     'The tools know neither an editor nor who uses them; pass in what is needed.',
 };
 /** packages/features/src/INTENT.md: they stand on the tools, and know no product. */
 const OUTSIDE_FEATURES = {
-  regex: '^(vscode$|plumbline$|@plumbline/(?!tools/)|#(tools|vscode|cli)/)',
+  regex:
+    '^(vscode$|plumbline(-cli)?(/|$)|@plumbline/(?!tools/)|#(tools|vscode|cli)/)',
   message:
     'A feature knows neither an editor nor a product; pass in what is needed.',
 };
 const OTHER_PRODUCT = {
-  regex: '^(plumbline|@plumbline/cli)(/|$)',
+  regex: '^plumbline(-cli)?(/|$)',
   message:
     'The products do not know each other; what both need goes to packages.',
 };

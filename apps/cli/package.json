@@ -1,5 +1,5 @@
 {
-  "name": "@plumbline/cli",
+  "name": "plumbline-cli",
   "version": "1.0.1",
   "private": true,
   "license": "MIT",

@@ -3,7 +3,7 @@
 ## Purpose
 
 Makes a release, tells GitHub's machines what to run, and holds what the tests of all packages share. What belongs to the extension
-alone is in `packages/vscode/scripts/`. `docs/development.md` tells how each is run.
+alone is in `apps/vscode/scripts/`. `docs/development.md` tells how each is run.
 
 - `source-rules/` — tests that judge the source of every package at once.
 - `ci/` — asks a system for the facts that the product rests on there, on the machines of GitHub, and tells the workflow whether only

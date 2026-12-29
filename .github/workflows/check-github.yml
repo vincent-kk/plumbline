@@ -26,4 +26,4 @@ jobs:
       - run: pnpm run vscode check:github
       - name: Report
         if: always()
-        run: cat packages/vscode/out/check-github/*.json
+        run: cat apps/vscode/out/check-github/*.json

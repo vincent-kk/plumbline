@@ -56,10 +56,10 @@ export default defineConfig({
     ],
     projects: [
       project('core', 'packages/core', 'src/**/__tests__/**/*.test.ts'),
-      project('cli', 'packages/cli', 'src/**/__tests__/**/*.test.ts'),
+      project('cli', 'apps/cli', 'src/**/__tests__/**/*.test.ts'),
       project(
         'vscode',
-        'packages/vscode',
+        'apps/vscode',
         '{src,scripts}/**/__tests__/**/*.test.ts',
         ['src/__tests__/extension/**'],
       ),

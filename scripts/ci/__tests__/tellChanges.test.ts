@@ -25,8 +25,8 @@ describe('what the workflow is told of a change', () => {
   it.each([
     ['documents, wherever they lie', ['README.md', 'src/deep/DETAIL.md'], ONLY],
     ['a picture of the README', ['assets/page/line.png'], ONLY],
-    ['another picture', ['packages/vscode/assets/plumbline.png'], MORE],
-    ['a document that tests read', ['packages/vscode/NOTICE.md'], MORE],
+    ['another picture', ['apps/vscode/assets/plumbline.png'], MORE],
+    ['a document that tests read', ['apps/vscode/NOTICE.md'], MORE],
     ['code beside a document', ['README.md', 'b.ts'], MORE],
     ['a name that only holds the ending', ['a.md.ts'], MORE],
   ])('knows %s', (_, files, wanted) => {

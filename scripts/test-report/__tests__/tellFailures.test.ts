@@ -33,10 +33,7 @@ describe('what is told of failed tests', () => {
   it('is the newest report of the unit tests and that of the windows', () => {
     write('out/failed-tests/2000-01-01.txt', 'old.test.ts > was\n  before\n');
     write('out/failed-tests/2000-01-02.txt', 'new.test.ts > is\n  now\n');
-    write(
-      'packages/vscode/out/extension-tests/failure.log',
-      'Error: no lens\n',
-    );
+    write('apps/vscode/out/extension-tests/failure.log', 'Error: no lens\n');
     const { stdout, summary } = tell();
     expect(summary).toContain('new.test.ts > is\n  now\n');
     expect(summary).toContain('Error: no lens\n');

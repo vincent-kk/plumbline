@@ -17,7 +17,7 @@ Builds, draws, measures and checks the extension. `docs/development.md` tells ho
 
 ## Always do
 
-- Start in `packages/vscode`, and write only below its `out/` or a temporary folder, but for the drawings that are committed.
+- Start in `apps/vscode`, and write only below its `out/` or a temporary folder, but for the drawings that are committed.
 - Measure another checkout with the core that lies beside it (`measure/bundling/coreBeside.mjs`). With the core of this one the
   numbers would tell of a mixture, and nothing would show it.
 

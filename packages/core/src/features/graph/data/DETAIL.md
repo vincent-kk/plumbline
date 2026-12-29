@@ -85,7 +85,7 @@ repository are those of `graph/actions`.
 
 ### `packages/core/src/features/graph/data/constants/rowFlag.ts` — the flags of a row
 
-- **Consumers**: `packages/vscode/src/features/graph/view/lib/**`
+- **Consumers**: `apps/vscode/src/features/graph/view/lib/**`
 - **Direct import**: `allowed`
 - **Reason**: The page and what it is built on run in a browser, and the entry point leads to code that starts git, which a
   bundle for a browser cannot hold.

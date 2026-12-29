@@ -18,7 +18,7 @@ export const coreBeside = (source) => ({
         : // A package finds itself by its own name.
           build.resolve(asked, {
             ...{ kind, pluginData: IS_LOOKING },
-            resolveDir: path.join(source, '../core'),
+            resolveDir: path.join(source, '../../packages/core'),
           }),
     );
   },

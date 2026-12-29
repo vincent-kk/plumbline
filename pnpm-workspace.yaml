@@ -1,5 +1,8 @@
 # pnpm reads this file for the packages of the workspace and for its settings.
 packages:
+  # What is released.
+  - apps/*
+  # What only goes into it.
   - packages/*
 
 # In minutes: 10080 keeps every resolved version at least 7 days old.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="packages/vscode/assets/plumbline.png" alt="" width="144">
+  <img src="apps/vscode/assets/plumbline.png" alt="" width="144">
 </p>
 
 <h1 align="center">Plumbline</h1>
@@ -188,10 +188,10 @@ Write to the [issues of the repository](https://github.com/vincent-kk/plumbline/
 read it before you paste it, since names of branches and titles can stand in it. If you find a weakness that somebody could misuse,
 [report it in private](https://github.com/vincent-kk/plumbline/security/advisories/new) instead.
 
-What is new stands in the [changelog](packages/vscode/CHANGELOG.md). To build, test and run Plumbline from its source, read
+What is new stands in the [changelog](apps/vscode/CHANGELOG.md). To build, test and run Plumbline from its source, read
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). The icons and the TypeScript compiler are the work of others; see [NOTICE.md](packages/vscode/NOTICE.md), which comes with
+[MIT](LICENSE). The icons and the TypeScript compiler are the work of others; see [NOTICE.md](apps/vscode/NOTICE.md), which comes with
 the extension.

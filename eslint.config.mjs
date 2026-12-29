@@ -48,7 +48,7 @@ const OTHER_PRODUCT = {
   message: 'The products do not know each other; what both need goes to core.',
 };
 
-/** packages/vscode/src/features/blame/DETAIL.md: the preview draws the lenses in a browser, and the pages always run in one. */
+/** apps/vscode/src/features/blame/DETAIL.md: the preview draws the lenses in a browser, and the pages always run in one. */
 const NODE = {
   regex: `^(node:|(${builtinModules.join('|')})(/|$))`,
   message: 'This runs in a browser too; pass in what is needed.',
@@ -70,7 +70,7 @@ const WITHOUT_NODE = [
   '#vscode/features/pull-request/view',
 ];
 
-/** packages/vscode/src/INTENT.md: a tool uses `vscode` only if its own INTENT.md says so. */
+/** apps/vscode/src/INTENT.md: a tool uses `vscode` only if its own INTENT.md says so. */
 const VSCODE = {
   regex: '^vscode$',
   message:
@@ -78,9 +78,9 @@ const VSCODE = {
 };
 /** What a tool may not take of `vscode`, where that is less than all of it. */
 const VSCODE_OF_TOOL = {
-  // packages/vscode/src/tools/revisions/INTENT.md: documents and comparisons exist only there.
+  // apps/vscode/src/tools/revisions/INTENT.md: documents and comparisons exist only there.
   revisions: [],
-  // packages/vscode/src/tools/commit-acts/INTENT.md: opening, copying and telling exist only there.
+  // apps/vscode/src/tools/commit-acts/INTENT.md: opening, copying and telling exist only there.
   'commit-acts': [],
 };
 
@@ -100,7 +100,7 @@ const OPEN_PATHS = [
 ];
 
 /**
- * packages/vscode/src/INTENT.md: a product of several parts has one entry point for the others. Its parts are modules to each
+ * apps/vscode/src/INTENT.md: a product of several parts has one entry point for the others. Its parts are modules to each
  * other: they use the entry points among them, and what `open` names besides. The document of the part that is reached into
  * gives the reason. The parts that need no editor are in core, under the same name.
  */
@@ -129,6 +129,9 @@ const GRAPH_DATA = {
   message: 'Use the graph by its entry point.',
 };
 
+/** Where a package is: what is released in `apps`, and core beside it. */
+const folderOf = (home) => (home === 'core' ? 'packages/core' : `apps/${home}`);
+
 const restrict = (files, patterns, ignores = []) => ({
   files,
   ignores,
@@ -137,7 +140,7 @@ const restrict = (files, patterns, ignores = []) => ({
 
 /** What no file of a package may take, its tests included. */
 const NEVER = { core: [OUTSIDE_CORE], vscode: [OTHER_PRODUCT] };
-/** packages/cli/src/INTENT.md: it runs in a terminal, and needs nothing of the extension. */
+/** apps/cli/src/INTENT.md: it runs in a terminal, and needs nothing of the extension. */
 const OUTSIDE_CLI = {
   regex: '^(vscode|plumbline)(/|$)',
   message:
@@ -170,7 +173,7 @@ const moduleRules = (home, folder, forbidden, own = []) => {
     ['*/*', String.raw`^\.\./\.\.(/|$)`],
     ['*/*/**/*', DEEP.regex],
   ].flatMap(([below, regex]) => {
-    const files = [`packages/${home}/src/${folder}/${below}.ts`];
+    const files = [`${folderOf(home)}/src/${folder}/${below}.ts`];
     const leaving = {
       regex,
       message: `${DEEP.message} Another module is always reached by its name.`,
@@ -190,7 +193,7 @@ const nodeless = (home, folder) =>
   WITHOUT_NODE.includes(`#${home}/${folder}`) ? [NODE] : [];
 const modulesIn = (home, kind, forbiddenOf) =>
   fs
-    .readdirSync(new URL(`packages/${home}/src/${kind}`, import.meta.url))
+    .readdirSync(new URL(`${folderOf(home)}/src/${kind}`, import.meta.url))
     .flatMap((name) =>
       moduleRules(home, `${kind}/${name}`, [
         ...forbiddenOf(name),
@@ -217,10 +220,10 @@ const partsIn = (home, name, { open, parts }) =>
     ),
   );
 
-const HOVER = 'packages/vscode/src/features/blame/lib/hover';
+const HOVER = 'apps/vscode/src/features/blame/lib/hover';
 const GATES =
   'A text becomes Markup only in lib/hover/markup/gates; use escapeText.';
-/** packages/vscode/src/features/blame/DETAIL.md: a text of somebody else has one way into the hover. */
+/** apps/vscode/src/features/blame/DETAIL.md: a text of somebody else has one way into the hover. */
 const NO_CAST = {
   selector:
     ':matches(TSAsExpression, TSTypeAssertion) TSTypeReference[typeName.name="Markup"]',
@@ -243,17 +246,17 @@ const NO_WAY_ROUND = [
   'CallExpression[callee.object.name="JSON"][callee.property.name="parse"]',
 ].map((selector) => ({ selector, message: GATES }));
 
-const COMMIT_DETAILS = 'packages/vscode/src/features/commit-details';
+const COMMIT_DETAILS = 'apps/vscode/src/features/commit-details';
 const SAFE_TEXT = 'packages/core/src/tools/safe-text';
-/** packages/vscode/src/features/graph/host/DETAIL.md: its page gets pieces of HTML as that of `Commit Details` does. */
-const GRAPH_HOST = 'packages/vscode/src/features/graph/host';
-/** packages/vscode/src/features/pull-request/host/DETAIL.md: its page is told by messages, and never gets HTML that it takes as it is. */
-const PR_REVIEW = 'packages/vscode/src/features/pull-request/host';
+/** apps/vscode/src/features/graph/host/DETAIL.md: its page gets pieces of HTML as that of `Commit Details` does. */
+const GRAPH_HOST = 'apps/vscode/src/features/graph/host';
+/** apps/vscode/src/features/pull-request/host/DETAIL.md: its page is told by messages, and never gets HTML that it takes as it is. */
+const PR_REVIEW = 'apps/vscode/src/features/pull-request/host';
 /** The looks of the two pages and what they share, which are written in the code itself. */
 const PAGE_STYLES = [
-  'packages/vscode/src/features/{graph,pull-request}/view/constants/*Style.ts',
-  'packages/vscode/src/tools/page-kit/constants/*Style.ts',
-  'packages/vscode/src/tools/page-kit/lib/colorRules.ts',
+  'apps/vscode/src/features/{graph,pull-request}/view/constants/*Style.ts',
+  'apps/vscode/src/tools/page-kit/constants/*Style.ts',
+  'apps/vscode/src/tools/page-kit/lib/colorRules.ts',
 ];
 const HTML_GATES =
   'A text becomes Html only in packages/core/src/tools/safe-text/lib/gates; use escapeHtml.';
@@ -331,7 +334,7 @@ export default tseslint.config(
     },
   },
   forbid(
-    ['packages/**/*.ts', 'scripts/**/*.ts'],
+    ['apps/**/*.ts', 'packages/**/*.ts', 'scripts/**/*.ts'],
     [
       ...[NO_CAST, NO_IMPORT, NO_MARKDOWN],
       ...[NO_HTML_CAST, NO_HTML_IMPORT, NO_HTML_WRITE],
@@ -402,7 +405,7 @@ export default tseslint.config(
   ),
   // The shell of the preview's graph, which holds no text of anybody else.
   forbid(
-    ['packages/vscode/scripts/preview/app/graph/host/attachPage.ts'],
+    ['apps/vscode/scripts/preview/app/graph/host/attachPage.ts'],
     [NO_CAST, NO_IMPORT, NO_MARKDOWN],
   ),
   forbid(['**/__tests__/**/*.ts'], [NO_CAST, NO_HTML_CAST]),
@@ -422,9 +425,9 @@ export default tseslint.config(
     Object.entries(products).flatMap(([name, one]) => partsIn(home, name, one)),
   ),
   ...moduleRules('vscode', 'extension', [GRAPH_DATA]),
-  restrict(['packages/cli/**/*.ts'], [ENDING, ...ANYWHERE, OUTSIDE_CLI]),
+  restrict(['apps/cli/**/*.ts'], [ENDING, ...ANYWHERE, OUTSIDE_CLI]),
   restrict(
-    ['packages/cli/src/**/*.ts'],
+    ['apps/cli/src/**/*.ts'],
     [ENDING, ...ANYWHERE, OUTSIDE_CLI, TESTS],
     ['**/__tests__/**'],
   ),

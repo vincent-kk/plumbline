@@ -2,8 +2,8 @@ node_modules/
 dist/
 out/
 # Copies of the texts at the top, for the package of the extension.
-/packages/vscode/README.md
-/packages/vscode/LICENSE
+/apps/vscode/README.md
+/apps/vscode/LICENSE
 *.vsix
 *.tsbuildinfo
 *.log

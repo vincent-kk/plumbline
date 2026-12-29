@@ -3,14 +3,21 @@ import * as path from 'node:path';
 
 /** The top of the repository, from which every path here is told. */
 export const ROOT = path.resolve(__dirname, '../../../..');
-const PACKAGES = 'packages';
+
+/** The folders of all packages, from the top: what is released is in `apps`, and core in `packages`. */
+export const PACKAGES: readonly string[] = ['apps', 'packages'].flatMap(
+  (parent) =>
+    fs
+      .readdirSync(path.join(ROOT, parent))
+      .map((name) => `${parent}/${name}`)
+      .filter((folder) =>
+        fs.existsSync(path.join(ROOT, folder, 'package.json')),
+      ),
+);
 
 /** Gives the files of the products with their texts, by their paths from the top, which have `/` on every system. */
 export const productFiles = (): { file: string; text: string }[] =>
-  fs
-    .readdirSync(path.join(ROOT, PACKAGES))
-    .map((name) => path.join(PACKAGES, name, 'src'))
-    .filter((folder) => fs.existsSync(path.join(ROOT, folder)))
+  PACKAGES.map((folder) => path.join(folder, 'src'))
     .flatMap((folder) =>
       fs
         .readdirSync(path.join(ROOT, folder), {

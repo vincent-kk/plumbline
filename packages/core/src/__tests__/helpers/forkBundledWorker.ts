@@ -1,5 +1,5 @@
 // Starts verification workers: bundles a TypeScript entry with esbuild (already a
-// dependency) and forks Node on the bundle; it never starts git (packages/vscode/src/INTENT.md).
+// dependency) and forks Node on the bundle; it never starts git (apps/vscode/src/INTENT.md).
 import * as esbuild from 'esbuild';
 import { fork } from 'node:child_process';
 import * as fs from 'node:fs';

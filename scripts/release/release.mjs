@@ -15,7 +15,7 @@ import { whyNot } from './lib/whyNot.mjs';
 const ROOT = path.join(import.meta.dirname, '../..');
 const OUT = path.join(ROOT, 'out/release');
 /** The extension; a release is one of it. */
-const EXTENSION = path.join(ROOT, 'packages/vscode');
+const EXTENSION = path.join(ROOT, 'apps/vscode');
 const PACKAGE = path.join(EXTENSION, 'plumbline.vsix');
 const WORKFLOW = 'verify.yml';
 /** A push is known to the list of runs after some seconds. */

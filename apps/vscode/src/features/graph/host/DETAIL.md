@@ -152,16 +152,16 @@
 
 ## Boundary Exemptions
 
-### `packages/vscode/src/features/graph/host/lib/search/patternOf.ts` — the pattern of a search
+### `apps/vscode/src/features/graph/host/lib/search/patternOf.ts` — the pattern of a search
 
-- **Consumers**: `packages/vscode/src/features/graph/view/lib/page/**`
+- **Consumers**: `apps/vscode/src/features/graph/view/lib/page/**`
 - **Direct import**: `allowed`
 - **Reason**: The page paints the letters that the host found, so both need the same pattern. The entry point leads to
   code that starts git, which a bundle for a browser cannot hold.
 
-### `packages/vscode/src/features/graph/host/lib/session/unfiltered.ts` — what is left when all that hides a commit is taken away
+### `apps/vscode/src/features/graph/host/lib/session/unfiltered.ts` — what is left when all that hides a commit is taken away
 
-- **Consumers**: `packages/vscode/src/features/graph/view/lib/page/**`
+- **Consumers**: `apps/vscode/src/features/graph/view/lib/page/**`
 - **Direct import**: `allowed`
 - **Reason**: The page shows what the host will answer to `unfilter` at once, so that the next press goes on from it. Both need
   the same rule, and the entry point cannot be in a bundle for a browser.

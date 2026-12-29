@@ -1,6 +1,6 @@
-packages/vscode/scripts/verify/pr-rules/storedSample.json
+apps/vscode/scripts/verify/pr-rules/storedSample.json
 # Copies of the texts at the top, for the package of the extension.
-packages/vscode/README.md
+apps/vscode/README.md
 # Written by tools in a form of their own.
 pnpm-lock.yaml
 .filid/config.json

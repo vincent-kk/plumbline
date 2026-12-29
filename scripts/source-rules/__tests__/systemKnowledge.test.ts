@@ -9,9 +9,9 @@ const KNOWLEDGE =
 
 /** They take apart what `path.relative` gave them, which is written in the way of this system. */
 const PARTS_OF_RELATIVE = [
+  'apps/vscode/src/features/graph/host/lib/runs/utils/unsavedIn.ts',
   'packages/core/src/features/graph/data/lib/refs/findBrokenRefs.ts',
   'packages/core/src/tools/repo/lib/watch/classifyChange.ts',
-  'packages/vscode/src/features/graph/host/lib/runs/utils/unsavedIn.ts',
 ];
 
 describe('what differs between the systems', () => {

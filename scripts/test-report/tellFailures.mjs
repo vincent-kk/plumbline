@@ -7,7 +7,7 @@ import * as path from 'node:path';
 const UNIT_REPORTS = path.join('out', 'failed-tests');
 /** Where the checks in the windows of `test:extension` write. */
 const WINDOW_REPORT = path.join(
-  ...['packages', 'vscode'],
+  ...['apps', 'vscode'],
   ...['out', 'extension-tests', 'failure.log'],
 );
 /** A message can hold a whole file in one line, and would leave no room for the names of others. */

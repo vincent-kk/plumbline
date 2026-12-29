@@ -2,13 +2,11 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PACKAGES, ROOT } from './helpers/productFiles';
 
-const ROOT = path.resolve(import.meta.dirname, '../../..');
 /** Where tests are: in the sources and scripts of each package, and in the scripts of the repository. */
 const FOLDERS = [
-  ...fs
-    .readdirSync(path.join(ROOT, 'packages'))
-    .flatMap((name) => [`packages/${name}/src`, `packages/${name}/scripts`]),
+  ...PACKAGES.flatMap((folder) => [`${folder}/src`, `${folder}/scripts`]),
   'scripts',
 ].filter((folder) => fs.existsSync(path.join(ROOT, folder)));
 /**

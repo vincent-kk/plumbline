@@ -54,11 +54,11 @@ importers:
         specifier: 'catalog:'
         version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
 
-  packages/cli:
+  apps/cli:
     devDependencies:
       '@plumbline/core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../../packages/core
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
@@ -72,27 +72,11 @@ importers:
         specifier: 'catalog:'
         version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
 
-  packages/core:
-    dependencies:
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 22.20.8
-      esbuild:
-        specifier: 'catalog:'
-        version: 0.25.12
-      vitest:
-        specifier: 'catalog:'
-        version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
-
-  packages/vscode:
+  apps/vscode:
     devDependencies:
       '@plumbline/core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../../packages/core
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
@@ -123,6 +107,22 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
+
+  packages/core:
+    dependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.25.12
       vitest:
         specifier: 'catalog:'
         version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)

@@ -185,7 +185,7 @@ The entry point is `index.ts`.
 
 ### `packages/core/src/tools/git/constants/unusableGit.ts` — what is told where there is no git that can be used
 
-- **Consumers**: `packages/vscode/src/features/graph/view/lib/operations/standingOf.ts`
+- **Consumers**: `apps/vscode/src/features/graph/view/lib/operations/standingOf.ts`
 - **Direct import**: `allowed`
 - **Reason**: The file is bundled into the page of the graph, which runs in a browser. The entry point leads to Node's
   modules there. Whoever runs beside Node takes the name from the entry point.

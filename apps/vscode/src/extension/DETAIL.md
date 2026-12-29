@@ -253,7 +253,7 @@ groups the tests bind.
 
 ### `lib/settings/readSettings.ts`, `constants/` and `lib/commands/` — read by the preview
 
-- **Consumers**: `packages/vscode/scripts/preview/app/**`
+- **Consumers**: `apps/vscode/scripts/preview/app/**`
 - **Direct import**: `allowed`
 - **Reason**: The entry point holds only what VS Code calls, and `activate` starts git. The
   preview takes the setting keys, the command ids and the optimize command from here, since a

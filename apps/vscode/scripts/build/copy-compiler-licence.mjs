@@ -5,7 +5,9 @@ import * as path from 'node:path';
 
 const ROOT = path.join(import.meta.dirname, '../..');
 /** Core brings the compiler that is in `dist/comments.js`, so its texts are those of the package that core has. */
-const { resolve } = createRequire(path.join(ROOT, '../core/package.json'));
+const { resolve } = createRequire(
+  path.join(ROOT, '../../packages/core/package.json'),
+);
 /** NOTICE.md tells whose it is. */
 const PACKAGE = path.dirname(resolve('typescript/package.json'));
 const TEXTS = ['LICENSE.txt', 'ThirdPartyNoticeText.txt'];

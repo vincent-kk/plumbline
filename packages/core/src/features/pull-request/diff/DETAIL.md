@@ -130,7 +130,7 @@ The requirements are the cards `prd-1` to `prd-8`. The diff that really landed i
   - Scala is not among the defaults. An empty line can change what the next one means, in more places than can be listed, and
     XML stands in the code without a mark.
   - Go, Python, C, C++, Rust and Swift are compared with the scanner or the compiler of the language over real sources by
-    `packages/vscode/scripts/verify/comment-syntax`. Java, Kotlin and C# were compared with the lexers of `javac`, of the Kotlin compiler and of
+    `apps/vscode/scripts/verify/comment-syntax`. Java, Kotlin and C# were compared with the lexers of `javac`, of the Kotlin compiler and of
     Roslyn, over real files and generated ones. Dart is known by its specification and the programs of the tests alone.
   - What a tool reads in a comment is known only as far as `keep` names it. The help that some libraries make of
     documentation comments counts as words.

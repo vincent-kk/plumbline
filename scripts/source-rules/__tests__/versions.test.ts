@@ -6,9 +6,9 @@ import { ROOT } from './helpers/productFiles';
 
 const read = (file: string) =>
   JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
-const manifestOf = (name: string) => read(`packages/${name}/package.json`);
+const manifestOf = (folder: string) => read(`${folder}/package.json`);
 /** What leaves the repository; core goes with each of them. */
-const PRODUCTS = ['vscode', 'cli'];
+const PRODUCTS = ['apps/vscode', 'apps/cli'];
 
 describe('the versions of the packages', () => {
   it('are one for all products, and stay so with every change', () => {
@@ -18,7 +18,7 @@ describe('the versions of the packages', () => {
       products.map(({ name }) => name),
     ]);
     // pnpm packs no product while core has none, and this one says that it never leaves the repository.
-    expect(manifestOf('core').version).toBe('0.0.0');
+    expect(manifestOf('packages/core').version).toBe('0.0.0');
   });
 
   it('name core for the build alone, since npm could not install it', () => {

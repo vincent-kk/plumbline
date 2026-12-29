@@ -18,8 +18,10 @@
 - In a shallow clone git gives every line that is older than its end to the commit at which it was cut off, and a walk stops there. So
   `trace` tells such a commit as `unknown` with `history-cut` and asks nothing about it: its pull request would be told as `confirmed` for
   lines that somebody else wrote. `pulls` and `landed` say in `isShallow` that commits can be missing, or `absent` although the branch has
-  them. `isShallow` is not true for every answer in such a clone, or nobody would heed it: a range has to meet the end on one of its sides,
-  or a commit has to be `absent`. A commit that is named itself has its own pull request in a shallow clone as well. The program names the
+  them, or told with a merge that came later than they did. `isShallow` is not true for every answer in such a clone, or nobody would heed
+  it: a range has to meet the end on one of its sides, a commit has to be `absent`, or the branch has to be cut off before the merge that is
+  told. A range can still list a commit of a side branch that is older than an end which both of its sides reach; to tell of that would be
+  to warn about almost every range. A commit that is named itself has its own pull request in a shallow clone as well. The program names the
   command that fetches the rest and does not run it.
 - Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them
   there, are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH. When
@@ -76,7 +78,8 @@
 ### AC-cli-landed — the merges of a commit
 
 - The merges with their ids, what is on the line of the branch itself, what the branch does not contain, also when its pull request was
-  squashed into it, and a branch that is not there; that `absent` is in doubt in a shallow clone, and only there.
+  squashed into it, and a branch that is not there; that `absent`, and a merge before which the branch is cut off, are in doubt in a shallow
+  clone, and only there.
 
 ### AC-cli-servers — a remote that is not on github.com
 

@@ -83,6 +83,9 @@ export interface LandedAnswer {
   readonly commits: readonly LandedCommit[];
   /** Whether there are more commits than are told. */
   readonly isCut: boolean;
-  /** Whether the clone is shallow and a commit is `absent`, which can be wrong then, or a range met its end. */
+  /**
+   * Whether the end of a shallow clone can make the answer wrong: a commit is `absent`, the branch is cut off before a merge that is told,
+   * or a range met the end.
+   */
   readonly isShallow: boolean;
 }

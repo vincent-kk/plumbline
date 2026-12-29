@@ -12,6 +12,7 @@ import { toldCommit } from '../commits/toldCommit';
 import { failureOf } from '../failures/failureOf';
 import { lookUpPulls } from '../pulls/lookUpPulls';
 import { pullAnswer } from '../pulls/pullAnswer';
+import { isWayInDoubt } from './isWayInDoubt';
 
 /**
  * Finds the merges by which commits came into a branch.
@@ -51,14 +52,17 @@ export async function readLanded(
       pull: pulls.get(id) ?? pullAnswer(undefined),
     });
   }
-  const isInDoubt =
-    commits.some(({ way }) => way === 'absent') &&
-    (await readCutCommits(worktree)).size > 0;
+  const cut = await readCutCommits(worktree);
+  let { isShallow } = named.value;
+  for (const commit of commits) {
+    if (isShallow) break;
+    isShallow = await isWayInDoubt(session, worktree, commit, cut);
+  }
   return {
     ok: true,
     value: {
       ...{ into, commits, isCut: ids.length < all.length },
-      isShallow: named.value.isShallow || isInDoubt,
+      isShallow,
     },
   };
 }

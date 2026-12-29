@@ -25,6 +25,9 @@ pnpm install --frozen-lockfile
 pnpm run verify
 ```
 
+The tests use two processor cores at most (`vitest.config.ts`), so that a run leaves the machine usable; all of them take about a
+quarter of an hour then. `--maxWorkers` changes that for one run.
+
 No test may pass or fail by how fast the machine is. To see that something does not become slow, count what it does, or hold
 its time for much against its time for little with `src/__tests__/helpers/growthOf.ts`. To see that something does not wait,
 stop the clock with `vi.useFakeTimers()`, or look at the order in which things end. A limit in milliseconds only ends what hangs.

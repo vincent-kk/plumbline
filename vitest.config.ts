@@ -26,6 +26,9 @@ export default defineConfig({
       ...(isEssential ? LEFT_TO_DEVELOPERS : []),
     ],
     globals: true,
+    // A run leaves the other cores of the developer's machine alone. The git processes that tests start come on top.
+    maxWorkers: 2,
+    minWorkers: 1,
     globalSetup: [
       'scripts/test-folder/setUpTestFolder.ts',
       'scripts/test-folder/setUpTestGit.ts',

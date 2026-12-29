@@ -88,6 +88,29 @@ describe('trace', () => {
       expect(answer).toContain('Red [31m and back');
     });
 
+    it('answers in a partial clone where nothing is missing, and says how to get what is', async () => {
+      write();
+      const { root } = program.partialClone();
+      const first = await program.runIn(root, ['trace', 'file.txt']);
+      expect([first.code, first.answer]).toEqual([1, '']);
+      expect(first.told).toContain('`git blame` on the file fetches it');
+      // As the program says, by a git that may fetch.
+      program.repository.run(['blame', 'file.txt'], { cwd: root });
+      const second = await program.runIn(root, ['trace', 'file.txt']);
+      expect(second.code).toBe(0);
+      expect(second.answer).toContain('Change 2');
+    });
+
+    it('leaves an entry in the cache, also of a file with an ignore file', async () => {
+      const [first] = write();
+      const { repository } = program;
+      repository.run(['config', '--unset', 'remote.origin.url']);
+      repository.write('.git-blame-ignore-revs', `${first}\n`);
+      repository.commit('Ignore');
+      expect((await program.run('trace', 'file.txt')).code).toBe(0);
+      expect(await program.entries()).toBe(1);
+    });
+
     it.each([
       ['a file that is not there', 'none.txt', /no history of this file/],
       ['a line behind the end', 'file.txt:9', /file\.txt has 4 lines/],
@@ -102,6 +125,18 @@ describe('trace', () => {
       expect([code, answer]).toEqual([1, '']);
       expect(told).toMatch(reason);
     });
+  });
+
+  it('says what to do when the sign-in may not see the repository', async () => {
+    program = await programSetup({ isRefused: true });
+    write();
+    const { answer, code, told } = await program.run('trace', 'file.txt');
+    expect(code).toBe(0);
+    expect(answer).toContain(
+      'GitHub needs a sign-in that may see the repository',
+    );
+    expect(told).toContain('its account may not see the repository');
+    expect(program.requests()).toBeGreaterThan(0);
   });
 
   describe('without a sign-in', () => {
@@ -119,7 +154,7 @@ describe('trace', () => {
       const { answer, code, told } = await program.run('trace', 'file.txt');
       expect(code).toBe(0);
       expect(answer).toContain(
-        '#12 https://github.com/o/r/pull/12 [from the local history: GitHub needs a sign-in]',
+        '#12 https://github.com/o/r/pull/12 [from the local history: GitHub needs a sign-in that',
       );
       expect(answer).toContain('pull request unknown: GitHub needs a sign-in');
       expect(told).toContain('gh auth login');

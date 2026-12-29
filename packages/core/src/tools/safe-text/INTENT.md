@@ -5,7 +5,7 @@
 Draws nothing itself. It holds the one way in which a text gets into a page that VS Code shows for the
 extension: the functions that make a text safe, the content policy, and the write. Every feature with a
 page of its own uses it, so that one mistake cannot be made in one of them alone. It also has what a text of somebody else
-needs in a title, a list or the log of VS Code.
+needs in a title, a list, the log of VS Code or a terminal, which such a text could else steer.
 
 ## Always do
 

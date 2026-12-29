@@ -85,6 +85,9 @@ layout, and the acceptance groups the tests bind.
   apart: a file `HEAD` does not have, such as an untracked one, is `not-blameable`, or the
   user would be offered a fetch that can bring nothing, again and again. A missing object
   that git names comes back as `missing` on `deferred-partial-clone`.
+- With `defersPartialClones` off, a file of a partial clone is blamed as on an unlocked path: it answers where nothing is missing, and is
+  `deferred-partial-clone` else, without a fetch. An editor asks for every file that is shown and needs the lock, since each of them
+  would fail in a slow way; who asks once, about one file, has no use for it.
 - `fetchAndBlame` is the user's request of card `bl-10`. It reads the promisor remote
   and its filter from `config --get-regexp`; a remote name that starts with `-` or
   holds other than letters, digits, `.`, `_`, `/` and `-` is refused. For a `blob:none`

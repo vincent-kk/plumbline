@@ -80,6 +80,7 @@ export async function openSession(
       engine: createBlameEngine({
         ...{ runner, store, keys: createKeyMemory(runner) },
         settings: () => BLAME_SETTINGS,
+        defersPartialClones: false,
       }),
       commits: createCommitInfoReader(runner),
       close: () => {

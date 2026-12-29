@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Sends one HTTPS request that may carry a secret, and reads its whole response. It follows the user's proxy and the
-certificates of the system, as VS Code has them, and lets nothing leave before the server is proven to be the one that is
+Sends one HTTPS request that may carry a secret, and reads its whole response. It follows the proxy and the certificates that
+its surroundings give to Node: VS Code gives those of the user, a program alone has them by the options of Node. It lets nothing leave before the server is proven to be the one that is
 named. It knows neither what is asked nor what an answer means.
 
 ## Always do

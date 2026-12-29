@@ -11,11 +11,16 @@
 - `certainty` tells what an answer is worth, and `why` the reason why there is no better one. Without a sign-in the numbers in the titles of
   commits and merges are still told, as `unconfirmed`.
 - Digits behind a colon at the end of a file are always lines. A file that is named so cannot be asked about.
-- `pulls` answers for 1000 commits at most, the newest ones of the ranges, and says so in `isCut`. GitHub allows a number of questions an
-  hour, which a whole history would use up.
+- `pulls` and `landed` answer for 1000 commits at most, in the order asked and the newest of a range first, and say in `isCut` that there are
+  more. GitHub allows a number of questions an hour, which a whole history would use up, and `landed` walks once for each commit that is
+  not on the line of the branch.
 - Only github.com is asked. An Enterprise server and an alias of SSH are known by settings of the extension, which are not read here; such
   a remote is told as `unsupported-host`.
-- A partial clone is not completed: the program says which command does it.
+- A partial clone is not completed: a file is answered for where nothing is missing, and else the program says which command fetches it.
+- The answer comes after ten seconds at the latest when `gh` waits, as for the keychain, but the process stays until `gh` has ended: it may be
+  refreshing a stored sign-in and is never stopped.
+- The proxy and the certificates of the system are those of Node, which takes them by options of its own (`README.md`). VS Code puts both
+  in place for the extension, and nothing does here.
 - The bundle has the source of core and no package of somebody else. npm installs those from `dependencies`, and could not install core,
   which is private. The build fails when the two do not agree.
 
@@ -28,13 +33,15 @@
 ### AC-cli-trace — the pull requests of lines
 
 - The commits of one pull request stand together, each with its lines within the asked ones; lines that are not committed; one request the
-  first time and none the next, also offline; no letters that steer a terminal; without a sign-in what the local history tells and how to
-  sign in; a reason for a file or a line that is not there.
+  first time and none the next, also offline; no letters that steer a terminal; without a sign-in, and with one that may not see the
+  repository, what the local history tells and what to do; a partial clone before and after the file was fetched; an entry for the
+  cache also with an ignore file; a reason for a file or a line that is not there.
 
 ### AC-cli-pulls — the pull requests of commits
 
-- Ranges and names of all kinds, each commit once, asked in one request; a commit on no remote apart from one without a pull request; a
-  reason for a word that names no commit, or that git would take for an option.
+- Ranges and names of all kinds, each commit once, asked in one request; a commit on no remote apart from one without a pull request, and
+  from one that git failed for; no more commits than the limit; a reason for a word that names no commit, or that git would take for an
+  option.
 
 ### AC-cli-landed — the merges of a commit
 

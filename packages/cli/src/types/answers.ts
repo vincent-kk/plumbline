@@ -9,18 +9,21 @@ export interface ToldPull {
   readonly state?: 'open' | 'closed' | 'merged';
 }
 
+/** Why nothing better is known: what the tracer tells, or that git gave no answer about the commit. */
+export type Reason = Circumstance | 'git-failed';
+
 /** What is known of the pull request of a commit. */
 export interface PullAnswer {
   /**
-   * `confirmed` and `open` come from GitHub, `none` too: it knows no pull request. `unconfirmed` comes from the title of the commit or
-   * of a merge. `unknown` has a reason in `why`.
+   * `confirmed` and `open` come from GitHub, `none` too: it names none that is open or merged, and one that was closed is in `pull`.
+   * `unconfirmed` comes from the title of the commit or of a merge. `unknown` has a reason in `why`.
    */
   readonly certainty: 'confirmed' | 'open' | 'none' | 'unconfirmed' | 'unknown';
   readonly pull?: ToldPull;
   /** Further ones that contain the commit. */
   readonly others?: readonly ToldPull[];
   /** Why there is no answer, or no better one. */
-  readonly why?: Circumstance;
+  readonly why?: Reason;
 }
 
 /** A commit by what a reader knows it by. */
@@ -56,7 +59,7 @@ export interface TraceAnswer {
 /** The answer of `pulls`. */
 export interface PullsAnswer {
   readonly groups: readonly PullGroup[];
-  /** Whether there are more commits than are told, of which these are the newest. */
+  /** Whether there are more commits than are told. */
   readonly isCut: boolean;
 }
 
@@ -69,4 +72,6 @@ export interface LandedCommit extends ToldCommit, Landing {
 export interface LandedAnswer {
   readonly into: string;
   readonly commits: readonly LandedCommit[];
+  /** Whether there are more commits than are told. */
+  readonly isCut: boolean;
 }

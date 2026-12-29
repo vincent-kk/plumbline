@@ -23,6 +23,9 @@ plumbline landed 1a2b3c4 --into main  # the merges that brought a commit into a 
 It needs git 2.50.0 or later. GitHub is asked with the sign-in of the GitHub CLI (`gh auth login`). Without one the numbers in the titles of
 commits and merges are told, marked as such.
 
+Behind a proxy, or with certificates of your company, start it with `NODE_OPTIONS="--use-env-proxy --use-system-ca"`: Node then takes the proxy
+from `HTTPS_PROXY` and the certificates from your system.
+
 ## The form of `--json`
 
 `trace` and `pulls` give `groups`: the commits of one pull request, or those for which the same is known.
@@ -55,15 +58,18 @@ commits and merges are told, marked as such.
 }
 ```
 
-| `certainty`   | What it means                                                   |
-| ------------- | --------------------------------------------------------------- |
-| `confirmed`   | GitHub names a merged pull request                              |
-| `open`        | GitHub names one that is open                                   |
-| `none`        | GitHub knows no pull request of the commit                      |
-| `unconfirmed` | The number is from the title of the commit or of a merge        |
-| `unknown`     | Nothing is known; `why` has the reason, such as `auth-required` |
+| `certainty`   | What it means                                                       |
+| ------------- | ------------------------------------------------------------------- |
+| `confirmed`   | GitHub names a merged pull request                                  |
+| `open`        | GitHub names one that is open                                       |
+| `none`        | GitHub names none that is open or merged; a closed one is in `pull` |
+| `unconfirmed` | The number is from the title of the commit or of a merge            |
+| `unknown`     | Nothing is known; `why` has the reason, such as `auth-required`     |
 
-`landed` gives for each commit `way` (`direct`, `merged` or `absent`), `merges` from the branch inwards, and `pull`.
+`landed` gives for each commit `way` (`direct`, `merged` or `absent`), `merges` from the branch inwards, and `pull`. In a shallow clone, whose
+history is cut off, a commit can be `absent` although the branch has it.
+
+`pulls` and `landed` tell of 1000 commits at most, in the order asked and the newest of a range first; `isCut` says whether there are more.
 
 The program ends with 0 for an answer, also when no pull request is known, with 1 when git fails or something is not there, and with 2 for a
 command that it does not understand.

@@ -22,6 +22,11 @@ export interface BlameEngineOptions {
   readonly store: CacheStore;
   /** Read at every request, so a changed setting applies to the next answer. */
   readonly settings: () => BlameSettings;
+  /**
+   * Whether every file of a partial clone waits for `fetchAndBlame`; so it does without this. A program that answers once passes
+   * `false` and gets an answer where nothing is missing. No blame fetches by itself either way.
+   */
+  readonly defersPartialClones?: boolean;
 }
 
 /** The requests that are answered for the file on the disk and for a file at a commit alike. */
@@ -63,13 +68,14 @@ export function createBlameEngine({
   keys,
   store,
   settings,
+  defersPartialClones,
 }: BlameEngineOptions): BlameEngine {
   const context: EngineContext = {
     runner,
     keys,
     store,
     ignoreFiles: createIgnoreFileMemory(settings),
-    unlocked: createUnlockedPaths(),
+    unlocked: createUnlockedPaths(defersPartialClones),
     masks: createMaskedBlames(keys),
     isSavedAsHead,
   };

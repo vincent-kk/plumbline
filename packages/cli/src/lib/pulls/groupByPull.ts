@@ -1,4 +1,5 @@
 import type { PullAnswer, PullGroup, ToldCommit } from '../../types/answers';
+import { pullAnswer } from './pullAnswer';
 
 /**
  * Puts the commits of one pull request together, and those of which the same is known. The groups and their commits keep the order
@@ -11,7 +12,7 @@ export function groupByPull<C extends ToldCommit>(
 ): readonly PullGroup<C>[] {
   const groups = new Map<string, { answer: PullAnswer; commits: C[] }>();
   for (const commit of commits) {
-    const answer = pulls.get(commit.id) ?? { certainty: 'unknown' };
+    const answer = pulls.get(commit.id) ?? pullAnswer(undefined);
     const key = JSON.stringify(answer);
     const group = groups.get(key) ?? { answer, commits: [] };
     groups.set(key, group);

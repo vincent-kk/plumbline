@@ -6,9 +6,9 @@ import { pullLine } from './pullLine';
 const wayOf = ({ merges, way }: LandedCommit, into: string): string[] => {
   switch (way) {
     case 'direct':
-      return [`on the line of ${into} itself`];
+      return [`on the line of ${cleanText(into)} itself`];
     case 'absent':
-      return [`not in ${into}`];
+      return [`not in ${cleanText(into)}`];
     case 'merged':
       return merges.map(
         ({ id, title }) => `by ${id.slice(0, 12)}  ${cleanText(title)}`,

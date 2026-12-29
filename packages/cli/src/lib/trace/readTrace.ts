@@ -60,7 +60,7 @@ export async function readTrace(
   if (!blamed.ok) {
     return failed(failureOf(blamed.error));
   }
-  const { blame } = blamed.value;
+  const { blame, pendingStore } = blamed.value;
   const { from, to } = asked ?? { from: 1, to: blame.lineCount };
   if (to > blame.lineCount) {
     return failed(`${file} has ${blame.lineCount} lines.`);
@@ -70,6 +70,8 @@ export async function readTrace(
   const [infos, pulls] = await Promise.all([
     session.commits.read(worktree, ids),
     lookUpPulls(session, worktree, ids),
+    // With an ignore file the first answer lacks marks that the extension shows, so that it is stored by a call of its own.
+    pendingStore && session.engine.blameWithMarks(worktree, inTree, head.value),
   ]);
   if (!infos.ok) {
     return failed(failureOf(infos.error));

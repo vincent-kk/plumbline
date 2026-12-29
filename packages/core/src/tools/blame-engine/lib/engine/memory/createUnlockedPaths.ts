@@ -20,12 +20,13 @@ export interface UnlockedPaths {
 
 /**
  * Creates one engine's memory of unlocked paths.
- * @returns The memory, with every path of a partial clone locked.
+ * @param isLocking - Whether the paths of a partial clone are locked in the beginning.
  */
-export function createUnlockedPaths(): UnlockedPaths {
+export function createUnlockedPaths(isLocking = true): UnlockedPaths {
   const unlocked = new Set<string>();
   return {
-    defers: (wt, path) => wt.partialClone && !unlocked.has(slotOf(wt, path)),
+    defers: (wt, path) =>
+      isLocking && wt.partialClone && !unlocked.has(slotOf(wt, path)),
     unlock: (wt, path) => {
       unlocked.add(slotOf(wt, path));
     },

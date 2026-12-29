@@ -4,8 +4,7 @@
 
 Reads the host, owner and repository out of a remote address, chooses the remote to ask by
 the addresses, gets a token for a host
-(`gh` first, then VS Code's own sign-in) and sends HTTPS requests that follow the user's
-proxy. The rules are the cards `gh-1` to `gh-12`.
+(`gh` first, then the sign-in that the caller has, such as VS Code's own) and sends HTTPS requests through `https-request`. The rules are the cards `gh-1` to `gh-12`.
 
 ## Always do
 

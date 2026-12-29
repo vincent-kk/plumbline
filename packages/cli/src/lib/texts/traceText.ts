@@ -1,3 +1,4 @@
+import { cleanText } from '@plumbline/core/tools/safe-text';
 import type { TraceAnswer } from '../../types/answers';
 import { commitLine } from './commitLine';
 import { pullLine } from './pullLine';
@@ -11,7 +12,7 @@ export const traceText = ({
   uncommitted,
 }: TraceAnswer): string =>
   [
-    `${file}:${rangeText([lines])}`,
+    `${cleanText(file)}:${rangeText([lines])}`,
     ...groups.flatMap(({ commits, ...pull }) => [
       pullLine(pull),
       ...commits.map(

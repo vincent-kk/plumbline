@@ -1,6 +1,11 @@
 // filid:contract AC-cli-pulls
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { addCommits } from '@plumbline/core/src/apps/graph/data/__tests__/helpers/addCommits';
+import { pullAnswer } from '../lib/pulls/pullAnswer';
 import { programSetup } from './helpers/programSetup';
+
+/** What begins an order to a terminal. */
+const ESCAPE = String.fromCodePoint(0x1b);
 
 describe('pulls', () => {
   let program: Awaited<ReturnType<typeof programSetup>>;
@@ -63,6 +68,33 @@ describe('pulls', () => {
     ]);
   });
 
+  it('tells that git failed where there is neither an answer nor a reason', () => {
+    const none = { isStored: false } as const;
+    for (const trace of [undefined, none]) {
+      expect(pullAnswer(trace)).toEqual({
+        ...{ certainty: 'unknown', why: 'git-failed' },
+      });
+    }
+    expect(pullAnswer({ ...none, grade: 'none' })).toEqual({
+      certainty: 'none',
+    });
+  });
+
+  it.each(['pulls', 'landed'])(
+    'has no more commits than the limit, and says so: %s',
+    async (command) => {
+      const [first] = commits(1);
+      addCommits(program.repository, 1001, (at) => `Many ${at}`);
+      const words = [command, `${first}..main`, '--offline', '--json'];
+      const { answer, told } = await program.run(...words);
+      const { isCut } = JSON.parse(answer);
+      expect(isCut).toBe(true);
+      expect(answer.match(/"title":"Many /g)).toHaveLength(1000);
+      expect(answer).toContain('"title":"Many 1000"');
+      expect(told).toContain('the first 1000');
+    },
+  );
+
   it('has nothing to tell of an empty range', async () => {
     commits(1);
     expect(await program.run('pulls', 'HEAD..HEAD')).toMatchObject({
@@ -75,6 +107,7 @@ describe('pulls', () => {
     ['a word that git takes for an option', '--all', /no commit --all/],
     ['a range that means something else', 'a...b', /Write it as a\.\.b/],
     ['a word that takes a commit away', '^HEAD', /no commit \^HEAD/],
+    ['a word that could steer a terminal', `a${ESCAPE}b`, /no commit ab\./],
   ])('ends with a reason for %s', async (_, word, reason) => {
     commits(1);
     const { code, told } = await program.run('pulls', '--', word);

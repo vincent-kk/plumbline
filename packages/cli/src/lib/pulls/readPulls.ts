@@ -1,4 +1,5 @@
 import type { Result } from '@plumbline/core/tools/git';
+import { COMMITS_MAX } from '../../constants/limits';
 import type { PullsAnswer } from '../../types/answers';
 import type { PullsCommand } from '../../types/command';
 import type { Session } from '../../types/session';
@@ -8,9 +9,6 @@ import { toldCommit } from '../commits/toldCommit';
 import { failureOf } from '../failures/failureOf';
 import { groupByPull } from './groupByPull';
 import { lookUpPulls } from './lookUpPulls';
-
-/** The most commits of one answer. GitHub allows so many questions an hour, and nobody reads a longer one. */
-const COMMITS_MAX = 1000;
 
 /**
  * Finds the pull requests of commits and ranges.

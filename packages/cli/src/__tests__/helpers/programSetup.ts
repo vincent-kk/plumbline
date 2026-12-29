@@ -9,6 +9,11 @@ import {
   type FakeAnswer,
   type SeenRequest,
 } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
+import {
+  openCacheStore,
+  resolveCacheFolder,
+} from '@plumbline/core/tools/cache-store';
+import { systemKind } from '@plumbline/core/tools/platform';
 import { run } from '../../lib/run';
 
 const MERGED = '2026-01-02T03:04:05Z';
@@ -28,8 +33,12 @@ const pullOf = (number: number) => {
  * A repository whose `origin` is `o/r` on github.com, with a made-up `gh` and a made-up GitHub, and the program over all of it. No
  * program and no server of the machine is reached, and the cache is in a home folder of its own.
  * @param options.isSignedIn - Whether `gh` has a token.
+ * @param options.isRefused - Whether GitHub hides the repository from this sign-in, as it does by 404.
  */
-export async function programSetup({ isSignedIn = true } = {}) {
+export async function programSetup({
+  isSignedIn = true,
+  isRefused = false,
+} = {}) {
   const repository = TestRepository.create();
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'plumbline-home-'));
   const gh = fakeGh(isSignedIn ? { tokens: { 'github.com': 'token' } } : {});
@@ -37,6 +46,9 @@ export async function programSetup({ isSignedIn = true } = {}) {
   /** What GitHub knows: the numbers of the pull requests by commit. */
   const numbers = new Map<string, readonly number[]>();
   const answerTo = ({ body, method, path: asked }: SeenRequest): FakeAnswer => {
+    if (isRefused) {
+      return { status: 404, body: { message: 'Not Found' } };
+    }
     const pullsOf = (id: string) => (numbers.get(id) ?? []).map(pullOf);
     if (method === 'GET') {
       const [id = ''] = asked.match(ID) ?? [];
@@ -58,25 +70,54 @@ export async function programSetup({ isSignedIn = true } = {}) {
   };
   const server = await fakeGithub(answerTo);
   repository.run(['config', 'remote.origin.url', 'https://github.com/o/r']);
+  const surroundings = {
+    ...{ environment: isolatedEnvironment(), home, version: '1.2.3' },
+    connection: { gh: gh.options(), addressesOf: () => server.addresses },
+  };
+  /** Runs the program in a folder, and gives its end and what it said. */
+  const runIn = async (folder: string, words: readonly string[]) => {
+    const answers: string[] = [];
+    const told: string[] = [];
+    const code = await run(words, {
+      ...{ ...surroundings, folder },
+      answer: (text) => answers.push(text),
+      tell: (text) => told.push(text),
+    });
+    return { code, answer: answers.join('\n'), told: told.join('\n') };
+  };
   return {
-    ...{ repository, home, numbers },
+    ...{ repository, numbers, runIn },
+    run: (...words: string[]) => runIn(repository.root, words),
     /** Puts `origin/main` where `main` is, as a push does. */
     push: () =>
       repository.run(['update-ref', 'refs/remotes/origin/main', 'main']),
     requests: () => server.seen.length,
     ghStarts: () => gh.calls().length,
-    /** Runs the program in the repository, and gives its end and what it said. */
-    run: async (...words: string[]) => {
-      const answers: string[] = [];
-      const told: string[] = [];
-      const code = await run(words, {
-        ...{ environment: isolatedEnvironment(), home, version: '1.2.3' },
-        folder: repository.root,
-        answer: (text) => answers.push(text),
-        tell: (text) => told.push(text),
-        connection: { gh: gh.options(), addressesOf: () => server.addresses },
+    /** Makes a clone beside the repository that lacks the older contents of the files. */
+    partialClone: () => {
+      const clone = repository.adopt('partial');
+      repository.run(['config', 'uploadpack.allowFilter', 'true']);
+      const source = `file://${repository.root}`;
+      repository.run([
+        ...['clone', '-q', '--filter=blob:none', '--no-local'],
+        ...[source, clone.root],
+      ]);
+      return clone;
+    },
+    /** Counts what is in the cache. */
+    entries: async () => {
+      const store = openCacheStore({
+        folder: resolveCacheFolder({
+          ...{ kind: systemKind(), env: surroundings.environment, home },
+        }),
+        limits: () => ({ maxBytes: Infinity, maxIdleMs: Infinity }),
+        log: () => undefined,
       });
-      return { code, answer: answers.join('\n'), told: told.join('\n') };
+      store.open();
+      await store.ready;
+      const { entries } = await store.stats();
+      store.dispose();
+      return entries;
     },
     dispose: () => {
       server.dispose();

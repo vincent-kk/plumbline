@@ -3,13 +3,14 @@ import type { PullAnswer, ToldPull } from '../../types/answers';
 
 /** Why nothing better is known, by `why` of the answer. */
 const REASONS: Readonly<Record<NonNullable<PullAnswer['why']>, string>> = {
-  'auth-required': 'GitHub needs a sign-in',
+  'auth-required': 'GitHub needs a sign-in that may see the repository',
+  'git-failed': 'git gave no answer',
   'host-undecided': 'its remote is on no known host',
   'looking-up': 'the lookup did not end',
   'not-looked-up': 'GitHub was not asked',
   'not-on-remote': 'it is on no remote',
   'remote-undecided': 'several remotes have it',
-  unreachable: 'GitHub cannot be reached',
+  unreachable: 'GitHub cannot be reached, or its limit is used up',
   'unsupported-host': 'its remote is not on github.com',
 };
 

@@ -1,4 +1,6 @@
+import { cleanText } from '@plumbline/core/tools/safe-text';
 import { EXIT } from '../constants/exitCodes';
+import { COMMITS_MAX } from '../constants/limits';
 import { SEE_HELP, USAGE } from '../constants/usage';
 import type { PullAnswer } from '../types/answers';
 import type { Command } from '../types/command';
@@ -14,8 +16,8 @@ import { traceText } from './texts/traceText';
 import { readTrace } from './trace/readTrace';
 
 const SIGN_IN =
-  'GitHub was asked nothing, since gh is not signed in. Run gh auth login, or use --offline.';
-const IS_CUT = 'There are more commits; these are the newest.';
+  'GitHub gave no answer for some commits: gh is missing or not signed in, or its account may not see the repository. Run gh auth login, or use --offline.';
+const IS_CUT = `There are more commits; these are the first ${COMMITS_MAX}, in the order asked and the newest of a range first.`;
 
 /** Answers one command: as a value, as a text for a reader, and with what is known of each pull request in it. */
 async function answerOf(session: Session, command: Command, folder: string) {
@@ -63,7 +65,9 @@ export async function run(
   words: readonly string[],
   surroundings: Surroundings,
 ): Promise<number> {
-  const { answer, folder, tell, version } = surroundings;
+  const { answer, folder, version } = surroundings;
+  /** What is told can hold words of the user, such as a name that a file of somebody else gave them. */
+  const tell = (text: string) => surroundings.tell(cleanText(text));
   const request = readCommand(words);
   switch (request.kind) {
     case 'help':

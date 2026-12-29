@@ -1,5 +1,6 @@
 import { createLandingSearch } from '@plumbline/core/tools/pr-trace';
 import type { Result } from '@plumbline/core/tools/git';
+import { COMMITS_MAX } from '../../constants/limits';
 import type { LandedAnswer, LandedCommit } from '../../types/answers';
 import type { LandedCommand } from '../../types/command';
 import type { Session } from '../../types/session';
@@ -9,6 +10,7 @@ import { readRevisions } from '../commits/readRevisions';
 import { toldCommit } from '../commits/toldCommit';
 import { failureOf } from '../failures/failureOf';
 import { lookUpPulls } from '../pulls/lookUpPulls';
+import { pullAnswer } from '../pulls/pullAnswer';
 
 /**
  * Finds the merges by which commits came into a branch.
@@ -29,23 +31,24 @@ export async function readLanded(
   if (!base.ok) {
     return base;
   }
-  const ids = await readRevisions(session, worktree, revisions);
-  if (!ids.ok) {
-    return ids;
+  const all = await readRevisions(session, worktree, revisions);
+  if (!all.ok) {
+    return all;
   }
+  const ids = all.value.slice(0, COMMITS_MAX);
   const search = createLandingSearch(session.runner);
   const [infos, pulls, landings] = await Promise.all([
-    session.commits.read(worktree, ids.value),
-    lookUpPulls(session, worktree, ids.value),
+    session.commits.read(worktree, ids),
+    lookUpPulls(session, worktree, ids),
     Promise.all(
-      ids.value.map((commit) => search(worktree, { commit, base: base.value })),
+      ids.map((commit) => search(worktree, { commit, base: base.value })),
     ),
   ]);
   if (!infos.ok) {
     return { ok: false, error: failureOf(infos.error) };
   }
   const commits: LandedCommit[] = [];
-  for (const [at, id] of ids.value.entries()) {
+  for (const [at, id] of ids.entries()) {
     const landing = landings[at]!;
     if (!landing.ok) {
       return { ok: false, error: failureOf(landing.error) };
@@ -53,8 +56,9 @@ export async function readLanded(
     commits.push({
       ...toldCommit(id, infos.value.get(id)),
       ...landing.value,
-      pull: pulls.get(id) ?? { certainty: 'unknown' },
+      pull: pulls.get(id) ?? pullAnswer(undefined),
     });
   }
-  return { ok: true, value: { into, commits } };
+  const isCut = ids.length < all.value.length;
+  return { ok: true, value: { into, commits, isCut } };
 }

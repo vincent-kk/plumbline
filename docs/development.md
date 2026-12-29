@@ -208,12 +208,15 @@ its users, also for a change in `packages`, whose versions never move. Both get 
 and the release on GitHub, with the text of `CHANGELOG.md` and the package. When the checks fail it makes neither. Start it again after
 a stop; what is done is not done twice. It uses your sign-in of git and of `gh`.
 
-At the end it names the file for the marketplace, which is uploaded by hand on the page of the publisher.
+At the end it says what is left to you:
 
-There is no command here for `changeset publish` or for npm. The extension does not belong there, since nothing could install it from
-there, and neither do the packages in `packages`, which are nothing without a product around them: `"private": true` in their `package.json` keeps them away. Only
-the command-line tool goes to npm, and the owner publishes it by hand with `pnpm -C apps/cli publish`, which makes a new bundle first. It is
-`plumbline-cli` there and as a command, since `plumbline` belongs to somebody else on npm. The extension keeps the name `plumbline` in its
+1. Upload the file that it names on the page of the publisher in the marketplace.
+2. Run `pnpm run release:npm`, which makes the package of the command-line tool anew and publishes it. Run it in a terminal of your own: npm
+   asks you to confirm in the browser, and an agent cannot wait for that. A version that is on npm cannot be published again.
+
+There is no command here for `changeset publish`, and only the command-line tool goes to npm. The extension does not belong there, since nothing could install it from
+there, and neither do the packages in `packages`, which are nothing without a product around them: `"private": true` in their `package.json` keeps them away. The
+tool is `plumbline-cli` there and as a command, since `plumbline` belongs to somebody else on npm. The extension keeps the name `plumbline` in its
 `package.json`: with another one the marketplace takes it for another extension, and nobody gets an update.
 
 ## Marks in the code

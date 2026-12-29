@@ -28,6 +28,7 @@
     "changeset:add": "changeset add",
     "changeset:version": "changeset version",
     "release": "node scripts/release/release.mjs",
+    "release:npm": "pnpm run cli npm:package && npm publish ./apps/cli/plumbline-cli.tgz",
     "verify": "pnpm install --frozen-lockfile && pnpm run check-types && pnpm run format:check && pnpm run lint && pnpm test && pnpm run bundle && echo VERIFY_OK"
   },
   "devDependencies": {

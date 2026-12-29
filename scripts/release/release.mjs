@@ -3,7 +3,7 @@
 //   pnpm run release --go   does it
 // It makes the package, pushes master, waits until the checks of that commit have passed on every system, and only then makes the
 // tag and the release in one step. When it stops on the way, start it again: what is done is not done twice. It uses the sign-in of
-// git and of `gh`. The marketplace is left to the owner, who gets the file and the address at the end.
+// git and of `gh`. The marketplace and npm are left to the owner, who is told at the end what to do for each.
 import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -168,6 +168,7 @@ console.log(
   [
     `For the marketplace: ${file}`,
     `Its page: https://marketplace.visualstudio.com/manage/publishers/${publisher}`,
+    'For npm, in a terminal of your own: pnpm run release:npm',
     'RELEASE_OK',
   ].join('\n'),
 );

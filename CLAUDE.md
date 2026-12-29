@@ -34,6 +34,6 @@ What is released is in `apps`, and what only goes into it in `packages`.
 ## Never without being asked
 
 - `check:github` and any program with `--real` use the owner's sign-in to GitHub; `check:github-send --go` writes there.
-- `changeset:version`, `release --go`, which pushes and makes a public release, `vsce:publish`, and `changeset publish` or any other
-  way to npm.
+- `changeset:version`, `release --go`, which pushes and makes a public release, `vsce:publish`, `release:npm`, and `changeset publish` or
+  any other way to npm.
 - A write below `.git` of the user's repository without an act of the user, in product code.

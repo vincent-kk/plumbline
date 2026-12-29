@@ -27,10 +27,12 @@
   known yet. The process stays until `gh` has ended: it may be refreshing a stored sign-in and is never stopped.
 - The proxy and the certificates of the system are those of Node, which takes them by options of its own (`README.md`). VS Code puts both
   in place for the extension, and nothing does here.
+- The command has the whole name of the package, `plumbline-cli`. `plumbline` on npm is a package of somebody else, which `npx plumbline` would
+  fetch and start.
 - It runs with Node 22.21 and later. Those before have no `--use-env-proxy`, which `README.md` names for whoever is behind a proxy, and
   Node 20 lacks `Promise.withResolvers` besides. The tools are shared with the extension and written with a newer Node, so a check on GitHub
   runs the tests of the program with the oldest one.
-- `skills/plumbline/SKILL.md` tells an agent when to use the program and how to read its answers. It goes to npm with the program, where
+- `skills/plumbline-cli/SKILL.md` tells an agent when to use the program and how to read its answers. It goes to npm with the program, where
   `npx skills sync` finds it for a project that depends on it. No agent looks there by itself: the user adds the skill, by that or by
   `npx skills add vincent-kk/plumbline`. The program does not do it when it is installed, for it would change the setup of an agent unasked.
 - The bundle has the source of `packages/tools` and no package of somebody else. npm installs those from `dependencies`, and could not

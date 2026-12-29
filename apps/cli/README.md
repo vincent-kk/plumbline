@@ -10,9 +10,9 @@ It is made for what `git` and `gh` do not do in one call, and for agents that wo
 ## Use
 
 ```sh
-plumbline trace src/a.ts:10-40        # the pull requests that these lines come from
-plumbline pulls v1.0.0..HEAD          # the pull requests between two versions
-plumbline landed 1a2b3c4 --into main  # the merges that brought a commit into a branch
+plumbline-cli trace src/a.ts:10-40        # the pull requests that these lines come from
+plumbline-cli pulls v1.0.0..HEAD          # the pull requests between two versions
+plumbline-cli landed 1a2b3c4 --into main  # the merges that brought a commit into a branch
 ```
 
 | Option            | What it does                                                               |
@@ -20,6 +20,8 @@ plumbline landed 1a2b3c4 --into main  # the merges that brought a commit into a 
 | `--json`          | Prints one line of JSON                                                    |
 | `--offline`       | Asks GitHub nothing; what is stored and the local history count            |
 | `--into <branch>` | For `landed`: the branch, or any other name of a commit; `HEAD` without it |
+
+`npx plumbline-cli` starts it without installing it. Use the whole name: `plumbline` on npm is a package of somebody else.
 
 It needs Node 22.21 or later and git 2.50.0 or later. GitHub is asked with the sign-in of the GitHub CLI: `gh auth login`, and for a GitHub
 Enterprise server `gh auth login --hostname <server>`. Without a sign-in the numbers in the titles of commits and merges are told, marked as
@@ -32,7 +34,7 @@ from `HTTPS_PROXY` and the certificates from your system.
 
 ## For agents
 
-An agent does not know of this program by itself. [The skill](skills/plumbline/SKILL.md) tells it when to use the program and how to read its
+An agent does not know of this program by itself. [The skill](skills/plumbline-cli/SKILL.md) tells it when to use the program and how to read its
 answers. This adds it to your agents, such as Claude Code, Codex or Cursor:
 
 ```sh

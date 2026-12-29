@@ -13,7 +13,7 @@
   "scripts": {
     "vscode": "pnpm --filter plumbline run",
     "cli": "pnpm --filter plumbline-cli run",
-    "plumbline": "node apps/cli/dist/cli.js",
+    "plumbline-cli": "node apps/cli/dist/cli.js",
     "bundle": "pnpm -r run bundle",
     "package": "pnpm run vscode vsce:package && pnpm run cli npm:package",
     "check-types": "pnpm -r run check-types && pnpm --filter plumbline run check-types:scripts && tsc -p scripts/tsconfig.json",

@@ -42,12 +42,12 @@ describe('the words of a command', () => {
     });
   });
 
-  it.each(['README.md', 'skills/plumbline/SKILL.md'])(
+  it.each(['README.md', 'skills/plumbline-cli/SKILL.md'])(
     'are understood as %s writes them',
     (document) => {
       const text = fs.readFileSync(path.join(ROOT, document), 'utf8');
       const written = [
-        ...text.matchAll(/^plumbline [^#\n]+|`plumbline [^`]+/gm),
+        ...text.matchAll(/^plumbline-cli [^#\n]+|`plumbline-cli [^`]+/gm),
       ];
       const kinds = written.map(([line]) =>
         readCommand(line.trim().split(/\s+/).slice(1)),

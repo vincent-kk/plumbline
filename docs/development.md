@@ -7,7 +7,7 @@ From a fresh machine to a running extension. Every command runs in the root of t
 | Folder              | Name                  | What it is                                                                           | Where it goes                         |
 | ------------------- | --------------------- | ------------------------------------------------------------------------------------ | ------------------------------------- |
 | `apps/vscode`       | `plumbline`           | The extension: what is seen in VS Code, and its manifest                             | The marketplace, and a file on GitHub |
-| `apps/cli`          | `plumbline-cli`       | The command-line tool: `plumbline trace`, `pulls` and `landed`                       | npm, once it is released              |
+| `apps/cli`          | `plumbline-cli`       | The command-line tool: `plumbline-cli trace`, `pulls` and `landed`                   | npm, once it is released              |
 | `packages/tools`    | `@plumbline/tools`    | Access to git, GitHub, the disk and the systems, without an editor                   | Into the bundle of whoever uses it    |
 | `packages/features` | `@plumbline/features` | Behaviour that needs no editor: the data of the graph, the changes of a pull request | Into the bundle of whoever uses it    |
 
@@ -17,7 +17,7 @@ A script of the extension runs in its folder by `pnpm run vscode <script>`, and 
 that you give it is read from there, so give a whole one.
 A version that several packages ask for stands once, in the catalog of `pnpm-workspace.yaml`.
 
-`pnpm run bundle` makes the command-line tool too, and `pnpm run plumbline trace README.md:1-20 --offline` starts it. Its bundle holds the tools,
+`pnpm run bundle` makes the command-line tool too, and `pnpm run plumbline-cli trace README.md:1-20 --offline` starts it. Its bundle holds the tools,
 which npm could not install, and no package of somebody else: those stand in its `dependencies`. The build says so when the two do not
 agree. Without `--offline` it asks GitHub with your sign-in and fills the cache of your extension.
 
@@ -212,8 +212,8 @@ At the end it names the file for the marketplace, which is uploaded by hand on t
 
 There is no command here for `changeset publish` or for npm. The extension does not belong there, since nothing could install it from
 there, and neither do the packages in `packages`, which are nothing without a product around them: `"private": true` in their `package.json` keeps them away. The
-command-line tool is meant for npm. It is private as well until its first release. It is `plumbline-cli` there, since `plumbline` belongs to
-somebody else on npm; its command is `plumbline`. The extension keeps the name `plumbline` in its `package.json`: with another one the
+command-line tool is meant for npm. It is private as well until its first release. It is `plumbline-cli` there and
+as a command, since `plumbline` belongs to somebody else on npm. The extension keeps the name `plumbline` in its `package.json`: with another one the
 marketplace takes it for another extension, and nobody gets an update.
 
 ## Marks in the code

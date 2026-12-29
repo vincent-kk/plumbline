@@ -1,5 +1,6 @@
 import { parseArgs } from 'node:util';
 import type { Command } from '../../types/command';
+import { faultOf } from './faultOf';
 import { readPlace } from './readPlace';
 
 /** What the words after the name of the program ask for. */
@@ -80,6 +81,6 @@ export function readCommand(words: readonly string[]): Request {
       ? { kind: 'version' }
       : commandOf(values, positionals);
   } catch (error) {
-    return misused(error instanceof Error ? error.message : String(error));
+    return misused(faultOf(error));
   }
 }

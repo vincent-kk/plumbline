@@ -42,7 +42,8 @@
 
 ### AC-cli-arguments — the words of a command
 
-- The options in any place, a reason for all that is not understood, and every command that `README.md` and the skill name.
+- The options in any place, a reason of one whole sentence for all that is not understood, and every command that `README.md` and the
+  skill name.
 
 ### AC-cli-place — the file of a command
 

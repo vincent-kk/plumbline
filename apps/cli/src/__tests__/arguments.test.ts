@@ -42,6 +42,17 @@ describe('the words of a command', () => {
     });
   });
 
+  it.each([
+    [['trace', 'a', '--unknown'], "Unknown option '--unknown'."],
+    [['landed', 'a', '--into'], "Option '--into <value>' argument missing."],
+    [
+      ['landed', 'a', '--into', '--json'],
+      "Option '--into' argument is ambiguous.",
+    ],
+  ])('are refused in one whole sentence: %j', (words, fault) => {
+    expect(readCommand(words)).toEqual({ kind: 'misused', fault });
+  });
+
   it.each(['README.md', 'skills/plumbline-cli/SKILL.md'])(
     'are understood as %s writes them',
     (document) => {

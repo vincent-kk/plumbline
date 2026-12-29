@@ -1,9 +1,9 @@
 import type { CommitFile } from '@plumbline/core/tools/blame-engine/history';
-import { detailsModel } from '#vscode/apps/commit-details/lib/model/detailsModel';
-import { detailsPage } from '#vscode/apps/commit-details/lib/page/detailsPage';
+import { detailsModel } from '#vscode/features/commit-details/lib/model/detailsModel';
+import { detailsPage } from '#vscode/features/commit-details/lib/page/detailsPage';
 import type { ContainingPull } from '../data/pullsByCommit';
 import type { MadeUpCommit } from '../data/madeUpRepository';
-import type { HostMessage } from '#vscode/apps/graph/host';
+import type { HostMessage } from '#vscode/features/graph/host';
 import { SAMPLE_IMAGE } from '../../world/pictures';
 import { authorFigure } from '#vscode/tools/author-pictures/lib/draw/authorFigure';
 import { framedImage } from '#vscode/tools/author-pictures/lib/draw/framedImage';

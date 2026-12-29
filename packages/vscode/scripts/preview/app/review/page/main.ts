@@ -1,5 +1,5 @@
 // The script of the preview's reviewer, which lib/build/buildPages.mjs bundles for the view of the product.
-import { startReviewPage } from '#vscode/apps/pull-request/view/lib/page/startReviewPage';
+import { startReviewPage } from '#vscode/features/pull-request/view/lib/page/startReviewPage';
 import { NOW } from '../../world/cast';
 
 declare function acquireVsCodeApi(): {

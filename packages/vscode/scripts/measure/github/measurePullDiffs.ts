@@ -37,8 +37,8 @@ import {
   type PullFacts,
 } from '@plumbline/core/tools/github';
 import { GITHUB_API } from '@plumbline/core/src/tools/github/constants/api';
-import { openPullDiff } from '@plumbline/core/apps/pull-request/diff';
-import { fetchFailure } from '@plumbline/core/src/apps/pull-request/diff/lib/fetch/fetchFailure';
+import { openPullDiff } from '@plumbline/core/features/pull-request/diff';
+import { fetchFailure } from '@plumbline/core/src/features/pull-request/diff/lib/fetch/fetchFailure';
 import { abortOnSignals } from './abortOnSignals';
 import { anonymousAnswers } from './anonymousAnswers';
 import { createAnonymousPulls } from './anonymousPulls';

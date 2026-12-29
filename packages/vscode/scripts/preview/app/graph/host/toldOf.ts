@@ -1,4 +1,4 @@
-import type { PageMessage } from '#vscode/apps/graph/host';
+import type { PageMessage } from '#vscode/features/graph/host';
 
 /** What the product does for a message and the preview does not, after "the product". */
 export function toldOf(message: PageMessage): string | undefined {

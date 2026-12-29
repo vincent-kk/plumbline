@@ -1,8 +1,8 @@
-import type { HostAnswer } from '#vscode/apps/graph/host';
+import type { HostAnswer } from '#vscode/features/graph/host';
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/src/apps/graph/actions/types/operations';
+} from '@plumbline/core/src/features/graph/actions/types/operations';
 
 /** The ways an operation can end in the preview. */
 export type Ending =

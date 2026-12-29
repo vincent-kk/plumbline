@@ -1,4 +1,4 @@
-import type { FileBlameStyle } from '#vscode/apps/blame/constants/fileBlame';
+import type { FileBlameStyle } from '#vscode/features/blame/constants/fileBlame';
 import { PALETTE } from '#vscode/tools/palette';
 import { CAST } from '../world/cast';
 import { SAMPLE_PICTURE } from '../world/pictures';

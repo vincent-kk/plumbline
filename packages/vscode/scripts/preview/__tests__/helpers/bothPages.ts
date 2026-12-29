@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
-import { pageFixture } from '#vscode/apps/graph/host/__tests__/helpers/pageFixture';
-import type { HostMessage, PageMessage } from '#vscode/apps/graph/host';
+import { pageFixture } from '#vscode/features/graph/host/__tests__/helpers/pageFixture';
+import type { HostMessage, PageMessage } from '#vscode/features/graph/host';
 import type { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
 import { attachPage } from '../../app/graph/host/attachPage';
 import {

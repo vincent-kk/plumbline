@@ -1,4 +1,4 @@
-import type { Filter } from '#vscode/apps/pull-request/host';
+import type { Filter } from '#vscode/features/pull-request/host';
 
 /** The filters of the made-up folder, as its settings would have them. */
 export const FILTERS: readonly Filter[] = [

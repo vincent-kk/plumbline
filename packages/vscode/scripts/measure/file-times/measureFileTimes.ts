@@ -21,7 +21,7 @@ import {
 import { runStreamedBlame } from '@plumbline/core/src/tools/blame-engine/lib/engine/runStreamedBlame';
 import { blameOptionsFor } from '@plumbline/core/src/tools/blame-engine/lib/options/blameOptionsFor';
 import { createGitRunner, type GitRunner } from '@plumbline/core/tools/git';
-import { fileBlameBands } from '#vscode/apps/blame/lib/fileBlame/fileBlameBands';
+import { fileBlameBands } from '#vscode/features/blame/lib/fileBlame/fileBlameBands';
 import type { RepoWorktree } from '@plumbline/core/tools/repo';
 
 /** The default options: `-w -M` and no ignore file. */

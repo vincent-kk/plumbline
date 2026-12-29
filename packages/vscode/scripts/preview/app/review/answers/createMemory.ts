@@ -1,7 +1,7 @@
 import type {
   UnsentFiles,
   UnsentOperation,
-} from '#vscode/apps/pull-request/host/types/unsent';
+} from '#vscode/features/pull-request/host/types/unsent';
 
 /**
  * Keeps what is not sent until the scene ends, in place of the files of the product.

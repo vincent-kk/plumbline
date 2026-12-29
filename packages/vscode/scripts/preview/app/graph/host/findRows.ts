@@ -1,5 +1,5 @@
 import type { MadeUpCommit, MadeUpRepository } from '../data/madeUpRepository';
-import type { Search } from '#vscode/apps/graph/host';
+import type { Search } from '#vscode/features/graph/host';
 
 /**
  * Finds the rows that have a text in their title, the author, the id or a reference.

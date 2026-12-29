@@ -22,8 +22,8 @@ import {
   SETTINGS_SECTION,
   WATCHED_SETTINGS,
 } from '../../constants/settings';
-import { createGraphActions } from '@plumbline/core/apps/graph/actions';
-import { REVIEW_STYLE } from '#vscode/apps/pull-request';
+import { createGraphActions } from '@plumbline/core/features/graph/actions';
+import { REVIEW_STYLE } from '#vscode/features/pull-request';
 import {
   createChangeGate,
   createRepoLocator,

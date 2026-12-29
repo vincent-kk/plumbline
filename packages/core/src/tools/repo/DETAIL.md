@@ -209,7 +209,7 @@ Each group is bound by one test file through its `filid:contract` marker.
   it waits for, and sees by what was told whether the look found it.
 - macOS leaves some writes out altogether, when much is written and when the process opens or closes another watch just then. A test
   begins anew when the watch was told nothing of its write, and only then.
-- The test reads the changes by `apps/graph/data`, as the graph does: that this read wakes no watch can only be shown with
+- The test reads the changes by `features/graph/data`, as the graph does: that this read wakes no watch can only be shown with
   the read itself.
 
 ### AC-repo-commit-memory — what is remembered of commits

@@ -1,4 +1,4 @@
-import { LIMITS } from '#vscode/apps/graph/host/constants/limits';
+import { LIMITS } from '#vscode/features/graph/host/constants/limits';
 import type { MadeUpCommit, MadeUpRepository } from './madeUpRepository';
 
 /**

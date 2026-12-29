@@ -3,8 +3,8 @@
 import * as assert from 'node:assert/strict';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import type { createGraphTab } from '#vscode/apps/graph/host';
-import { addCommits } from '@plumbline/core/src/apps/graph/data/__tests__/helpers/addCommits';
+import type { createGraphTab } from '#vscode/features/graph/host';
+import { addCommits } from '@plumbline/core/src/features/graph/data/__tests__/helpers/addCommits';
 import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
 import { until, type Message } from './graphCheck/openGraph';
 import { blamedText, open, until as untilShown } from './windowHelpers';

@@ -13,8 +13,8 @@ import type * as Esbuild from 'esbuild';
 import {
   createCommentJudge,
   createCompilerThread,
-} from '@plumbline/core/apps/pull-request/diff';
-import { readChanges } from '@plumbline/core/src/apps/pull-request/diff/lib/changes/readChanges';
+} from '@plumbline/core/features/pull-request/diff';
+import { readChanges } from '@plumbline/core/src/features/pull-request/diff/lib/changes/readChanges';
 import { createGitRunner } from '@plumbline/core/tools/git';
 
 const FILES = 300;
@@ -97,7 +97,7 @@ async function main(): Promise<void> {
   const file = path.join(folder, 'comments.js');
   buildSync({
     entryPoints: [
-      '@plumbline/core/src/apps/pull-request/diff/lib/comments/compiler/thread',
+      '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread',
     ],
     ...{ bundle: true, minify: true, platform: 'node', outfile: file },
   });

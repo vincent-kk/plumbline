@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { Reviewer } from '#vscode/apps/pull-request';
+import type { Reviewer } from '#vscode/features/pull-request';
 import type { StreamPace } from './utils/pacedChunks';
 
 /** Gives a window test the state of the lenses. */

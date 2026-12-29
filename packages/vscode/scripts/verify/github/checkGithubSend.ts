@@ -20,7 +20,7 @@ import {
   readPullUrl,
   repositoryName,
 } from '@plumbline/core/tools/github';
-import { openPullDiff } from '@plumbline/core/apps/pull-request/diff';
+import { openPullDiff } from '@plumbline/core/features/pull-request/diff';
 import { createRepoLocator } from '@plumbline/core/tools/repo';
 import { abortOnSignals } from '../../measure/github/abortOnSignals';
 import { ownGh } from '../../measure/github/ownGh';

@@ -1,7 +1,7 @@
 // The entry of the preview's extension, which VS Code for the Web loads by the `browser` field of
 // the manifest that lib/build/buildPreview.mjs makes. It is not part of the product.
 import * as vscode from 'vscode';
-import type { Reviewer } from '#vscode/apps/pull-request/host';
+import type { Reviewer } from '#vscode/features/pull-request/host';
 import {
   COMMANDS,
   FILE_COMMANDS,

@@ -4,12 +4,12 @@ import * as fsPromises from 'node:fs/promises';
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { HostMessage, PageMessage } from '#vscode/apps/graph/host';
+import type { HostMessage, PageMessage } from '#vscode/features/graph/host';
 import {
   FIRST_FILTERS,
   FIRST_FORM,
-} from '#vscode/apps/graph/host/constants/choices';
-import { pageFixture } from '#vscode/apps/graph/host/__tests__/helpers/pageFixture';
+} from '#vscode/features/graph/host/constants/choices';
+import { pageFixture } from '#vscode/features/graph/host/__tests__/helpers/pageFixture';
 import { window as fakeWindow } from '#vscode/__tests__/helpers/fakeVscode';
 import { needs } from '@plumbline/core/src/__tests__/helpers/needs';
 import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';

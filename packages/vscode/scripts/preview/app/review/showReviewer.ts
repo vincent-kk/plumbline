@@ -1,6 +1,9 @@
 import * as vscode from 'vscode';
-import { createReviewer, type Reviewer } from '#vscode/apps/pull-request/host';
-import { REVIEWER_VIEW } from '#vscode/apps/pull-request/host/constants/views';
+import {
+  createReviewer,
+  type Reviewer,
+} from '#vscode/features/pull-request/host';
+import { REVIEWER_VIEW } from '#vscode/features/pull-request/host/constants/views';
 import { createAnswers, type Answers } from './createAnswers';
 import type { ReviewCase } from './reviewCase';
 import { leaveOutComments } from './leaveOutComments';

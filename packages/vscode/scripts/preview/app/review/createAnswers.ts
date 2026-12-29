@@ -1,6 +1,6 @@
 import type * as vscode from 'vscode';
-import type { ReviewDependencies } from '#vscode/apps/pull-request/host/types/reviewDependencies';
-import { REVIEW_STYLE } from '#vscode/apps/pull-request/view';
+import type { ReviewDependencies } from '#vscode/features/pull-request/host/types/reviewDependencies';
+import { REVIEW_STYLE } from '#vscode/features/pull-request/view';
 import { readPullUrl } from '@plumbline/core/tools/github';
 import { tellNotHere } from '../tellNotHere';
 import { NOW } from '../world/cast';

@@ -19,8 +19,8 @@ import { coreBeside } from '../bundling/coreBeside.mjs';
 import { madeUpBody, madeUpCommits, madeUpFiles } from './madeUpPull.mts';
 
 const ROOT = path.join(import.meta.dirname, '../../..');
-const PAGE = 'src/apps/pull-request/view/lib/page/startReviewPage.ts';
-const STYLE = 'src/apps/pull-request/view/constants/reviewStyle.ts';
+const PAGE = 'src/features/pull-request/view/lib/page/startReviewPage.ts';
+const STYLE = 'src/features/pull-request/view/constants/reviewStyle.ts';
 const FONTS = [
   'node_modules/@vscode/codicons/dist/codicon.ttf',
   'scripts/icon/font/plumbline-icons.ttf',

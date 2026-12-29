@@ -1,9 +1,9 @@
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/src/apps/graph/actions/types/operations';
-import type { RewritePlan } from '@plumbline/core/src/apps/graph/actions/types/rewritePlan';
-import type { RowGroup } from '#vscode/apps/graph/host/types/pageInput';
+} from '@plumbline/core/src/features/graph/actions/types/operations';
+import type { RewritePlan } from '@plumbline/core/src/features/graph/actions/types/rewritePlan';
+import type { RowGroup } from '#vscode/features/graph/host/types/pageInput';
 import type { MadeUpCommit, MadeUpRepository } from '../data/madeUpRepository';
 
 type Mode = Operations['reset']['input']['mode'];

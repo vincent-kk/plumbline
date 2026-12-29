@@ -7,7 +7,7 @@ import { isolatedEnvironment } from '@plumbline/core/src/__tests__/helpers/isola
 import { repositoryState } from '@plumbline/core/src/__tests__/helpers/repositoryState';
 import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
 import { testWriter } from '@plumbline/core/src/__tests__/helpers/testWriter';
-import { createGraphActions } from '@plumbline/core/apps/graph/actions';
+import { createGraphActions } from '@plumbline/core/features/graph/actions';
 import {
   createGitRunner,
   type GitRunner,

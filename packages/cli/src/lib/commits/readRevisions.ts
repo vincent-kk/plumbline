@@ -1,4 +1,4 @@
-import { listCommits } from '@plumbline/core/apps/pull-request/diff';
+import { listCommits } from '@plumbline/core/features/pull-request/diff';
 import type { Result, Sha } from '@plumbline/core/tools/git';
 import type { RepoWorktree } from '@plumbline/core/tools/repo';
 import type { Session } from '../../types/session';

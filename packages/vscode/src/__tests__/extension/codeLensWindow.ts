@@ -5,7 +5,7 @@
 import * as assert from 'node:assert/strict';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { SYMBOL_KINDS } from '#vscode/apps/code-lens/constants/symbolKinds';
+import { SYMBOL_KINDS } from '#vscode/features/code-lens/constants/symbolKinds';
 import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
 import { documentOf, numbered, open, pause, until } from './windowHelpers';
 

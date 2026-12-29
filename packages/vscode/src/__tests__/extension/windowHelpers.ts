@@ -2,7 +2,7 @@
 // read the lens state through the command the extension registers in test mode only.
 import * as assert from 'node:assert/strict';
 import * as vscode from 'vscode';
-import type { ToPage } from '#vscode/apps/pull-request/host';
+import type { ToPage } from '#vscode/features/pull-request/host';
 
 /** The command `activate` registers in test mode. */
 const SNAPSHOT = 'plumbline.test.snapshot';

@@ -8,14 +8,15 @@ import { productFiles, ROOT } from './productFiles';
  * the tests of the search and of the thread of the compiler hold that. `toCommentSyntax` only builds and runs none.
  */
 const ENDED_BY_TIME: readonly string[] = [
-  'packages/vscode/src/apps/graph/host/lib/search/patternOf.ts',
+  'packages/vscode/src/features/graph/host/lib/search/patternOf.ts',
   ...[
     'toCommentSyntax.ts',
     'compiler/syntax/createFinder.ts',
     'compiler/syntax/readBySyntax.ts',
     'compiler/syntax/syntaxRules.ts',
   ].map(
-    (file) => `packages/core/src/apps/pull-request/diff/lib/comments/${file}`,
+    (file) =>
+      `packages/core/src/features/pull-request/diff/lib/comments/${file}`,
   ),
 ];
 

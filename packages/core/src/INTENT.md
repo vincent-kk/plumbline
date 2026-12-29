@@ -6,11 +6,11 @@ Owns what both products use: the command-line tool and the VS Code extension. It
 goes as source into the bundle of whoever uses it. Each module is one fractal, in one of two places:
 
 - `tools/` holds the access to what is outside: what differs between the systems, git, repositories, GitHub, the disk, models and the
-  servers of an API, the blame of a file, the pull request of a commit, and texts made safe to show. A tool knows no app.
-- `apps/` holds shared behaviour: the changes of a pull request, the data and the operations of the branch graph, a commit message. An
-  app uses tools and other apps. A part of a product of the extension stands under the name of that product.
+  servers of an API, the blame of a file, the pull request of a commit, and texts made safe to show. A tool knows no feature.
+- `features/` holds shared behaviour: the changes of a pull request, the data and the operations of the branch graph, a commit message. A
+  feature uses tools and other features. A part of a product of the extension stands under the name of that product.
 
-`tools/` and `apps/` only tell the two kinds apart and own nothing, so they have no documents of their own.
+`tools/` and `features/` only tell the two kinds apart and own nothing, so they have no documents of their own.
 
 ## Conventions
 
@@ -31,7 +31,7 @@ goes as source into the bundle of whoever uses it. Each module is one fractal, i
 
 ## Ask first
 
-- Adding a module, or moving one between `tools/` and `apps/` or between the packages: it changes which way they depend on each other.
+- Adding a module, or moving one between `tools/` and `features/` or between the packages: it changes which way they depend on each other.
 - A dependency on another package: every user of the command-line tool installs it.
 
 ## Never do

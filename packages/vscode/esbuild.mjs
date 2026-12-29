@@ -56,7 +56,7 @@ async function main() {
     esbuild.context({
       ...host,
       entryPoints: [
-        '@plumbline/core/src/apps/pull-request/diff/lib/comments/compiler/thread',
+        '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread',
       ],
       outfile: 'dist/comments.js',
     }),
@@ -64,8 +64,8 @@ async function main() {
     esbuild.context({
       ...shared,
       entryPoints: {
-        graph: 'src/apps/graph/view/lib/page/main.ts',
-        review: 'src/apps/pull-request/view/lib/page/main.ts',
+        graph: 'src/features/graph/view/lib/page/main.ts',
+        review: 'src/features/pull-request/view/lib/page/main.ts',
       },
       format: 'iife',
       platform: 'browser',

@@ -6,8 +6,8 @@ import {
   SETTING_KEY,
   TITLE_WIDTH,
 } from '../../constants/settings';
-import type { CodeLensForm } from '#vscode/apps/code-lens';
-import type { FileBlameStyle } from '#vscode/apps/blame';
+import type { CodeLensForm } from '#vscode/features/code-lens';
+import type { FileBlameStyle } from '#vscode/features/blame';
 
 /** Reads one setting under `plumbline.`; `vscode.WorkspaceConfiguration` satisfies it. */
 export interface SettingsSource {

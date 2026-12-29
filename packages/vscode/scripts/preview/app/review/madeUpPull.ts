@@ -1,4 +1,4 @@
-import type { CommentVerdict } from '@plumbline/core/apps/pull-request/diff';
+import type { CommentVerdict } from '@plumbline/core/features/pull-request/diff';
 import type {
   OpenedPull,
   PullListKind,

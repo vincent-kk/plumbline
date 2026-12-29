@@ -1,5 +1,5 @@
-import type { CodeLensForm } from '#vscode/apps/code-lens';
-import type { FileBlameStyle } from '#vscode/apps/blame';
+import type { CodeLensForm } from '#vscode/features/code-lens';
+import type { FileBlameStyle } from '#vscode/features/blame';
 
 /** The configuration section of the extension's settings. */
 export const SETTINGS_SECTION = 'plumbline';

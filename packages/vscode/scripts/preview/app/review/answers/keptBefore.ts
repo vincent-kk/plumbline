@@ -1,4 +1,4 @@
-import type { UnsentOperation } from '#vscode/apps/pull-request/host/types/unsent';
+import type { UnsentOperation } from '#vscode/features/pull-request/host/types/unsent';
 import type { ReviewCase } from '../reviewCase';
 
 /**

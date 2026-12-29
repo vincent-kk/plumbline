@@ -1,5 +1,5 @@
 import { turnWrapOff } from '#vscode/extension/lib/settings/turnWrapOff';
-import type { FileBlameStyle } from '#vscode/apps/blame/constants/fileBlame';
+import type { FileBlameStyle } from '#vscode/features/blame/constants/fileBlame';
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
 import type {
   CommitFile,

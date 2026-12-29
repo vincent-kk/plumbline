@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { FileBlameStyle } from '#vscode/apps/blame';
+import type { FileBlameStyle } from '#vscode/features/blame';
 import type { FilesViewMode, SETTING_KEY } from '../../constants/settings';
 
 /** The settings under `plumbline.`; `vscode.WorkspaceConfiguration` satisfies it. */

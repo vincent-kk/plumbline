@@ -10,7 +10,7 @@ import type {
   NewReview,
   ReviewComment,
 } from '@plumbline/core/src/tools/github/types/writing';
-import { matchReview } from '#vscode/apps/pull-request/host/lib/send/matchReview';
+import { matchReview } from '#vscode/features/pull-request/host/lib/send/matchReview';
 import type { Places } from './choosePlaces';
 
 /** What became of one case. */

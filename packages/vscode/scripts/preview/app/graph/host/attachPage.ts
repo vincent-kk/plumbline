@@ -1,5 +1,5 @@
-import type { HostMessage, PageMessage } from '#vscode/apps/graph/host';
-import { showNote } from '#vscode/apps/graph/host/lib/view/showNote';
+import type { HostMessage, PageMessage } from '#vscode/features/graph/host';
+import { showNote } from '#vscode/features/graph/host/lib/view/showNote';
 import * as vscode from 'vscode';
 import { tellNotHere } from '../../tellNotHere';
 import type { GraphHost } from './createGraphHost';

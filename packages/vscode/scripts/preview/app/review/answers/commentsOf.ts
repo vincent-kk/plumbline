@@ -2,7 +2,7 @@ import type {
   ChangedFile,
   CommentJudge,
   CommentVerdict,
-} from '@plumbline/core/apps/pull-request/diff';
+} from '@plumbline/core/features/pull-request/diff';
 import type { MadeUpFile } from '../madeUpPull';
 import { withoutComments } from './withoutComments';
 

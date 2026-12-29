@@ -1,7 +1,7 @@
 import {
   readGraphChanges,
   readGraphRefs,
-} from '@plumbline/core/apps/graph/data';
+} from '@plumbline/core/features/graph/data';
 import { testRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
 import type { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';
 import type { MadeUpRepository } from '../../app/graph/data/madeUpRepository';

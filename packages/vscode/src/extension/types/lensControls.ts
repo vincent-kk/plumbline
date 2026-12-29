@@ -1,10 +1,10 @@
-import type { Blame, BlameSnapshot } from '#vscode/apps/blame';
+import type { Blame, BlameSnapshot } from '#vscode/features/blame';
 import type { BeforeOpening } from '../lib/commands/createTitleAnswer';
 import type {
   HistoryActs,
   CommitPieces,
   SideBarSnapshot,
-} from '#vscode/apps/commit-details';
+} from '#vscode/features/commit-details';
 import type { PageWay } from '#vscode/tools/revisions';
 
 /** The state of the lenses that a test in a real window reads. */

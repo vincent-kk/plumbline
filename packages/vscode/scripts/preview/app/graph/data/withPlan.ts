@@ -1,4 +1,4 @@
-import type { RewritePlan } from '@plumbline/core/src/apps/graph/actions/types/rewritePlan';
+import type { RewritePlan } from '@plumbline/core/src/features/graph/actions/types/rewritePlan';
 import type { MadeUpCommit, MadeUpRepository } from './madeUpRepository';
 
 /** An id that differs from that of the commit it is made from. */

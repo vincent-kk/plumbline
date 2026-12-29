@@ -16,22 +16,22 @@ import { performance } from 'node:perf_hooks';
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
 import { createCommitInfoReader } from '@plumbline/core/tools/blame-engine';
-import { readGraphChanges } from '@plumbline/core/src/apps/graph/data/lib/changes/readGraphChanges';
-import { chooseRefs } from '@plumbline/core/src/apps/graph/data/lib/refs/chooseRefs';
-import { readGraphRefs } from '@plumbline/core/src/apps/graph/data/lib/refs/readGraphRefs';
-import { readGraphRows } from '@plumbline/core/src/apps/graph/data/lib/rows/readGraphRows';
+import { readGraphChanges } from '@plumbline/core/src/features/graph/data/lib/changes/readGraphChanges';
+import { chooseRefs } from '@plumbline/core/src/features/graph/data/lib/refs/chooseRefs';
+import { readGraphRefs } from '@plumbline/core/src/features/graph/data/lib/refs/readGraphRefs';
+import { readGraphRows } from '@plumbline/core/src/features/graph/data/lib/rows/readGraphRows';
 import type {
   GraphOrder,
   GraphPiece,
-} from '@plumbline/core/src/apps/graph/data/types/graphRows';
-import { checkLanes } from '#vscode/apps/graph/view/__tests__/helpers/checkLanes';
-import type { Commits } from '#vscode/apps/graph/view/__tests__/helpers/laneRows';
-import { place } from '#vscode/apps/graph/view/__tests__/helpers/place';
-import { createLaneLayout } from '#vscode/apps/graph/view/lib/lanes/createLaneLayout';
+} from '@plumbline/core/src/features/graph/data/types/graphRows';
+import { checkLanes } from '#vscode/features/graph/view/__tests__/helpers/checkLanes';
+import type { Commits } from '#vscode/features/graph/view/__tests__/helpers/laneRows';
+import { place } from '#vscode/features/graph/view/__tests__/helpers/place';
+import { createLaneLayout } from '#vscode/features/graph/view/lib/lanes/createLaneLayout';
 import type {
   LaneLayout,
   LanePiece,
-} from '#vscode/apps/graph/view/types/lanes';
+} from '#vscode/features/graph/view/types/lanes';
 import {
   createGitRunner,
   type GitError,

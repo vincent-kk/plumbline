@@ -8,8 +8,8 @@ import type {
   LineHistory,
 } from '@plumbline/core/tools/blame-engine/history';
 import type { GitError } from '@plumbline/core/tools/git';
-import type { CodeLensForm } from '#vscode/apps/code-lens/constants/codeLens';
-import type { FileBlameStyle } from '#vscode/apps/blame/constants/fileBlame';
+import type { CodeLensForm } from '#vscode/features/code-lens/constants/codeLens';
+import type { FileBlameStyle } from '#vscode/features/blame/constants/fileBlame';
 import type { PullTrace } from '@plumbline/core/tools/pr-trace';
 import type { CastName } from './cast';
 

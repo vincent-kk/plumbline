@@ -3,9 +3,9 @@ import * as path from 'node:path';
 import { bundleMeasured } from './bundleMeasured.mjs';
 
 /** The page of the graph in a checkout. */
-export const GRAPH_PAGE = 'src/apps/graph/view/lib/page/createGraphPage.ts';
+export const GRAPH_PAGE = 'src/features/graph/view/lib/page/createGraphPage.ts';
 
-const STYLE = 'src/apps/graph/view/constants/graphStyle.ts';
+const STYLE = 'src/features/graph/view/constants/graphStyle.ts';
 const FONTS = [
   'node_modules/@vscode/codicons/dist/codicon.ttf',
   'scripts/icon/font/plumbline-icons.ttf',

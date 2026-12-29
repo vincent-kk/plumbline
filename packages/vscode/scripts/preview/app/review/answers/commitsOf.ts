@@ -1,4 +1,4 @@
-import type { PullCommit } from '@plumbline/core/apps/pull-request/diff';
+import type { PullCommit } from '@plumbline/core/features/pull-request/diff';
 import type { MadeUpPull } from '../madeUpPull';
 
 const DAY_SECONDS = 86_400;

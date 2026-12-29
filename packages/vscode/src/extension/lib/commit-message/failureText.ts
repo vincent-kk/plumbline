@@ -1,5 +1,5 @@
 import type { ModelFailure } from '@plumbline/core/tools/text-model';
-import type { writeCommitMessage } from '@plumbline/core/apps/commit-message';
+import type { writeCommitMessage } from '@plumbline/core/features/commit-message';
 import {
   KEY_PLACE,
   MESSAGE_TEXT,

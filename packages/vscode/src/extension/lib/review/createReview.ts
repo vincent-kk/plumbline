@@ -9,7 +9,7 @@ import {
   type RemoteHosts,
 } from '@plumbline/core/tools/github';
 import { readCommitFiles } from '@plumbline/core/tools/blame-engine/history';
-import { createReviewer, type Reviewer } from '#vscode/apps/pull-request';
+import { createReviewer, type Reviewer } from '#vscode/features/pull-request';
 import {
   changedLines,
   createCommentJudge,
@@ -18,7 +18,7 @@ import {
   openPullDiff,
   readChanges,
   visibleFiles,
-} from '@plumbline/core/apps/pull-request/diff';
+} from '@plumbline/core/features/pull-request/diff';
 import {
   FILE_SCHEME,
   type RepoLocator,

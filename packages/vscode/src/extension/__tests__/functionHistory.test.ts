@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import type { BlameAnswer } from '@plumbline/core/tools/blame-engine';
 import { createLenses } from '#vscode/extension/lib/lenses/createLenses';
-import { fakeWebviewView } from '#vscode/apps/commit-details/__tests__/helpers/fakeWebviewView';
+import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';
 import {
   answerOf,
   fakeDependencies,

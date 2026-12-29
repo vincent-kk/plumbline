@@ -6,7 +6,7 @@ import { randomBytes } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import type { ToHost } from '#vscode/apps/pull-request/host';
+import type { ToHost } from '#vscode/features/pull-request/host';
 import { fakeGh } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGh';
 import { fakeGithub } from '@plumbline/core/src/tools/github/__tests__/helpers/fakeGithub';
 import { TestRepository } from '@plumbline/core/src/__tests__/helpers/testRepository';

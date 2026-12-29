@@ -5,10 +5,10 @@ import type {
   BlameAnswer,
   BlameEngine,
 } from '@plumbline/core/tools/blame-engine';
-import { resolveCommitLink } from '#vscode/apps/blame/lib/commands/resolveCommitLink';
+import { resolveCommitLink } from '#vscode/features/blame/lib/commands/resolveCommitLink';
 import { createLenses } from '#vscode/extension/lib/lenses/createLenses';
-import { fakeWebviewView } from '#vscode/apps/commit-details/__tests__/helpers/fakeWebviewView';
-import type { DocumentRecord } from '#vscode/apps/blame/types/documentRecord';
+import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';
+import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 import {
   answerOf,
   fakeDependencies,

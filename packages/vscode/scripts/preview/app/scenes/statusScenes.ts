@@ -1,5 +1,5 @@
 import { SHOWN_SAMPLE, SAMPLE_PICTURE } from '../world/pictures';
-import type { PRESENTATION } from '#vscode/apps/blame/constants/presentation';
+import type { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import type { World } from '../world/world';
 import { GRADE_TRACES } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
 import { USUAL } from './rows';

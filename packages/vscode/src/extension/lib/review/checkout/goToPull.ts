@@ -1,4 +1,4 @@
-import { bringHead } from '@plumbline/core/apps/pull-request/diff';
+import { bringHead } from '@plumbline/core/features/pull-request/diff';
 import {
   readCheckedOut,
   remoteBranch,

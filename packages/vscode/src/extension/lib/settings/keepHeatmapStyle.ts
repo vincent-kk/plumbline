@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { FileBlameStyle } from '#vscode/apps/blame';
+import type { FileBlameStyle } from '#vscode/features/blame';
 import { SETTING_KEY, SETTINGS_SECTION } from '../../constants/settings';
 import { keepChoice, type WritableSettings } from './keepChoice';
 

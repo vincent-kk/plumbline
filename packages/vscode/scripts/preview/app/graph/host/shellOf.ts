@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { GRAPH_STYLE } from '#vscode/apps/graph/view/constants/graphStyle';
+import { GRAPH_STYLE } from '#vscode/features/graph/view/constants/graphStyle';
 import { ICON_FONTS, OWN_ICONS_STYLE } from '#vscode/tools/page-kit';
 
 const TITLE = 'Graph';

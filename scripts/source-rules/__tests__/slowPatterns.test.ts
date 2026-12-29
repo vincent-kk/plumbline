@@ -1,7 +1,7 @@
 // filid:contract AC-scripts-patterns
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SYNTAX } from '@plumbline/core/src/apps/pull-request/diff/__tests__/helpers/defaultSyntax';
+import { DEFAULT_SYNTAX } from '@plumbline/core/src/features/pull-request/diff/__tests__/helpers/defaultSyntax';
 import {
   productPatterns,
   type ProductPattern,

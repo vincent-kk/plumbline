@@ -7,9 +7,9 @@
 export const LEFT_TO_DEVELOPERS = {
   core: [
     'src/__tests__/backgroundCalls.test.ts',
-    'src/apps/graph/actions/__tests__/!(engine|switchBranch).test.ts',
-    'src/apps/graph/data/**',
-    'src/apps/pull-request/diff/**',
+    'src/features/graph/actions/__tests__/!(engine|switchBranch).test.ts',
+    'src/features/graph/data/**',
+    'src/features/pull-request/diff/**',
     'src/tools/blame-engine/__tests__/!(blameEngine).test.ts',
     'src/tools/blame-engine/history/**',
     'src/tools/git/__tests__/noTidying.test.ts',
@@ -20,10 +20,10 @@ export const LEFT_TO_DEVELOPERS = {
   cli: [],
   vscode: [
     'scripts/{measure,preview,verify}/**',
-    'src/apps/blame/__tests__/documentStoreMoved.test.ts',
-    'src/apps/graph/host/**',
-    'src/apps/graph/view/__tests__/real*.test.ts',
-    'src/apps/graph/view/lib/page/__tests__/{menuPull,remoteSwitch,switchAndPull}.test.ts',
+    'src/features/blame/__tests__/documentStoreMoved.test.ts',
+    'src/features/graph/host/**',
+    'src/features/graph/view/__tests__/real*.test.ts',
+    'src/features/graph/view/lib/page/__tests__/{menuPull,remoteSwitch,switchAndPull}.test.ts',
     'src/extension/__tests__/reviewCheckout.test.ts',
     'src/tools/revisions/__tests__/fetching.test.ts',
   ],

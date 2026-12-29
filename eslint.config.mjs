@@ -31,11 +31,11 @@ const TESTS = {
 const EXTENSION = {
   regex: '^#vscode/extension(/|$)',
   message:
-    'Only src/extension knows both tools and apps; pass in what is needed.',
+    'Only src/extension knows both tools and features; pass in what is needed.',
 };
 const APPS = {
-  regex: String.raw`^(#\w+|@plumbline/core)/apps/`,
-  message: 'A tool knows no app; pass in what is needed.',
+  regex: String.raw`^(#\w+|@plumbline/core)/features/`,
+  message: 'A tool knows no feature; pass in what is needed.',
 };
 /** packages/core/src/INTENT.md: whoever uses core comes from outside, and core knows none of them. */
 const OUTSIDE_CORE = {
@@ -48,16 +48,16 @@ const OTHER_PRODUCT = {
   message: 'The products do not know each other; what both need goes to core.',
 };
 
-/** packages/vscode/src/apps/blame/DETAIL.md: the preview draws the lenses in a browser, and the pages always run in one. */
+/** packages/vscode/src/features/blame/DETAIL.md: the preview draws the lenses in a browser, and the pages always run in one. */
 const NODE = {
   regex: `^(node:|(${builtinModules.join('|')})(/|$))`,
   message: 'This runs in a browser too; pass in what is needed.',
 };
 const WITHOUT_NODE = [
   '#core/tools/safe-text',
-  '#vscode/apps/blame',
-  '#vscode/apps/code-lens',
-  '#vscode/apps/commit-details',
+  '#vscode/features/blame',
+  '#vscode/features/code-lens',
+  '#vscode/features/commit-details',
   '#vscode/tools/time-words',
   '#vscode/tools/author-pictures',
   '#vscode/tools/pull-words',
@@ -66,8 +66,8 @@ const WITHOUT_NODE = [
   '#vscode/tools/revisions',
   '#vscode/tools/page-kit',
   '#vscode/tools/page-messages',
-  '#vscode/apps/graph/view',
-  '#vscode/apps/pull-request/view',
+  '#vscode/features/graph/view',
+  '#vscode/features/pull-request/view',
 ];
 
 /** packages/vscode/src/INTENT.md: a tool uses `vscode` only if its own INTENT.md says so. */
@@ -95,8 +95,8 @@ const OPEN_PATHS = [
   '#core/tools/git/constants/unusableGit',
   // tools/page-kit/elements/INTENT.md: an entry point of its own.
   '#vscode/tools/page-kit/elements',
-  // apps/commit-details/piece/INTENT.md: an entry point of its own.
-  '#vscode/apps/commit-details/piece',
+  // features/commit-details/piece/INTENT.md: an entry point of its own.
+  '#vscode/features/commit-details/piece',
 ];
 
 /**
@@ -119,13 +119,13 @@ const PRODUCTS = {
 };
 /** The parts of a product in core are for the same product in the extension, and for nobody else. */
 const partsOfOthers = (own) => ({
-  regex: String.raw`^@plumbline/core/apps/(?!${own}/)`,
+  regex: String.raw`^@plumbline/core/features/(?!${own}/)`,
   message:
     'The parts of a product are for that product alone. What two products need goes to tools/.',
 });
 /** The data of the graph is a matter of the graph; src/extension joins what the products give out. */
 const GRAPH_DATA = {
-  regex: '^@plumbline/core/apps/graph/data(/|$)',
+  regex: '^@plumbline/core/features/graph/data(/|$)',
   message: 'Use the graph by its entry point.',
 };
 
@@ -156,7 +156,7 @@ const moduleRules = (home, folder, forbidden, own = []) => {
     TESTS,
     ...forbidden,
     {
-      regex: String.raw`^(?!${alias}/|(?:${open})$)#${home}/(tools|apps)/[\w-]+/`,
+      regex: String.raw`^(?!${alias}/|(?:${open})$)#${home}/(tools|features)/[\w-]+/`,
       message: 'Use the entry point of the other module.',
     },
     {
@@ -203,24 +203,24 @@ const partsIn = (home, name, { open, parts }) =>
   parts.flatMap((part) =>
     moduleRules(
       home,
-      `apps/${name}/${part}`,
+      `features/${name}/${part}`,
       [
         EXTENSION,
         partsOfOthers(name),
         {
-          regex: `^#${home}/apps/${name}$`,
+          regex: `^#${home}/features/${name}$`,
           message: 'Inside a product, import the part itself.',
         },
-        ...nodeless(home, `apps/${name}/${part}`),
+        ...nodeless(home, `features/${name}/${part}`),
       ],
-      [...parts, ...open].map((one) => `#${home}/apps/${name}/${one}`),
+      [...parts, ...open].map((one) => `#${home}/features/${name}/${one}`),
     ),
   );
 
-const HOVER = 'packages/vscode/src/apps/blame/lib/hover';
+const HOVER = 'packages/vscode/src/features/blame/lib/hover';
 const GATES =
   'A text becomes Markup only in lib/hover/markup/gates; use escapeText.';
-/** packages/vscode/src/apps/blame/DETAIL.md: a text of somebody else has one way into the hover. */
+/** packages/vscode/src/features/blame/DETAIL.md: a text of somebody else has one way into the hover. */
 const NO_CAST = {
   selector:
     ':matches(TSAsExpression, TSTypeAssertion) TSTypeReference[typeName.name="Markup"]',
@@ -243,15 +243,15 @@ const NO_WAY_ROUND = [
   'CallExpression[callee.object.name="JSON"][callee.property.name="parse"]',
 ].map((selector) => ({ selector, message: GATES }));
 
-const COMMIT_DETAILS = 'packages/vscode/src/apps/commit-details';
+const COMMIT_DETAILS = 'packages/vscode/src/features/commit-details';
 const SAFE_TEXT = 'packages/core/src/tools/safe-text';
-/** packages/vscode/src/apps/graph/host/DETAIL.md: its page gets pieces of HTML as that of `Commit Details` does. */
-const GRAPH_HOST = 'packages/vscode/src/apps/graph/host';
-/** packages/vscode/src/apps/pull-request/host/DETAIL.md: its page is told by messages, and never gets HTML that it takes as it is. */
-const PR_REVIEW = 'packages/vscode/src/apps/pull-request/host';
+/** packages/vscode/src/features/graph/host/DETAIL.md: its page gets pieces of HTML as that of `Commit Details` does. */
+const GRAPH_HOST = 'packages/vscode/src/features/graph/host';
+/** packages/vscode/src/features/pull-request/host/DETAIL.md: its page is told by messages, and never gets HTML that it takes as it is. */
+const PR_REVIEW = 'packages/vscode/src/features/pull-request/host';
 /** The looks of the two pages and what they share, which are written in the code itself. */
 const PAGE_STYLES = [
-  'packages/vscode/src/apps/{graph,pull-request}/view/constants/*Style.ts',
+  'packages/vscode/src/features/{graph,pull-request}/view/constants/*Style.ts',
   'packages/vscode/src/tools/page-kit/constants/*Style.ts',
   'packages/vscode/src/tools/page-kit/lib/colorRules.ts',
 ];
@@ -409,12 +409,15 @@ export default tseslint.config(
   restrict(['**/*.mjs'], ANYWHERE),
   restrict(['**/*.ts'], [ENDING, ...ANYWHERE]),
   ...modulesIn('core', 'tools', () => [APPS]),
-  ...modulesIn('core', 'apps', () => []),
+  ...modulesIn('core', 'features', () => []),
   ...modulesIn('vscode', 'tools', (name) => [
     ...[APPS, EXTENSION],
     ...(VSCODE_OF_TOOL[name] ?? [VSCODE]),
   ]),
-  ...modulesIn('vscode', 'apps', (name) => [EXTENSION, partsOfOthers(name)]),
+  ...modulesIn('vscode', 'features', (name) => [
+    EXTENSION,
+    partsOfOthers(name),
+  ]),
   ...Object.entries(PRODUCTS).flatMap(([home, products]) =>
     Object.entries(products).flatMap(([name, one]) => partsIn(home, name, one)),
   ),

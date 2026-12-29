@@ -5,15 +5,15 @@ import {
   BLAME_DEFERRED_CONTEXT_KEY,
   CAN_SHOW_COMMITS_CONTEXT_KEY,
   SHOWS_COMMITS_CONTEXT_KEY,
-} from '#vscode/apps/blame/constants/contextKeys';
-import { HOVER_SELECTOR } from '#vscode/apps/blame/constants/fileSelector';
+} from '#vscode/features/blame/constants/contextKeys';
+import { HOVER_SELECTOR } from '#vscode/features/blame/constants/fileSelector';
 import {
   HAS_COMMIT_KEY,
   PIN_STATE,
   PINNED_KEY,
   ROW_CONTEXT,
   SIDE_BAR_VIEW,
-} from '#vscode/apps/commit-details/constants/views';
+} from '#vscode/features/commit-details/constants/views';
 import {
   FILES_VIEW_MODE,
   SETTING_KEY,
@@ -27,7 +27,7 @@ import {
   COMMENTS,
   HAS_FILES_CONTEXT_KEY,
   REVIEWER_VIEW,
-} from '#vscode/apps/pull-request/host/constants/views';
+} from '#vscode/features/pull-request/host/constants/views';
 import { CUT_COMMIT_SCHEME } from '#vscode/tools/commit-acts/constants/cutCommitScheme';
 import { cutName } from '#vscode/tools/revisions/lib/changes/cut/cutName';
 import { CONTRIBUTED_COMMANDS } from '#vscode/__tests__/extension/contributedCommands';

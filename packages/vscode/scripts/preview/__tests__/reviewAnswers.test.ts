@@ -4,10 +4,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   readChanges,
   visibleFiles,
-} from '@plumbline/core/apps/pull-request/diff';
-import { comparisonOf } from '@plumbline/core/src/apps/pull-request/diff/__tests__/helpers/comparisonOf';
-import { judgeChanges } from '@plumbline/core/src/apps/pull-request/diff/lib/comments/compiler/judgeChanges';
-import { stripComments } from '@plumbline/core/src/apps/pull-request/diff/lib/comments/compiler/stripComments';
+} from '@plumbline/core/features/pull-request/diff';
+import { comparisonOf } from '@plumbline/core/src/features/pull-request/diff/__tests__/helpers/comparisonOf';
+import { judgeChanges } from '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/judgeChanges';
+import { stripComments } from '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/stripComments';
 import type { PullReview } from '@plumbline/core/tools/github';
 import { clientSetup } from '@plumbline/core/src/tools/github/__tests__/helpers/clientSetup';
 import { reviewAnswers } from '#vscode/__tests__/extension/reviewAnswers';

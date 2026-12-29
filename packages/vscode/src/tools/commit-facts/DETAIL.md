@@ -33,7 +33,7 @@ is used.
   it, after the cache, so that the mark is never stored. It reads the user once per worktree for the session, so a changed
   `user.name` or `user.email` shows after a restart; a read that failed is not remembered. `userName` gives `user.name` with the
   mark for what is not committed yet, so that the user has one name everywhere. `.mailmap` is not asked for it. Authors are still counted by mail. A comment or a pull
-  request is told by the account, which `apps/pull-request` compares.
+  request is told by the account, which `features/pull-request` compares.
 - `createYouReader` also remembers the last 16 commits of the user that it read of each worktree (`ownCommits`), by which the picture of the
   user is found for a line that no commit has.
 - The lists with the name alone are the rows of the graph, the histories of the side bar, and the pull requests and commits of the

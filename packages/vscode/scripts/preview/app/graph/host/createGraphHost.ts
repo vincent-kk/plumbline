@@ -1,27 +1,27 @@
 import {
   PIECE_ROWS,
   ROWS_AROUND_HEAD,
-} from '@plumbline/core/src/apps/graph/data/constants/pieces';
-import { ROW_FLAG } from '@plumbline/core/apps/graph/data/constants/rowFlag';
-import { chooseRefs } from '@plumbline/core/src/apps/graph/data/lib/refs/chooseRefs';
-import { createPieceBuilder } from '@plumbline/core/src/apps/graph/data/lib/rows/createPieceBuilder';
-import { firstSeenRows } from '@plumbline/core/src/apps/graph/data/lib/rows/firstSeenRows';
+} from '@plumbline/core/src/features/graph/data/constants/pieces';
+import { ROW_FLAG } from '@plumbline/core/features/graph/data/constants/rowFlag';
+import { chooseRefs } from '@plumbline/core/src/features/graph/data/lib/refs/chooseRefs';
+import { createPieceBuilder } from '@plumbline/core/src/features/graph/data/lib/rows/createPieceBuilder';
+import { firstSeenRows } from '@plumbline/core/src/features/graph/data/lib/rows/firstSeenRows';
 import type {
   OperationName,
   Operations,
-} from '@plumbline/core/apps/graph/actions';
+} from '@plumbline/core/features/graph/actions';
 import type {
   GraphFilters,
   GraphForm,
   HostMessage,
   KnownPull,
   PageMessage,
-} from '#vscode/apps/graph/host';
-import { LIMITS } from '#vscode/apps/graph/host/constants/limits';
-import { POLICY } from '#vscode/apps/graph/host/constants/policy';
-import { HOST_REFUSAL } from '#vscode/apps/graph/host/constants/refusals';
-import { unfiltered } from '#vscode/apps/graph/host/lib/session/unfiltered';
-import { textRuns } from '#vscode/apps/graph/host/lib/texts/textRuns';
+} from '#vscode/features/graph/host';
+import { LIMITS } from '#vscode/features/graph/host/constants/limits';
+import { POLICY } from '#vscode/features/graph/host/constants/policy';
+import { HOST_REFUSAL } from '#vscode/features/graph/host/constants/refusals';
+import { unfiltered } from '#vscode/features/graph/host/lib/session/unfiltered';
+import { textRuns } from '#vscode/features/graph/host/lib/texts/textRuns';
 import type { MadeUpCommit, MadeUpRepository } from '../data/madeUpRepository';
 import { ownCommits } from '../data/ownCommits';
 import { pullsByCommit } from '../data/pullsByCommit';

@@ -12,7 +12,7 @@ describe('the scripts of the pages', () => {
     async (product) => {
       const { outputFiles } = await esbuild.build({
         ...{ absWorkingDir: ROOT, bundle: true, write: false },
-        entryPoints: [`src/apps/${product}/view/lib/page/main.ts`],
+        entryPoints: [`src/features/${product}/view/lib/page/main.ts`],
         ...{ format: 'iife', platform: 'browser', logLevel: 'silent' },
       });
       // An empty context has neither a page nor Node: what is missed first tells which one the files want while they load.

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import type { createReviewer } from '#vscode/apps/pull-request';
+import type { createReviewer } from '#vscode/features/pull-request';
 import { parseLines } from './utils/parseLines';
 import { removeOldFile } from './utils/removeOldFile';
 

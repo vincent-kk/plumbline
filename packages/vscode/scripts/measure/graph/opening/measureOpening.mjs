@@ -23,7 +23,7 @@ import { bundleMeasured } from '../bundling/bundleMeasured.mjs';
 import { GRAPH_PAGE, graphPageShell } from '../bundling/graphPageShell.mjs';
 
 const HOST_PARTS = {
-  'measured:host': 'src/apps/graph/host/lib/createGraphHost.ts',
+  'measured:host': 'src/features/graph/host/lib/createGraphHost.ts',
   'measured:git': '../core/src/tools/git/index.ts',
   'measured:commits': '../core/src/tools/blame-engine/index.ts',
   'measured:store':

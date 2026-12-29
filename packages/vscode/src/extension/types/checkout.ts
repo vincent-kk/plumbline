@@ -1,5 +1,5 @@
-import type { createGraphActions } from '@plumbline/core/apps/graph/actions';
-import type { createReviewer } from '#vscode/apps/pull-request';
+import type { createGraphActions } from '@plumbline/core/features/graph/actions';
+import type { createReviewer } from '#vscode/features/pull-request';
 import type { GitRunner, GitWriter } from '@plumbline/core/tools/git';
 import type { ChangeGate } from '@plumbline/core/tools/repo';
 

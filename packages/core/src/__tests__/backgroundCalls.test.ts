@@ -19,9 +19,9 @@ import { READ_SUBCOMMANDS } from '#core/tools/git/constants/pinnedInvocation';
 import { isAbsentAt } from '#core/tools/blame-engine/lib/engine/utils/isAbsentAt';
 import { createKeyMemory } from '#core/tools/key-memory';
 import { tracerFixture } from '#core/tools/pr-trace/__tests__/helpers/tracerFixture';
-import { readConflicted } from '#core/apps/graph/actions/lib/facts/readConflicted';
-import { readGraphChanges } from '#core/apps/graph/data/lib/changes/readGraphChanges';
-import { createGraphReader } from '#core/apps/graph/data/lib/reader/createGraphReader';
+import { readConflicted } from '#core/features/graph/actions/lib/facts/readConflicted';
+import { readGraphChanges } from '#core/features/graph/data/lib/changes/readGraphChanges';
+import { createGraphReader } from '#core/features/graph/data/lib/reader/createGraphReader';
 import {
   createRepoLocator,
   readCheckedOut,

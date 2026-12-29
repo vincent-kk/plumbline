@@ -1,5 +1,5 @@
 import { performance } from 'node:perf_hooks';
-import { symbolCommits } from '#vscode/apps/code-lens/lib/symbolCommits';
+import { symbolCommits } from '#vscode/features/code-lens/lib/symbolCommits';
 import type { FileBlame } from '@plumbline/core/tools/blame-engine';
 import { createMemoryCacheStore } from '@plumbline/core/src/tools/cache-store/lib/memory/createMemoryCacheStore';
 import { readHead, type RepoWorktree } from '@plumbline/core/tools/repo';

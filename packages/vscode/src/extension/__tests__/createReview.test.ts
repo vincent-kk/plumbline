@@ -11,7 +11,7 @@ import {
 } from '#vscode/__tests__/helpers/fakeVscode';
 import type { GitRunner } from '@plumbline/core/tools/git';
 import type { OpenedPull, PullSummary } from '@plumbline/core/tools/github';
-import type { PullDiff } from '@plumbline/core/apps/pull-request/diff';
+import type { PullDiff } from '@plumbline/core/features/pull-request/diff';
 import type { RepoWorktree } from '@plumbline/core/tools/repo';
 import { createReview } from '../lib/review/createReview';
 
@@ -39,7 +39,7 @@ vi.mock('@plumbline/core/tools/github', async (original) => ({
     return { ok: true, value: { candidates: [one], choice } };
   },
 }));
-vi.mock('@plumbline/core/apps/pull-request/diff', () => ({
+vi.mock('@plumbline/core/features/pull-request/diff', () => ({
   createCommentJudge: () => ({ dispose: () => undefined }),
   createCompilerThread: () => undefined,
   toCommentSyntax: () => ({ wrong: [] }),

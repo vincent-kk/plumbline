@@ -9,8 +9,8 @@ import {
   CAN_OPEN_FILE_CONTEXT_KEY,
   CAN_RETURN_CONTEXT_KEY,
   CAN_STRIP_CONTEXT_KEY,
-} from '#vscode/apps/pull-request/host/constants/views';
-import { blameLineCount } from '#vscode/apps/blame/lib/edits/blameLineCount';
+} from '#vscode/features/pull-request/host/constants/views';
+import { blameLineCount } from '#vscode/features/blame/lib/edits/blameLineCount';
 import { COMMANDS } from '#vscode/extension/constants/commands';
 import { readSettings } from '#vscode/extension/lib/settings/readSettings';
 import PREVIEW from './commands.json';

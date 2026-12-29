@@ -17,7 +17,7 @@ const MANIFEST = JSON.parse(
 );
 /** The thread that judges comments brings the compiler of TypeScript. */
 const WITH_A_PACKAGE =
-  '@plumbline/core/src/apps/pull-request/diff/lib/comments/compiler/thread';
+  '@plumbline/core/src/features/pull-request/diff/lib/comments/compiler/thread';
 
 describe('the program that npm installs', () => {
   let folder: string;

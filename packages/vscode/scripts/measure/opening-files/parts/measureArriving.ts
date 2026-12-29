@@ -1,6 +1,6 @@
 import { performance } from 'node:perf_hooks';
-import { shownTable } from '#vscode/apps/blame/lib/rules/shownTable';
-import type { DocumentRecord } from '#vscode/apps/blame/types/documentRecord';
+import { shownTable } from '#vscode/features/blame/lib/rules/shownTable';
+import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 import { spread } from '../spread';
 import { madeUpTable } from './madeUpTable';
 

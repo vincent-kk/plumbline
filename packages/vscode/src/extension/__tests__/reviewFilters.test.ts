@@ -2,8 +2,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { pullFixture } from '@plumbline/core/src/apps/pull-request/diff/__tests__/helpers/pullFixture';
-import { visibleFiles } from '@plumbline/core/apps/pull-request/diff';
+import { pullFixture } from '@plumbline/core/src/features/pull-request/diff/__tests__/helpers/pullFixture';
+import { visibleFiles } from '@plumbline/core/features/pull-request/diff';
 import { countingRunner } from '@plumbline/core/src/__tests__/helpers/countingRunner';
 import { readReviewFilters } from '../lib/settings/readReviewFilters';
 

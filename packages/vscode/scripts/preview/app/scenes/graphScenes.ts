@@ -1,5 +1,8 @@
 import { SHOWN_FIGURE, SHOWN_SAMPLE } from '../world/pictures';
-import type { GraphChanges, GraphRefs } from '@plumbline/core/apps/graph/data';
+import type {
+  GraphChanges,
+  GraphRefs,
+} from '@plumbline/core/features/graph/data';
 import type { GraphCase } from '../graph/graphCase';
 import { busyRepository } from '../graph/data/busyRepository';
 import type { MadeUpRepository } from '../graph/data/madeUpRepository';

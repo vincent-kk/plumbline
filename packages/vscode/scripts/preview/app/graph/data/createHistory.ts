@@ -1,11 +1,11 @@
-import { REF_FOLDER } from '@plumbline/core/src/apps/graph/data/constants/refFolders';
+import { REF_FOLDER } from '@plumbline/core/src/features/graph/data/constants/refFolders';
 import type {
   GraphLocalBranch,
   GraphRefs,
   GraphRemoteBranch,
   GraphStash,
   GraphTag,
-} from '@plumbline/core/src/apps/graph/data/types/graphRefs';
+} from '@plumbline/core/src/features/graph/data/types/graphRefs';
 import type { MadeUpCommit, MadeUpPull } from './madeUpRepository';
 
 const HOUR = 3600;

@@ -1,5 +1,5 @@
-import { createGraphTab, GRAPH_STYLE } from '#vscode/apps/graph';
-import { readChanges } from '@plumbline/core/apps/pull-request/diff';
+import { createGraphTab, GRAPH_STYLE } from '#vscode/features/graph';
+import { readChanges } from '@plumbline/core/features/pull-request/diff';
 import type { GitRunner } from '@plumbline/core/tools/git';
 import {
   optimizeRepository,

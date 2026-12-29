@@ -1,6 +1,6 @@
-import type { BlameDependencies } from '#vscode/apps/blame';
-import type { CodeLensDependencies } from '#vscode/apps/code-lens';
-import type { SideBarDependencies } from '#vscode/apps/commit-details';
+import type { BlameDependencies } from '#vscode/features/blame';
+import type { CodeLensDependencies } from '#vscode/features/code-lens';
+import type { SideBarDependencies } from '#vscode/features/commit-details';
 import type { GitError, Result } from '@plumbline/core/tools/git';
 import type { GitUser, RepoWorktree } from '@plumbline/core/tools/repo';
 

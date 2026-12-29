@@ -7,7 +7,7 @@ import {
 } from '#vscode/__tests__/helpers/fakeDependencies';
 import { FakeEditor } from '#vscode/__tests__/helpers/fakeEditor';
 import { fakePullRequests } from '#vscode/tools/pull-words/__tests__/helpers/fakePullRequests';
-import { fakeWebviewView } from '#vscode/apps/commit-details/__tests__/helpers/fakeWebviewView';
+import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';
 import type { LensDependencies } from '../types/lensDependencies';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
 import { resetHost, showEditors } from '#vscode/__tests__/helpers/fakeVscode';

@@ -4,11 +4,11 @@ From a fresh machine to a running extension. Every command runs in the root of t
 
 ## The packages
 
-| Folder            | Name              | What it is                                                                                         | Where it goes                         |
-| ----------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `packages/core`   | `@plumbline/core` | What needs no editor: `src/tools` reaches git, GitHub and the disk, `src/apps` is shared behaviour | Into the bundle of whoever uses it    |
-| `packages/vscode` | `plumbline`       | The extension: what is seen in VS Code, and its manifest                                           | The marketplace, and a file on GitHub |
-| `packages/cli`    | `@plumbline/cli`  | The command-line tool: `plumbline trace`, `pulls` and `landed`                                     | npm, once it is released              |
+| Folder            | Name              | What it is                                                                                             | Where it goes                         |
+| ----------------- | ----------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| `packages/core`   | `@plumbline/core` | What needs no editor: `src/tools` reaches git, GitHub and the disk, `src/features` is shared behaviour | Into the bundle of whoever uses it    |
+| `packages/vscode` | `plumbline`       | The extension: what is seen in VS Code, and its manifest                                               | The marketplace, and a file on GitHub |
+| `packages/cli`    | `@plumbline/cli`  | The command-line tool: `plumbline trace`, `pulls` and `landed`                                         | npm, once it is released              |
 
 A script of the extension runs in its folder: `pnpm run vscode <script>`. A path that you give it is read from there, so give a whole one.
 A version that several packages ask for stands once, in the catalog of `pnpm-workspace.yaml`.
@@ -54,20 +54,20 @@ is in the summary of the job, and the files are kept with the run.
 
 ## Every day
 
-| Command                                    | What it does                                                                                                                                              |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run verify`                          | Everything a commit must pass: install, types, format, lint, tests, bundle                                                                                |
-| `pnpm test packages/vscode/src/apps/blame` | The tests of one folder                                                                                                                                   |
-| `pnpm run test:apple-git`                  | The tests with the git of Apple. `PLUMBLINE_TEST_GIT` names the folder of any other; the first line says which one runs                                   |
-| `pnpm run format`                          | Formats the files; `pnpm run lint` finds what formatting cannot                                                                                           |
-| `pnpm run test:extension`                  | The checks in a real VS Code. The first run downloads it. On macOS its windows stay hidden, so they do not take the focus                                 |
-| `xvfb-run -a pnpm run test:extension`      | The same on Linux                                                                                                                                         |
-| F5 in VS Code ("Run Extension")            | Opens a second window with the extension and rebuilds on every change; reload that window to see one                                                      |
-| `pnpm run vscode vsce:package`             | Makes `packages/vscode/plumbline.vsix`, one file for every system, since nothing in it is made for one of them                                            |
-| `pnpm run vscode vsce:publish`             | Publishes this file as it is, so that what was checked is what users get                                                                                  |
-| `pnpm run vscode draw:icon`                | Draws `packages/vscode/assets/plumbline.png` anew after a change of `packages/vscode/scripts/icon/plumbline.svg`, with the browser of `preview:setup`     |
-| `pnpm run vscode draw:pictures`            | Draws `assets/page/` anew from the scenes of the preview, or one with `--only graph`; needs `preview:setup`                                               |
-| `pnpm run vscode draw:icon-font`           | Makes the font of our own icons anew after a change of a drawing in `packages/vscode/scripts/icon/font`. A new icon is named in `contributes.icons` first |
+| Command                                        | What it does                                                                                                                                              |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run verify`                              | Everything a commit must pass: install, types, format, lint, tests, bundle                                                                                |
+| `pnpm test packages/vscode/src/features/blame` | The tests of one folder                                                                                                                                   |
+| `pnpm run test:apple-git`                      | The tests with the git of Apple. `PLUMBLINE_TEST_GIT` names the folder of any other; the first line says which one runs                                   |
+| `pnpm run format`                              | Formats the files; `pnpm run lint` finds what formatting cannot                                                                                           |
+| `pnpm run test:extension`                      | The checks in a real VS Code. The first run downloads it. On macOS its windows stay hidden, so they do not take the focus                                 |
+| `xvfb-run -a pnpm run test:extension`          | The same on Linux                                                                                                                                         |
+| F5 in VS Code ("Run Extension")                | Opens a second window with the extension and rebuilds on every change; reload that window to see one                                                      |
+| `pnpm run vscode vsce:package`                 | Makes `packages/vscode/plumbline.vsix`, one file for every system, since nothing in it is made for one of them                                            |
+| `pnpm run vscode vsce:publish`                 | Publishes this file as it is, so that what was checked is what users get                                                                                  |
+| `pnpm run vscode draw:icon`                    | Draws `packages/vscode/assets/plumbline.png` anew after a change of `packages/vscode/scripts/icon/plumbline.svg`, with the browser of `preview:setup`     |
+| `pnpm run vscode draw:pictures`                | Draws `assets/page/` anew from the scenes of the preview, or one with `--only graph`; needs `preview:setup`                                               |
+| `pnpm run vscode draw:icon-font`               | Makes the font of our own icons anew after a change of a drawing in `packages/vscode/scripts/icon/font`. A new icon is named in `contributes.icons` first |
 
 `test:extension` keeps all that its windows write in a temporary folder, apart from your own VS Code. It puts every crash
 that VS Code recorded into `packages/vscode/out/extension-tests/crashes`, and fails when VS Code itself crashed. It starts nothing in the sandbox of a coding agent, where VS

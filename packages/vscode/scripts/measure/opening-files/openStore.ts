@@ -2,8 +2,8 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import * as vscode from 'vscode';
-import { createDocumentStore } from '#vscode/apps/blame/lib/documents/createDocumentStore';
-import type { DocumentRecord } from '#vscode/apps/blame/types/documentRecord';
+import { createDocumentStore } from '#vscode/features/blame/lib/documents/createDocumentStore';
+import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
 import {
   isToBeCommitted,

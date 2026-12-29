@@ -2,7 +2,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readGraphChanges } from '#core/apps/graph/data';
+import { readGraphChanges } from '#core/features/graph/data';
 import { testRunner } from '#core/__tests__/helpers/countingRunner';
 import type { TestRepository } from '#core/__tests__/helpers/testRepository';
 import type { RepoChange, RepoWorktree } from '../types/repoWorktree';

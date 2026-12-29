@@ -1,5 +1,5 @@
 import { pause, until } from '#vscode/__tests__/extension/windowHelpers';
-import type { ToHost } from '#vscode/apps/pull-request/host';
+import type { ToHost } from '#vscode/features/pull-request/host';
 import type { Feature } from '../feature';
 import { openInPlan } from '../openInPlan';
 import { run } from '../run';

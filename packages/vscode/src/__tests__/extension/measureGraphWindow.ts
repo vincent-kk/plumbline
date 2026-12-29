@@ -1,7 +1,7 @@
 // Measures how a real repository opens in the graph in a real window. The page draws nothing, so what drawing takes is
 // not in the times; `pnpm run vscode measure:graph-page --repository` tells of that.
 import * as vscode from 'vscode';
-import { ROW_HEIGHT } from '#vscode/apps/graph/view/constants/sizes';
+import { ROW_HEIGHT } from '#vscode/features/graph/view/constants/sizes';
 import { drawingBytes } from './drawingBytes';
 import { openGraph, until, type Message } from './graphCheck/openGraph';
 import { open, pause } from './windowHelpers';

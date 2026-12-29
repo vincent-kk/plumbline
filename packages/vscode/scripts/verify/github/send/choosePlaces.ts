@@ -4,7 +4,7 @@ import type { RepoWorktree } from '@plumbline/core/tools/repo';
 import {
   changedLines,
   type ChangedFile,
-} from '@plumbline/core/apps/pull-request/diff';
+} from '@plumbline/core/features/pull-request/diff';
 
 /** The lines around a change that count as part of it. */
 const AROUND = 3;

@@ -1,7 +1,7 @@
 import {
   toCommentSyntax,
   type CommentSyntax,
-} from '@plumbline/core/apps/pull-request/diff';
+} from '@plumbline/core/features/pull-request/diff';
 import { SETTING_KEY } from '../../constants/settings';
 import type { SettingsSource } from './readSettings';
 

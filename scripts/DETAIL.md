@@ -29,7 +29,7 @@
 
 ### AC-scripts-entry-points — what the entry points export
 
-- Every name of every entry point under `tools/` and `apps/` is imported or passed on by
+- Every name of every entry point under `tools/` and `features/` is imported or passed on by
   product code outside its module.
 - Every entry point has its name in the `imports` of its package, every one that core lists in `exports` is used by a product, and every
   import is found. A folder without a name would be missed by this very test.

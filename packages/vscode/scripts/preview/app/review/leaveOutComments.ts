@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { Reviewer } from '#vscode/apps/pull-request/host';
+import type { Reviewer } from '#vscode/features/pull-request/host';
 
 /** How often it is pressed, and how long it waits after each, in milliseconds. */
 const [PRESSES, WAIT_MS] = [50, 100];

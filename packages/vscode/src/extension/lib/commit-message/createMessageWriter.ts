@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import type { GitRunner } from '@plumbline/core/tools/git';
 import type { TextModel } from '@plumbline/core/tools/text-model';
-import { writeCommitMessage } from '@plumbline/core/apps/commit-message';
+import { writeCommitMessage } from '@plumbline/core/features/commit-message';
 import {
   KEY_PLACE,
   MESSAGE_SETTINGS,

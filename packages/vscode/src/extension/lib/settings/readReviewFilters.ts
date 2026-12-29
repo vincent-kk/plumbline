@@ -1,4 +1,4 @@
-import type { Filter } from '#vscode/apps/pull-request';
+import type { Filter } from '#vscode/features/pull-request';
 import { SETTING_KEY } from '../../constants/settings';
 import type { SettingsSource } from './readSettings';
 

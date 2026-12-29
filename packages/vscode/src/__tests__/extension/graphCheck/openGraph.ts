@@ -2,7 +2,7 @@
 // what the test says.
 import * as assert from 'node:assert/strict';
 import * as vscode from 'vscode';
-import type { createGraphTab } from '#vscode/apps/graph/host';
+import type { createGraphTab } from '#vscode/features/graph/host';
 import { pause } from '../windowHelpers';
 
 export type Message = { readonly kind: string } & Readonly<

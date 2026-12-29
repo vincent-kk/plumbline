@@ -4,7 +4,7 @@
   "exclude": [
     "../../src/**/__tests__",
     "../../src/tools/page-kit/elements",
-    "../../src/apps/graph/view/lib/page",
-    "../../src/apps/pull-request/view/lib/page"
+    "../../src/features/graph/view/lib/page",
+    "../../src/features/pull-request/view/lib/page"
   ]
 }

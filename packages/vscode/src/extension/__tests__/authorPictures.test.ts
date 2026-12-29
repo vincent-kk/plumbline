@@ -1,8 +1,8 @@
 // filid:contract AC-extension-author-pictures
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
-import { fakeWebviewView } from '#vscode/apps/commit-details/__tests__/helpers/fakeWebviewView';
-import type { CommitPiece } from '#vscode/apps/commit-details/types/commitPieces';
+import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';
+import type { CommitPiece } from '#vscode/features/commit-details/types/commitPieces';
 import {
   answerOf,
   fakeDependencies,

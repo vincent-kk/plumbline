@@ -1,7 +1,10 @@
 import type * as vscode from 'vscode';
-import { createBlame } from '#vscode/apps/blame';
-import { createCodeLenses } from '#vscode/apps/code-lens';
-import { createCommitPieces, createSideBar } from '#vscode/apps/commit-details';
+import { createBlame } from '#vscode/features/blame';
+import { createCodeLenses } from '#vscode/features/code-lens';
+import {
+  createCommitPieces,
+  createSideBar,
+} from '#vscode/features/commit-details';
 import { openOtherFiles } from '#vscode/tools/commit-acts';
 import { createCommitReads, createYouReader } from '#vscode/tools/commit-facts';
 import { createRevisionProvider } from '#vscode/tools/revisions';

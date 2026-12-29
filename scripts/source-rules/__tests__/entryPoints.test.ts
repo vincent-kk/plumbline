@@ -104,7 +104,7 @@ const usesOf = ({ file: user, text }: (typeof PRODUCT)[number]): Use[] =>
 
 const uses = PRODUCT.map((one) => ({ file: one.file, uses: usesOf(one) }));
 const entryPoints = uses.filter(({ file }) =>
-  /^packages\/\w+\/src\/(?:tools|apps)\/.*\/index\.ts$/.test(file),
+  /^packages\/\w+\/src\/(?:tools|features)\/.*\/index\.ts$/.test(file),
 );
 
 describe('the entry points', () => {
@@ -113,7 +113,7 @@ describe('the entry points', () => {
       'packages/core/src/tools/git/index.ts',
     );
     expect(entryPoints.map(({ file }) => file)).toContain(
-      'packages/vscode/src/apps/graph/index.ts',
+      'packages/vscode/src/features/graph/index.ts',
     );
   });
 

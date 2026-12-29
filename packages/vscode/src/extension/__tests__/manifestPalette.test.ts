@@ -1,8 +1,8 @@
 // filid:contract AC-extension-palette
 import * as fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { GRAPH_STYLE } from '#vscode/apps/graph/view/constants/graphStyle';
-import { REVIEW_STYLE } from '#vscode/apps/pull-request/view/constants/reviewStyle';
+import { GRAPH_STYLE } from '#vscode/features/graph/view/constants/graphStyle';
+import { REVIEW_STYLE } from '#vscode/features/pull-request/view/constants/reviewStyle';
 import { ACCENT_COLOR, PALETTE } from '#vscode/tools/palette';
 
 const { contributes }: typeof import('../../../package.json') = JSON.parse(

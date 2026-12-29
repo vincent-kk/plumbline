@@ -1,6 +1,6 @@
 // filid:contract AC-page-kit-style
 import { expect, it } from 'vitest';
-import { PAGE_STYLE } from '#vscode/apps/commit-details/piece';
+import { PAGE_STYLE } from '#vscode/features/commit-details/piece';
 import { piece } from '@plumbline/core/tools/safe-text';
 import { COUNTS_STYLE } from '../constants/countsStyle';
 import { TURNING_STYLE } from '../constants/turningStyle';

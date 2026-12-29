@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import type { BlameGroup } from '@plumbline/core/tools/blame-engine';
 import { resetHost, showEditors } from '#vscode/__tests__/helpers/fakeVscode';
-import { fakeWebviewView } from '#vscode/apps/commit-details/__tests__/helpers/fakeWebviewView';
+import { fakeWebviewView } from '#vscode/features/commit-details/__tests__/helpers/fakeWebviewView';
 import { createLenses } from '../lib/lenses/createLenses';
-import { PRESENTATION } from '#vscode/apps/blame/constants/presentation';
-import { blameState } from '#vscode/apps/blame/lib/rules/blameState';
-import type { DocumentRecord } from '#vscode/apps/blame/types/documentRecord';
+import { PRESENTATION } from '#vscode/features/blame/constants/presentation';
+import { blameState } from '#vscode/features/blame/lib/rules/blameState';
+import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord';
 import type { LensDependencies } from '../types/lensDependencies';
 import {
   fakeDependencies,

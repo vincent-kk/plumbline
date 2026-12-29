@@ -2,7 +2,7 @@
 // Stands in for the extension in the measurement of the graph's page: a made-up repository, told in the order and in
 // the pieces of the product. measureGraphPage.mjs bundles it. It runs beside the page, as the extension does, so that
 // only what the page does itself takes time from its frames.
-import { createRowTeller } from '#vscode/apps/graph/host/lib/graph/createRowTeller';
+import { createRowTeller } from '#vscode/features/graph/host/lib/graph/createRowTeller';
 import { busyRepository } from '../../preview/app/graph/data/busyRepository';
 import { createGraphHost } from '../../preview/app/graph/host/createGraphHost';
 

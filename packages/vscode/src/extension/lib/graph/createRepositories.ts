@@ -1,6 +1,6 @@
 import * as fs from 'node:fs/promises';
 import * as vscode from 'vscode';
-import type { FoundWorktrees } from '#vscode/apps/graph';
+import type { FoundWorktrees } from '#vscode/features/graph';
 import {
   FILE_SCHEME,
   type RepoLocator,

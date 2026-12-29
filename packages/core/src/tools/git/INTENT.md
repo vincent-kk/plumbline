@@ -29,6 +29,6 @@ boundary.
 ## Never do
 
 - Accept `-c`, a global option or an environment variable from a caller.
-- Import an app or another tool than `platform`; they depend on this layer, so the import would close a cycle.
+- Import a feature or another tool than `platform`; they depend on this layer, so the import would close a cycle.
 - Classify a failure by anything except the exit code, the signal and git's English
   stderr; the scrubbed environment sets `LC_ALL=C` to keep stderr English.

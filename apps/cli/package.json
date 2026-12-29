@@ -1,6 +1,6 @@
 {
   "name": "plumbline-cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "description": "Tells which pull request a line, a commit or a range of commits comes from, from a cache that the Plumbline extension shares.",
   "repository": {

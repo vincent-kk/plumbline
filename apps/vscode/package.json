@@ -2,7 +2,7 @@
   "name": "plumbline",
   "displayName": "Plumbline",
   "description": "See who changed a line, when and why, work in the branch graph, and review pull requests without leaving VS Code.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "publisher": "vincent-kkelvin",
   "license": "MIT",

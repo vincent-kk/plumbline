@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process';
 
 /** Tests hold it against the licences of what is in the package, so it counts as code. */
-const TESTED = 'NOTICE.md';
+const TESTED = 'apps/vscode/NOTICE.md';
 /** The pictures of the README. */
 const PICTURES = 'assets/page/';
 

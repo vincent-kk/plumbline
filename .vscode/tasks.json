@@ -15,6 +15,7 @@
     {
       "type": "npm",
       "script": "watch:esbuild",
+      "path": "apps/vscode",
       "group": "build",
       "problemMatcher": "$esbuild-watch",
       "isBackground": true,
@@ -23,6 +24,7 @@
     {
       "type": "npm",
       "script": "watch:tsc",
+      "path": "apps/vscode",
       "group": "build",
       "problemMatcher": "$tsc-watch",
       "isBackground": true,

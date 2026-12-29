@@ -23,7 +23,7 @@ jobs:
         env:
           RUN_TOKEN: ${{ github.token }}
         run: printf '%s' "$RUN_TOKEN" | gh auth login --hostname github.com --with-token
-      - run: pnpm run check:github
+      - run: pnpm run vscode check:github
       - name: Report
         if: always()
-        run: cat out/check-github/*.json
+        run: cat apps/vscode/out/check-github/*.json

@@ -4,6 +4,21 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@types/node':
+      specifier: ^22
+      version: 22.20.8
+    esbuild:
+      specifier: ^0.25.0
+      version: 0.25.12
+    typescript:
+      specifier: 5.9.3
+      version: 5.9.3
+    vitest:
+      specifier: ^3.1.0
+      version: 3.2.7
+
 importers:
 
   .:
@@ -14,11 +29,62 @@ importers:
       '@eslint/js':
         specifier: ^9.13.0
         version: 9.39.5
+      '@plumbline/features':
+        specifier: workspace:*
+        version: link:packages/features
+      '@plumbline/tools':
+        specifier: workspace:*
+        version: link:packages/tools
       '@stylistic/eslint-plugin':
         specifier: ^2.9.0
         version: 2.13.0(eslint@9.39.5)(typescript@5.9.3)
       '@types/node':
-        specifier: ^22
+        specifier: 'catalog:'
+        version: 22.20.8
+      eslint:
+        specifier: ^9.13.0
+        version: 9.39.5
+      prettier:
+        specifier: ^3.8.1
+        version: 3.10.3
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      typescript-eslint:
+        specifier: ^8.26.0
+        version: 8.76.0(eslint@9.39.5)(typescript@5.9.3)
+      vitest:
+        specifier: 'catalog:'
+        version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
+
+  apps/cli:
+    devDependencies:
+      '@plumbline/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.25.12
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
+
+  apps/vscode:
+    devDependencies:
+      '@plumbline/features':
+        specifier: workspace:*
+        version: link:../../packages/features
+      '@plumbline/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
+      '@types/node':
+        specifier: 'catalog:'
         version: 22.20.8
       '@types/vscode':
         specifier: ^1.85.0
@@ -39,25 +105,50 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       esbuild:
-        specifier: ^0.25.0
+        specifier: 'catalog:'
         version: 0.25.12
-      eslint:
-        specifier: ^9.13.0
-        version: 9.39.5
       playwright:
         specifier: 1.66.0
         version: 1.66.0
-      prettier:
-        specifier: ^3.8.1
-        version: 3.10.3
       typescript:
-        specifier: 5.9.3
+        specifier: 'catalog:'
         version: 5.9.3
-      typescript-eslint:
-        specifier: ^8.26.0
-        version: 8.76.0(eslint@9.39.5)(typescript@5.9.3)
       vitest:
-        specifier: ^3.1.0
+        specifier: 'catalog:'
+        version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
+
+  packages/features:
+    dependencies:
+      '@plumbline/tools':
+        specifier: workspace:*
+        version: link:../tools
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.25.12
+      vitest:
+        specifier: 'catalog:'
+        version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
+
+  packages/tools:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.25.12
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
         version: 3.2.7(@types/node@22.20.8)(yaml@2.9.1)
 
 packages:

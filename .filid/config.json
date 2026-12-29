@@ -33,17 +33,21 @@
   },
   "resolution": {
     "aliases": [
-      { "from": "@tools/*", "to": "src/tools/*" },
-      { "from": "@apps/*", "to": "src/apps/*" },
-      { "from": "@extension/*", "to": "src/extension/*" },
-      { "from": "@tests/*", "to": "src/__tests__/*" }
+      { "from": "#tools/*", "to": "packages/tools/src/*" },
+      { "from": "#features/*", "to": "packages/features/src/*" },
+      { "from": "#vscode/*", "to": "apps/vscode/src/*" },
+      { "from": "#cli/*", "to": "apps/cli/src/*" },
+      { "from": "@plumbline/tools/src/*", "to": "packages/tools/src/*" },
+      { "from": "@plumbline/tools/*", "to": "packages/tools/src/*" },
+      { "from": "@plumbline/features/src/*", "to": "packages/features/src/*" },
+      { "from": "@plumbline/features/*", "to": "packages/features/src/*" }
     ]
   },
   "rules": {},
   "structure": {
     "organNames": [
       "tools",
-      "apps"
+      "features"
     ],
     "entryPointOverrides": {
       "ecmascript": [

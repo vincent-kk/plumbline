@@ -1,3 +1,19 @@
-# pnpm reads this file for repository-wide settings; there are no workspace packages.
-# minimumReleaseAge is in minutes: 10080 keeps every resolved version at least 7 days old.
+# pnpm reads this file for the packages of the workspace and for its settings.
+packages:
+  # What is released.
+  - apps/*
+  # What only goes into it.
+  - packages/*
+
+# In minutes: 10080 keeps every resolved version at least 7 days old.
 minimumReleaseAge: 10080
+
+# The scripts of the packages run one after another, so that a run leaves the other cores of the machine alone.
+workspaceConcurrency: 1
+
+# The one home of a version that several packages ask for by `catalog:`.
+catalog:
+  '@types/node': ^22
+  esbuild: ^0.25.0
+  typescript: 5.9.3
+  vitest: ^3.1.0

@@ -1,0 +1,10 @@
+{
+  "extends": "../../../../tsconfig.base.json",
+  "include": ["./**/*.ts", "../verify/**/*.ts", "../../src/**/*.ts"],
+  "exclude": [
+    "../../src/**/__tests__",
+    "../../src/tools/page-kit/elements",
+    "../../src/features/graph/view/lib/page",
+    "../../src/features/pull-request/view/lib/page"
+  ]
+}

@@ -1,7 +1,11 @@
 node_modules/
-/dist/
-/out/
+dist/
+out/
+# Copies of the texts at the top, for the package of the extension.
+/apps/vscode/README.md
+/apps/vscode/LICENSE
 *.vsix
+*.tgz
 *.tsbuildinfo
 *.log
 

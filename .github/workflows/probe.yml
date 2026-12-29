@@ -51,8 +51,8 @@ jobs:
       - uses: ./.github/actions/prepare
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .vscode-test/vscode-*
-          key: vscode-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/vscodeBuild.mjs') }}
+          path: apps/vscode/.vscode-test/vscode-*
+          key: vscode-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/vscode/scripts/vscodeBuild.mjs') }}
       - run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} node scripts/ci/traceGit.mjs --until large-open pnpm run test:extension --show-window
         env:
           # The search path of this shell has the true git first; users start the one that starts it.

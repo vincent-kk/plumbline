@@ -61,10 +61,17 @@ of the GitHub CLI has the permissions that you gave it. Plumbline itself writes 
 `Send to GitHub`; when your sign-in may not do that, it tells you, and what you wrote is kept. It does not use the variables
 `GH_TOKEN` and `GITHUB_TOKEN`.
 
+## The command-line tool
+
+`plumbline` on the command line sends GitHub what the first row above names, for the commits that you ask about and with the sign-in of the
+GitHub CLI. It asks an Enterprise server when the GitHub CLI is signed in to it, whatever your settings of VS Code say. With `--offline` it
+sends nothing. It reads and fills the same cache as the extension, where it also notes such servers, and keeps nothing else.
+
 ## What stays on your disk
 
 - **A cache**, so that a file you open again shows its history at once. It holds ids of commits, line numbers and paths of
   files; of merged pull requests the number, title, repository and time; the name of a branch where a commit was found;
+  which Enterprise servers the command-line tool found, each under a hash of its name;
   and the addresses of authors' pictures, each under a hash of the author's mail address, by which somebody who knows a mail
   address can tell that it is there. It is not encrypted, but it lies where only your user account can read. It is in
   `~/Library/Caches/plumbline` on macOS, in `~/.cache/plumbline` on Linux, or below `XDG_CACHE_HOME` when that is set, and in

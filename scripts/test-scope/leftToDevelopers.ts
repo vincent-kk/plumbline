@@ -17,6 +17,7 @@ export const LEFT_TO_DEVELOPERS = {
     'src/tools/key-memory/__tests__/keyMemoryHeadMove.test.ts',
     'src/tools/pr-trace/__tests__/!(pullTracer).test.ts',
   ],
+  cli: [],
   vscode: [
     'scripts/{measure,preview,verify}/**',
     'src/apps/blame/__tests__/documentStoreMoved.test.ts',

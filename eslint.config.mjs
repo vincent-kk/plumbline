@@ -8,7 +8,7 @@ import { builtinModules } from 'node:module';
 const DEEP = {
   regex: String.raw`^(\.\./){2}\.\.(/|$)`,
   message:
-    'Use a name of the package.json: #core/, #vscode/ or @plumbline/core/.',
+    'Use a name of the package.json: #core/, #vscode/, #cli/ or @plumbline/core/.',
 };
 /** The bundler finds the file, and a folder means its entry point, so the ending says nothing. */
 const ENDING = {
@@ -137,6 +137,12 @@ const restrict = (files, patterns, ignores = []) => ({
 
 /** What no file of a package may take, its tests included. */
 const NEVER = { core: [OUTSIDE_CORE], vscode: [OTHER_PRODUCT] };
+/** packages/cli/src/INTENT.md: it runs in a terminal, and needs nothing of the extension. */
+const OUTSIDE_CLI = {
+  regex: '^(vscode|plumbline)(/|$)',
+  message:
+    'The command-line tool runs without an editor; what both products need goes to core.',
+};
 
 /**
  * The rules of one module: `folder` below `src` of the package `home`, `forbidden` what its product code may not take, and `own`
@@ -413,4 +419,10 @@ export default tseslint.config(
     Object.entries(products).flatMap(([name, one]) => partsIn(home, name, one)),
   ),
   ...moduleRules('vscode', 'extension', [GRAPH_DATA]),
+  restrict(['packages/cli/**/*.ts'], [ENDING, ...ANYWHERE, OUTSIDE_CLI]),
+  restrict(
+    ['packages/cli/src/**/*.ts'],
+    [ENDING, ...ANYWHERE, OUTSIDE_CLI, TESTS],
+    ['**/__tests__/**'],
+  ),
 );

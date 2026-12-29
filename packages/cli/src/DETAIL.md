@@ -1,0 +1,50 @@
+# cli — Contract
+
+## Requirements
+
+- An answer that no pull request is known is an answer: the program ends with 0. It ends with 1 when git fails or what was asked about is not
+  there, and with 2 for words that it does not understand, so that a script can tell its own fault from that of the repository.
+- With `--offline` neither `gh` nor a request is started.
+
+## API Contracts
+
+- `certainty` tells what an answer is worth, and `why` the reason why there is no better one. Without a sign-in the numbers in the titles of
+  commits and merges are still told, as `unconfirmed`.
+- Digits behind a colon at the end of a file are always lines. A file that is named so cannot be asked about.
+- `pulls` answers for 1000 commits at most, the newest ones of the ranges, and says so in `isCut`. GitHub allows a number of questions an
+  hour, which a whole history would use up.
+- Only github.com is asked. An Enterprise server and an alias of SSH are known by settings of the extension, which are not read here; such
+  a remote is told as `unsupported-host`.
+- A partial clone is not completed: the program says which command does it.
+- The bundle has the source of core and no package of somebody else. npm installs those from `dependencies`, and could not install core,
+  which is private. The build fails when the two do not agree.
+
+## Acceptance Criteria
+
+### AC-cli-arguments — the words of a command
+
+- A file with and without lines, also with a colon in its name, the options in any place, and a reason for all that is not understood.
+
+### AC-cli-trace — the pull requests of lines
+
+- The commits of one pull request stand together, each with its lines within the asked ones; lines that are not committed; one request the
+  first time and none the next, also offline; no letters that steer a terminal; without a sign-in what the local history tells and how to
+  sign in; a reason for a file or a line that is not there.
+
+### AC-cli-pulls — the pull requests of commits
+
+- Ranges and names of all kinds, each commit once, asked in one request; a commit on no remote apart from one without a pull request; a
+  reason for a word that names no commit, or that git would take for an option.
+
+### AC-cli-landed — the merges of a commit
+
+- The merges with their ids, what is on the line of the branch itself, what the branch does not contain, and a branch that is not there.
+
+### AC-cli-bundle — what npm installs
+
+- The bundle answers as a process of its own with nothing beside it, and is not made while a package is hidden in it, missing in
+  `dependencies` or there for nothing.
+
+## Last Updated
+
+With every change to the commands, to the form of `--json`, to the codes at the end or to what the bundle holds.

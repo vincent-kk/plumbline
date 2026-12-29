@@ -41,6 +41,11 @@
   writes, to search with or for the comments of a language, cannot be timed before, and are ended by time instead. The default
   ones for comments are timed.
 
+### AC-scripts-versions — the versions of the packages
+
+- The products have one version, which `fixed` of the changesets holds together, and core has none. Each product has core in
+  `devDependencies` alone: what is published would else name a package that nobody can install.
+
 ### AC-scripts-left-out-way — the one way to leave a test out
 
 - `needs` alone leaves a test out. No test asks for a system by its name, which would hide that a system can do a thing after all.

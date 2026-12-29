@@ -1,0 +1,84 @@
+// filid:contract AC-cli-pulls
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { programSetup } from './helpers/programSetup';
+
+describe('pulls', () => {
+  let program: Awaited<ReturnType<typeof programSetup>>;
+  beforeEach(async () => {
+    program = await programSetup();
+  });
+  afterEach(() => program.dispose());
+  /** Makes so many commits, which are pushed. The first two came by one pull request. */
+  const commits = (count: number) => {
+    const { numbers, push, repository } = program;
+    const ids = Array.from({ length: count }, (_, at) => {
+      repository.write('file.txt', `${at}\n`);
+      return repository.commit(`Change ${at}`);
+    });
+    push();
+    numbers.set(ids[0]!, [7]).set(ids[1]!, [7]);
+    return ids;
+  };
+  const read = async (...words: string[]) => {
+    const { answer, code } = await program.run('pulls', ...words, '--json');
+    expect(code).toBe(0);
+    const { groups, isCut } = JSON.parse(answer);
+    expect(isCut).toBe(false);
+    return groups.map((group: { pull?: { number: number }; commits: [] }) => [
+      group.pull?.number,
+      group.commits.map(({ id }) => id),
+    ]);
+  };
+
+  it('has the commits of a range, the newest first and without its beginning, by one request', async () => {
+    const [start, one, two, three] = commits(4);
+    expect(await read(`${start}..${three}`)).toEqual([
+      [undefined, [three, two]],
+      [7, [one]],
+    ]);
+    expect(program.requests()).toBe(1);
+  });
+
+  it('has each commit once, whatever it is called', async () => {
+    const [one, two, three] = commits(3);
+    program.repository.run(['tag', 'v1', two!]);
+    expect(await read('v1', two!.slice(0, 10), 'HEAD', 'v1..')).toEqual([
+      [7, [two]],
+      [undefined, [three]],
+    ]);
+    expect(await read(one!, 'v1')).toEqual([[7, [one, two]]]);
+  });
+
+  it('tells a commit that no remote has from one without a pull request', async () => {
+    commits(3);
+    program.repository.write('file.txt', 'local\n');
+    program.repository.commit('Mine');
+    const { answer } = await program.run('pulls', 'HEAD~2..HEAD');
+    const lines = answer.split('\n');
+    expect(lines).toEqual([
+      'pull request unknown: it is on no remote',
+      expect.stringMatching(/Mine$/),
+      'no pull request',
+      expect.stringMatching(/Change 2$/),
+    ]);
+  });
+
+  it('has nothing to tell of an empty range', async () => {
+    commits(1);
+    expect(await program.run('pulls', 'HEAD..HEAD')).toMatchObject({
+      ...{ code: 0, answer: 'no commits' },
+    });
+  });
+
+  it.each([
+    ['a name that nothing has', 'none', /no commit none/],
+    ['a word that git takes for an option', '--all', /no commit --all/],
+    ['a range that means something else', 'a...b', /Write it as a\.\.b/],
+    ['a word that takes a commit away', '^HEAD', /no commit \^HEAD/],
+  ])('ends with a reason for %s', async (_, word, reason) => {
+    commits(1);
+    const { code, told } = await program.run('pulls', '--', word);
+    expect(code).toBe(1);
+    expect(told).toMatch(reason);
+  });
+});

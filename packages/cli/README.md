@@ -1,0 +1,69 @@
+# Plumbline on the command line
+
+Tells which pull request code comes from: for lines of a file, for commits, and for all commits between two versions. What GitHub answered
+is kept, so the next question costs no request. The [Plumbline extension](https://github.com/vincent-kk/plumbline) for VS Code shares this
+cache, and is not needed.
+
+It is made for what `git` and `gh` do not do in one call, and for agents that would else ask about every commit alone.
+
+## Use
+
+```sh
+plumbline trace src/a.ts:10-40        # the pull requests that these lines come from
+plumbline pulls v1.0.0..HEAD          # the pull requests between two versions
+plumbline landed 1a2b3c4 --into main  # the merges that brought a commit into a branch
+```
+
+| Option            | What it does                                                               |
+| ----------------- | -------------------------------------------------------------------------- |
+| `--json`          | Prints one line of JSON                                                    |
+| `--offline`       | Asks GitHub nothing; what is stored and the local history count            |
+| `--into <branch>` | For `landed`: the branch, or any other name of a commit; `HEAD` without it |
+
+It needs git 2.50.0 or later. GitHub is asked with the sign-in of the GitHub CLI (`gh auth login`). Without one the numbers in the titles of
+commits and merges are told, marked as such.
+
+## The form of `--json`
+
+`trace` and `pulls` give `groups`: the commits of one pull request, or those for which the same is known.
+
+```json
+{
+  "file": "src/a.ts",
+  "lines": { "from": 10, "to": 40 },
+  "groups": [
+    {
+      "certainty": "confirmed",
+      "pull": {
+        "number": 18,
+        "url": "https://github.com/o/r/pull/18",
+        "title": "Open the door",
+        "state": "merged"
+      },
+      "commits": [
+        {
+          "id": "…",
+          "author": "…",
+          "date": "2026-01-02T03:04:05.000Z",
+          "title": "…",
+          "lines": [{ "from": 10, "to": 12 }]
+        }
+      ]
+    }
+  ],
+  "uncommitted": []
+}
+```
+
+| `certainty`   | What it means                                                   |
+| ------------- | --------------------------------------------------------------- |
+| `confirmed`   | GitHub names a merged pull request                              |
+| `open`        | GitHub names one that is open                                   |
+| `none`        | GitHub knows no pull request of the commit                      |
+| `unconfirmed` | The number is from the title of the commit or of a merge        |
+| `unknown`     | Nothing is known; `why` has the reason, such as `auth-required` |
+
+`landed` gives for each commit `way` (`direct`, `merged` or `absent`), `merges` from the branch inwards, and `pull`.
+
+The program ends with 0 for an answer, also when no pull request is known, with 1 when git fails or something is not there, and with 2 for a
+command that it does not understand.

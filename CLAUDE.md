@@ -7,6 +7,8 @@ What the code does not tell. How to set up and run is in [docs/development.md](d
 - `packages/core`: what needs no editor, in `src/tools` (access to git, GitHub, the cache, systems) and `src/apps` (shared behaviour).
   Private; its source goes into the bundles of the products. Others import `@plumbline/core/tools/…` and `@plumbline/core/apps/…`.
 - `packages/vscode`: the extension, whose `package.json` is its manifest. Its scripts run as `pnpm run vscode <script>`, from its folder.
+- `packages/cli`: the command-line tool, for what `git` and `gh` do not do in one call. It bundles core and no package of somebody else;
+  those go into its `dependencies`.
 - Core knows no product, and the products do not know each other. A new package of somebody else gets its version in the catalog of
   `pnpm-workspace.yaml`.
 

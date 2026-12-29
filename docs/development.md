@@ -8,9 +8,14 @@ From a fresh machine to a running extension. Every command runs in the root of t
 | ----------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | `packages/core`   | `@plumbline/core` | What needs no editor: `src/tools` reaches git, GitHub and the disk, `src/apps` is shared behaviour | Into the bundle of whoever uses it    |
 | `packages/vscode` | `plumbline`       | The extension: what is seen in VS Code, and its manifest                                           | The marketplace, and a file on GitHub |
+| `packages/cli`    | `@plumbline/cli`  | The command-line tool: `plumbline trace`, `pulls` and `landed`                                     | npm, once it is released              |
 
 A script of the extension runs in its folder: `pnpm run vscode <script>`. A path that you give it is read from there, so give a whole one.
 A version that several packages ask for stands once, in the catalog of `pnpm-workspace.yaml`.
+
+`pnpm run bundle` makes the command-line tool too, and `pnpm run plumbline trace README.md:1-20 --offline` starts it. Its bundle holds core,
+which npm could not install, and no package of somebody else: those stand in its `dependencies`. The build says so when the two do not
+agree. Without `--offline` it asks GitHub with your sign-in and fills the cache of your extension.
 
 ## What you need
 
@@ -188,8 +193,8 @@ change is and for its text, which is for users: what is other now and why it mat
 | `patch` | A fault is gone                                                              |
 
 `pnpm run changeset:version` takes all of these files, raises the version in `packages/vscode/package.json` by the largest of them and puts the texts
-into the `CHANGELOG.md` beside it, which the marketplace shows. A file there names `plumbline`, also for a change of core: core has no
-version, and what its users notice is a change of the extension. It commits nothing. Commit what it changed as `chore: release <version>`.
+into the `CHANGELOG.md` beside it, which the marketplace shows. A file there names `plumbline` or `@plumbline/cli`, whichever changes for
+its users, also for a change of core, which has no version. Both get the same version, whatever changed. It commits nothing. Commit what it changed as `chore: release <version>`.
 
 `pnpm run release` then says what it would do for that version and what is in the way, such as a change that is not committed. With
 `--go` it does it: it makes the package, pushes `master`, waits until the checks of that commit have passed on every system, and makes the tag
@@ -198,9 +203,10 @@ a stop; what is done is not done twice. It uses your sign-in of git and of `gh`.
 
 At the end it names the file for the marketplace, which is uploaded by hand on the page of the publisher.
 
-There is no command here for `changeset publish`. It would put the extension on npm, where it does not belong: nothing there can
-install it. `"private": true` in its `package.json` keeps it away, and that of core keeps core away, which is nothing without a product
-around it.
+There is no command here for `changeset publish` or for npm. The extension does not belong there, since nothing could install it from
+there, and neither does core, which is nothing without a product around it: `"private": true` in their `package.json` keeps both away. The
+command-line tool is meant for npm. It is private as well until its first release, for which its name and the versions of Node that it
+runs with have to be settled.
 
 ## Marks in the code
 

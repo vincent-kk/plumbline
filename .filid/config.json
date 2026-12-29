@@ -35,6 +35,7 @@
     "aliases": [
       { "from": "#core/*", "to": "packages/core/src/*" },
       { "from": "#vscode/*", "to": "packages/vscode/src/*" },
+      { "from": "#cli/*", "to": "packages/cli/src/*" },
       { "from": "@plumbline/core/src/*", "to": "packages/core/src/*" },
       { "from": "@plumbline/core/*", "to": "packages/core/src/*" }
     ]

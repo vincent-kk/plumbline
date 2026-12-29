@@ -61,6 +61,11 @@ of the GitHub CLI has the permissions that you gave it. Plumbline itself writes 
 `Send to GitHub`; when your sign-in may not do that, it tells you, and what you wrote is kept. It does not use the variables
 `GH_TOKEN` and `GITHUB_TOKEN`.
 
+## The command-line tool
+
+`plumbline` on the command line sends GitHub what the first row above names, for the commits that you ask about and with the sign-in of the
+GitHub CLI. With `--offline` it sends nothing. It reads and fills the same cache as the extension, and keeps nothing else.
+
 ## What stays on your disk
 
 - **A cache**, so that a file you open again shows its history at once. It holds ids of commits, line numbers and paths of

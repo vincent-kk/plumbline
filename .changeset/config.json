@@ -3,5 +3,6 @@
   "changelog": "./changelog.mjs",
   "commit": false,
   "baseBranch": "master",
+  "fixed": [["plumbline", "@plumbline/cli"]],
   "privatePackages": { "version": true, "tag": true }
 }

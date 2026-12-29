@@ -1,0 +1,48 @@
+{
+  "name": "@plumbline/cli",
+  "version": "1.0.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Tells which pull request a line, a commit or a range of commits comes from, from a cache that the Plumbline extension shares.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vincent-kk/plumbline",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/vincent-kk/plumbline/tree/master/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/vincent-kk/plumbline/issues"
+  },
+  "keywords": [
+    "git",
+    "github",
+    "pull request",
+    "blame",
+    "cli",
+    "agent"
+  ],
+  "engines": {
+    "node": "^24.20.0"
+  },
+  "bin": {
+    "plumbline": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "imports": {
+    "#cli/*": "./src/*.ts"
+  },
+  "scripts": {
+    "bundle": "node esbuild.mjs",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "pnpm -w run test --project cli"
+  },
+  "devDependencies": {
+    "@plumbline/core": "workspace:*",
+    "@types/node": "catalog:",
+    "esbuild": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -12,6 +12,7 @@
   },
   "scripts": {
     "vscode": "pnpm --filter plumbline run",
+    "plumbline": "node packages/cli/dist/cli.js",
     "bundle": "pnpm -r run bundle",
     "check-types": "pnpm -r run check-types && pnpm --filter plumbline run check-types:scripts && tsc -p scripts/tsconfig.json",
     "lint": "eslint packages scripts",

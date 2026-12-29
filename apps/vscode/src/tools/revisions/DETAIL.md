@@ -73,7 +73,8 @@ two of them open the same version differently (card `len-20`).
     without a place too, since the public one takes no name.
   - The second one would take the user back to the tab. So it is not made once they went to another tab or group, closed the tab
     or opened another comparison, also when they come back: the files are then where they left them. Nothing tells whether they
-    went to a view outside of the editors.
+    went to a view outside of the editors, and nothing takes the request back from VS Code: who leaves right after a file was drawn is
+    brought back once.
   - The caller is answered when the tab is open, and does not wait for the place.
 - When that command fails, the public one opens
   the same files from the first one on. Nothing else is lost by it: in VS Code 1.151.1 the public one drops the file on the

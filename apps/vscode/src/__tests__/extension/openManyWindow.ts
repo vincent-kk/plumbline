@@ -12,6 +12,7 @@ import {
   pathInWindow,
   pause,
   revisionDrawn,
+  tabShown,
   until,
 } from './windowHelpers';
 
@@ -28,7 +29,33 @@ const SLOW = 910;
 const SLOW_LINES = 20_000;
 const DELETED = 920;
 
+/** How often the commit is opened anew when Open Commit answered before it could be left. */
+const TRIES = 10;
+
 const nameOf = (at: number) => `f${String(at).padStart(4, '0')}.txt`;
+
+/**
+ * Opens a commit and goes to another file as soon as the tab of the commit is there.
+ * @param title - The beginning of the title of that tab.
+ * @returns Whether Open Commit had not answered by then. It asks for the place once its answer is there and a file is drawn, and nothing
+ *   takes that request back, so a run that left later tells nothing.
+ */
+async function leaveBeforeAnswer(
+  press: () => Thenable<unknown>,
+  title: string,
+  other: string,
+): Promise<boolean> {
+  await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+  let isAnswered = false;
+  const pressed = press().then(() => {
+    isAnswered = true;
+  });
+  await tabShown(title);
+  await open(other, 0);
+  const isInTime = !isAnswered;
+  await pressed;
+  return isInTime;
+}
 
 /** Opens a commit of many files at one of them, again, with all files, and leaves it before it is drawn. */
 export async function checkOpenManyWindow(): Promise<void> {
@@ -61,10 +88,15 @@ export async function checkOpenManyWindow(): Promise<void> {
     await press();
     await revisionDrawn('Open Commit once more', pressed, LINE);
 
-    await vscode.commands.executeCommand('workbench.action.closeAllEditors');
     const other = path.join(repository.root, 'other.txt');
-    await press();
-    await open(other, 0);
+    let tries = 0;
+    while (!(await leaveBeforeAnswer(press, commit.slice(0, 7), other))) {
+      tries += 1;
+      assert.ok(
+        tries < TRIES,
+        'Open Commit answered before the commit could be left',
+      );
+    }
     await pause(4_000);
     const shown = vscode.window.activeTextEditor?.document.uri.fsPath;
     assert.equal(

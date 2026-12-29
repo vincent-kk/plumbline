@@ -7,6 +7,7 @@ import {
   type Worktree,
 } from '#core/tools/git';
 import type { CommitInBase } from '../../types/commitInBase';
+import type { MergeCommit } from '../../types/mergeCommit';
 import { readDescendants } from '../commits/readDescendants';
 import { findMerges } from './findMerges';
 
@@ -18,7 +19,7 @@ export type MergeSearch = (
   wt: Worktree,
   pair: CommitInBase,
   signal: AbortSignal | undefined,
-) => Promise<Result<readonly string[], GitError>>;
+) => Promise<Result<readonly MergeCommit[], GitError>>;
 
 /**
  * Creates the search for merges. All its calls together run at most `SEARCHES_AT_ONCE`

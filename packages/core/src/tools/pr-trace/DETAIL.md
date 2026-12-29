@@ -287,6 +287,11 @@ Each group is bound by one test file through its `filid:contract` marker.
   the `outer` and `guard-refused` notes, and no merge for a commit on the chain. A nested merge
   gives the same number on every checkout.
 
+### AC-pr-trace-landing — the way of a commit into a branch
+
+- Every merge on the way with its id, from the one on the branch itself inwards; a commit on the line of the branch came by none, and one
+  that the branch does not contain is told apart from it. The line is read once for all commits.
+
 ### AC-pr-trace-local-calls — the git calls of the rules
 
 - Any number of commits takes one call for their titles and one per base for its chain;

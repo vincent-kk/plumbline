@@ -91,7 +91,8 @@ export function createLocalRules(runner: GitRunner): LocalRules {
         if (!merges.ok) {
           return merges;
         }
-        onAnswer(commit, chooseFromMerges(merges.value, owner, own?.number));
+        const mergeTitles = merges.value.map((merge) => merge.title);
+        onAnswer(commit, chooseFromMerges(mergeTitles, owner, own?.number));
         return DONE;
       };
       const results = await Promise.all(

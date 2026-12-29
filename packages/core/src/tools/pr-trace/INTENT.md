@@ -4,8 +4,8 @@
 
 Decides the pull request number of a commit and how sure it is, by the cards `prt-1` to
 `prt-13`: local rules on titles and merges first, and
-GitHub's answer, through the `github` module, for what they leave open. This file records
-only the boundary.
+GitHub's answer, through the `github` module, for what they leave open. It also tells by which merges a commit came into a
+branch, from the repository alone. This file records only the boundary.
 
 ## Always do
 

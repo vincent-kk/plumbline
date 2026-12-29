@@ -27,6 +27,9 @@
   known yet. The process stays until `gh` has ended: it may be refreshing a stored sign-in and is never stopped.
 - The proxy and the certificates of the system are those of Node, which takes them by options of its own (`README.md`). VS Code puts both
   in place for the extension, and nothing does here.
+- It runs with Node 22.21 and later. Those before have no `--use-env-proxy`, which `README.md` names for whoever is behind a proxy, and
+  Node 20 lacks `Promise.withResolvers` besides. The tools are shared with the extension and written with a newer Node, so a check on GitHub
+  runs the tests of the program with the oldest one.
 - The bundle has the source of `packages/tools` and no package of somebody else. npm installs those from `dependencies`, and could not
   install the tools, which are private. The build fails when the two do not agree.
 

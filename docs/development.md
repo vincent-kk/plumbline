@@ -24,7 +24,7 @@ agree. Without `--offline` it asks GitHub with your sign-in and fills the cache 
 
 | Tool | Version               | Why this one                                                                                                                            |
 | ---- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Node | 24.20.0 or a later 24 | 24.20.0 is the one the checks ran with; other major versions are untested                                                               |
+| Node | 24.20.0 or a later 24 | 24.20.0 is the one the checks ran with. The command-line tool runs with 22.21 and later, which GitHub checks                            |
 | pnpm | 10.33.0               | Named in `package.json`; it reads `pnpm-workspace.yaml`, which refuses packages younger than seven days                                 |
 | git  | 2.50.0 or later       | The extension refuses an older one, because the tests ran with no older one; the tests start real git. On Windows it is Git for Windows |
 
@@ -209,9 +209,9 @@ At the end it names the file for the marketplace, which is uploaded by hand on t
 
 There is no command here for `changeset publish` or for npm. The extension does not belong there, since nothing could install it from
 there, and neither do the packages in `packages`, which are nothing without a product around them: `"private": true` in their `package.json` keeps them away. The
-command-line tool is meant for npm. It is private as well until its first release, for which the versions of Node that it runs with have to
-be settled. It is `plumbline-cli` there, since `plumbline` belongs to somebody else on npm; its command is `plumbline`. The extension keeps
-the name `plumbline` in its `package.json`: with another one the marketplace takes it for another extension, and nobody gets an update.
+command-line tool is meant for npm. It is private as well until its first release. It is `plumbline-cli` there, since `plumbline` belongs to
+somebody else on npm; its command is `plumbline`. The extension keeps the name `plumbline` in its `package.json`: with another one the
+marketplace takes it for another extension, and nobody gets an update.
 
 ## Marks in the code
 

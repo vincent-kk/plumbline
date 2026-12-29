@@ -140,9 +140,30 @@ jobs:
         with:
           name: tests-${{ matrix.system }}
 
+  # Whoever installs the command-line tool brings a Node of their own. This is the oldest that `engines` in apps/cli/package.json allows.
+  oldest-node:
+    name: Command-line tool with the oldest Node
+    needs: changes
+    if: ${{ needs.changes.outputs.only-documents == 'false' && (!inputs.checks || inputs.checks == 'all') }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.21.0
+      - run: pnpm run test --project cli
+      - if: failure()
+        uses: ./.github/actions/tell-failures
+        with:
+          name: oldest-node
+
   # The one job to ask for before a merge: it fails unless every other passed or was left out on purpose.
   ci:
-    needs: [changes, types, style, tests]
+    needs: [changes, types, style, tests, oldest-node]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5

@@ -21,8 +21,9 @@ plumbline landed 1a2b3c4 --into main  # the merges that brought a commit into a 
 | `--offline`       | Asks GitHub nothing; what is stored and the local history count            |
 | `--into <branch>` | For `landed`: the branch, or any other name of a commit; `HEAD` without it |
 
-It needs git 2.50.0 or later. GitHub is asked with the sign-in of the GitHub CLI: `gh auth login`, and for a GitHub Enterprise server
-`gh auth login --hostname <server>`. Without a sign-in the numbers in the titles of commits and merges are told, marked as such.
+It needs Node 22.21 or later and git 2.50.0 or later. GitHub is asked with the sign-in of the GitHub CLI: `gh auth login`, and for a GitHub
+Enterprise server `gh auth login --hostname <server>`. Without a sign-in the numbers in the titles of commits and merges are told, marked as
+such.
 
 A remote whose address uses an alias of your SSH configuration, such as `git@work:o/r`, is not recognized.
 

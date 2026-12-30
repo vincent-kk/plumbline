@@ -109,6 +109,11 @@ export const PRESENTATION = {
     allPulls: 'Show All Pull Requests',
     fewerPulls: 'Show Fewer Pull Requests',
   },
+  /** Said in the hover of a line whose commit is the end of a shallow clone. */
+  cloneEnd: {
+    icon: 'info',
+    text: 'This clone ends at this commit, so the line can be older',
+  },
   /** Said instead of acting on a line that is in no commit. */
   lineUncommitted: 'This line is not committed yet.',
   /** Said instead of acting on a line that no longer has the commit of the link. */

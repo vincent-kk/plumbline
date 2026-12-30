@@ -28,7 +28,7 @@ const NO_END: RowEnd = { piece: markup``, width: 0 };
 
 /**
  * The rows about the pull requests of the commit: each of them, or that there is none, the other
- * number the history names, and why there is no better answer.
+ * number the history names, that the line can be older than the commit, and why there is no better answer.
  * @param isShort - Whether a closed card has room for the first pull request alone. The last row
  *   of them then has the button that shows the others.
  */
@@ -38,7 +38,7 @@ export function pullLines(
   isShort: boolean,
 ): Markup[] {
   const { commands, letters, view } = frame;
-  const { target, trace } = hover;
+  const { isCloneEnd, target, trace } = hover;
   const { lookUp } = PULL_TEXT;
   const { allPulls, fewer, fewerPulls, more, pullRows } = PRESENTATION.hover;
   const pulls = shownPulls(trace);
@@ -58,7 +58,10 @@ export function pullLines(
       markup`${icon(id, letters)}${space(GAP)}${escapeText(text)}`,
     );
   const below = [
-    ...pullNotes(trace).map(({ icon: id, text }) => quiet(id, text)),
+    ...[
+      ...pullNotes(trace),
+      ...(isCloneEnd ? [PRESENTATION.cloneEnd] : []),
+    ].map(({ icon: id, text }) => quiet(id, text)),
     circumstanceLine(hover, frame),
   ].filter((row) => row !== '');
   const mayLookUp = trace !== undefined && canLookUp(trace);

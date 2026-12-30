@@ -33,7 +33,10 @@ export interface HoverCommands
   extends ActionCommands, Pick<PullCommands, 'signIn' | 'lookUp'> {}
 
 /** Who changed a line and when, for the first row of a card. */
-export interface HoverAuthor extends Pick<HoverCommit, 'picture' | 'trace'> {
+export interface HoverAuthor
+  extends
+    Pick<HoverCommit, 'picture' | 'trace'>,
+    Partial<Pick<HoverCommit, 'isCloneEnd'>> {
   readonly info: Pick<CommitInfo, 'authorName'> &
     Partial<Pick<CommitInfo, 'authorTime'>>;
   /** Says what the time is where it is not that of a commit. */
@@ -68,6 +71,8 @@ export interface HoverCommit {
   readonly picture?: string;
   /** Whether there is a change before this one to compare with. */
   readonly hasPrevious: boolean;
+  /** Whether a shallow clone ends at the commit, to which git gives every older line too. */
+  readonly isCloneEnd: boolean;
   /** Whether blame passed over an ignored revision for this line. */
   readonly isIgnored: boolean;
 }

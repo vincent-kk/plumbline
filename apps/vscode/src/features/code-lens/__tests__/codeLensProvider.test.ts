@@ -48,6 +48,7 @@ describe('the code lenses of a function', () => {
   const setup = async (
     authorName = 'Ann',
     form: CodeLensForm = 'recentChangeAndAuthors',
+    cut: readonly string[] = [],
   ) => {
     const register = vi.spyOn(vscode.languages, 'registerCodeLensProvider');
     const symbols = vi
@@ -65,6 +66,7 @@ describe('the code lenses of a function', () => {
     const lenses = createLenses({
       ...fake.deps,
       codeLensSettings: () => ({ enabled: true, form }),
+      readCutCommits: async () => new Set(cut),
       pullRequests: {
         ...pulls.pullRequests,
         get: () => GRADE_TRACES.confirmed,
@@ -105,7 +107,10 @@ describe('the code lenses of a function', () => {
     };
     const redrawn = vi.fn();
     provider.onDidChangeCodeLenses?.(redrawn);
-    return { document, fake, lenses, provider, provide, redrawn, symbols };
+    return {
+      ...{ document, fake, lenses, provider, provide, pulls, redrawn },
+      symbols,
+    };
   };
 
   it('do what they name, and the pull request joins once its number is known', async () => {
@@ -154,6 +159,31 @@ describe('the code lenses of a function', () => {
       firstResolveMs: expect.any(Number),
       resolvedLines: [0],
     });
+    lenses.dispose();
+  });
+
+  it('name no pull request at the end of a shallow clone, nor have it looked up', async () => {
+    const { fake, lenses, provider, provide, pulls, redrawn } = await setup(
+      'Ann',
+      'recentChangeAndAuthors',
+      [LATE],
+    );
+    fake.calls[0]?.answer(THREE);
+    await vi.advanceTimersByTimeAsync(1000);
+    redrawn.mockClear();
+    pulls.calls.length = 0;
+    // The names are read once the first ones were seen, and decide what the next ones have.
+    for (let round = 0; round < 2; round += 1) {
+      const shown = await provide();
+      expect(shown.map(({ range }) => range.start.character)).toEqual([0, 1]);
+      for (const lens of shown) {
+        await provider.resolveCodeLens?.(lens, token);
+      }
+      expect(shown[1]?.command?.title).toBe('just now');
+      await vi.advanceTimersByTimeAsync(1000);
+    }
+    expect(redrawn).not.toHaveBeenCalled();
+    expect(JSON.stringify(pulls.calls)).not.toContain(LATE);
     lenses.dispose();
   });
 

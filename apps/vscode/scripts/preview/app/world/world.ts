@@ -43,6 +43,8 @@ export interface World {
   readonly pull?: PullTrace;
   /** The pull requests of single commits, which win over `pull`. */
   readonly pullOf?: Partial<Readonly<Record<CastName, PullTrace>>>;
+  /** The commit at which a shallow clone ends; the clone is whole when omitted. */
+  readonly cloneEnd?: CastName;
   /** The pages of the repositories the remotes name. */
   readonly repositoryUrls?: readonly string[];
   /** The address of the picture of every author, one of those in `pictures.ts`. */

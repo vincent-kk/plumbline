@@ -35,7 +35,7 @@ const PLACE = Number.MAX_SAFE_INTEGER;
 export function createStatusItem(
   deps: Pick<
     BlameDependencies,
-    'commits' | 'menuCommand' | 'nowSeconds' | 'pullRequests'
+    'commits' | 'menuCommand' | 'nowSeconds' | 'pullRequests' | 'readCutCommits'
   >,
   records: ReadonlyMap<string, DocumentRecord>,
   cardOf: LineCards,

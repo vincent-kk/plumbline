@@ -38,6 +38,30 @@ describe('why the hover has no better answer', () => {
     expect(rows(CIRCUMSTANCE_TRACES[circumstance]).map(seen)).toEqual([text]);
   });
 
+  it('names no setting to a commit that no remote on GitHub has', () => {
+    const { host, ...nowhere } = CIRCUMSTANCE_TRACES['unsupported-host'];
+    expect(host).toBeDefined();
+    expect(rows(nowhere).map(seen)).toEqual([
+      '(globe) No GitHub remote has this commit',
+    ]);
+  });
+
+  it('is told below the pull request that the line can be older, at the end of a clone', () => {
+    const end = { isCloneEnd: true };
+    const told =
+      '(info) This clone ends at this commit, so the line can be older';
+    expect(rows(GRADE_TRACES.confirmed, end).map(seen)).toEqual([
+      '(git-merge) PR #12 Confirmed',
+      told,
+    ]);
+    expect(rows(CIRCUMSTANCE_TRACES.unreachable, end).map(seen)).toEqual([
+      told,
+      '(debug-disconnect) GitHub unreachable (refresh)',
+    ]);
+    const unasked = commitOf(end);
+    expect(pullLines(unasked, frameOf(), false).map(seen)).toEqual([told]);
+  });
+
   it('turns the icon of a lookup that runs, in a box that stands still', () => {
     expect(rows(CIRCUMSTANCE_TRACES['looking-up'])[0]).toContain(
       '<span class="codicon codicon-still"><span class="codicon codicon-loading codicon-modifier-spin"></span><img ',

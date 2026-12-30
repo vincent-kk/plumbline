@@ -42,6 +42,7 @@ export const commitOf = (more: Partial<HoverCommit> = {}): HoverCommit => ({
   places: { repositoryUrl: REPOSITORY, commits: new Map() },
   picture: 'data:image/png;base64,AAAA',
   hasPrevious: true,
+  isCloneEnd: false,
   isIgnored: false,
   ...more,
 });

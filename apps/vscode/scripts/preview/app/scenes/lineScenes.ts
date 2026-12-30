@@ -1,3 +1,4 @@
+import { GRADE_TRACES } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
 import { OWN_EMAIL } from '../world/cast';
 import { LINE_END_LOOK } from './lineEndLook';
 import { USUAL, withLean } from './rows';
@@ -119,6 +120,23 @@ export const LINE_SCENES: readonly Scene[] = [
     },
     pose: 'hover',
     expect: { anchor: 'hover-names', text: 'Previous Change', isAbsent: true },
+  },
+  {
+    title: 'Hover: the end of a shallow clone, whose line can be older',
+    world: {
+      rows: withLean({
+        of: 'lean',
+        more: { previousCommit: undefined, boundary: true },
+      }),
+      cloneEnd: 'lean',
+      pull: GRADE_TRACES.unconfirmed,
+    },
+    pose: 'hover',
+    expect: {
+      anchor: 'hover',
+      text: 'This clone ends at this commit, so the line can be older',
+      isTidy: true,
+    },
   },
   {
     title: 'Hover: a revert',

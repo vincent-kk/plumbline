@@ -99,6 +99,11 @@ decision wherever it is used.
   doubtful is a tooltip, since a row of its own would make the card scroll. A sign-in that is there but may not see the
   repository is told as that, and not as one that is needed: the two said at once contradict each other. The words are
   those of `pull-words`, so that whoever tells of the same commit says the same.
+- At the end of a shallow clone git gives every older line to the commit at which the clone ends, so that who, when and which pull
+  request can be wrong for the line. The card tells of that commit as of any other, and has a row below its pull requests that says so.
+  The number beside the author and in the status bar stands for what brought the line and has no room for that doubt, so it is left out
+  there. `readCutCommits` alone tells such a commit: `git blame` marks the first commit of a whole repository alike. The line end and
+  the column of commits say what `git blame` says, without a pull request but for a number in a title.
 - A closed card leaves the empty lines of a message out, since it has room for two lines. An open one keeps the paragraphs
   apart, or a long message is one block that nobody reads.
 - An open hover cannot be changed, so `Show all` and the button of the other pull requests hide it and
@@ -545,7 +550,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-blame-view-status-text — what the item says, and when it changes
 
 - It tells of the author in a room of 20 narrow letters, of which the mark of the user's own name takes its part, of the time and of the pull request that brought the
-  commit, and to a screen reader the whole name and words for the icons. It stays while an arrow key is held and
+  commit, but at the end of a shallow clone, and to a screen reader the whole name and words for the icons. It stays while an arrow key is held and
   until the next text is known. The card is read for the line the cursor rests on alone, and is always that of the line the text is about; a text
   about another line than that of the cursor is gone after a second. The icon turns once and stops once while twenty files are opened in a row.
 
@@ -629,7 +634,8 @@ Each group is bound by one test file through its `filid:contract` marker.
 - It answers on arrived lines while a blame streams, not on the others nor over unsaved edits,
   with actions that find the same line, and only at a line that shows blame, or over the column of commits, at a blank line too. It asks for the change
   of its own line, not on a boundary commit; it links an id only when its commit is here; it trusts
-  the commands it links to; its author has a place for a picture unless the setting is off.
+  the commands it links to; its author has a place for a picture unless the setting is off. It says where a shallow clone ends, and
+  nothing of that at the first commit of a whole repository.
 
 ### AC-blame-view-hover-view — a hover that is shown again
 
@@ -677,7 +683,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-blame-view-hover-circumstances — why the hover has no better answer
 
 - Every circumstance with its host, setting or time; the sign-in that has no access, by the source of its token; the
-  mark of a stored answer; where another lookup is offered.
+  mark of a stored answer; where another lookup is offered; that a line at the end of a shallow clone can be older.
 
 ### AC-blame-view-hover-time — when the hover answers
 

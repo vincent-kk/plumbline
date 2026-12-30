@@ -61,7 +61,7 @@ describe('what the item of the status bar says', () => {
   });
 
   /** Lenses whose blame takes so long, over files that a test opens. */
-  const setup = async (blameMs = 0) => {
+  const setup = async (blameMs = 0, cut: readonly string[] = []) => {
     const texts: string[] = [];
     const item: Partial<vscode.StatusBarItem> = {
       ...{ show: () => undefined, dispose: () => undefined },
@@ -85,6 +85,7 @@ describe('what the item of the status bar says', () => {
     const read: string[] = [];
     const blame = createBlameAlone({
       ...{ ...deps, pullRequests: pulls.pullRequests },
+      readCutCommits: async () => new Set(cut),
       engine: {
         ...deps.engine,
         blameFile: async () => {
@@ -225,6 +226,19 @@ describe('what the item of the status bar says', () => {
     pulls.changed(WORKTREE);
     await vi.advanceTimersByTimeAsync(0);
     expect(texts.at(-1)).toBe('$(git-commit) Ann 0, 3 days ago · #12');
+    blame.dispose();
+  });
+
+  it('has no number at the end of a shallow clone, where the line can be older', async () => {
+    const { blame, move, pulls, texts } = await setup(0, [idOf(0)]);
+    pulls.traces.set(idOf(0), PULL);
+    pulls.traces.set(idOf(5), PULL);
+    pulls.changed(WORKTREE);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(texts.at(-1)).toBe('$(git-commit) Ann 0, 3 days ago');
+    move(10);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(texts.at(-1)).toBe('$(git-commit) Ann 5, 3 days ago · #12');
     blame.dispose();
   });
 

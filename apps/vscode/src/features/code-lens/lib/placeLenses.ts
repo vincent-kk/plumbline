@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import type { FileBlame } from '@plumbline/tools/blame-engine';
+import type { Sha } from '@plumbline/tools/git';
 import { CODE_LENS_FORM, type CodeLensForm } from '../constants/codeLens';
 import type {
   BlamedDocument,
@@ -24,6 +25,8 @@ export interface LensPlaces {
   /** The declarations that get lenses. */
   readonly targets: readonly LensTarget[];
   readonly form: CodeLensForm;
+  /** The commits at which a shallow clone ends, which can be named for older lines: none of them has a pull request here. */
+  readonly cut: ReadonlySet<Sha>;
 }
 
 /**
@@ -31,7 +34,7 @@ export interface LensPlaces {
  * request of that change, which is made whole here. Here alone the form decides who has a lens for the authors.
  */
 export function placeLenses(
-  { blame, form, record, targets, uri }: LensPlaces,
+  { blame, cut, form, record, targets, uri }: LensPlaces,
   slots: Pick<PullSlots, 'of'>,
   names: Pick<ReadNames, 'of'>,
   { lookUp, openPull }: Pick<PullCommands, 'lookUp' | 'openPull'>,
@@ -50,7 +53,10 @@ export function placeLenses(
     const commits = symbolCommits(blame, startLine, endLine);
     const read = names.of(record, commits);
     const { latest } = symbolSummary(blame, startLine, endLine, read);
-    const slot = latest && file && slots.of(file.worktree, latest.commit);
+    const slot =
+      latest && file && !cut.has(latest.commit)
+        ? slots.of(file.worktree, latest.commit)
+        : undefined;
     // VS Code orders the lenses of a line by their ranges.
     const at = (column: number) =>
       new vscode.Range(startLine, column, startLine, column);

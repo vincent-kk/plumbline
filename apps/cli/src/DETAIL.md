@@ -19,8 +19,8 @@
   `trace` tells such a commit as `unknown` with `history-cut` and asks nothing about it: its pull request would be told as `confirmed` for
   lines that somebody else wrote. `pulls` and `landed` say in `isShallow` that commits can be missing, or `absent` although the branch has
   them, or told with a merge that came later than they did. `isShallow` is not true for every answer in such a clone, or nobody would heed
-  it: a range has to be in doubt by `isRangeInDoubt`, a commit has to be `absent`, or the branch has to be cut off before the merge that is
-  told. A commit that is named itself has its own pull request in a shallow clone as well. The program names the
+  it: a range has to be in doubt by `isRangeInDoubt`, a commit has to be `absent`, or the branch before a merge that is told has to be
+  cut off where the commit can lie behind (`listBehindEnd`). A commit that is named itself has its own pull request in a shallow clone as well. The program names the
   command that fetches the rest and does not run it.
 - Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them
   there, are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH. When

@@ -1,5 +1,5 @@
 import type { Sha } from '@plumbline/tools/git';
-import { listCommits, type RepoWorktree } from '@plumbline/tools/repo';
+import { listBehindEnd, type RepoWorktree } from '@plumbline/tools/repo';
 import type { LandedCommit } from '../../types/answers';
 import type { Session } from '../../types/session';
 
@@ -18,10 +18,10 @@ export async function isWayInDoubt(
   if (cut.size === 0) return false;
   if (way === 'absent') return true;
   for (const merge of merges) {
-    const before = await listCommits(runner, wt, {
-      ...{ base: id, head: `${merge.id}^1` },
-    });
-    if (!before.ok || before.value.some((one) => cut.has(one.id))) return true;
+    const before = [`${merge.id}^1`];
+    const of = { commits: [id], base: before };
+    const behind = await listBehindEnd(runner, wt, of);
+    if (!behind.ok || behind.value.length > 0) return true;
   }
   return false;
 }

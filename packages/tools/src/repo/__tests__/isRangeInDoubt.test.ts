@@ -4,10 +4,13 @@ import { testRunner } from '#tools/__tests__/helpers/countingRunner';
 import { TestRepository } from '#tools/__tests__/helpers/testRepository';
 import { listCommits } from '../lib/commit/listCommits';
 import { isRangeInDoubt } from '../lib/shallow/isRangeInDoubt';
+import { listBehindEnd } from '../lib/shallow/listBehindEnd';
 import { readCutCommits } from '../lib/shallow/readCutCommits';
 import { branchMergedTwice } from './helpers/branchMergedTwice';
 
-const SAME_SECOND = { GIT_COMMITTER_DATE: '1800000000 +0000' };
+const SAME_SECOND: Readonly<Record<string, string>> = {
+  GIT_COMMITTER_DATE: '1800000000 +0000',
+};
 
 describe('a range in a shallow clone', () => {
   let repository: TestRepository;
@@ -21,8 +24,7 @@ describe('a range in a shallow clone', () => {
   };
   const commit = (at: TestRepository, title: string, date?: string) => {
     at.write('a.txt', `${title}\n`);
-    const env = date === undefined ? {} : { GIT_COMMITTER_DATE: date };
-    return at.commit(title, env);
+    return at.commit(title, date ? { GIT_COMMITTER_DATE: date } : {});
   };
   /** Makes a clone of `main` that has so many commits of each line. */
   const clone = (depth: number) => {
@@ -94,6 +96,22 @@ describe('a range in a shallow clone', () => {
       expect(await isInDoubt(shallow, base, head)).toBe(true);
     },
   );
+
+  it('tells of each commit alone whether it can be behind the end, by whatever the others are named', async () => {
+    const { base, depth, head, old } = branchMergedTwice(repository);
+    const shallow = clone(depth);
+    const later = shallow.text(['rev-parse', `${head}^2`]);
+    const behind = (at: TestRepository, ...of: string[]) => {
+      const commits = [head, later, ...old.toReversed()];
+      return listBehindEnd(runner, at.worktree(), { commits, base: of });
+    };
+    const both = { ok: true, value: old };
+    expect(await behind(shallow, base)).toEqual(both);
+    expect(await behind(shallow, `${base}~1`, base)).toEqual(both);
+    expect(await behind(shallow, '--remotes')).toEqual(both);
+    expect(await behind(repository, base)).toEqual({ ok: true, value: [] });
+    expect(await behind(shallow, 'none')).toMatchObject({ ok: false });
+  });
 
   it('is in doubt when such a commit is built on another end', async () => {
     const on = (branch: string, title: string) => {

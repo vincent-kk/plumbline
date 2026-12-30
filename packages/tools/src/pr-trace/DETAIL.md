@@ -125,6 +125,9 @@ groups the tests bind.
   `listBehindEnd` of the `repo` module tells of which commits that can be wrong.
   - A merge gives no number then: the commit can have come before it, on the branch itself or by another pull request. Nothing is
     stored either, since the cache is shared with whole clones, and nobody could tell there that it was in doubt.
+  - The same holds for a better base that git did not find the commit in: its number is that of the way into this one, and not the one that a
+    whole clone would tell. The search is stored as an open one, so that a whole clone goes on with it.
+  - A commit that a better remote can have before the end is asked of the one that has it here, and a "none" of that one is not sure.
   - Such a commit is not said to be on no remote. It goes to the remote that the addresses alone name, for GitHub knows whether it was
     pushed.
 - `refsChanged` compares the names and commits of the remote-tracking references, and the files that say where the history ends, with those
@@ -450,7 +453,9 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-pr-trace-shallow — a commit in a shallow clone
 
 - With real git: no number from a merge that came later than the one before the end, now, after the clone was deepened and in the next
-  window; a commit that a remote can have before the end is asked about, and one that is surely new is not.
+  window, nor from the branch that is checked out while a better one can have the commit; a number stays where nothing before the end can
+  change it; a search that a whole clone goes on with; a commit that a remote can have before the end is asked about, and one that is
+  surely new is not; no sure "none" while a better remote can have it.
 
 ### AC-pr-trace-limits — the limit of GitHub
 

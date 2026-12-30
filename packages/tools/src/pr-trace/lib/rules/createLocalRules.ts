@@ -10,11 +10,15 @@ import { readMergeTitle } from './readMergeTitle';
 import { readTitleNumber } from './readTitleNumber';
 
 const DONE = { ok: true, value: undefined } as const;
+/** What brought a commit that was made on the base itself. */
+const NO_MERGES = { ok: true, value: [] } as const;
 
 /** What the rules judge commits against. */
 export interface RuleTarget {
   /** The commit whose first-parent chain is the main line (card `prt-5`). */
   readonly base: Sha;
+  /** Better bases, in which git did not find the commits. The end of a shallow clone can be the reason of that. */
+  readonly passed?: readonly Sha[];
   /** The repository whose pull requests are wanted; absent while it is undecided. */
   readonly repository?: GithubRepository;
 }
@@ -55,7 +59,8 @@ export function createLocalRules(runner: GitRunner): LocalRules {
   const searchMerges = createMergeSearch(runner);
   return {
     forget,
-    apply: async (wt, commits, { base, repository }, onAnswer, signal) => {
+    apply: async (wt, commits, target, onAnswer, signal) => {
+      const { base, passed = [], repository } = target;
       if (commits.length === 0) {
         return DONE;
       }
@@ -91,19 +96,18 @@ export function createLocalRules(runner: GitRunner): LocalRules {
           onAnswer(commit, { number: own.number });
           return DONE;
         }
-        if (isOnChain) {
-          onAnswer(commit, undefined);
-          return DONE;
-        }
-        const merges = await searchMerges(wt, { commit, base }, signal);
+        const merges = isOnChain
+          ? NO_MERGES
+          : await searchMerges(wt, { commit, base }, signal);
         if (!merges.ok) {
           return merges;
         }
-        // It may have been there before each of them, where the clone ends.
+        // It may have been there before each of them, or in a better base, where the clone ends.
         const before = merges.value.map(({ id }) => `${id}^1`);
+        const isNowhere = !isOnChain && before.length === 0;
         const of = {
           commits: [commit],
-          base: before.length > 0 ? before : [base],
+          base: [...before, ...passed, ...(isNowhere ? [base] : [])],
         };
         const hidden = await listBehindEnd(runner, wt, of, signal);
         if (!hidden.ok) {

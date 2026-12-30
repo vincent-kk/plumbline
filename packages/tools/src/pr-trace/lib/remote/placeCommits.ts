@@ -92,7 +92,15 @@ export async function placeCommits(
       commit,
     ),
   );
-  const { holders, origin } = found.value;
-  holders.forEach((own, commit) => add(chooseAmong(own, origin), commit));
+  const { doubtful, holders, origin } = found.value;
+  holders.forEach((own, commit) => {
+    const choice = chooseAmong(own, origin);
+    add(
+      choice.kind === 'chosen' && doubtful.has(commit)
+        ? { ...choice, isUnsure: true }
+        : choice,
+      commit,
+    );
+  });
   return { ok: true, value: [...groups.values()] };
 }

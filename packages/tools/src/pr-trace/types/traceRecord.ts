@@ -29,6 +29,8 @@ export interface TraceRecord {
   readonly local?: {
     readonly answer?: LocalAnswer;
     readonly isStored: boolean;
+    /** Set when a shallow clone hides the answer, which the whole history has. */
+    readonly isInDoubt?: true;
   };
   /** Whether the local rules still have to answer, though GitHub did. */
   readonly isSearchOpen?: boolean;

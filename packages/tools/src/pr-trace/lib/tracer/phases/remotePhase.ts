@@ -23,7 +23,11 @@ import type { TraceContext, TraceJob } from '../../context/traceContext';
 export async function remotePhase(
   context: TraceContext,
   job: TraceJob,
-  { repository, byAddressOnly }: Extract<Placement, { kind: 'chosen' }>,
+  {
+    byAddressOnly,
+    isUnsure,
+    repository,
+  }: Extract<Placement, { kind: 'chosen' }>,
   commits: readonly Sha[],
 ): Promise<void> {
   const { lookup, pauses, pictures } = context;
@@ -56,7 +60,7 @@ export async function remotePhase(
   const askedAt = nowSeconds();
   const left = new Set(open);
   const pictured = pictures.wanted(wt, repository, open);
-  const isContained = byAddressOnly !== true;
+  const isContained = byAddressOnly !== true && isUnsure !== true;
   const settle = (commit: Sha, said: SaidOfCommit) => {
     left.delete(commit);
     takeAnswer(context, job, repository, commit, said);

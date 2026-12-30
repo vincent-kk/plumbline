@@ -24,7 +24,8 @@ export async function listBehindEnd(
 ): Promise<Result<readonly Sha[], GitError>> {
   const { base, commits } = of;
   const cut = await readCutCommits(wt);
-  if (cut.size === 0 || commits.length === 0) {
+  // Without a beginning git would take `HEAD`.
+  if (cut.size === 0 || commits.length === 0 || base.length === 0) {
     return { ok: true, value: [] };
   }
   const named = [GIT_OPTION.noWalk, ...commits];

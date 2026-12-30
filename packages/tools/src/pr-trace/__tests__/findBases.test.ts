@@ -79,11 +79,16 @@ describe('the base of a commit', () => {
     history.on('topic');
     const sources = { remote: 'origin', sameAsOrigin: true };
     expect(await basesOf([pushed, local, nowhere], sources)).toEqual([
-      { base: pushed, reference: REMOTE_HEAD, commits: [pushed] },
-      { base: local, reference: 'HEAD', commits: [local, nowhere] },
+      { base: pushed, reference: REMOTE_HEAD, commits: [pushed], passed: [] },
+      {
+        base: local,
+        reference: 'HEAD',
+        commits: [local, nowhere],
+        passed: [pushed],
+      },
     ]);
     expect(await basesOf([local], sources)).toEqual([
-      { base: local, reference: 'HEAD', commits: [local] },
+      { base: local, reference: 'HEAD', commits: [local], passed: [pushed] },
     ]);
   });
 
@@ -135,13 +140,14 @@ describe('the base of a commit', () => {
   it('passes over a base whose history git cannot read', async () => {
     const { commit, repository } = history;
     const lost = repository.head();
-    setRef('origin/main', commit('On main'));
+    const unread = commit('On main');
+    setRef('origin/main', unread);
     point('origin/HEAD', 'origin/main');
     repository.run(['checkout', '-q', '--orphan', 'other']);
     const own = commit('Without a parent');
     dropObject(repository, lost, false);
     expect(await basesOf([own], { remote: 'origin' })).toEqual([
-      { base: own, reference: 'HEAD', commits: [own] },
+      { base: own, reference: 'HEAD', commits: [own], passed: [unread] },
     ]);
   });
 
@@ -163,7 +169,7 @@ describe('the base of a commit', () => {
     const tag = repository.text(['rev-parse', 'v1']);
     setRef('origin/HEAD', tag);
     expect(await basesOf([commit], { remote: 'origin' })).toEqual([
-      { base: commit, reference: REMOTE_HEAD, commits: [commit] },
+      { base: commit, reference: REMOTE_HEAD, commits: [commit], passed: [] },
     ]);
   });
 
@@ -177,7 +183,12 @@ describe('the base of a commit', () => {
     history.on('main');
     const sources = { remote: 'origin', sameAsOrigin: true };
     expect(await basesOf([pushed, nowhere], sources)).toEqual([
-      { base: pushed, reference: REMOTE_HEAD, commits: [pushed, nowhere] },
+      {
+        base: pushed,
+        reference: REMOTE_HEAD,
+        commits: [pushed, nowhere],
+        passed: [],
+      },
     ]);
   });
 
@@ -196,7 +207,14 @@ describe('the base of a commit', () => {
     const found = await findBases(runner, wt, [nowhere], sources);
     expect(found).toEqual({
       ...{ ok: true },
-      value: [{ base: pushed, reference: REMOTE_HEAD, commits: [nowhere] }],
+      value: [
+        {
+          base: pushed,
+          reference: REMOTE_HEAD,
+          commits: [nowhere],
+          passed: [],
+        },
+      ],
     });
     expect(calls.map(([, name]) => name)).toEqual([
       ...['rev-parse', 'rev-list', 'merge-base', 'rev-parse', 'rev-parse'],
@@ -215,7 +233,18 @@ describe('the base of a commit', () => {
     repository.run(['checkout', '-q', '--detach', first]);
     const sources = { remote: 'up', defaultBranch: 'trunk' };
     expect(await basesOf([nowhere], sources)).toEqual([
-      { base: first, reference: 'refs/remotes/up/HEAD', commits: [nowhere] },
+      {
+        base: first,
+        reference: 'refs/remotes/up/HEAD',
+        commits: [nowhere],
+        passed: [second],
+      },
+    ]);
+    // What is in the base itself was not looked for in the other one.
+    const both = await basesOf([first, nowhere], sources);
+    expect(both).toMatchObject([
+      { base: first, commits: [first], passed: [] },
+      { base: first, commits: [nowhere], passed: [second] },
     ]);
   });
 

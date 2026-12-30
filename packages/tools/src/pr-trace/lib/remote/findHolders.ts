@@ -6,7 +6,11 @@ import {
   type RemoteHosts,
   type RemoteTarget,
 } from '#tools/github';
-import type { RepoWorktree } from '#tools/repo';
+import { listBehindEnd, type RepoWorktree } from '#tools/repo';
+import {
+  IGNORE_BROKEN_REFERENCES,
+  REMOTE_REFERENCES,
+} from '../../constants/references';
 import type { Reach } from '../reach/createReach';
 
 /** What the remotes of a worktree are looked for with. */
@@ -23,6 +27,8 @@ export interface Holders {
   readonly holders: ReadonlyMap<Sha, readonly ReadRemote[]>;
   /** What `origin` points to, also when it contains none of the commits. */
   readonly origin: RemoteTarget | undefined;
+  /** Those that a better remote than the first one can have before the end of a shallow clone. */
+  readonly doubtful: ReadonlySet<Sha>;
 }
 
 /**
@@ -39,6 +45,7 @@ export async function findHolders(
 ): Promise<Result<Holders, GitError>> {
   const preferred: readonly string[] = Object.values(REMOTE_NAME);
   const holders = new Map(commits.map((id): [Sha, ReadRemote[]] => [id, []]));
+  const doubtful = new Set<Sha>();
   let origin: RemoteTarget | undefined;
   let left = commits;
   for (const remote of names) {
@@ -60,8 +67,17 @@ export async function findHolders(
       .filter((commit) => !outside.value.includes(commit))
       .forEach((commit) => holders.get(commit)?.push({ remote, target }));
     if (preferred.includes(remote) && target.support === 'supported') {
+      const of = {
+        commits: outside.value,
+        base: [IGNORE_BROKEN_REFERENCES, `${REMOTE_REFERENCES}=${remote}`],
+      };
+      const hidden = await listBehindEnd(runner, wt, of, signal);
+      if (!hidden.ok) {
+        return hidden;
+      }
+      hidden.value.forEach((commit) => doubtful.add(commit));
       left = outside.value;
     }
   }
-  return { ok: true, value: { holders, origin } };
+  return { ok: true, value: { holders, origin, doubtful } };
 }

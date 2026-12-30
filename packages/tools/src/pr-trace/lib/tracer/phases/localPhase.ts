@@ -35,9 +35,9 @@ export async function localPhase(
     return;
   }
   const left = new Set(commits);
-  for (const { base, reference, commits: own } of bases.value) {
+  for (const { base, reference, commits: own, passed } of bases.value) {
     const target = {
-      base,
+      ...{ base, passed },
       ...(repository === undefined ? {} : { repository }),
     };
     // What a failure leaves without an answer is still in `left` afterwards.
@@ -48,7 +48,10 @@ export async function localPhase(
       (commit, answer, isInDoubt = false) => {
         left.delete(commit);
         const { isSearchOpen } = records.get(wt, commit);
-        const local = { answer, isStored: false };
+        const local = {
+          ...{ answer, isStored: false },
+          ...(isInDoubt && { isInDoubt: true as const }),
+        };
         update(commit, { local, ...(!isInDoubt && { isSearchOpen: false }) });
         if (chosen === undefined) {
           settle(commit);

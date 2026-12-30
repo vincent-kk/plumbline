@@ -280,6 +280,8 @@ describe('the stored answers', () => {
     expect(await read()).toBeUndefined();
     await write(FOUND);
     expect(await read()).toEqual(FOUND);
+    // 3 was that of a local answer which a shallow clone could have made wrong.
+    expect(Object.values(ENTRY_LAYOUT.kinds)).not.toContain(3);
     expect(Object.values(ENTRY_LAYOUT.kinds)).not.toContain(4);
   });
 

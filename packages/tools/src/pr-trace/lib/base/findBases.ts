@@ -20,6 +20,8 @@ export interface BaseGroup {
   /** The first candidate reference that named the base. */
   readonly reference: string;
   readonly commits: readonly Sha[];
+  /** The better candidates, in which git did not find them. */
+  readonly passed: readonly Sha[];
 }
 
 /** The candidate references, best first. */
@@ -37,7 +39,7 @@ function candidatesOf(sources: BaseSources): readonly string[] {
  * Gives each commit the first base that contains it (card `prt-5`).
  * @param commits - Full ids of commits the repository has.
  * @returns The groups, each commit in one; a commit no base contains is with the last
- *   base, and no group is given when there is no base at all.
+ *   base, in a group of its own where others were passed for it, and no group is given when there is no base at all.
  */
 export async function findBases(
   runner: GitRunner,
@@ -48,7 +50,8 @@ export async function findBases(
 ): Promise<Result<readonly BaseGroup[], GitError>> {
   const groups = new Map<Sha, BaseGroup>();
   const add = (base: Sha, reference: string, own: readonly Sha[]) => {
-    const known = groups.get(base) ?? { base, reference, commits: [] };
+    const passed = [...groups.keys()];
+    const known = groups.get(base) ?? { base, reference, commits: [], passed };
     groups.set(base, { ...known, commits: [...known.commits, ...own] });
   };
   let left = commits;
@@ -82,11 +85,20 @@ export async function findBases(
     add(last.base, last.reference, inside);
     left = still.value;
   }
-  if (last !== undefined) {
-    add(last.base, last.reference, left);
-  }
   const found = [...groups.values()].filter(
     (group) => group.commits.length > 0,
   );
+  if (last !== undefined && left.length > 0) {
+    // Any other candidate can hide them, also one that is worse than this base.
+    const { base, reference } = groups.get(last.base) ?? last;
+    const passed = [...groups.keys()].filter((id) => id !== base);
+    const same = found.find((one) => one.base === base);
+    if (same?.passed.length === passed.length) {
+      const commits = [...same.commits, ...left];
+      found[found.indexOf(same)] = { ...same, commits };
+    } else {
+      found.push({ base, reference, commits: left, passed });
+    }
+  }
   return { ok: true, value: found };
 }

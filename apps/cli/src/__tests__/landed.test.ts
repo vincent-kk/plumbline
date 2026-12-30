@@ -73,6 +73,91 @@ describe('landed', () => {
     });
   });
 
+  it('says that absent is in doubt in a shallow clone, and only there', async () => {
+    const { push, repository, run, runIn, shallowClone } = program;
+    const [old, newest] = ['Old', 'Newest'].map((name) => {
+      repository.write('a.txt', name);
+      return repository.commit(name);
+    });
+    push();
+    repository.run(['tag', 'v1', old!]);
+    repository.run(['checkout', '-q', '-b', 'other']);
+    repository.write('b.txt', 'b');
+    const other = repository.commit('Other');
+    const { root } = shallowClone('v1');
+    const wayIn = async (said: ReturnType<typeof run>) => {
+      const { answer, told } = await said;
+      const { commits, isShallow } = JSON.parse(answer);
+      const isTold = told.includes('git fetch --unshallow');
+      return [commits[0].way, isShallow, isTold];
+    };
+    const landed = (id: string) => ['landed', id, '--into', 'main', '--json'];
+    expect(await wayIn(runIn(root, landed(old!)))).toEqual([
+      'absent',
+      true,
+      true,
+    ]);
+    expect(await wayIn(runIn(root, landed(newest!)))).toEqual([
+      'direct',
+      false,
+      false,
+    ]);
+    expect(await wayIn(run(...landed(other)))).toEqual([
+      'absent',
+      false,
+      false,
+    ]);
+  });
+
+  it('says that a merge is in doubt where the line of the branch is cut off before it', async () => {
+    const { repository, run, runIn, shallowClone } = program;
+    const commit = (name: string) => {
+      repository.write(`${name}.txt`, name);
+      return repository.commit(name);
+    };
+    const [old] = ['Old', 'Middle', 'Newest'].map(commit);
+    repository.run(['checkout', '-q', '-b', 'topic', old!]);
+    const topic = commit('Topic');
+    repository.run(['checkout', '-q', 'main']);
+    repository.tick();
+    repository.run(['merge', '-q', '--no-ff', '-m', 'Merge topic', 'topic']);
+    const { root } = shallowClone();
+    const deepen = ['fetch', '-q', '--depth=3', `file://${repository.root}`];
+    repository.run([...deepen, 'main'], { cwd: root });
+    const wayIn = async (said: ReturnType<typeof run>) => {
+      const { answer, told } = await said;
+      const { commits, isShallow } = JSON.parse(answer);
+      const isTold = told.includes('git fetch --unshallow');
+      return [commits[0].way, isShallow, isTold];
+    };
+    const landed = (id: string) => ['landed', id, '--into', 'main', '--json'];
+    expect(await wayIn(run(...landed(old!)))).toEqual(['direct', false, false]);
+    expect(await wayIn(runIn(root, landed(old!)))).toEqual([
+      ...['merged', true, true],
+    ]);
+    expect(await wayIn(run(...landed(topic)))).toEqual([
+      ...['merged', false, false],
+    ]);
+  });
+
+  it('has no doubt about a merge above the end of a shallow clone', async () => {
+    const { repository, runIn, shallowClone } = program;
+    repository.write('a.txt', 'a');
+    repository.commit('Old');
+    const clone = shallowClone();
+    clone.run(['checkout', '-q', '-b', 'topic']);
+    clone.write('b.txt', 'b');
+    const topic = clone.commit('Topic');
+    clone.run(['checkout', '-q', 'main']);
+    clone.run(['merge', '-q', '--no-ff', '-m', 'Merge topic', 'topic']);
+    const words = ['landed', topic, '--into', 'main', '--json'];
+    const { answer, told } = await runIn(clone.root, words);
+    expect(JSON.parse(answer)).toMatchObject({
+      ...{ commits: [{ way: 'merged' }], isShallow: false },
+    });
+    expect(told).toBe('');
+  });
+
   it('ends with a reason for a branch that is not there', async () => {
     program.repository.write('a.txt', 'a');
     program.repository.commit('One');

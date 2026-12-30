@@ -23,9 +23,10 @@ export async function readPulls(
   const found = await findWorktree(session, folder);
   if (!found.ok) return found;
   const worktree = found.value;
-  const all = await readRevisions(session, worktree, revisions);
-  if (!all.ok) return all;
-  const ids = all.value.slice(0, COMMITS_MAX);
+  const named = await readRevisions(session, worktree, revisions);
+  if (!named.ok) return named;
+  const { ids: all, isShallow } = named.value;
+  const ids = all.slice(0, COMMITS_MAX);
   const [infos, pulls] = await Promise.all([
     session.commits.read(worktree, ids),
     lookUpPulls(session, worktree, ids),
@@ -38,7 +39,8 @@ export async function readPulls(
         ids.map((id) => toldCommit(id, infos.value.get(id))),
         pulls,
       ),
-      isCut: ids.length < all.value.length,
+      isCut: ids.length < all.length,
+      isShallow,
     },
   };
 }

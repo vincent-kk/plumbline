@@ -5,15 +5,25 @@ import {
   type BlameGroup,
 } from '@plumbline/tools/blame-engine';
 import type { Result, Sha } from '@plumbline/tools/git';
-import { readHead } from '@plumbline/tools/repo';
-import type { CommitOfLines, TraceAnswer } from '../../types/answers';
+import { readCutCommits, readHead } from '@plumbline/tools/repo';
+import type {
+  CommitOfLines,
+  PullAnswer,
+  TraceAnswer,
+} from '../../types/answers';
 import type { LineRange, TraceCommand } from '../../types/command';
 import type { Session } from '../../types/session';
 import { toldCommit } from '../commits/toldCommit';
 import { failureOf } from '../failures/failureOf';
 import { groupByPull } from '../pulls/groupByPull';
 import { lookUpPulls } from '../pulls/lookUpPulls';
+import { explainNoFile } from './explainNoFile';
 import { joinRanges } from './joinRanges';
+
+/** What is known of a commit at which a shallow clone ends: git gives it the lines of all that were before it, too. */
+const BEHIND_THE_END: PullAnswer = {
+  ...{ certainty: 'unknown', why: 'history-cut' },
+};
 
 const failed = (error: string) => ({ ok: false, error }) as const;
 
@@ -41,6 +51,8 @@ export async function readTrace(
   { file, lines: asked }: TraceCommand,
   folder: string,
 ): Promise<Result<TraceAnswer, string>> {
+  const reason = await explainNoFile(file, folder);
+  if (reason !== undefined) return failed(reason);
   const located = await session.locator.locate(path.resolve(folder, file));
   if (!located.ok) return failed(failureOf(located.error));
   if (located.value === undefined) {
@@ -61,9 +73,14 @@ export async function readTrace(
   }
   const own = linesByCommit(groupsWithin(blame, from, to), { from, to });
   const ids = [...own.keys()].filter((id) => !isUncommitted(id));
+  const cut = await readCutCommits(worktree);
   const [infos, pulls] = await Promise.all([
     session.commits.read(worktree, ids),
-    lookUpPulls(session, worktree, ids),
+    lookUpPulls(
+      session,
+      worktree,
+      ids.filter((id) => !cut.has(id)),
+    ),
     // With an ignore file the first answer lacks marks that the extension shows, so that it is stored by a call of its own.
     pendingStore && session.engine.blameWithMarks(worktree, inTree, head.value),
   ]);
@@ -78,7 +95,10 @@ export async function readTrace(
           ...toldCommit(id, infos.value.get(id)),
           lines: own.get(id) ?? [],
         })),
-        pulls,
+        new Map([
+          ...pulls,
+          ...[...cut].map((id) => [id, BEHIND_THE_END] as const),
+        ]),
       ),
       uncommitted: [...own]
         .filter(([id]) => isUncommitted(id))

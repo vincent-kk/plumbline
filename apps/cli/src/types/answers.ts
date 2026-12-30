@@ -9,8 +9,15 @@ export interface ToldPull {
   readonly state?: 'open' | 'closed' | 'merged';
 }
 
-/** Why nothing better is known: what the tracer tells, or that git gave no answer about the commit. */
-export type Reason = Circumstance | 'git-failed';
+/** Why nothing better is known: what the tracer tells, or what the program finds out besides. */
+export type Reason =
+  | Circumstance
+  /** git gave no answer about the commit. */
+  | 'git-failed'
+  /** A shallow clone ends at the commit, so its lines can be from an older one. */
+  | 'history-cut'
+  /** There is no remote, or none that has the commit and whose address could be one of GitHub. */
+  | 'no-github-remote';
 
 /** What is known of the pull request of a commit. */
 export interface PullAnswer {
@@ -61,6 +68,8 @@ export interface PullsAnswer {
   readonly groups: readonly PullGroup[];
   /** Whether there are more commits than are told. */
   readonly isCut: boolean;
+  /** Whether a range met the end of a shallow clone, so that commits can be missing or too many. */
+  readonly isShallow: boolean;
 }
 
 /** How one commit came into a branch. */
@@ -74,4 +83,9 @@ export interface LandedAnswer {
   readonly commits: readonly LandedCommit[];
   /** Whether there are more commits than are told. */
   readonly isCut: boolean;
+  /**
+   * Whether the end of a shallow clone can make the answer wrong: a commit is `absent`, the branch is cut off before a merge that is told,
+   * or a range met the end.
+   */
+  readonly isShallow: boolean;
 }

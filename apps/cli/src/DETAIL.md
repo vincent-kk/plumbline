@@ -15,8 +15,19 @@
 - `pulls` and `landed` answer for 1000 commits at most, in the order asked and the newest of a range first, and say in `isCut` that there are
   more. GitHub allows a number of questions an hour, which a whole history would use up, and `landed` walks once for each commit that is
   not on the line of the branch.
-- Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them there,
-  are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH.
+- In a shallow clone git gives every line that is older than its end to the commit at which it was cut off, and a walk stops there. So
+  `trace` tells such a commit as `unknown` with `history-cut` and asks nothing about it: its pull request would be told as `confirmed` for
+  lines that somebody else wrote. `pulls` and `landed` say in `isShallow` that commits can be missing, or `absent` although the branch has
+  them, or told with a merge that came later than they did. `isShallow` is not true for every answer in such a clone, or nobody would heed
+  it: a range has to meet the end on one of its sides, a commit has to be `absent`, or the branch has to be cut off before the merge that is
+  told. A range can still list a commit of a side branch that is older than an end which both of its sides reach; to tell of that would be
+  to warn about almost every range. A commit that is named itself has its own pull request in a shallow clone as well. The program names the
+  command that fetches the rest and does not run it.
+- Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them
+  there, are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH. When
+  there is no remote, or the commit is only on paths and addresses that GitHub does not use, `why` is `no-github-remote`. An address on
+  another server counts as such when it has not the form `<server>/<owner>/<repository>`. The tracer has one word for this and for
+  `unsupported-host`, with a host only for the latter, and the program tells them apart by that: there is no server to sign in to.
 - The cache keeps which servers these are. So the next answer needs no `gh` for them, and `--offline` finds what is stored of them. A sign-in
   that ended since then shows as `auth-required` once something has to be asked, for nothing is sent without a token. When the extension
   clears old entries, such a note can go before the answers do; the next run that is not offline makes it again.
@@ -42,7 +53,8 @@
 
 ### AC-cli-arguments — the words of a command
 
-- The options in any place, a reason for all that is not understood, and every command that `README.md` and the skill name.
+- The options in any place, a reason of one whole sentence for all that is not understood, and every command that `README.md` and the
+  skill name.
 
 ### AC-cli-place — the file of a command
 
@@ -53,18 +65,21 @@
 - The commits of one pull request stand together, each with its lines within the asked ones; lines that are not committed; one request the
   first time and none the next, also offline; no letters that steer a terminal; without a sign-in, and with one that may not see the
   repository, what the local history tells and what to do; a partial clone before and after the file was fetched; an entry for the
-  cache also with an ignore file; a reason for a file or a line that is not there.
+  cache also with an ignore file; a reason for a file, a folder or a line that is not there, and for a folder in place of a file; the end of
+  a shallow clone, about which nothing is asked, and the first commit of a whole repository, which is no such end.
 
 ### AC-cli-pulls — the pull requests of commits
 
 - Ranges and names of all kinds, each commit once, asked in one request; a commit on no remote apart from one without a pull request, and
   from one that git failed for; an open pull request, which is not stored and so asked about again; no more commits than the limit; a reason
-  for a word that names no commit, or that git would take for an option.
+  for a word that names no commit, or that git would take for an option; a range that meets the end of a shallow clone on either side, and
+  what is not in doubt there; a repository without a remote apart from one on another server.
 
 ### AC-cli-landed — the merges of a commit
 
 - The merges with their ids, what is on the line of the branch itself, what the branch does not contain, also when its pull request was
-  squashed into it, and a branch that is not there.
+  squashed into it, and a branch that is not there; that `absent`, and a merge before which the branch is cut off, are in doubt in a shallow
+  clone, and only there.
 
 ### AC-cli-servers — a remote that is not on github.com
 

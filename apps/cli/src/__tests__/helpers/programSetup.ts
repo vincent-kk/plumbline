@@ -135,6 +135,22 @@ export async function programSetup({
       ]);
       return clone;
     },
+    /**
+     * Makes a clone beside the repository that has only the newest commit of `main`, with the same `origin`.
+     * @param tags - Tags that are fetched into it, each without what was before it.
+     */
+    shallowClone: (...tags: readonly string[]) => {
+      const clone = repository.adopt('shallow');
+      const from = `file://${repository.root}`;
+      repository.run([
+        ...['clone', '-q', '--depth=1', '--branch=main', from, clone.root],
+      ]);
+      for (const tag of tags) {
+        clone.run(['fetch', '-q', '--depth=1', 'origin', 'tag', tag]);
+      }
+      clone.run(['config', 'remote.origin.url', origin]);
+      return clone;
+    },
     /** Counts what is in the cache. */
     entries: async () => {
       const store = openCacheStore({

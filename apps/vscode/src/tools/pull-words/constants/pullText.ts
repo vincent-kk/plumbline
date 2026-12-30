@@ -63,6 +63,8 @@ export const PULL_TEXT = {
     'host-undecided': { icon: 'question', text: 'GitHub host not known' },
     'unsupported-host': { icon: 'globe', text: 'Not a known GitHub host' },
   },
+  /** `unsupported-host` without a host: other remotes can be on GitHub, but none of them has the commit. */
+  noGithubRemote: { icon: 'globe', text: 'No GitHub remote has this commit' },
   /** `unreachable` while GitHub's limit lasts, and the word before its end. */
   limited: { icon: 'watch', text: 'GitHub limit reached' },
   until: 'until',

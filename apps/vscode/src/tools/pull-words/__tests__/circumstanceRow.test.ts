@@ -33,6 +33,17 @@ describe('the row of a circumstance', () => {
     ).toEqual({ icon, text, ...(detail && { detail }) });
   });
 
+  it('names no setting to a commit that no remote on GitHub has', () => {
+    const nowhere = {
+      circumstance: 'unsupported-host',
+      isStored: false,
+    } as const;
+    expect(circumstanceRow(nowhere, nowhere.circumstance)).toEqual({
+      icon: 'globe',
+      text: 'No GitHub remote has this commit',
+    });
+  });
+
   it('tells when a limit ends', () => {
     const limited = {
       ...CIRCUMSTANCE_TRACES.unreachable,

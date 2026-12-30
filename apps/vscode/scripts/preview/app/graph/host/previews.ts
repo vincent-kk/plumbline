@@ -195,7 +195,9 @@ export const PREVIEWS: {
       facts: {
         ...{ ...writing, changes, from: theirs },
         ...{ ahead: only(now, commit), behind: only(commit, now) },
-        ...{ address: 'https://github.com/o/r', settings: {}, needsWay: true },
+        ...{ address: 'https://github.com/o/r', settings: {} },
+        // Without a setting the user chooses, and a merge is one of the ways.
+        ...{ needsWay: true, mayMerge: true },
       },
     };
   },

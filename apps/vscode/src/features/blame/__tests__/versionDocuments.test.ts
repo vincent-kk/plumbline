@@ -66,34 +66,49 @@ describe('a document that shows a version of a file', () => {
     expect(record(theirs)?.head).toBe(M);
     state.head = X;
     change({ head: true });
-    change({ shallow: true });
+    change({ refs: true });
+    // A repository that is gone is told as every other change too.
+    const all = { head: true, refs: true, shallow: true, grafts: true };
+    change({ ...all, gone: true });
     await vi.advanceTimersByTimeAsync(5000);
     const kinds = calls.slice(3).map(({ kind }) => kind);
     expect(new Set(kinds)).toEqual(new Set(['file']));
+    expect(record(ours)?.answer).toBeDefined();
     expect(record(theirs)?.head).toBe(M);
   });
 
-  it('of a commit keeps the end that a shallow clone had with its table, and one of the index gets the new one', async () => {
-    const { calls, change, deps, record, show, store } = setup();
-    const cut = { now: [M] };
-    Object.assign(deps, { readCutCommits: async () => new Set(cut.now) });
-    const [ours, staged] = [atCommit(), inIndex()];
-    await show(ours, staged);
-    void store.enter(ours);
-    void store.enter(staged);
-    await flush();
-    calls.forEach((call) => call.answer(answerOf(M, 2)));
-    await flush();
-    const ends = () =>
-      [ours, staged].map((document) => [...(record(document)?.cut ?? [])]);
-    expect(ends()).toEqual([[M], [M]]);
-    cut.now = [];
-    change({ shallow: true });
-    await flush();
-    calls.at(-1)?.answer(answerOf(M, 2));
-    await flush();
-    expect(ends()).toEqual([[M], []]);
-  });
+  it.each([
+    ['of a commit', atCommit, 'commit', 'shallow'],
+    ['of a commit', atCommit, 'commit', 'grafts'],
+    ['of the index', inIndex, 'contents', 'shallow'],
+  ] as const)(
+    '%s is blamed again when a clone is deepened, also with no file open, and has the end of its table until then: %#',
+    async (_name, versionOf, kind, file) => {
+      const { calls, change, deps, record, show, store } = setup();
+      const cut = { now: [M] };
+      Object.assign(deps, { readCutCommits: async () => new Set(cut.now) });
+      const document = versionOf();
+      await show(document);
+      void store.enter(document);
+      await flush();
+      calls[0]?.answer(answerOf(M, 2));
+      await flush();
+      const shown = () => ({
+        commit: record(document)?.answer?.blame.groups[0]?.commit,
+        ends: [...(record(document)?.cut ?? [])],
+      });
+      expect(shown()).toEqual({ commit: M, ends: [M] });
+      cut.now = [];
+      change({ [file]: true });
+      await flush();
+      expect(calls.map((call) => call.kind)).toEqual([kind, kind]);
+      expect(calls[1]?.head).toBe(calls[0]?.head);
+      expect(shown()).toEqual({ commit: M, ends: [M] });
+      calls[1]?.answer(answerOf(X, 2));
+      await flush();
+      expect(shown()).toEqual({ commit: X, ends: [] });
+    },
+  );
 
   it('of a commit has the end of the clone with the lines that arrive, and that of its marks run after it', async () => {
     const { calls, deps, of, record, show, store } = setup();

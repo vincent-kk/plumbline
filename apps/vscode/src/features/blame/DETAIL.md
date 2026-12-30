@@ -103,10 +103,9 @@ decision wherever it is used.
   request can be wrong for the line. The card tells of that commit as of any other, and has a row below its pull requests that says so.
   The number beside the author and in the status bar stands for what brought the line and has no room for that doubt, so it is left out
   there. `readCutCommits` alone tells such a commit: `git blame` marks the first commit of a whole repository alike. It is read with
-  every blame and kept with the table (`DocumentRecord.cut`), and everything that shows the table asks that one: when the clone is
-  deepened, the table of before is shown until the new blame ends, and an end that was read by itself would already be gone. Compare with Previous Change alone reads the list when it is pressed, so on
-  such a table it opens the commit beside nothing. The line
-  end and the column of commits say what `git blame` says, without a pull request but for a number in a title.
+  every blame and kept with the table (`DocumentRecord.cut`), and everything that shows the table or acts on a line of it asks that one:
+  when the clone is deepened, the table of before is shown until the new blame ends, and an end that was read by itself would already
+  be gone. The line end and the column of commits say what `git blame` says, without a pull request but for a number in a title.
 - A closed card leaves the empty lines of a message out, since it has room for two lines. An open one keeps the paragraphs
   apart, or a long message is one block that nobody reads.
 - An open hover cannot be changed, so `Show all` and the button of the other pull requests hide it and
@@ -389,8 +388,9 @@ committed yet`. The name of the product, `Plumbline`, stands there only while th
   - It is read when its editor becomes the active one or a hover asks for it, never for being in sight: one tab can hold 1,000 files
     with 2,000 such documents. The first hover waits `hoverAnswerMs` for that and as long again for its card, so that VS Code can show
     `Loading...` once.
-  - One of a commit never changes, so nothing watches or rechecks it. Only a shallow clone that is deepened would give its lines other
-    commits: until it is opened again it keeps the table and the end that the clone had. Its record has that commit as `head`, where File History
+  - One of a commit never changes, so no move of `HEAD` or of a reference has it blamed again, and nothing rechecks it. Only another
+    `shallow` or grafts file gives its lines other commits, as when a shallow clone is deepened, and then it is blamed again. So its worktree
+    is watched too: no file of it need be open. Its record has that commit as `head`, where File History
     begins. `HEAD` in an address is the `HEAD` of the moment at which the document is read.
   - One of the index is blamed as an unsaved text is, and again when git moved something or the text changes. A line that no
     commit has gets no time there: git keeps none that is meant to be read, and that of the file on the disk can be later than the true one.
@@ -520,7 +520,8 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-blame-view-versions — documents that show a version of a file
 
 - Two hundred of them in sight start nothing until one is entered, and then what one file costs. One of a commit is left alone by
-  moves, references and rechecks, also when a shallow clone is deepened, whose end stays with its table; one of the index is blamed again; one that is closed leaves nothing, also while it is read; a
+  moves, references and rechecks, and blamed again when a shallow clone is deepened, also with no file of it open; one of the index is
+  blamed again for all of these; one that is closed leaves nothing, also while it is read; a
   table with another number of lines is not shown; a partial clone fetches it at its commit.
 
 ### AC-blame-view-both-sides — both sides of a comparison
@@ -569,7 +570,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-blame-view-oldest-commit — a line that nothing is before
 
 - Compare with Previous Change opens the first commit of a whole repository beside nothing, and tells of the end of a
-  shallow clone.
+  shallow clone, also when the clone was deepened since the table was made.
 
 ### AC-blame-view-unread — a document that could not be read before
 

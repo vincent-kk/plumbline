@@ -13,9 +13,8 @@ import { blameIndexText } from './blameIndexText';
 import { locateVersion } from './locateVersion';
 
 /**
- * Blames a document that shows a file as git has it, settling its record as `refreshDocument` does. One of a commit is blamed
- * there and never again by itself; one of the index is followed by the watch of its worktree. No time is kept for the lines of the
- * index that no commit has: that of the file on the disk can be a later one.
+ * Blames a document that shows a file as git has it, settling its record as `refreshDocument` does, and has its worktree
+ * watched. No time is kept for the lines of the index that no commit has: that of the file on the disk can be a later one.
  * @param context - The store's wiring.
  * @param document - The document.
  * @param source - What it shows.
@@ -52,9 +51,7 @@ export async function refreshVersion(
     }
     const file = located.value;
     found = { file };
-    if (isOfIndex) {
-      watches.ensure(file.worktree);
-    }
+    watches.ensure(file.worktree);
     const readIsNew = async () =>
       isOfIndex &&
       (await deps.isToBeCommitted(file.worktree, file.path, abort.signal));

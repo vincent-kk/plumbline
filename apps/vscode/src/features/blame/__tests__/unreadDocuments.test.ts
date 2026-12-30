@@ -45,8 +45,7 @@ describe('a document that stands open unread', () => {
     [
       'Compare with Previous Change',
       '2'.repeat(40),
-      (commit: string) =>
-        openPreviousChange(targetOf(commit), fakeDependencies(commit).deps),
+      (commit: string) => openPreviousChange(targetOf(commit)),
     ],
     [
       'a row of Line History',

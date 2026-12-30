@@ -22,9 +22,13 @@ function drawHelp({ canLookUp, canSignIn }: ShownCommit): Html {
   ]}</span>`;
 }
 
+/** Draws a row of plain text, with what follows it. */
+const drawNote = (icon: string, said: string, end = piece``): Html =>
+  piece`<li class="quiet"><span class="mark">${drawIcon(icon)}</span><span>${escapeHtml(said)}${end}</span></li>`;
+
 /** Draws the pull requests of the commit, what else is known, and why it is not more. */
 export function drawPulls(model: ShownCommit): Html {
-  const { canLookUp, canSignIn, circumstance, notes, pulls } = model;
+  const { canLookUp, canSignIn, circumstance, doubt, notes, pulls } = model;
   const told = notes.map(({ icon, text }) => ({ icon, said: text }));
   if (circumstance !== undefined && !circumstance.isWaiting) {
     const { detail, icon, text } = circumstance;
@@ -38,12 +42,12 @@ export function drawPulls(model: ShownCommit): Html {
   const last = isInLastRow ? pulls.length - 1 : -1;
   // The buttons follow the last text, which is the reason to press one.
   const rows = [
+    ...(doubt ? [drawNote(doubt.icon, doubt.text)] : []),
     ...pulls.map((pull, at) =>
       drawPull(pull, at, at === last ? drawLookUp() : undefined),
     ),
-    ...told.map(
-      ({ icon, said }, at) =>
-        piece`<li class="quiet"><span class="mark">${drawIcon(icon)}</span><span>${escapeHtml(said)}${at === told.length - 1 ? piece` ${help}` : piece``}</span></li>`,
+    ...told.map(({ icon, said }, at) =>
+      drawNote(icon, said, at === told.length - 1 ? piece` ${help}` : piece``),
     ),
     ...(told.length === 0 && last === -1 && (canLookUp || canSignIn)
       ? [piece`<li>${help}</li>`]

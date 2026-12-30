@@ -84,6 +84,14 @@ describe('the page of Commit Details', () => {
     expect(told.map(isAsking)).toEqual([true]);
   });
 
+  it('says before the pull requests that the line can be older, where they would hide it in a low view', () => {
+    const subject = { ...factsOf().subject, isCloneEnd: true };
+    const rows = draw({ trace, subject }).match(/<li[ >].*?<\/li>/g) ?? [];
+    expect(rows[0]).toContain('so the line can be older');
+    expect(rows[1]).toContain('class="name"');
+    expect(rows.slice(1).join('')).not.toContain('can be older');
+  });
+
   it('gives the picture of an author no shape of its own', () => {
     const rules = PAGE_STYLE.match(/^.*\bimg\b.*$/gm);
     expect(rules).toEqual(['.who img { flex: none; }']);

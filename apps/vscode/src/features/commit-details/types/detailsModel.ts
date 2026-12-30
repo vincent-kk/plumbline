@@ -50,8 +50,10 @@ export interface ShownCommit {
     | { readonly byKind: Readonly<Record<FileKind, number>> }
     | { readonly total: number }
     | { readonly note: Note };
+  /** That the line can be older than the commit. It stands before the pull requests: the view is mostly too low for what is below them. */
+  readonly doubt?: Note;
   readonly pulls: readonly ShownPull[];
-  /** That there is no pull request, another number that the history names, or that the line can be older. */
+  /** That there is no pull request, or another number that the history names. */
   readonly notes: readonly Note[];
   readonly circumstance?: Note & {
     readonly detail?: string;

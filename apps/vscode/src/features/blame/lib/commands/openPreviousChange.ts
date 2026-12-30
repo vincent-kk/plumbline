@@ -1,7 +1,6 @@
 import * as vscode from 'vscode';
 import { compareVersions } from '#vscode/tools/revisions';
 import { COMMIT_ACTS } from '#vscode/tools/commit-facts';
-import type { BlameDependencies } from '../../types/blameDependencies';
 import type { CommittedTarget } from './resolveCommitted';
 import { changeTitle } from '#vscode/tools/commit-acts';
 import { lineOrigin } from '@plumbline/tools/blame-engine/history';
@@ -14,12 +13,10 @@ import { lineOrigin } from '@plumbline/tools/blame-engine/history';
  */
 export async function openPreviousChange(
   target: CommittedTarget,
-  { readCutCommits }: Pick<BlameDependencies, 'readCutCommits'>,
 ): Promise<void> {
   const { group, record } = target;
   // The mark of `git blame` does not tell: it has it for the first commit of a whole repository too.
-  const cut = await readCutCommits(record.file.worktree);
-  if (cut.has(group.commit)) {
+  if (record.cut?.has(group.commit)) {
     void vscode.window.showInformationMessage(
       COMMIT_ACTS.commitFiles.parentMissing,
     );

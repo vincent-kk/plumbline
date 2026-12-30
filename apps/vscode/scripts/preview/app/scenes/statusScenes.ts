@@ -2,7 +2,7 @@ import { SHOWN_SAMPLE, SAMPLE_PICTURE } from '../world/pictures';
 import type { PRESENTATION } from '#vscode/features/blame/constants/presentation';
 import type { World } from '../world/world';
 import { GRADE_TRACES } from '#vscode/tools/pull-words/__tests__/helpers/pullTraces';
-import { USUAL } from './rows';
+import { USUAL, withLean } from './rows';
 import type { Pose, Scene } from './scene';
 
 const DEFERRED: World = {
@@ -83,6 +83,15 @@ export const STATUS_SCENES: readonly Scene[] = [
     title: 'Status bar: the pull request that brought the line',
     world: { rows: USUAL, pull: GRADE_TRACES.confirmed },
     expect: { anchor: 'status-names', text: 'days ago, PR #' },
+  },
+  {
+    title: 'Status bar: the end of a shallow clone, without a pull request',
+    world: {
+      rows: withLean({ of: 'lean' }),
+      cloneEnd: 'lean',
+      pull: GRADE_TRACES.confirmed,
+    },
+    expect: { anchor: 'status-bar', text: '#12', isAbsent: true },
   },
   {
     title: 'Status bar: the picture of the author in the card',

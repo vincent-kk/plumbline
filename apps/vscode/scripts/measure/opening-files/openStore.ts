@@ -7,7 +7,12 @@ import type { DocumentRecord } from '#vscode/features/blame/types/documentRecord
 import { FakeDocument } from '#vscode/__tests__/helpers/fakeDocument';
 import { isToBeCommitted, readWriteTime } from '@plumbline/tools/blame-engine';
 import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/memory/createMemoryCacheStore';
-import { readFileMark, readHead, type RepoChange } from '@plumbline/tools/repo';
+import {
+  readCutCommits,
+  readFileMark,
+  readHead,
+  type RepoChange,
+} from '@plumbline/tools/repo';
 import type { MeasuredCopy } from './copyRepository';
 import { startEngine } from './startEngine';
 
@@ -33,6 +38,7 @@ export function openStore(copy: MeasuredCopy, files: readonly string[]) {
       ...{ locator, log: () => undefined, recheckDelayMs: 1e9 },
       maskEra: keys.maskEra,
       ...{ resetKeys: keys.reset, readFileMark, readWriteTime },
+      readCutCommits,
       nowSeconds: () => Date.now() / 1000,
       isToBeCommitted: (...asked) => isToBeCommitted(runner, ...asked),
       readHead: (wt, signal) => {

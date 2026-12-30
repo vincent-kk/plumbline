@@ -21,4 +21,9 @@ export const COMMIT_TEXT = {
   /** In the tooltip of the commit id, when blame passed over an ignored revision. */
   ignoredTip:
     'Blame skipped a newer change of this line that .git-blame-ignore-revs lists.',
+  /** Said of the commit of a line where a shallow clone ends, below its pull requests. */
+  cloneEnd: {
+    icon: 'info',
+    text: 'This clone ends at this commit, so the line can be older',
+  },
 } as const;

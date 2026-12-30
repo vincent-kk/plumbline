@@ -5,6 +5,7 @@ import {
   type RepoWorktree,
 } from '#tools/repo';
 import type { TraceRecord } from '#tools/pr-trace/types/traceRecord';
+import type { HistoryChange } from '../reach/createReferenceMemory';
 import { outdate } from './outdate';
 
 const EMPTY: TraceRecord = { isPlaced: false };
@@ -17,7 +18,7 @@ export interface TraceRecords {
   /** Replaces the given fields and announces the change. */
   update(wt: RepoWorktree, commit: Sha, change: Partial<TraceRecord>): void;
   /** Applies `outdate` to every record of a worktree. */
-  outdateAll(wt: RepoWorktree): void;
+  outdateAll(wt: RepoWorktree, change: HistoryChange): void;
   clear(): void;
 }
 
@@ -39,7 +40,8 @@ export function createRecords(
       records.set(wt.gitDir, commit, { ...get(wt, commit), ...change });
       onChange(wt);
     },
-    outdateAll: ({ gitDir }) => records.changeAll(gitDir, outdate),
+    outdateAll: ({ gitDir }, change) =>
+      records.changeAll(gitDir, (record) => outdate(record, change)),
     clear: () => records.forget(''),
   };
 }

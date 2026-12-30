@@ -83,6 +83,17 @@ describe('the card of the hover', () => {
     expect(first('Fix', GRADE_TRACES.none)).not.toContain('#');
   });
 
+  it('names none beside the author at the end of a clone, only with the doubt below', () => {
+    const shown = read({ trace: GRADE_TRACES.confirmed, isCloneEnd: true });
+    expect(shown[0]).toBe(
+      '(picture) Ann Example (calendar) *3 days ago (Dec 19, 2026)*',
+    );
+    expect(shown.slice(-2)).toEqual([
+      '(git-merge) PR #12 Confirmed',
+      '(info) This clone ends at this commit, so the line can be older',
+    ]);
+  });
+
   it('leaves out a date that is none', () => {
     const info = { ...infoOf('Fix'), authorTime: 10_000_000_000_000 };
     expect(read({ info })[0]).toMatch(/\(calendar\) \*just now\*/);

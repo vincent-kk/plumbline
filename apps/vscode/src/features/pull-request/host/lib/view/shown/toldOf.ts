@@ -30,7 +30,13 @@ export function toldOf(problem: Problem, timeZone?: string): Told {
   if (problem.kind === 'no-such-pull') {
     return problems[problem.kind];
   }
-  const reason = problem.kind === 'git' ? problem.reason : undefined;
+  const isCut = problem.kind === 'base-not-found' && problem.isShallow;
+  const reason =
+    problem.kind === 'git'
+      ? problem.reason
+      : isCut
+        ? REVIEW_TEXT.cloneEnd
+        : undefined;
   const { kind, text } = problems[problem.kind];
   return { kind, text: joined(text, reason), act: 'retry' };
 }

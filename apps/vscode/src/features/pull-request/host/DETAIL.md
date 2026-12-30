@@ -115,6 +115,7 @@ The requirements are the cards `prv-1` to `prv-11`.
   - It is there for each file of all changes that is there after them. A press opens the file while what is checked out has the head of the
     pull request in its history, and says else that its commits are not checked out: the file of another branch would look like
     that of the pull request. On the branch itself they are missing until the user pulls, so the message names both ways. It is asked at the press, since the branch can change while a comparison is open.
+    Where the end of a shallow clone can hide the head, it says that nothing here tells, and the file stays closed: it can be another one.
   - It opens the file at the line of the cursor, or at the first line in sight after a scroll.
 - The documents are read as UTF-8, whatever encoding the user set for the file:
   this module gives VS Code their text, so a file in another encoding shows wrong letters there.

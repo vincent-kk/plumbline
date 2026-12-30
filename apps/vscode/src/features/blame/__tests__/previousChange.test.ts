@@ -23,8 +23,14 @@ describe('the previous change of a line that git has nothing before', () => {
     repository.dispose();
   });
 
-  /** Presses it at the first line, whose commit real git tells. */
-  const press = async (at: TestRepository) => {
+  /**
+   * Presses it at the first line, whose commit real git tells.
+   * @param meanwhile - What happens between the blame and the press.
+   */
+  const press = async (
+    at: TestRepository,
+    meanwhile: () => void = () => undefined,
+  ) => {
     const worktree = at.worktree();
     const path = Buffer.from('a.txt');
     const { engine } = countedEngine();
@@ -33,10 +39,11 @@ describe('the previous change of a line that git has nothing before', () => {
     expect(group?.boundary).toBe(true);
     const run = vi.spyOn(vscode.commands, 'executeCommand');
     const tell = vi.spyOn(vscode.window, 'showInformationMessage');
-    const target = { group, line: 0, record: { file: { path, worktree } } };
-    await openPreviousChange(target as unknown as CommittedTarget, {
-      readCutCommits,
-    });
+    const cut = await readCutCommits(worktree);
+    meanwhile();
+    const record = { cut, file: { path, worktree } };
+    const target = { group, line: 0, record };
+    await openPreviousChange(target as unknown as CommittedTarget);
     return { opened: run.mock.calls, told: tell.mock.calls };
   };
 
@@ -55,13 +62,19 @@ describe('the previous change of a line that git has nothing before', () => {
     ]);
   });
 
-  it('is told of where a shallow clone ends', async () => {
+  it.each([
+    ['is told of where a shallow clone ends', false],
+    ['is told of where the clone ended when its table was made', true],
+  ])('%s', async (_name, isDeepened) => {
     repository.write('a.txt', 'two\n');
     repository.commit('Two');
     const target = repository.sibling('shallow');
     const address = `file://${repository.root}`;
     repository.run(['clone', '-q', '--depth=1', address, target]);
-    const { opened, told } = await press(repository.adopt('shallow'));
+    const shallow = repository.adopt('shallow');
+    const { opened, told } = await press(shallow, () => {
+      if (isDeepened) shallow.run(['fetch', '-q', '--unshallow']);
+    });
     expect(opened).toEqual([]);
     expect(told).toEqual([
       [expect.stringMatching(/^This clone has no history before this commit/)],

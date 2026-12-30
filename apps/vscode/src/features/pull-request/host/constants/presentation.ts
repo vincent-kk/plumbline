@@ -108,6 +108,12 @@ export const REVIEW_TEXT = {
   /** For `Open File` beside a comparison. */
   notCheckedOut:
     'The commits of this comparison are not checked out. Switch to the branch of its pull request in Plumbline Review, or pull if you are on it.',
+  /** The same, where a shallow clone ends before it could tell. */
+  maybeCheckedOut:
+    'This clone is shallow, so nothing here tells whether the commits of this comparison are checked out. git fetch --unshallow in a terminal brings the rest.',
+  /** Behind the text of a problem that the end of a shallow clone can be the reason of. */
+  cloneEnd:
+    'This clone may end before it. git fetch --unshallow in a terminal brings the rest',
   /** Of lines that differ in comments alone: how clear their letters are, and what stands once behind the first. */
   commentsOnly: {
     ...{ opacity: '0.6', label: 'comments only', margin: '0 0 0 3ch' },

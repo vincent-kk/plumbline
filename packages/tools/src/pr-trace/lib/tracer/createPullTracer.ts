@@ -110,8 +110,8 @@ export interface PullTracer {
    */
   picture(wt: RepoWorktree, commit: Sha): string | undefined;
   /**
-   * Call it when references of the worktree may have changed. Only a change of the
-   * remote-tracking ones makes commits be asked again.
+   * Call it when references of the worktree, or where its history ends, may have changed. Only a change of the
+   * remote-tracking ones, or of that end, makes commits be asked again.
    * @returns A promise that is done once the change was judged.
    */
   refsChanged(wt: RepoWorktree): Promise<void>;
@@ -379,13 +379,17 @@ export function createPullTracer(options: PullTracerOptions): PullTracer {
     },
     picture: pictures.get,
     refsChanged: async (wt) => {
-      if (!(await context.references.hasChanged(wt))) {
+      const change = await context.references.findChange(wt);
+      if (change === undefined) {
         return;
       }
       const running = jobs.of(wt);
       running.forEach(jobs.end);
       context.reach.forget(wt.commonDir);
-      records.outdateAll(wt);
+      if (change === 'history') {
+        context.rules.forget(wt);
+      }
+      records.outdateAll(wt, change);
       const asked = running.filter((job) => job.isForced);
       asked.forEach((job) => start(wt, job.commits, { isForced: true }));
       schedule(wt);

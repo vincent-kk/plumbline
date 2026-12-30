@@ -51,7 +51,8 @@ export type PullDiffFailure =
   /** The host did not answer git, or not in a way that tells more. */
   | { readonly kind: 'fetch-failed' }
   | { readonly kind: 'head-not-found' }
-  | { readonly kind: 'base-not-found' }
+  /** `isShallow` when the clone is one, so that the base can lie before its end. */
+  | { readonly kind: 'base-not-found'; readonly isShallow?: true }
   /** A rule of a filter that is no path inside the repository. */
   | { readonly kind: 'rule-refused' }
   /** A rule of a filter that git would take and never match. */

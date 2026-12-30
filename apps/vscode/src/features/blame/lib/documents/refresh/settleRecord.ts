@@ -42,6 +42,7 @@ export function settleRecord(
   const moved = kept ?? (answer && table && movedAnswer(answer, table));
   const staleText = {
     answer: moved,
+    ...(kept && { cut: record.cut }),
     unsavedText: moved ? undefined : ('awaited' as const),
   };
   Object.assign(
@@ -50,6 +51,7 @@ export function settleRecord(
       file: undefined,
       head: undefined,
       answer: undefined,
+      cut: undefined,
       fileMark: undefined,
       status: undefined,
       isNew: undefined,

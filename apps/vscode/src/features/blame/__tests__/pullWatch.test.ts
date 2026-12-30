@@ -292,13 +292,17 @@ describe('the commits that are looked up', () => {
     expect(told()).toBe(0);
     fake.change({ refs: true });
     expect(told()).toBe(1);
+    // These give the same commits another history.
+    fake.change({ shallow: true });
+    fake.change({ grafts: true });
+    expect(told()).toBe(3);
     // The watch opens again by itself, and tells what changed.
     fake.change({ stopped: true });
-    expect(told()).toBe(1);
+    expect(told()).toBe(3);
     fake.change({ gone: true });
     await shown[0]!.document.save();
     await vi.advanceTimersByTimeAsync(0);
-    expect(told()).toBe(2);
+    expect(told()).toBe(4);
     blame.dispose();
   });
 });

@@ -8,7 +8,8 @@ import type { TraceContext, TraceJob } from '../../context/traceContext';
 
 /**
  * Applies the local rules to commits of one choice. An answer is stored only when the
- * repository is known: without it the owner in a merge title counted unchecked.
+ * repository is known: without it the owner in a merge title counted unchecked. What is in doubt is not stored, as nobody else could
+ * tell that it is.
  */
 export async function localPhase(
   context: TraceContext,
@@ -34,9 +35,9 @@ export async function localPhase(
     return;
   }
   const left = new Set(commits);
-  for (const { base, reference, commits: own } of bases.value) {
+  for (const { base, reference, commits: own, passed } of bases.value) {
     const target = {
-      base,
+      ...{ base, passed },
       ...(repository === undefined ? {} : { repository }),
     };
     // What a failure leaves without an answer is still in `left` afterwards.
@@ -44,13 +45,19 @@ export async function localPhase(
       wt,
       own,
       target,
-      (commit, answer) => {
+      (commit, answer, isInDoubt = false) => {
         left.delete(commit);
         const { isSearchOpen } = records.get(wt, commit);
-        const local = { answer, isStored: false };
-        update(commit, { local, isSearchOpen: false });
+        const local = {
+          ...{ answer, isStored: false },
+          ...(isInDoubt && { isInDoubt: true as const }),
+        };
+        update(commit, { local, ...(!isInDoubt && { isSearchOpen: false }) });
         if (chosen === undefined) {
           settle(commit);
+        }
+        if (isInDoubt) {
+          return;
         }
         if (answer !== undefined && repository !== undefined) {
           const entry = { kind: 'local', answer, reference } as const;

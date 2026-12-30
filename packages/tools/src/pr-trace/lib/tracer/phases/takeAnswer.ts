@@ -24,7 +24,9 @@ export function takeAnswer(
   // Another answer is asked for again, and the local rules then run anew where they found nothing.
   const isKept =
     isPermanent({ github }) || (choice.kind === 'none' && choice.certain);
-  const isSearchOpen = isKept && local === undefined;
+  // One that was in doubt here goes on where the whole history is.
+  const isUnfound = local === undefined || local.isInDoubt === true;
+  const isSearchOpen = isKept && isUnfound;
   update(commit, { github, isSearchOpen, state: undefined });
   if (isSearchOpen) {
     // Before the answer, which would else be taken for all there is to find.

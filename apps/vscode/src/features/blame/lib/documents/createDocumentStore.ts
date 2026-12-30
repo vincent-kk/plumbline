@@ -112,11 +112,15 @@ export function createDocumentStore(
   const watches = createWatchSet(deps, (gitDir, change) => {
     // These can change the answer at the same HEAD, so no running blame is kept.
     const restarts = change.shallow || change.grafts || change.gone;
-    const documents = vscode.workspace.textDocuments.filter(
-      ({ uri }) =>
-        records.get(uri.toString())?.file?.worktree.gitDir === gitDir &&
-        records.get(uri.toString())?.shows !== 'commit',
-    );
+    // Of a commit only the history behind it can become another one. What is gone is told as every change.
+    const isOtherHistory = restarts && !change.gone;
+    const documents = vscode.workspace.textDocuments.filter(({ uri }) => {
+      const record = records.get(uri.toString());
+      return (
+        record?.file?.worktree.gitDir === gitDir &&
+        (isOtherHistory || record.shows !== 'commit')
+      );
+    });
     if (restarts) {
       documents.forEach((document) => void refresh(document));
     } else {

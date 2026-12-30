@@ -34,7 +34,7 @@ export function detailsModel(
   timeZone?: string,
 ): ShownCommit {
   const { authSource, commits, files, info, message = '', trace } = facts;
-  const { commit, isIgnored = false } = facts.subject;
+  const { commit, isCloneEnd = false, isIgnored = false } = facts.subject;
   const { bodyLimit, titleLimit } = COMMIT_TEXT;
   const repositoryUrl = trace?.repositoryUrl;
   const reviewable = [
@@ -59,7 +59,8 @@ export function detailsModel(
       canReview: isPageOf(reviewable, url),
     };
   });
-  const bringing = broughtBy(trace)?.number;
+  // There is no room beside the author to say that the line can be older.
+  const bringing = isCloneEnd ? undefined : broughtBy(trace)?.number;
   const brought = pulls.find(({ number }) => number === bringing);
   const title = readLinks(upTo(cleanText(info.summary), titleLimit), places);
   const body = upTo(messageBody(message), bodyLimit)
@@ -87,6 +88,7 @@ export function detailsModel(
     isOnGithub: repositoryUrl !== undefined,
     ...(files && files.total > 0 && { files: countFiles(files) }),
     pulls,
+    ...(isCloneEnd && { doubt: COMMIT_TEXT.cloneEnd }),
     notes: pullNotes(trace),
     ...(circumstance && { circumstance }),
     canSignIn: trace?.circumstance === 'auth-required',

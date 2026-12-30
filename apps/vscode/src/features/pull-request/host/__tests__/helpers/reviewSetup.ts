@@ -121,7 +121,11 @@ export function reviewSetup(replaced: Partial<ReviewDependencies> = {}) {
   const asked: string[] = [];
   const files = memoryFiles();
   /** What the settings say, and whether the pull request is checked out. */
-  const state: { filters: Filter[]; isList: boolean; isHere: boolean } = {
+  const state: {
+    filters: Filter[];
+    isList: boolean;
+    isHere: boolean | undefined;
+  } = {
     filters: [{ name: 'Hide docs', exclude: ['*.md'] }],
     ...{ isList: false, isHere: false },
   };

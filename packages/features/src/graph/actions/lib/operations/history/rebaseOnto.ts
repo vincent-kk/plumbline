@@ -11,10 +11,12 @@ export const rebaseOnto: OperationSpec<'rebase'> = {
   facts: async (read, { ref }) => {
     const refs = await read.refs();
     const { commit } = namedTarget(refs, ref);
-    const distance = await read.distance(headCommit(refs.head), commit);
+    const present = headCommit(refs.head);
+    const distance = await read.distance(present, commit);
     if (distance.behind === 0) {
       refuse('nothing-to-do');
     }
+    await read.requireRange(commit, present);
     const { commits, merges } = await read.since(commit);
     const pushed = await read.onRemotes(commits);
     return { commit, ...distance, pushed, merges };

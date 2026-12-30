@@ -10,8 +10,9 @@ export const createPick = (
 ): OperationSpec<'cherry-pick'> & OperationSpec<'revert'> => ({
   needsRest: true,
   canConflict: true,
-  facts: async (read) => {
+  facts: async (read, { commit }) => {
     headCommit((await read.refs()).head);
+    await read.requireParent(commit);
     return {};
   },
   run: async (steps, { input: { commit }, facts: { head } }) => {

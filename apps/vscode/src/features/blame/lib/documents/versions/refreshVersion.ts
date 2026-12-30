@@ -13,9 +13,8 @@ import { blameIndexText } from './blameIndexText';
 import { locateVersion } from './locateVersion';
 
 /**
- * Blames a document that shows a file as git has it, settling its record as `refreshDocument` does. One of a commit is blamed
- * there and never again by itself; one of the index is followed by the watch of its worktree. No time is kept for the lines of the
- * index that no commit has: that of the file on the disk can be a later one.
+ * Blames a document that shows a file as git has it, settling its record as `refreshDocument` does, and has its worktree
+ * watched. No time is kept for the lines of the index that no commit has: that of the file on the disk can be a later one.
  * @param context - The store's wiring.
  * @param document - The document.
  * @param source - What it shows.
@@ -52,16 +51,16 @@ export async function refreshVersion(
     }
     const file = located.value;
     found = { file };
-    if (isOfIndex) {
-      watches.ensure(file.worktree);
-    }
+    watches.ensure(file.worktree);
     const readIsNew = async () =>
       isOfIndex &&
       (await deps.isToBeCommitted(file.worktree, file.path, abort.signal));
-    const head =
+    const [head, cut] = await Promise.all([
       !isOfIndex && source.commit !== undefined
         ? ({ ok: true, value: source.commit } as const)
-        : await readHead(file.worktree, abort.signal);
+        : readHead(file.worktree, abort.signal),
+      deps.readCutCommits(file.worktree),
+    ]);
     if (abort.signal.aborted) {
       return;
     }
@@ -78,6 +77,7 @@ export async function refreshVersion(
     if (record.answer === undefined) {
       // Lines that arrive are told of before it settles.
       record.file = file;
+      record.cut = cut;
     }
     const blaming = { worktree: file.worktree, head: at };
     record.blaming = blaming;
@@ -105,7 +105,7 @@ export async function refreshVersion(
       !answer.ok && hasNoHistory(answer.error) && (await readIsNew());
     settle(
       answer.ok
-        ? { ...found, answer: answer.value }
+        ? { ...found, answer: answer.value, cut }
         : { ...found, status: statusFor(answer.error), isNew },
     );
     if (answer.ok && answer.value.pendingStore && current()) {

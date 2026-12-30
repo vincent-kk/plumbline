@@ -1,7 +1,7 @@
 import type { Result, Sha } from '@plumbline/tools/git';
 import {
+  isRangeInDoubt,
   listCommits,
-  readCutCommits,
   type RepoWorktree,
 } from '@plumbline/tools/repo';
 import type { Session } from '../../types/session';
@@ -15,7 +15,7 @@ const RANGE = '..';
 interface NamedCommits {
   /** Each once, those of a range with the newest first. */
   readonly ids: readonly Sha[];
-  /** Whether a range met the end of a shallow clone, so that commits can be missing or too many. */
+  /** Whether the end of a shallow clone can make a range wrong, so that commits are missing or too many. */
   readonly isShallow: boolean;
 }
 
@@ -29,7 +29,6 @@ export async function readRevisions(
   wt: RepoWorktree,
   words: readonly string[],
 ): Promise<Result<NamedCommits, string>> {
-  const cut = await readCutCommits(wt);
   const found = new Set<Sha>();
   let isShallow = false;
   for (const word of words) {
@@ -51,13 +50,10 @@ export async function readRevisions(
     const listed = await listCommits(session.runner, wt, { base, head });
     if (!listed.ok) return { ok: false, error: failureOf(listed.error) };
     listed.value.toReversed().forEach(({ id }) => found.add(id));
-    if (cut.size === 0 || isShallow) continue;
-    // Where the history of the beginning is cut off, commits that it has are listed as if it lacked them.
-    const other = await listCommits(session.runner, wt, {
-      ...{ base: head, head: base },
-    });
-    if (!other.ok) return { ok: false, error: failureOf(other.error) };
-    isShallow = [...listed.value, ...other.value].some(({ id }) => cut.has(id));
+    if (isShallow) continue;
+    const doubt = await isRangeInDoubt(session.runner, wt, { base, head });
+    if (!doubt.ok) return { ok: false, error: failureOf(doubt.error) };
+    isShallow = doubt.value;
   }
   return { ok: true, value: { ids: [...found], isShallow } };
 }

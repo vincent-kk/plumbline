@@ -121,14 +121,24 @@ groups the tests bind.
   screen or the user started is followed by another one. `forget` also ends the limits, since
   another account has a limit of its own. The other pauses
   end without a request, so that a server that does not answer is not asked over and over.
-- `refsChanged` compares the names and commits of the remote-tracking references with those
+- In a shallow clone git finds a commit neither on a remote nor before a merge that lie behind the end, and says so without a doubt.
+  `listBehindEnd` of the `repo` module tells of which commits that can be wrong.
+  - A merge gives no number then: the commit can have come before it, on the branch itself or by another pull request. Nothing is
+    stored either, since the cache is shared with whole clones, and nobody could tell there that it was in doubt.
+  - The same holds for a better base that git did not find the commit in: its number is that of the way into this one, and not the one that a
+    whole clone would tell. The search is stored as an open one, so that a whole clone goes on with it.
+  - A commit that a better remote can have before the end is asked of the one that has it here, and a "none" of that one is not sure.
+  - A commit that git finds on no remote, although one can have it before the end, is not said to be on none. It goes to the remote that the
+    addresses alone name, for GitHub knows whether it was pushed.
+- `refsChanged` compares the names and commits of the remote-tracking references, and the files that say where the history ends, with those
   read before the first commit was placed, and does nothing when they are the same: a commit
   or a checkout must not ask GitHub again about an open pull request. After a change, or when
   the list cannot be read, it forgets the remotes of all commits and the answers that live in
   memory only; what was shown stays until its replacement comes. A "no pull request" is kept
   too, but its commit is placed again: once another remote has it, such as an `upstream` added
   later, the answer of the first repository says nothing any more. An address changed without a
-  fetch shows only after the next change of the references or `forget`.
+  fetch shows only after the next change of the references or `forget`. With another end of the history the numbers that the rules found go
+  too, and so do the chains: `git fetch --unshallow` moves no reference and changes what every commit is built on.
 - A commit with an open pull request that no remote contains after such a change was probably
   squashed and its branch deleted. It is asked about once more, of the repository that named
   the pull request: people want the number then, and the repository knew the commit already. A
@@ -260,9 +270,10 @@ groups the tests bind.
   address, separated by NUL. Its value is `PLPA`, the version (u16), the time GitHub was asked (u32), the length of the address of the picture (u16) and
   that address in UTF-8, empty when there was none. A cut address could name another account, so one of another length is a miss, and so
   is one that `readPicture` of `tools/github` refuses for the host. The hash keeps the address out of the cache; whoever has a list of addresses can still tell which of them are there.
-- The kinds are 1 `found`, 2 `none`, 3 `local` and 5 `search`. The last one has nothing after its header, whose last byte is
+- The kinds are 1 `found`, 2 `none`, 5 `search` and 6 `local`. The last one has nothing after its header, whose last byte is
   1 while the local rules still have to answer and else 0; a version that does not know it never reads its key. The kind 4 and
-  the name `mentioned` of a key are taken: early builds wrote them. Nothing reads them, and neither may stand for anything else.
+  the name `mentioned` of a key are taken: early builds wrote them. The kind 3 was that of `local` up to 1.0.2, which stored a number also
+  where a shallow clone had made it wrong. Nothing reads them, and none may stand for anything else.
 - `verify:pr-rules` replays a stored sample of real commits with GitHub's answers against the
   rules.
 
@@ -436,7 +447,15 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-pr-trace-references — which changes of references count
 
 - A fetch and a push do; a commit, a new branch and a checkout do not; a list that cannot
-  be read counts as a change; each worktree is told apart.
+  be read counts as a change; each worktree is told apart. Another end of the history does at the same references, and is told apart from
+  them.
+
+### AC-pr-trace-shallow — a commit in a shallow clone
+
+- With real git: no number from a merge that came later than the one before the end, now, after the clone was deepened and in the next
+  window, nor from the branch that is checked out while a better one can have the commit; a number stays where nothing before the end can
+  change it; a search that a whole clone goes on with; a commit that a remote can have before the end is asked about, and one that is
+  surely new is not; no sure "none" while a better remote can have it.
 
 ### AC-pr-trace-limits — the limit of GitHub
 

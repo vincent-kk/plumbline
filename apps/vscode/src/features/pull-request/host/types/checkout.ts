@@ -51,8 +51,11 @@ export interface Checkout {
     wt: RepoWorktree,
     signal: AbortSignal,
   ): Promise<Result<CheckedOut | undefined, GitError>>;
-  /** Tells whether what is checked out has a commit in its history; not when git cannot tell. */
-  has(wt: RepoWorktree, commit: Sha): Promise<boolean>;
+  /**
+   * Tells whether what is checked out has a commit in its history; not when git fails, and nothing when the end of a shallow clone can hide
+   * it.
+   */
+  has(wt: RepoWorktree, commit: Sha): Promise<boolean | undefined>;
   /** Hears whenever `read` may have another answer, whoever changed it. */
   watch(wt: RepoWorktree, changed: () => void): { dispose(): void };
   /**

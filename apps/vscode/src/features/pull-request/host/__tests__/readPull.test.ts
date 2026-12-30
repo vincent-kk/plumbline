@@ -312,6 +312,10 @@ describe('a pull request of the list', () => {
     ],
     [{ kind: 'base-not-found' }, 'Base not found'],
     [
+      { kind: 'base-not-found', isShallow: true },
+      'Base not found · This clone may end before it. git fetch --unshallow in a terminal brings the rest',
+    ],
+    [
       { kind: 'git-sign-in' },
       'Git could not sign in to github.com. This is separate from the GitHub sign-in. Set up a git credential helper or an SSH key for this host.',
     ],

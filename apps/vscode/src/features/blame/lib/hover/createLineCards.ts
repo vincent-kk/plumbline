@@ -74,6 +74,8 @@ export function createLineCards(
       return undefined;
     }
     const { commit } = group;
+    // Of the table that has the group: another one can come while the rest is read.
+    const isCloneEnd = record.cut?.has(commit) === true;
     const letters = readLetters(document, deps.usualLineRatio);
     const width = frameWidth(letters);
     const frame = {
@@ -137,6 +139,7 @@ export function createLineCards(
           ...known,
           ...(trace && { trace }),
           hasPrevious,
+          isCloneEnd,
           isIgnored: group.ignored === true,
         },
         frame,

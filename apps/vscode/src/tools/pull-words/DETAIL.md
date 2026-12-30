@@ -13,6 +13,9 @@ list, in the graph and in the reviewer. A name such as `prt-4` marks one decisio
   soon as a state is added.
 - `Look Up Pull Request` is offered where asking may change the answer: not while it is looked up, not at GitHub's limit, not
   for a confirmed number and not without a GitHub repository to ask.
+- The tracer tells of a commit that no remote on GitHub has as on an unsupported host without a name. That is said as `No GitHub
+remote has this commit`, without the setting for Enterprise servers, since there is no server to name there. The words hold in a
+  repository without a remote, for a remote that is a folder, and beside a remote on GitHub that lacks the commit.
 - The reviewer tells GitHub's failures in the words of `circumstanceRow`, so that it speaks as the other places do.
 - Beside a commit stands the pull request that `containingPull` gives, on every page and in the hover. It differs from the number of the
   trace where GitHub names only closed ones: then no one brought the commit, but the first one is told of all the same. Its icon is
@@ -35,7 +38,8 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 ### AC-pull-words-circumstances — why there is no better answer
 
-- Every circumstance has its icon and text, with the host, the setting or the time it is about.
+- Every circumstance has its icon and text, with the host, the setting or the time it is about. A commit that no remote on GitHub has
+  is told as that, without a setting.
 
 ## Last Updated
 

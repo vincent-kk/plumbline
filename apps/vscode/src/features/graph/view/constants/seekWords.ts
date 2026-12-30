@@ -13,6 +13,8 @@ export const SEEK_WORDS = {
 export const SEEK_ENDS: Readonly<Record<SeekEnd, string>> = {
   hidden: 'is hidden by the filters of the graph',
   apart: 'is on no branch or tag, so the graph does not show it',
+  'cut-off':
+    'can be on a branch before this clone ends, so the graph does not show it. git fetch --unshallow in a terminal brings the rest',
   missing: 'is not in this clone',
   unread:
     'was not found, since git could not read the repository. Please press once more',

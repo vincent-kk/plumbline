@@ -173,11 +173,11 @@ export type OperationTold<N extends OperationName = OperationName> = {
 }[N];
 
 /**
- * Why the graph does not go to a commit: the filters hide it, no branch and no tag has it, this clone does not hold it,
- * git could not tell, or its repository left the window.
+ * Why the graph does not go to a commit: the filters hide it, no branch and no tag has it, one can have it before the end of a
+ * shallow clone, this clone does not hold it, git could not tell, or its repository left the window.
  */
 export type SeekEnd =
-  'hidden' | 'apart' | 'missing' | 'unread' | 'no-repository';
+  'hidden' | 'apart' | 'cut-off' | 'missing' | 'unread' | 'no-repository';
 
 /** A branch that the user can choose to see. */
 export interface ListedBranch {

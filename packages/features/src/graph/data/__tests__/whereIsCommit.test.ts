@@ -6,6 +6,7 @@ import {
   testRunner,
 } from '@plumbline/tools/src/__tests__/helpers/countingRunner';
 import { TestRepository } from '@plumbline/tools/src/__tests__/helpers/testRepository';
+import { branchMergedTwice } from '@plumbline/tools/src/repo/__tests__/helpers/branchMergedTwice';
 import { whereIsCommit } from '../lib/refs/whereIsCommit';
 
 describe('where a commit is', () => {
@@ -90,6 +91,26 @@ describe('where a commit is', () => {
     expect([await read(second), await read(first)]).toEqual([
       ...['on-branch', 'missing'],
     ]);
+  });
+
+  it('can be on a branch that is cut off before it', async () => {
+    const { base, depth, end, old } = branchMergedTwice(repository);
+    const [, side = ''] = old;
+    const clone = repository.adopt('shallow');
+    const from = `file://${repository.root}`;
+    const args = ['--depth', String(depth), '--branch', 'main'];
+    repository.run(['clone', '-q', ...args, from, clone.root]);
+    clone.run(['checkout', '-q', '--detach', base]);
+    for (const ref of ['refs/heads/main', 'refs/remotes/origin/main']) {
+      clone.run(['update-ref', ref, base]);
+    }
+    const read = (commit: string) =>
+      whereIsCommit(testRunner(), clone.worktree(), commit);
+    expect([await read(side), await read(end)]).toEqual([
+      ...['cut-off', 'on-branch'],
+    ]);
+    clone.run(['fetch', '-q', '--unshallow', 'origin', 'main']);
+    expect(await read(side)).toBe('on-branch');
   });
 
   it('is not known when git fails, and is asked for in background calls', async () => {

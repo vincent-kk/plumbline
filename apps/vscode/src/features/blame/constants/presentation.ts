@@ -120,6 +120,9 @@ export const PRESENTATION = {
     /** Before the number whose link was copied. */
     copied: 'Copied the link of',
     noLink: 'No pull request link is known for this line.',
+    /** Said beside the act where a shallow clone ends at the commit of the line. */
+    cloneEnd:
+      'This clone ends at the commit of this line, so the line can be older than this pull request.',
   },
   /** Said when git could not list the history of a file. */
   historyUnread: 'git could not read the history of this file.',

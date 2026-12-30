@@ -1,11 +1,6 @@
-import type {
-  Distance,
-  GraphChanges,
-  GraphHead,
-  GraphRefs,
-} from '#features/graph/data';
+import type { GraphChanges, GraphHead, GraphRefs } from '#features/graph/data';
 import type { Sha, WriteCall } from '@plumbline/tools/git';
-import type { CommonFacts, Followed } from './facts';
+import type { CommonFacts, CountedFacts, Followed } from './facts';
 import type { OperationName, Operations, PushedRef } from './operations';
 import type { RawCommit } from './rawCommit';
 import type { StepName } from './stepName';
@@ -72,10 +67,22 @@ export interface FactReader {
   since(
     commit: Sha,
   ): Promise<{ readonly commits: readonly Sha[]; readonly merges: number }>;
-  /** Gives those of some commits of one line, the newest first, that a remote-tracking branch leads to. */
+  /**
+   * Gives those of some commits of one line, the newest first, that a remote-tracking branch leads to. It refuses when a shallow clone
+   * hides that.
+   */
   onRemotes(commits: readonly Sha[]): Promise<readonly Sha[]>;
   /** Counts the commits only `ours` has, and those only `theirs` has. */
-  distance(ours: Sha, theirs: Sha): Promise<Distance>;
+  distance(ours: Sha, theirs: Sha): Promise<CountedFacts>;
+  /** Tells whether `of` can lead to a commit although `isAncestor` says no, since a shallow clone ends before that. */
+  canBeAncestor(commit: Sha, of: Sha): Promise<boolean>;
+  /** Refuses where a shallow clone ends at a commit: git takes it for the first one, whose change is every file. */
+  requireParent(commit: Sha): Promise<void>;
+  /**
+   * Refuses when a shallow clone hides which commits `head` has and `base` has not, before they are made again.
+   * @param onto - What they are made again on, when it is not `base`: it can have some of them already too.
+   */
+  requireRange(base: Sha, head: Sha, onto?: Sha): Promise<void>;
 }
 
 /** Runs the calls of one operation, one after the other. */
@@ -125,6 +132,8 @@ export interface StepRunner {
   handOver(typed: readonly string[]): never;
   /** As `FactReader.distance`, for commits that came during the run. */
   distance: FactReader['distance'];
+  /** As `FactReader.requireRange`, for commits that came during the run. */
+  requireRange: FactReader['requireRange'];
   /** Makes the index know the times of the files. It fails for nothing, as while files are in conflict. */
   refreshIndex(): Promise<void>;
   /** As `FactReader.addressOf`. */

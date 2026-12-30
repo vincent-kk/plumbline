@@ -4,15 +4,18 @@ import {
   type GitRunner,
   type Sha,
 } from '@plumbline/tools/git';
-import type { RepoWorktree } from '@plumbline/tools/repo';
+import { listBehindEnd, type RepoWorktree } from '@plumbline/tools/repo';
 import { isBehind } from './isBehind';
 import { readGraphRefs } from './readGraphRefs';
 
 /**
- * Where a commit is: `on-branch` when a branch, a tag or `HEAD` has it, `apart` when none does, and `missing` when
- * this clone does not hold it.
+ * Where a commit is: `on-branch` when a branch, a tag or `HEAD` has it, `apart` when none does, `cut-off` when one can have it
+ * before the end of a shallow clone, and `missing` when this clone does not hold it.
  */
-export type CommitPlace = 'on-branch' | 'apart' | 'missing';
+export type CommitPlace = 'on-branch' | 'apart' | 'cut-off' | 'missing';
+
+/** What the graph begins at, in words of git. */
+const ALL_ENDS = ['--branches', '--remotes', '--tags', 'HEAD'];
 
 /**
  * Finds out why a graph may lack a commit. It walks the history once, whatever number of references there is,
@@ -53,9 +56,15 @@ export async function whereIsCommit(
   const isOnBranch =
     left.value.length === 0 ||
     (await isBehind(runner, wt, commit, [...ends], options));
-  return isOnBranch === undefined
-    ? undefined
-    : isOnBranch
-      ? 'on-branch'
-      : 'apart';
+  if (isOnBranch !== false) {
+    return isOnBranch && 'on-branch';
+  }
+  const base = head.kind === 'unborn' ? ALL_ENDS.slice(0, -1) : ALL_ENDS;
+  const hidden = { commits: [commit], base };
+  const behind = await listBehindEnd(runner, wt, hidden, signal);
+  return behind.ok
+    ? behind.value.length > 0
+      ? 'cut-off'
+      : 'apart'
+    : undefined;
 }

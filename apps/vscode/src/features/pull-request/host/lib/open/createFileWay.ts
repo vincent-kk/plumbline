@@ -8,8 +8,11 @@ import { lineInSight } from './lineInSight';
 /** The file on the disk that a comparison is about. */
 export interface FileOnDisk {
   readonly uri: vscode.Uri;
-  /** Tells whether the pull request is checked out. The file of another branch would look like its own. */
-  readonly isHere: () => Promise<boolean>;
+  /**
+   * Tells whether the pull request is checked out; nothing when the end of a shallow clone hides that. The file of another branch would
+   * look like its own.
+   */
+  readonly isHere: () => Promise<boolean | undefined>;
   /** For each line of the right document the one in the file; the same ones without it. */
   readonly lines?: readonly number[];
 }
@@ -37,8 +40,10 @@ export function createFileWay(): FileWay {
       }
       const { isHere, lines, uri } = value;
       const seen = lineInSight(pair?.right);
-      if (!(await isHere())) {
-        tellUser(REVIEW_TEXT.notCheckedOut);
+      const isKnownHere = await isHere();
+      if (!isKnownHere) {
+        const { maybeCheckedOut, notCheckedOut } = REVIEW_TEXT;
+        tellUser(isKnownHere === undefined ? maybeCheckedOut : notCheckedOut);
         return;
       }
       if (inFront()?.value !== value) {

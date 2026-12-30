@@ -15,6 +15,7 @@ import {
 } from '@plumbline/tools/git';
 import { createChangeGate } from '@plumbline/tools/repo';
 import { untilOld } from '@plumbline/tools/src/repo/__tests__/helpers/untilOld';
+import { branchMergedTwice } from '@plumbline/tools/src/repo/__tests__/helpers/branchMergedTwice';
 import { createCheckout } from '../lib/review/createCheckout';
 import type { CheckoutTarget } from '../types/checkout';
 
@@ -162,6 +163,28 @@ describe('the branch of a pull request, checked out by one press', () => {
       expect(told).toBeLessThan(2);
     },
   );
+
+  it('has a commit, has it not, or cannot tell where a shallow clone ends before it', async () => {
+    const twice = TestRepository.create();
+    try {
+      const { base: here, depth, head, old } = branchMergedTwice(twice);
+      const shallow = twice.adopt('shallow');
+      twice.run([
+        ...['clone', '-q', `--depth=${depth}`, '--branch=main'],
+        ...[`file://${twice.root}`, shallow.root],
+      ]);
+      shallow.run(['reset', '-q', '--hard', here]);
+      const { checkout, worktree } = setUp(shallow);
+      const has = (commit = '') => checkout.has(worktree, commit);
+      expect(await has(here)).toBe(true);
+      expect(await has(head)).toBe(false);
+      expect(await has(old[1])).toBeUndefined();
+      shallow.run(['fetch', '-q', '--unshallow', 'origin', 'main']);
+      expect(await has(old[1])).toBe(true);
+    } finally {
+      twice.dispose();
+    }
+  });
 
   it('is not mistaken for one of its name that follows another remote', async () => {
     const { go } = setUp();

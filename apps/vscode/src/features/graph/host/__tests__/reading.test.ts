@@ -418,6 +418,32 @@ describe('the graph of a page', () => {
     other.dispose();
   });
 
+  it('has the distance counted again once a shallow clone was deepened, at the same references', async () => {
+    const clone = repository.adopt('shallow');
+    const from = `file://${repository.root}`;
+    repository.run(['clone', '-q', '--depth=1', from, clone.root]);
+    repository.write('a.txt', '3');
+    repository.commit('Three');
+    clone.run(['fetch', '-q', '--depth=1', 'origin']);
+    reading.dispose();
+    const { deps } = host;
+    reading = createReading(
+      ...([
+        deps,
+        clone.worktree(),
+        requestOf(clone.worktree(), FILTERS, FORM),
+      ] as const),
+      (message) => said.push(message),
+    );
+    await show();
+    // The end of the clone hides what both have in common.
+    expect(last('refs')).not.toHaveProperty('distance');
+    clone.run(['fetch', '-q', '--unshallow', 'origin']);
+    host.change({ shallow: true });
+    await host.quiet();
+    expect(last('refs')).toMatchObject({ distance: { ahead: 0, behind: 1 } });
+  });
+
   it('keeps the newest distance, whichever is known first', async () => {
     let release = () => {};
     const held = new Promise<void>((done) => (release = done));

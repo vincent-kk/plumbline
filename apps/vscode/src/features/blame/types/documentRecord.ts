@@ -19,6 +19,11 @@ export interface DocumentRecord {
   shows?: VersionSource['shows'];
   head?: Sha;
   answer?: BlameAnswer;
+  /**
+   * The commits at which a shallow clone ended when the table was asked for, to which git gives every older line too. It goes with
+   * the table that is shown, since the clone can be deepened while that stays.
+   */
+  cut?: ReadonlySet<Sha> | undefined;
   /** What `readFileMark` told of the file just before `answer` was asked for. */
   fileMark?: string | undefined;
   status?: StatusText;

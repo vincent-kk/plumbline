@@ -1,6 +1,10 @@
 import type * as vscode from 'vscode';
 import { GIT_SUBCOMMAND } from '@plumbline/tools/git';
-import { readCheckedOut, type RepoWorktree } from '@plumbline/tools/repo';
+import {
+  listBehindEnd,
+  readCheckedOut,
+  type RepoWorktree,
+} from '@plumbline/tools/repo';
 import type { Checkout, CheckoutDeps } from '../../types/checkout';
 import { goBack } from './checkout/goBack';
 import { goToPull } from './checkout/goToPull';
@@ -24,7 +28,12 @@ export function createCheckout(
     read: (wt, signal) => readCheckedOut(runner, wt, signal),
     has: async (wt, commit) => {
       const args = [GIT_SUBCOMMAND.mergeBase, '--is-ancestor', commit, 'HEAD'];
-      return (await runner.run(wt, args)).ok;
+      if ((await runner.run(wt, args)).ok) {
+        return true;
+      }
+      const of = { commits: [commit], base: ['HEAD'] };
+      const behind = await listBehindEnd(runner, wt, of);
+      return behind.ok && behind.value.length > 0 ? undefined : false;
     },
     watch: (wt, changed) =>
       gate.watch(wt, ({ gone, head, refs }) => {

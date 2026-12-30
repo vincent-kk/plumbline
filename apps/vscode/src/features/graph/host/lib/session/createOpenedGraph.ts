@@ -60,7 +60,7 @@ export function createOpenedGraph(
     watch: (wt, on, onIndex) => {
       const hear = (change: RepoChange) => {
         commitPieces.forget(wt);
-        if (change.refs) {
+        if (change.refs || change.shallow || change.grafts) {
           void pullRequests.refsChanged(wt);
         }
         on(change);

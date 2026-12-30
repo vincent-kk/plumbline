@@ -36,6 +36,13 @@ groups the tests bind.
   chain of a commit, the commit included.
 - `listCommits` gives the commits between two, with the names that `.mailmap` gives, the oldest first and none before one that it is
   built on. Those of a pull request are the same that GitHub has, so that no request is needed for them.
+- In a shallow clone git finds a commit in no history that is cut off before it, and says so without a doubt. `listBehindEnd` tells of
+  which commits that can be wrong, and `isRangeInDoubt` for a list as `listCommits` gives it, which also lacks commits where it meets an
+  end itself. A commit can only be behind an end that is no older and that it is not built on. The time of the commit decides that, as it
+  does in the walks of git: without it every branch that was merged into a range would be in doubt. So a commit that a wrong clock made
+  newer than the end it lies behind is not found.
+  - Whoever tells that a commit is not somewhere, counts commits or makes them again asks one of the two. The rule stays here, so that no
+    view doubts what another one tells as sure.
 - `readHead` resolves `HEAD`: no commit means an unborn
   branch, which has nothing to blame.
 - `readCheckedOut` gives the branch of a worktree with the one that it follows, or the commit when it is on none. Each
@@ -169,6 +176,13 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-repo-cut-commits — where a shallow clone ends
 
 - `readCutCommits` gives the commits whose parents were left out, and none for a whole one.
+
+### AC-repo-range-in-doubt — what the end of a shallow clone hides
+
+- With real git: a range that meets the end on either side, and one with a commit that its beginning has behind the end of both, also in
+  the same second and when that commit is built on another end, are in doubt; what is built on the end is not, also in the same second and
+  by a wrong clock, nor a newer branch beside it, nor a whole repository.
+- Of several commits those that can be behind the end are told, for one history, for several and for the remote-tracking branches.
 
 ### AC-repo-file-mark — whether a file was written since
 

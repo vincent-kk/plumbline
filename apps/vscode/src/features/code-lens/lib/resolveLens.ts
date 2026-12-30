@@ -22,7 +22,7 @@ type ResolvingLens = Pick<
   'actionCommands' | 'authorsCommand' | 'commits' | 'nowSeconds'
 > & {
   readonly names: Pick<ReadNames, 'keep'>;
-  readonly slots: Pick<PullSlots, 'show'>;
+  readonly slots: Pick<PullSlots, 'hide' | 'show'>;
   readonly timings: Pick<LensTimings, 'resolved'>;
 };
 
@@ -42,6 +42,8 @@ export async function resolveLens(
   if (blame === undefined || record?.file === undefined) {
     return plain('');
   }
+  // Of the same table: another one can come while the names are read.
+  const { cut } = record;
   const { worktree } = record.file;
   const commits = symbolCommits(blame, startLine, endLine);
   const infos = await deps.commits.read(worktree, [...commits]);
@@ -77,7 +79,11 @@ export async function resolveLens(
     return plain(title);
   }
   const { commit, line } = latest;
-  slots.show(uri, startLine, worktree, commit, slot);
+  if (cut?.has(commit)) {
+    slots.hide(uri, startLine);
+  } else {
+    slots.show(uri, startLine, worktree, commit, slot);
+  }
   const { actions } = COMMIT_ACTS;
   const link: LineLink = { uri, line, commit };
   return {

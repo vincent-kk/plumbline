@@ -56,6 +56,11 @@ export const PULL_SCENES: readonly Scene[] = [
     ),
   ),
   hover(
+    'no remote on GitHub has the commit',
+    { circumstance: 'unsupported-host', isStored: false },
+    'No GitHub remote has this commit',
+  ),
+  hover(
     'a stored answer while GitHub is unreachable',
     { ...GRADE_TRACES.confirmed, circumstance: 'unreachable' },
     'Stored answer',

@@ -115,6 +115,20 @@ describe('what Commit Details tells of a commit', () => {
     ]);
   });
 
+  it('says that the line can be older where a shallow clone ends, and names none beside the author', () => {
+    const { subject } = factsOf();
+    const at = (isCloneEnd: boolean) =>
+      model({ trace: confirmed, subject: { ...subject, isCloneEnd } });
+    const said = at(true);
+    expect(said.pulls).toMatchObject([{ number: 12 }]);
+    expect(said).not.toHaveProperty('brought');
+    expect(said.doubt?.text).toBe(
+      'This clone ends at this commit, so the line can be older',
+    );
+    expect(at(false)).toMatchObject({ brought: { number: 12 } });
+    expect(at(false)).not.toHaveProperty('doubt');
+  });
+
   it.each<[Circumstance, boolean, boolean]>([
     ['looking-up', false, false],
     ['auth-required', true, true],

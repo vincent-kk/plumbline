@@ -138,6 +138,14 @@ describe('a pressed file', () => {
         ),
       ],
     ]);
+    told.mockClear();
+    // The history that would tell is not in this clone.
+    state.isHere = undefined;
+    await reviewer.openComparedFile();
+    expect([left(), told.mock.calls]).toEqual([
+      [],
+      [[expect.stringMatching(/^This clone is shallow.+--unshallow/)]],
+    ]);
     state.isHere = true;
     // The user goes to another tab while git is asked.
     await press('a');

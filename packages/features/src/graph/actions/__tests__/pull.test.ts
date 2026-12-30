@@ -100,6 +100,22 @@ describe('a pull', () => {
     180_000,
   );
 
+  it('tells whether it can end by a merge', async () => {
+    const mine = clone('mine', 'diverged');
+    const mayMerge = async (...settings: [string, string][]) => {
+      settings.forEach(([key, value]) => mine.run(['config', key, value]));
+      const { facts } = await actionsFixture(mine).preview('pull', {});
+      settings.forEach(([key]) => mine.run(['config', '--unset', key]));
+      return facts.mayMerge;
+    };
+    // Without a setting the user chooses.
+    expect(await mayMerge()).toBe(true);
+    expect(await mayMerge(['pull.rebase', 'false'])).toBe(true);
+    expect(await mayMerge(['pull.ff', 'only'])).toBe(true);
+    expect(await mayMerge(['pull.rebase', 'true'])).toBe(false);
+    expect(await mayMerge(['pull.rebase', 'merges'])).toBe(false);
+  });
+
   it('tells which setting decides about a rebase', async () => {
     const mine = clone('mine', 'diverged');
     const { preview } = actionsFixture(mine);

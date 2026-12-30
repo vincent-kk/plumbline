@@ -34,6 +34,7 @@ import { checkProxyWindow } from './proxyWindow';
 import { checkPullRequestWindow } from './pullRequestWindow';
 import { checkReviewWindow } from './reviewWindow';
 import { checkRestartSeedWindow } from './restartSeedWindow';
+import { checkShallowCloneWindow } from './shallowCloneWindow';
 import { checkSharedCacheWindow } from './sharedCacheWindow';
 import { checkSlowFileWindow } from './slowFileWindow';
 
@@ -151,6 +152,7 @@ async function checkAll(): Promise<void> {
   await checkEditWindow();
   await checkHoverActionsWindow();
   await checkBothSidesWindow();
+  await checkShallowCloneWindow();
   await checkCodeLensWindow();
   await checkOuterDeclarationsWindow();
   await checkFileBlameWindow();

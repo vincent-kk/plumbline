@@ -17,7 +17,7 @@ import { tellNoCommit } from './tellNoCommit';
 export function lineCommands(
   deps: Pick<
     BlameDependencies,
-    'commits' | 'history' | 'nowSeconds' | 'pullRequests' | 'readCutCommits'
+    'commits' | 'history' | 'nowSeconds' | 'pullRequests'
   >,
   records: ReadonlyMap<string, DocumentRecord>,
 ): Pick<
@@ -47,7 +47,7 @@ export function lineCommands(
       }
       const target = resolveCommitted(records, args);
       if (target !== undefined) {
-        await openPreviousChange(target, deps);
+        await openPreviousChange(target);
       }
     },
     lookUpPullRequest: (args) => {

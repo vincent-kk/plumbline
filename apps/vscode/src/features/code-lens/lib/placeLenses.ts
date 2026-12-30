@@ -36,7 +36,7 @@ export function placeLenses(
   names: Pick<ReadNames, 'of'>,
   { lookUp, openPull }: Pick<PullCommands, 'lookUp' | 'openPull'>,
 ): vscode.CodeLens[] {
-  const { file } = record;
+  const { cut, file } = record;
   /** It is a text when pressing it could do nothing. */
   const pullLens = (range: vscode.Range, slot: PullSlot, target: LineLink) => {
     const { title, tooltip, action } = slot;
@@ -50,7 +50,11 @@ export function placeLenses(
     const commits = symbolCommits(blame, startLine, endLine);
     const read = names.of(record, commits);
     const { latest } = symbolSummary(blame, startLine, endLine, read);
-    const slot = latest && file && slots.of(file.worktree, latest.commit);
+    // At the end of a shallow clone it can be that of another change, which a lens has no room to say.
+    const slot =
+      latest && file && !cut?.has(latest.commit)
+        ? slots.of(file.worktree, latest.commit)
+        : undefined;
     // VS Code orders the lenses of a line by their ranges.
     const at = (column: number) =>
       new vscode.Range(startLine, column, startLine, column);

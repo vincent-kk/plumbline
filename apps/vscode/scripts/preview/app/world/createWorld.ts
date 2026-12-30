@@ -351,7 +351,8 @@ export function createWorld(
       forget: () => undefined,
     },
     readHead: async () => ({ ok: true, value: HEAD }),
-    readCutCommits: async () => new Set(),
+    readCutCommits: async () =>
+      new Set(world.cloneEnd && [CAST[world.cloneEnd].commit]),
     watch: () => ({ check: async () => undefined, dispose: () => undefined }),
     resetKeys: () => undefined,
     readFileMark: async () => undefined,

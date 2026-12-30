@@ -53,6 +53,7 @@ describe('the hover', () => {
   /** Lenses over a file of three lines whose blame has not answered, cursor on line 2. */
   const setup = async ({
     body = '',
+    cut = { now: [] as readonly string[] },
     isRead = true,
     style = { now: 'bands' as FileBlameStyle },
     text = 'one\ntwo\nsix\n',
@@ -71,6 +72,7 @@ describe('the hover', () => {
     const blame = createBlameAlone({
       ...fake.deps,
       pullRequests: pulls.pullRequests,
+      readCutCommits: async () => new Set(cut.now),
       hoverSettings: () => setting,
       fileBlameStyle: () => style.now,
       commits: {
@@ -343,6 +345,52 @@ describe('the hover', () => {
     expect(oldest).not.toContain('```diff');
     expect(oldest).not.toContain('command:previous');
     expect(origins).toHaveLength(1);
+    blame.dispose();
+  });
+
+  it.each([
+    ['says where a shallow clone ends', [OLD], true],
+    [
+      'does not take the first commit of a whole repository for that',
+      [],
+      false,
+    ],
+  ])('%s', async (_name, cut, isTold) => {
+    const { fake, pulls, blame, hover } = await setup({ cut: { now: cut } });
+    pulls.traces.set(OLD, GRADE_TRACES.confirmed);
+    const first = { ...group(OLD, 1), boundary: true as const };
+    fake.calls[0]?.answer({
+      ...answerOf(HEAD, 3),
+      blame: { lineCount: 3, groups: [first, { ...group(HEAD, 2), count: 2 }] },
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    const told = 'This clone ends at this commit, so the line can be older';
+    const oldest = await hover(0);
+    expect(oldest).toContain('PR #12');
+    expect(oldest?.includes(told)).toBe(isTold);
+    expect(await hover(1)).not.toContain(told);
+    blame.dispose();
+  });
+
+  it('says where the clone ended when the table was made, also once it was deepened', async () => {
+    const told = 'This clone ends at this commit, so the line can be older';
+    const cut = { now: [OLD] as readonly string[] };
+    const { fake, blame, hover } = await setup({ cut });
+    fake.calls[0]?.progress?.([group(OLD, 1)], 3);
+    await vi.advanceTimersByTimeAsync(300);
+    expect(await hover(0)).toContain(told);
+    const table = answerOf(OLD, 3);
+    fake.calls[0]?.answer(table);
+    await vi.advanceTimersByTimeAsync(0);
+    cut.now = [];
+    fake.change({ shallow: true });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fake.calls).toHaveLength(2);
+    expect(await hover(0)).toContain(told);
+    fake.calls[1]?.answer(table);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(await hover(0)).toContain('bbbbbbb');
+    expect(await hover(0)).not.toContain(told);
     blame.dispose();
   });
 

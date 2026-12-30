@@ -29,7 +29,8 @@ The requirements are the cards `prd-1` to `prd-8`. The diff that really landed i
   given, because it may be useful, but it must not pass for GitHub's.
 - In a shallow clone git takes the cut end of the history for its beginning and can name an
   older common commit without an error, with counts that may equal GitHub's. When the history
-  between that commit and the two is cut, there is no base. A `.git/info/grafts` file does the
+  between that commit and the two is cut, there is no base. The failure says that the clone is shallow (`isShallow`), whether that is the
+  reason or not: git cannot tell, and the user can fetch the rest and try again. A `.git/info/grafts` file does the
   same and is not looked for.
 - The user's `reference-transaction` hook runs at a fetch, with nothing in it; no other hook does.
 - A head that is a tag of the base commit gives an empty diff when GitHub counts nothing either.

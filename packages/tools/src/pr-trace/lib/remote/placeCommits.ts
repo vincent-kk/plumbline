@@ -5,6 +5,11 @@ import {
   listRemotes,
   orderRemotes,
 } from '#tools/github';
+import { listBehindEnd } from '#tools/repo';
+import {
+  IGNORE_BROKEN_REFERENCES,
+  REMOTE_REFERENCES,
+} from '../../constants/references';
 import { NOT_ASKED } from '../../constants/remotes';
 import type { Placement } from '../../types/placement';
 import { findHolders, type Placing } from './findHolders';
@@ -19,7 +24,8 @@ export interface PlacedCommits {
 /**
  * Chooses for each commit the remote that is asked about it (card `prt-13`), among those
  * whose remote-tracking references contain it: a fork and its upstream number their pull
- * requests apart, so the wrong one would answer with a foreign number.
+ * requests apart, so the wrong one would answer with a foreign number. One that they can have before the end of a shallow clone goes to
+ * the remote that the addresses alone name, since GitHub knows whether it was pushed.
  * @param commits - Full ids of commits the repository has, each once.
  * @returns The groups, each commit in one, or the failure of a git call.
  */
@@ -62,10 +68,39 @@ export async function placeCommits(
     groups.set(key, group);
     group.commits.push(commit);
   };
+  const of = {
+    commits: nowhere.value,
+    base: [IGNORE_BROKEN_REFERENCES, REMOTE_REFERENCES],
+  };
+  const hidden = await listBehindEnd(runner, wt, of, signal);
+  if (!hidden.ok) {
+    return hidden;
+  }
+  const byAddress =
+    hidden.value.length > 0
+      ? await chooseRemote(runner, wt, hosts, signal)
+      : undefined;
+  if (byAddress?.ok === false) {
+    return byAddress;
+  }
+  const none = { kind: 'none', reason: NOT_ASKED.notOnRemote } as const;
   nowhere.value.forEach((commit) =>
-    add({ kind: 'none', reason: NOT_ASKED.notOnRemote }, commit),
+    add(
+      byAddress !== undefined && hidden.value.includes(commit)
+        ? byAddress.value
+        : none,
+      commit,
+    ),
   );
-  const { holders, origin } = found.value;
-  holders.forEach((own, commit) => add(chooseAmong(own, origin), commit));
+  const { doubtful, holders, origin } = found.value;
+  holders.forEach((own, commit) => {
+    const choice = chooseAmong(own, origin);
+    add(
+      choice.kind === 'chosen' && doubtful.has(commit)
+        ? { ...choice, isUnsure: true }
+        : choice,
+      commit,
+    );
+  });
   return { ok: true, value: [...groups.values()] };
 }

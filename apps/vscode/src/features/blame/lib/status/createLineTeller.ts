@@ -62,7 +62,10 @@ export function createLineTeller(
     const isSame =
       timer === undefined && now.kind === 'commit' && now.commit === commit;
     if (isSame) {
-      const trace = deps.pullRequests.get(worktree, commit);
+      // There is no room to say that the line can be older.
+      const trace = now.isCloneEnd
+        ? undefined
+        : deps.pullRequests.get(worktree, commit);
       const text = info && commitText(info, trace, deps.nowSeconds());
       tell(text ?? both(''), now);
     }

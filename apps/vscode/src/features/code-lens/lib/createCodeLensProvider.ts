@@ -55,7 +55,7 @@ export function createCodeLensProvider(
     | 'pullCommands'
   >,
   { documentOf }: Pick<Blamed, 'documentOf'>,
-  slots: Pick<PullSlots, 'of' | 'show'>,
+  slots: Pick<PullSlots, 'hide' | 'of' | 'show'>,
 ): vscode.Disposable & {
   refresh(uri?: string): void;
   close(uri: string): void;

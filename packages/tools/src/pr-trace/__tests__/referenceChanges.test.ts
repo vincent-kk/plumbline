@@ -1,4 +1,5 @@
 // filid:contract AC-pr-trace-references
+import * as fs from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   countingRunner,
@@ -22,13 +23,17 @@ describe('a change of the references', () => {
   });
   afterEach(() => history.dispose());
 
-  it.each<[string, boolean, () => void]>([
-    ['a commit', false, () => history.commit('Local')],
-    ['a setting', false, () => git('config', 'branch.main.remote', 'origin')],
-    ['a new branch', false, () => history.on('topic', 'HEAD')],
+  it.each<[string, 'references' | 'history' | undefined, () => void]>([
+    ['a commit', undefined, () => history.commit('Local')],
+    [
+      'a setting',
+      undefined,
+      () => git('config', 'branch.main.remote', 'origin'),
+    ],
+    ['a new branch', undefined, () => history.on('topic', 'HEAD')],
     [
       'a checkout',
-      false,
+      undefined,
       () => {
         history.on('topic', 'HEAD');
         history.on('main');
@@ -36,7 +41,7 @@ describe('a change of the references', () => {
     ],
     [
       'a push',
-      true,
+      'references',
       () => {
         history.commit('Pushed');
         git('push', '-q', 'origin', 'HEAD:main');
@@ -44,7 +49,7 @@ describe('a change of the references', () => {
     ],
     [
       'a fetch',
-      true,
+      'references',
       () => {
         const server = history.repository.sibling('server');
         git('--git-dir', server, 'branch', '-q', 'new', 'main');
@@ -53,9 +58,26 @@ describe('a change of the references', () => {
     ],
     [
       'a remote branch that got another name',
-      true,
+      'references',
       () => {
         git('update-ref', 'refs/remotes/origin/renamed', 'HEAD');
+        git('update-ref', '-d', 'refs/remotes/origin/other');
+      },
+    ],
+    [
+      'another end of a shallow clone',
+      'history',
+      () => {
+        const id = history.repository.head();
+        fs.writeFileSync(`${history.wt.commonDir}/shallow`, `${id}\n`);
+      },
+    ],
+    [
+      'another file of grafts, whatever moved with it',
+      'history',
+      () => {
+        fs.mkdirSync(`${history.wt.commonDir}/info`, { recursive: true });
+        fs.writeFileSync(`${history.wt.commonDir}/info/grafts`, '# None\n');
         git('update-ref', '-d', 'refs/remotes/origin/other');
       },
     ],
@@ -66,8 +88,8 @@ describe('a change of the references', () => {
     change();
     await memory.note(history.wt);
     expect(calls).toHaveLength(1);
-    expect(await memory.hasChanged(history.wt)).toBe(counts);
-    expect(await memory.hasChanged(history.wt)).toBe(false);
+    expect(await memory.findChange(history.wt)).toBe(counts);
+    expect(await memory.findChange(history.wt)).toBeUndefined();
   });
 
   it('counts when the list cannot be read, or was not read before', async () => {
@@ -86,14 +108,14 @@ describe('a change of the references', () => {
     const memory = createReferenceMemory(runner);
     await memory.note(history.wt);
     isBroken = false;
-    expect(await memory.hasChanged(history.wt)).toBe(true);
-    expect(await memory.hasChanged(history.wt)).toBe(false);
+    expect(await memory.findChange(history.wt)).toBe('references');
+    expect(await memory.findChange(history.wt)).toBeUndefined();
     isBroken = true;
-    expect(await memory.hasChanged(history.wt)).toBe(true);
-    expect(await memory.hasChanged(history.wt)).toBe(true);
+    expect(await memory.findChange(history.wt)).toBe('references');
+    expect(await memory.findChange(history.wt)).toBe('references');
     isBroken = false;
-    expect(await memory.hasChanged(history.wt)).toBe(true);
-    expect(await memory.hasChanged(history.wt)).toBe(false);
+    expect(await memory.findChange(history.wt)).toBe('references');
+    expect(await memory.findChange(history.wt)).toBeUndefined();
     expect(new Set(background)).toEqual(new Set([true]));
   });
 
@@ -104,11 +126,11 @@ describe('a change of the references', () => {
     git('update-ref', '-d', 'refs/remotes/origin/other');
     expect(
       await Promise.all([
-        memory.hasChanged(history.wt),
-        memory.hasChanged(history.wt),
-        memory.hasChanged(linked),
+        memory.findChange(history.wt),
+        memory.findChange(history.wt),
+        memory.findChange(linked),
       ]),
-    ).toEqual([true, false, true]);
+    ).toEqual(['references', undefined, 'references']);
   });
 
   it('makes no request after a commit on the branch of an open pull request', async () => {

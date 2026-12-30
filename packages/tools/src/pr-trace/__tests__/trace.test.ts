@@ -196,7 +196,7 @@ describe('what is shown for a commit', () => {
     ];
     for (const [record, before, after] of cases) {
       expect(isSettled(record, NOW)).toBe(before);
-      expect(isSettled(outdate(record), NOW)).toBe(after);
+      expect(isSettled(outdate(record, 'references'), NOW)).toBe(after);
     }
     expect(isSettled(none, NOW + DAY - 1)).toBe(true);
     expect(isSettled(none, NOW + DAY)).toBe(false);
@@ -208,15 +208,16 @@ describe('what is shown for a commit', () => {
     expect(isSettled(none, NOW - 1)).toBe(false);
   });
 
-  it('keeps a local number when the references change, and not that there was none', () => {
+  it('keeps a local number when the references change, but not in another history, and not that there was none', () => {
     const base = { ...said(OPEN), retryAt: NOW };
-    expect(outdate({ ...base, local: LOCAL })).toMatchObject({
+    const numbered = { ...base, local: LOCAL };
+    expect(outdate(numbered, 'history').local).toBeUndefined();
+    expect(outdate(numbered, 'references')).toMatchObject({
       local: LOCAL,
       github: { ...base.github, isCurrent: false },
       retryAt: undefined,
     });
-    expect(outdate({ ...base, local: { isStored: false } }).local).toBe(
-      undefined,
-    );
+    const none = { ...base, local: { isStored: false } };
+    expect(outdate(none, 'references').local).toBeUndefined();
   });
 });

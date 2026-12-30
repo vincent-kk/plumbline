@@ -9,10 +9,10 @@ export const ENTRY_LAYOUT = {
   magic: Buffer.from('PLPR'),
   headerBytes: 8,
   /**
-   * Take 6 for a new kind: early builds wrote 4, under the key name `mentioned`. Such entries are passed over and must
-   * not be read as something else.
+   * Take 7 for a new kind. Early builds wrote 4, under the key name `mentioned`, and 1.0.2 and before 3 for a local answer, also for one
+   * that a shallow clone made wrong. Such entries are passed over and must not be read as something else.
    */
-  kinds: { found: 1, none: 2, local: 3, search: 5 },
+  kinds: { found: 1, none: 2, search: 5, local: 6 },
   /** Flag bits of a local answer. */
   flags: { outer: 1, guardRefused: 2 },
   /** The byte of a search for the second number that has not ended. */

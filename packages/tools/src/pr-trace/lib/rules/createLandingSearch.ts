@@ -19,7 +19,7 @@ export type LandingSearch = (
  * @param runner - Starts every git call, as background calls.
  */
 export function createLandingSearch(runner: GitRunner): LandingSearch {
-  const chainOf = createChainMemory(runner);
+  const { chainOf } = createChainMemory(runner);
   const searchMerges = createMergeSearch(runner);
   return async (wt, pair, signal) => {
     const chain = await chainOf(wt, pair.base, signal);

@@ -14,21 +14,25 @@ const BASES_KEPT = 2;
 /** One chain listing, for all who wait for it. */
 type Chain = SharedRead<ReadonlySet<Sha>>;
 
+/** Gives first-parent chains. */
+export interface ChainMemory {
+  /** Gives the chain of `base`. `signal` ends one wait, and the listing with the last. */
+  chainOf(
+    wt: RepoWorktree,
+    base: Sha,
+    signal?: AbortSignal,
+  ): Promise<Result<ReadonlySet<Sha>, GitError>>;
+  /** Forgets those of a worktree, whose commits have another history now. */
+  forget(wt: RepoWorktree): void;
+}
+
 /**
  * Creates the memory of first-parent chains: one listing per base, kept for the bases each
  * worktree used last. A listing that failed, or that nobody waits for any more, is not kept.
- * @returns The function that gives the chain of `base`; its `signal` ends one wait, and the
- *   listing with the last.
  */
-export function createChainMemory(
-  runner: GitRunner,
-): (
-  wt: RepoWorktree,
-  base: Sha,
-  signal?: AbortSignal,
-) => Promise<Result<ReadonlySet<Sha>, GitError>> {
+export function createChainMemory(runner: GitRunner): ChainMemory {
   const worktrees = new Map<string, Map<Sha, Chain>>();
-  return (wt, base, signal) => {
+  const chainOf: ChainMemory['chainOf'] = (wt, base, signal) => {
     const chains = worktrees.get(wt.gitDir) ?? new Map<Sha, Chain>();
     worktrees.set(wt.gitDir, chains);
     const forget = () => {
@@ -52,4 +56,5 @@ export function createChainMemory(
     }
     return reading.wait(signal);
   };
+  return { chainOf, forget: (wt) => void worktrees.delete(wt.gitDir) };
 }

@@ -255,5 +255,8 @@ describe('what is done for a message', () => {
     expect(page.host.commitPieces.calls).toEqual([['forget', gitDir]]);
     page.host.change({ head: true });
     expect(page.host.pulls.calls).toHaveLength(1);
+    page.host.change({ shallow: true });
+    page.host.change({ grafts: true });
+    expect(page.host.pulls.calls).toHaveLength(3);
   });
 });

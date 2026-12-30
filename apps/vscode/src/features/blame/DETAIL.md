@@ -635,7 +635,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 - The commits that `commitsBeside` gives for the visible lines and that of the cursor line, once per document whatever its editors,
   after the delay; none of a hidden document; the commit of a
   hover, until its document is hidden; the other visible lines only for what is stored, and only with
-  whole-file blame; reference changes and repeated watches reach
+  whole-file blame; changes of the references and of where the history ends, and repeated watches, reach
   the tracer.
 
 ### AC-blame-view-hover — the hover

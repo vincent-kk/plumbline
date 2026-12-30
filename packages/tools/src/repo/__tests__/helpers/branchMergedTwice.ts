@@ -15,15 +15,19 @@ export interface TwiceMerged {
 /**
  * Makes the history in an empty repository: a branch is merged into `main`, which goes on for some commits, and then what was built on
  * the branch meanwhile is merged as well.
+ * @param env - What git is told besides, such as one time for all commits.
  */
-export function branchMergedTwice(repository: TestRepository): TwiceMerged {
+export function branchMergedTwice(
+  repository: TestRepository,
+  env: Readonly<Record<string, string>> = {},
+): TwiceMerged {
   const commit = (file: string, title: string) => {
     repository.write(file, `${title}\n`);
-    return repository.commit(title);
+    return repository.commit(title, env);
   };
   const merge = (branch: string) => {
     repository.tick();
-    repository.run(['merge', '-q', '--no-ff', '--no-edit', branch]);
+    repository.run(['merge', '-q', '--no-ff', '--no-edit', branch], { env });
   };
   const first = commit('main.txt', 'First');
   repository.run(['branch', '-M', 'main']);

@@ -15,14 +15,14 @@ export interface LinePull {
   readonly url: string;
 }
 
-/** Tells whether a link names the commit, which only one in a card does. */
-const isOfCard = (args: unknown) =>
+/** Tells whether what was pressed named the commit: a card, which says itself where a clone ends, or a lens, which has no number there. */
+const namesCommit = (args: unknown) =>
   typeof args === 'object' && args !== null && 'commit' in args;
 
 /**
  * Creates the commands on the pull request of a link's line or the cursor line. Without
  * a known link they say so, or why the commit of the line is not known. At the end of a shallow clone they say that the line can be
- * older, but for the link of a card, which has said it.
+ * older, unless what was pressed names the commit.
  * @param records - The open documents' records, by URI.
  */
 export function pullLinkCommands(
@@ -43,7 +43,7 @@ export function pullLinkCommands(
       const { worktree } = target.record.file;
       const trace = pullRequests.get(worktree, commit);
       if (trace?.url !== undefined) {
-        if (!isOfCard(args) && target.record.cut?.has(commit)) {
+        if (!namesCommit(args) && target.record.cut?.has(commit)) {
           void vscode.window.showInformationMessage(cloneEnd);
         }
         return { worktree, commit, trace, url: trace.url };

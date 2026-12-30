@@ -7,6 +7,8 @@ import { isRangeInDoubt } from '../lib/shallow/isRangeInDoubt';
 import { readCutCommits } from '../lib/shallow/readCutCommits';
 import { branchMergedTwice } from './helpers/branchMergedTwice';
 
+const SAME_SECOND = { GIT_COMMITTER_DATE: '1800000000 +0000' };
+
 describe('a range in a shallow clone', () => {
   let repository: TestRepository;
   beforeEach(() => (repository = TestRepository.create()));
@@ -58,15 +60,71 @@ describe('a range in a shallow clone', () => {
     expect(await isInDoubt(shallow, side, last)).toBe(true);
   });
 
-  it('is in doubt when it has a commit that its beginning has behind the end of both', async () => {
-    const { base, depth, end, head, old } = branchMergedTwice(repository);
-    expect(await isInDoubt(repository, base, head)).toBe(false);
-    const shallow = clone(depth);
+  it('is in doubt where only its last commit is cut off', async () => {
+    begin('One');
+    repository.run(['tag', 'old']);
+    commit(repository, 'Two');
+    const last = commit(repository, 'Three');
+    repository.run(['init', '-q', repository.sibling('other')]);
+    const other = repository.adopt('other');
+    const from = `file://${repository.root}`;
+    other.run(['fetch', '-q', '--depth=1', from, 'main']);
+    other.run(['fetch', '-q', from, 'tag', 'old']);
+    const old = other.text(['rev-parse', 'old']);
+    expect(await isInDoubt(other, old, last)).toBe(true);
+  });
+
+  it.each([
+    ['', {}],
+    [', also when all are of the same second', SAME_SECOND],
+  ])(
+    'is in doubt when it has a commit that its beginning has behind the end of both%s',
+    async (_name, env) => {
+      const { base, depth, end, head, old } = branchMergedTwice(
+        repository,
+        env,
+      );
+      expect(await isInDoubt(repository, base, head)).toBe(false);
+      const shallow = clone(depth);
+      const worktree = shallow.worktree();
+      expect([...(await readCutCommits(worktree))]).toEqual([end]);
+      const listed = await listCommits(runner, worktree, { base, head });
+      const ids = listed.ok ? listed.value.map(({ id }) => id) : [];
+      expect(ids).toEqual(expect.arrayContaining([...old]));
+      expect(await isInDoubt(shallow, base, head)).toBe(true);
+    },
+  );
+
+  it('is in doubt when such a commit is built on another end', async () => {
+    const on = (branch: string, title: string) => {
+      repository.run(['checkout', '-q', branch]);
+      repository.write(`${branch}.txt`, `${title}\n`);
+      return repository.commit(title, SAME_SECOND);
+    };
+    const merge = (branch: string) =>
+      repository.run(['merge', '-q', '--no-ff', '--no-edit', branch], {
+        env: SAME_SECOND,
+      });
+    begin('Root');
+    const low = on('main', 'Low');
+    repository.run(['branch', 'early']);
+    const old = on('main', 'Old');
+    repository.run(['branch', 'late']);
+    const high = on('main', 'High');
+    on('main', 'Above');
+    on('early', 'Early');
+    repository.run(['checkout', '-q', 'main']);
+    merge('early');
+    const base = repository.head();
+    on('late', 'Late');
+    repository.run(['checkout', '-q', 'main']);
+    merge('late');
+    const head = repository.head();
+    const shallow = clone(4);
     const worktree = shallow.worktree();
-    expect([...(await readCutCommits(worktree))]).toEqual([end]);
+    expect(await readCutCommits(worktree)).toEqual(new Set([low, high]));
     const listed = await listCommits(runner, worktree, { base, head });
-    const ids = listed.ok ? listed.value.map(({ id }) => id) : [];
-    expect(ids).toEqual(expect.arrayContaining([...old]));
+    expect(listed.ok && listed.value.map(({ id }) => id)).toContain(old);
     expect(await isInDoubt(shallow, base, head)).toBe(true);
   });
 

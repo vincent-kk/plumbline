@@ -68,7 +68,7 @@ export interface PullsAnswer {
   readonly groups: readonly PullGroup[];
   /** Whether there are more commits than are told. */
   readonly isCut: boolean;
-  /** Whether a range met the end of a shallow clone, so that commits can be missing or too many. */
+  /** Whether the end of a shallow clone can make a range wrong, so that commits are missing or too many. */
   readonly isShallow: boolean;
 }
 
@@ -85,7 +85,7 @@ export interface LandedAnswer {
   readonly isCut: boolean;
   /**
    * Whether the end of a shallow clone can make the answer wrong: a commit is `absent`, the branch is cut off before a merge that is told,
-   * or a range met the end.
+   * or a range is wrong.
    */
   readonly isShallow: boolean;
 }

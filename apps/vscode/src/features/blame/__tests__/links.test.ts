@@ -18,6 +18,8 @@ vi.mock('vscode', () => import('#vscode/__tests__/helpers/fakeVscode'));
 const HEAD = 'a'.repeat(40);
 const OLD = 'b'.repeat(40);
 const URI = 'file:///repo/a.txt';
+/** What a card adds to its links on line 1. */
+const OF_CARD = { line: 0, commit: HEAD };
 /** Line 1 of `HEAD`, line 2 of `OLD`. */
 const TWO = {
   ...answerOf(HEAD, 2),
@@ -44,7 +46,7 @@ describe('a link', () => {
   });
 
   /** Lenses over a blamed file with the cursor on line 1, and what each command did. */
-  const setup = async (isAnswered = true) => {
+  const setup = async (isAnswered = true, cut: readonly string[] = []) => {
     const fake = fakeDependencies(HEAD);
     const pulls = fakePullRequests();
     for (const [commit, url] of [
@@ -91,6 +93,7 @@ describe('a link', () => {
     const blame = createBlameAlone({
       ...fake.deps,
       pullRequests: pulls.pullRequests,
+      readCutCommits: async () => new Set(cut),
       showInGraph: ({ root }, commit) =>
         void did.push(`graph ${root} ${commit[0]}`),
     });
@@ -117,6 +120,7 @@ describe('a link', () => {
     };
     return {
       blame,
+      did,
       document,
       run,
       traces: pulls.traces,
@@ -154,6 +158,31 @@ describe('a link', () => {
       url: 'https://x/a',
     });
   });
+
+  it.each([
+    ['says so for the line of the cursor', [HEAD], undefined, 3],
+    ['says nothing of another commit', [OLD], undefined, 0],
+    ['says so for a line that no card told of', [HEAD], { line: 0 }, 3],
+    ['says nothing for a card, which has', [HEAD], OF_CARD, 0],
+  ])(
+    'to a pull request %s where a shallow clone ends at its commit, and acts',
+    async (_name, cut, link, times) => {
+      const { blame, did } = await setup(true, cut);
+      const told = vi.spyOn(vscode.window, 'showInformationMessage');
+      const args = link && { uri: URI, ...link };
+      did.length = 0;
+      await blame.openPullRequest(args);
+      await blame.copyPullRequestLink(args);
+      expect(blame.findPullRequest(args)?.url).toBe('https://x/a');
+      expect(did).toEqual(['page https://x/a', 'copy https://x/a']);
+      expect(told.mock.calls).toEqual(
+        Array(times).fill([
+          'This clone ends at the commit of this line, so the line can be older than this pull request.',
+        ]),
+      );
+      blame.dispose();
+    },
+  );
 
   it('acts on its commit and only tells the user once the line has another', async () => {
     const { blame, run } = await setup();

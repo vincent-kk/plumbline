@@ -400,6 +400,9 @@ committed yet`. The name of the product, `Plumbline`, stands there only while th
 - `Open PR` opens the page in the browser. For an open pull request it also asks GitHub again,
   because the state of an open one is never stored (card `prt-9`). `Copy PR Link` puts the
   address on the clipboard. Both say so when no link is known for the line, and while its blame is not there they say that instead: the link may well be known then.
+  They and `Review Pull Request…` also say when a shallow clone ends at its commit, since the line can be older
+  than that pull request. They act all the same, for the commit is the right one of newer lines. A link that names the commit does not
+  say it, since the card it stands in has.
 - `Open Commit` also takes `{ uri, commit }`, a full id beside an open document whose worktree
   has it, for the file history and the hover's link to a reverted commit.
 - An edited document (card `bl-11`) moves its table along every change event at once:
@@ -566,6 +569,7 @@ Each group is bound by one test file through its `filid:contract` marker.
   another. A line that is not committed, or without a repository on GitHub, is told of. A malformed link and one to a closed
   document never fall back to the cursor line, unlike a call without a link.
 - The file at a commit is opened under its name and the short id, since VS Code names the tab of the present file alike.
+- The three commands on the pull request of a line say when a shallow clone ends at its commit, and act; those of a card act without a word.
 
 ### AC-blame-view-oldest-commit — a line that nothing is before
 

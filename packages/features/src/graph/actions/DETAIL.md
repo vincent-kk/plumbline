@@ -125,8 +125,9 @@ The cards `gv-6` to `gv-8` and `gv-11` to `gv-14`.
 - In a shallow clone git takes the commit at the end for the first of all, whose change is every file: a revert of it would delete files
   that it never touched. So nothing picks, takes back or takes out that commit, and nothing makes commits again that the other side, or a
   remote, can have behind the end (`history-cut`). git does all of that without a word.
-  - A merge and a pull that joins are done all the same. There only the counts can be wrong, which the facts say (`isInDoubt`), and git
-    itself refuses to join histories that have nothing in common here. To refuse more would stop the usual pull of a shallow clone whose
+  - A merge and a pull that joins are done all the same. The facts say that the counts can be wrong (`isInDoubt`). git refuses to
+    join histories that have nothing in common here. Where it sees only an older common commit than the real one it joins on that, as in a
+    terminal, and can bring back what was taken back since, so whoever asks the user says that too. To refuse more would stop the usual pull of a shallow clone whose
     remote merged an older branch.
 - `undo-rewrite` knows the last rewrite of a repository while the window is open. Whoever asks for it
   without a question to the user names the commit that this rewrite made, so that no later one goes back.

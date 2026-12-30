@@ -169,9 +169,20 @@ export function createFactReader(
         refuse('history-cut', { commit });
       }
     },
-    requireRange: async (base, head) => {
+    requireRange: async (base, head, onto = base) => {
       if (await isInDoubt(base, head)) {
         refuse('history-cut');
+      }
+      if (onto === base) {
+        return;
+      }
+      const args = [GIT_SUBCOMMAND.revList, head, '--not', base, onto];
+      const rows = await readRows(runner, wt, args, signal);
+      const asked = { commits: rows.map(([id = '']) => id), base: [onto] };
+      const behind = valueOf(await listBehindEnd(runner, wt, asked, signal));
+      const [commit] = behind;
+      if (commit !== undefined) {
+        refuse('history-cut', { commit });
       }
     },
   };

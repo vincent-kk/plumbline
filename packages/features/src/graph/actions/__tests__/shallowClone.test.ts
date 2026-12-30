@@ -67,6 +67,55 @@ describe('in a shallow clone', () => {
     });
   });
 
+  it('a pull makes nothing again that the remote took and gave back, although git knows where the branch left it', async () => {
+    repository.write('a.txt', '1');
+    repository.commit('One');
+    const clone = cloned(1);
+    clone.write('mine.txt', '1');
+    const mine = clone.commit('Mine');
+    repository.run(['fetch', '-q', clone.root, 'main']);
+    repository.run(['merge', '-q', '--ff-only', 'FETCH_HEAD']);
+    repository.tick();
+    repository.run(['revert', '--no-edit', 'HEAD']);
+    repository.write('a.txt', '2');
+    repository.commit('Two');
+    clone.run(['fetch', '-q', '--depth=1', 'origin']);
+    clone.run(['config', 'pull.rebase', 'true']);
+    expect(await actionsFixture(clone).run('pull', {})).toMatchObject({
+      ...{ kind: 'refused', reason: 'history-cut' },
+    });
+    expect(clone.head()).toBe(mine);
+    clone.run(['fetch', '-q', '--unshallow', 'origin']);
+    const { run } = actionsFixture(clone);
+    expect(await run('pull', {})).toMatchObject({ kind: 'done' });
+    expect(clone.head()).toBe(repository.head());
+  });
+
+  it('counts are told as doubtful when only one side can be wrong, whichever it is', async () => {
+    const commit = (at: TestRepository, file: string, text: string) => {
+      at.write(file, text);
+      return at.commit(text);
+    };
+    commit(repository, 'a.txt', '1');
+    repository.run(['branch', 'old']);
+    commit(repository, 'a.txt', '2');
+    const clone = cloned(1);
+    repository.run(['checkout', '-q', 'old']);
+    commit(repository, 'old.txt', 'old');
+    repository.run(['checkout', '-q', 'main']);
+    repository.tick();
+    repository.run(['merge', '-q', '--no-ff', '--no-edit', 'old']);
+    commit(clone, 'mine.txt', 'mine');
+    clone.run(['fetch', '-q', 'origin']);
+    clone.run(['branch', 'mine']);
+    const told = async (ref: string) =>
+      (await actionsFixture(clone).preview('merge', { ref })).facts;
+    const doubtful = { isInDoubt: true };
+    expect(await told('refs/remotes/origin/main')).toMatchObject(doubtful);
+    clone.run(['reset', '-q', '--hard', 'origin/main']);
+    expect(await told('refs/heads/mine')).toMatchObject(doubtful);
+  });
+
   describe('with a branch that was merged before the end', () => {
     let made: TwiceMerged;
     let clone: TestRepository;

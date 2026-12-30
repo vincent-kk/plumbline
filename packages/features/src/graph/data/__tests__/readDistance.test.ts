@@ -43,6 +43,23 @@ describe('how far a branch is from the one it follows', () => {
     expect(await read()).toEqual({ ahead: 0, behind: 1 });
   });
 
+  it('is not told when only one side can be wrong, whichever it is', async () => {
+    // An older branch is merged there, whose commits this one can have behind the end.
+    repository.run(['checkout', '-q', '-b', 'old', 'main~2']);
+    repository.write('old.txt', '1');
+    repository.commit('Old');
+    repository.run(['checkout', '-q', 'main']);
+    repository.tick();
+    repository.run(['merge', '-q', '--no-ff', '--no-edit', 'old']);
+    commit(clone, 'Mine');
+    clone.run(['fetch', '-q', 'origin']);
+    expect(await read()).toBeUndefined();
+    const mine = clone.head();
+    clone.run(['checkout', '-q', '--detach', 'origin/main']);
+    clone.run(['update-ref', UPSTREAM, mine]);
+    expect(await read()).toBeUndefined();
+  });
+
   it('is not told when there is nothing to count to', async () => {
     clone.run(['update-ref', '-d', UPSTREAM]);
     expect(await read()).toBeUndefined();

@@ -41,6 +41,8 @@ export interface Given<N extends OperationName> {
 
 /** Said of counts that the end of a shallow clone can make wrong. */
 const COUNTS_IN_DOUBT = 'This clone is shallow, so the numbers can be wrong';
+/** The same where git joins two sides: it goes by what both have in common, and sees only an older commit of that. */
+const JOIN_IN_DOUBT = `${COUNTS_IN_DOUBT}, and what was taken back before can come again`;
 
 /** What a reset does with the changes since its commit. */
 const RESET_WAYS = [
@@ -210,7 +212,7 @@ export const CONFIRMATIONS: {
         behind > 0
           ? `${there} has ${counted(behind, 'commit')} that ${headName(head)} lacks${own}`
           : 'What is new there is known after the fetch',
-        isInDoubt && COUNTS_IN_DOUBT,
+        isInDoubt && (ahead > 0 ? JOIN_IN_DOUBT : COUNTS_IN_DOUBT),
         ...changes,
       ),
       options,
@@ -234,7 +236,7 @@ export const CONFIRMATIONS: {
     changes: oneLine(
       `${named(input.ref)} has ${counted(facts.behind, 'commit')} that ${headName(facts.head)} lacks`,
       facts.ahead === 0 && `${headName(facts.head)} has none of its own`,
-      facts.isInDoubt && COUNTS_IN_DOUBT,
+      facts.isInDoubt && (facts.ahead > 0 ? JOIN_IN_DOUBT : COUNTS_IN_DOUBT),
     ),
     options:
       facts.ahead === 0

@@ -239,9 +239,12 @@ describe('what the item of the status bar says', () => {
     pulls.changed(WORKTREE);
     await vi.advanceTimersByTimeAsync(200);
     expect(texts.at(-1)).toBe('$(git-commit) Ann 0, 3 days ago');
+    // Others who follow the cursor are told of it too.
+    expect(blame.cursor()?.standing).toMatchObject({ isCloneEnd: true });
     move(10);
     await vi.advanceTimersByTimeAsync(200);
     expect(texts.at(-1)).toBe('$(git-commit) Ann 5, 3 days ago · #12');
+    expect(blame.cursor()?.standing).toMatchObject({ isCloneEnd: false });
     blame.dispose();
   });
 

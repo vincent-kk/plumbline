@@ -78,8 +78,11 @@ export interface FactReader {
   canBeAncestor(commit: Sha, of: Sha): Promise<boolean>;
   /** Refuses where a shallow clone ends at a commit: git takes it for the first one, whose change is every file. */
   requireParent(commit: Sha): Promise<void>;
-  /** Refuses when a shallow clone hides which commits `head` has and `base` has not, before they are made again. */
-  requireRange(base: Sha, head: Sha): Promise<void>;
+  /**
+   * Refuses when a shallow clone hides which commits `head` has and `base` has not, before they are made again.
+   * @param onto - What they are made again on, when it is not `base`: it can have some of them already too.
+   */
+  requireRange(base: Sha, head: Sha, onto?: Sha): Promise<void>;
 }
 
 /** Runs the calls of one operation, one after the other. */

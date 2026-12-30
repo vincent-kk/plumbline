@@ -146,7 +146,7 @@ export function createStepRunner({
       throw new HandedOver(typed);
     },
     distance: (ours, theirs) => now().distance(ours, theirs),
-    requireRange: (base, head) => now().requireRange(base, head),
+    requireRange: (base, head, onto) => now().requireRange(base, head, onto),
     refs: () => now().refs(),
     addressOf: (remote) => now().addressOf(remote),
     wasFetched: async ({ remote, remoteRef }) =>

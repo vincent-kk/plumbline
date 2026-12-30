@@ -43,7 +43,7 @@ describe('the base in a cut history', () => {
     made.pull.wt.root = server.sibling('shallow');
     expect((await made.open([facts])).opened).toMatchObject({
       ok: false,
-      error: { kind: 'base-not-found' },
+      error: { kind: 'base-not-found', isShallow: true },
     });
   });
 
@@ -56,7 +56,7 @@ describe('the base in a cut history', () => {
     expect(server.adopt('shallow').head()).toBe(main);
     expect((await made.open([made.facts()])).opened).toMatchObject({
       ok: false,
-      error: { kind: 'base-not-found' },
+      error: { kind: 'base-not-found', isShallow: true },
     });
   });
 
@@ -95,7 +95,7 @@ describe('the base in a cut history', () => {
     fs.writeFileSync(path.join(clone.root, '.git/shallow'), `${cut}\n`);
     expect((await made.open([facts])).opened).toMatchObject({
       ok: false,
-      error: { kind: 'base-not-found' },
+      error: { kind: 'base-not-found', isShallow: true },
     });
   });
 

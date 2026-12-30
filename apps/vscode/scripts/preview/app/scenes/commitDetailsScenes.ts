@@ -102,6 +102,12 @@ export const COMMIT_DETAILS_SCENES: readonly Scene[] = [
     'Measure walls from the bottom up',
   ),
   commitDetails(
+    'the end of a shallow clone, whose line can be older',
+    'lean',
+    'This clone ends at this commit, so the line can be older',
+    { cloneEnd: 'lean' },
+  ),
+  commitDetails(
     'nothing moves when the font of the icons comes',
     'explained',
     '',

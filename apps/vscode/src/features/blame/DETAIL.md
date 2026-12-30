@@ -105,7 +105,8 @@ decision wherever it is used.
   there. `readCutCommits` alone tells such a commit: `git blame` marks the first commit of a whole repository alike. It is read with
   every blame and kept with the table (`DocumentRecord.cut`), and everything that shows the table or acts on a line of it asks that one:
   when the clone is deepened, the table of before is shown until the new blame ends, and an end that was read by itself would already
-  be gone. The line end and the column of commits say what `git blame` says, without a pull request but for a number in a title.
+  be gone. The line end, the column of commits and the colors of the heatmap say what `git blame` says, without a pull request but for a
+  number in a title: in a shallow clone most lines are of the commit at its end, and a mark at each would hide the few that are not.
 - A closed card leaves the empty lines of a message out, since it has room for two lines. An open one keeps the paragraphs
   apart, or a long message is one block that nobody reads.
 - An open hover cannot be changed, so `Show all` and the button of the other pull requests hide it and

@@ -49,6 +49,9 @@ read (card `len-16`).
   `createPressHold` of `tools/page-kit` does for the other pages, since it is a text in the page and can import nothing; the reasons stand there.
 - The icons come from the font of VS Code's icons and that of our own, the only files the page loads. A character of the
   font is written for each icon that is used, since the style sheet of the font holds all of them.
+- The commit of the cursor's line is told with the row of the hover that the line can be older where a shallow clone ends, and then no number
+  stands beside the author: git gives every older line to that commit. A commit that was opened from a list is told without it, since it is
+  about no line.
 - The files of a commit are counted by kind. Above `SIDE_BAR.filesMax` only their number is told, because
   git gives the first ones. At the end of a shallow clone they are not counted: every file would
   look added. What cannot be read is left out, and without the names of the commit the view says so.
@@ -137,7 +140,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-commit-details-model — what Commit Details tells
 
 - The author, the message, the counts and the pull requests of a commit in every grade and
-  circumstance; tools that could do nothing are missing; limits and a shallow clone.
+  circumstance; tools that could do nothing are missing; limits and a shallow clone, at whose end the line can be older.
 
 ### AC-commit-details-page — how Commit Details is drawn
 

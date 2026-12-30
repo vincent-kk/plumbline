@@ -51,7 +51,8 @@ A declaration says above itself when it changed last and who wrote it, without a
   because the hover and the side bar tell it. It opens the page of the pull request, asks GitHub again
   while the page is not known, and is no button where asking could change nothing. VS Code draws a separator
   beside a lens without a title too, so this lens is not given at all without a number, nor for the commit at which a shallow clone ends:
-  git names that one for every older line, and a lens has no room to say so. The blame tells such a commit with its table. It is not looked up for a lens either. What is given is
+  git names that one for every older line, and a lens has no room to say so. The time and the number of authors stay, as at the line end:
+  they are what `git blame` says, and the hover of a line says that it can be older. The blame tells such a commit with its table. It is not looked up for a lens either. What is given is
   decided from the names an earlier lens of the document read, and it joins `CODE_LENS_POLICY.redrawMs` after the time. Only the latest commits of lenses VS Code resolved
   are looked up, while the line of their lens is visible: VS Code does not tell when a lens
   leaves the screen, and else every reference change would ask about all it ever drew. The lenses are drawn again `CODE_LENS_POLICY.redrawMs` (100 ms, not measured) after the

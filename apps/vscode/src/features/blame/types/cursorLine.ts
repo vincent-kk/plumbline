@@ -11,6 +11,8 @@ export type LineStanding =
       readonly commit: Sha;
       /** Whether blame passed over an ignored revision on the way to it. */
       readonly isIgnored: boolean;
+      /** Whether a shallow clone ends at the commit, so that the line can be older. */
+      readonly isCloneEnd: boolean;
     }
   | { readonly kind: 'uncommitted' }
   /** The blame of the line has not arrived. */

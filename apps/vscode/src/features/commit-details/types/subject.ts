@@ -10,6 +10,8 @@ export interface CommitSubject {
   readonly commit: Sha;
   /** Whether blame passed over an ignored revision on the way to it. */
   readonly isIgnored?: boolean;
+  /** Whether a shallow clone ends at it, so that the line it is shown for can be older. */
+  readonly isCloneEnd?: boolean;
   /** The line that it is about, where the commit has it. */
   readonly place?: ChangePlace | undefined;
 }

@@ -25,7 +25,7 @@ describe('the commit that is shown', () => {
 
   it('has the line of the cursor where the commit has it', () => {
     const file = { worktree: WORKTREE, path: Buffer.from('now.ts') };
-    const standing = { ...A, isIgnored: false };
+    const standing = { ...A, isIgnored: false, isCloneEnd: true };
     const cursor = { uri: 'file:///repo/now.ts', line: 1, file, standing };
     const path = Buffer.from('old/ü.ts');
     const origin = { commit: A.commit, path, line: 9 };

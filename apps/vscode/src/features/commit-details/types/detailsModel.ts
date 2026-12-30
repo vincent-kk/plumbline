@@ -51,7 +51,7 @@ export interface ShownCommit {
     | { readonly total: number }
     | { readonly note: Note };
   readonly pulls: readonly ShownPull[];
-  /** That there is no pull request, or another number that the history names. */
+  /** That there is no pull request, another number that the history names, or that the line can be older. */
   readonly notes: readonly Note[];
   readonly circumstance?: Note & {
     readonly detail?: string;

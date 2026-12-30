@@ -10,6 +10,7 @@ import {
   pullNotes,
   shownPulls,
 } from '#vscode/tools/pull-words';
+import { COMMIT_TEXT } from '#vscode/tools/commit-facts';
 import { commandLink } from '../markup/commandLink';
 import { escapeText } from '../markup/gates/escapeText';
 import { markup } from '../markup/gates/markup';
@@ -58,10 +59,9 @@ export function pullLines(
       markup`${icon(id, letters)}${space(GAP)}${escapeText(text)}`,
     );
   const below = [
-    ...[
-      ...pullNotes(trace),
-      ...(isCloneEnd ? [PRESENTATION.cloneEnd] : []),
-    ].map(({ icon: id, text }) => quiet(id, text)),
+    ...[...pullNotes(trace), ...(isCloneEnd ? [COMMIT_TEXT.cloneEnd] : [])].map(
+      ({ icon: id, text }) => quiet(id, text),
+    ),
     circumstanceLine(hover, frame),
   ].filter((row) => row !== '');
   const mayLookUp = trace !== undefined && canLookUp(trace);

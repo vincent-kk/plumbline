@@ -6,9 +6,7 @@ import {
   type Sha,
   type Worktree,
 } from '@plumbline/tools/git';
-
-/** Makes `rev-parse` print whether the clone is shallow. */
-const IS_SHALLOW = '--is-shallow-repository';
+import { isShallow } from './isShallow';
 
 /** Lists only commits without parents, as a shallow clone shows the ones at its cut. */
 const NO_PARENTS = '--max-parents=0';
@@ -24,14 +22,9 @@ export async function isCut(
   common: readonly Sha[],
   signal?: AbortSignal,
 ): Promise<Result<boolean, GitError>> {
-  const options = { background: true, signal };
-  const shallow = await runner.run(
-    wt,
-    [GIT_SUBCOMMAND.revParse, IS_SHALLOW],
-    options,
-  );
-  if (!shallow.ok || Buffer.from(shallow.value).toString().trim() !== 'true') {
-    return shallow.ok ? { ok: true, value: false } : shallow;
+  const shallow = await isShallow(runner, wt, signal);
+  if (!shallow.ok || !shallow.value) {
+    return shallow;
   }
   const ends = await runner.run(
     wt,
@@ -41,7 +34,7 @@ export async function isCut(
       ...tips,
       ...common.map((id) => `^${id}`),
     ],
-    options,
+    { background: true, signal },
   );
   return ends.ok ? { ok: true, value: ends.value.length > 0 } : ends;
 }

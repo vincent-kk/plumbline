@@ -25,7 +25,11 @@ function standingOf(target: ActionTarget): LineStanding {
   const { worktree } = record.file;
   return isUncommitted(commit)
     ? { kind: 'uncommitted' }
-    : { kind: 'commit', worktree, commit, isIgnored: ignored === true };
+    : {
+        ...{ kind: 'commit', worktree, commit },
+        isIgnored: ignored === true,
+        isCloneEnd: record.cut?.has(commit) === true,
+      };
 }
 
 /**

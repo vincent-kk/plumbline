@@ -5,6 +5,7 @@ import type { AskedPull, PullDiffFailure } from '../../types/pullDiff';
 import { bringCommits } from '../fetch/bringCommits';
 import { gitFailure } from '../gitFailure';
 import { findMergedBase } from './findMergedBase';
+import { isShallow } from './isShallow';
 import { mergeBase } from './mergeBase';
 
 /**
@@ -38,7 +39,15 @@ export async function findBase(
   if (!found.ok) {
     return { ok: false, error: gitFailure(found.error) };
   }
-  return found.value === undefined || found.value.commit === head
-    ? { ok: false, error: { kind: 'base-not-found' } }
-    : { ok: true, value: found.value };
+  if (found.value !== undefined && found.value.commit !== head) {
+    return { ok: true, value: found.value };
+  }
+  const shallow = await isShallow(runner, pull.wt, signal);
+  return {
+    ok: false,
+    error: {
+      kind: 'base-not-found',
+      ...(shallow.ok && shallow.value && { isShallow: true }),
+    },
+  };
 }

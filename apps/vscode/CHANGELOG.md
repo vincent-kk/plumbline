@@ -1,5 +1,39 @@
 # plumbline
 
+## 1.0.3
+
+### Patch Changes
+
+- In a shallow clone, the hover of a line says when the clone ends at its commit, so that the line can be older than what is shown. git gives
+  every older line to that commit, and its author, its time and its pull request stood there as if they were those of the line. The status bar
+  and the code lenses no longer name a pull request for such a line, and `Open PR` and `Copy PR Link` say it when you call them for
+  the line of the cursor. `git fetch --unshallow` gets the rest of the history.
+- In the branch graph of a shallow clone, `Revert…` and `Cherry-Pick…` no longer run for the commit at which the clone ends. git takes that
+  commit for the first one, so a revert deleted every file it had, and not only what the commit had changed. `Drop Commit…`, a rebase and a
+  pull that rebases stop as well where they would make commits again that the other side can have already. Each says that
+  `git fetch --unshallow` brings the rest of the history.
+
+  The numbers beside the branch are left out while the end of the clone can make them wrong, and counted again when you fetch the rest. The
+  questions before a merge, a pull and a push say when their numbers can be wrong, and the one before a branch is deleted when nothing tells
+  whether it is merged. `Show in Graph` tells a commit that lies before the end from one that is on no branch.
+
+- A commit that no remote on GitHub has, as in a repository without a remote, is told as that: `No GitHub remote has this commit`. It was called
+  a host that is not known, with the advice to set `plumbline.github.enterpriseHosts`, which does not help there. A remote on another server is
+  told as before, with its name and that setting.
+- In a shallow clone a commit no longer gets the number of a pull request that was merged after it. It got one when a later branch was built on
+  the commit and the history between both was missing. Such a number was also kept for the other clones of the repository, so numbers that
+  were found without GitHub are looked for once more.
+
+  A commit that was pushed before the clone ends is looked up on GitHub. It was said to be on no remote branch. When you fetch the rest of the
+  history, the answers follow at once; before, they stayed until the next push or fetch moved a branch.
+
+- A file as a commit left it, such as one side of a comparison, is blamed again when you fetch more history into a shallow clone. Until you
+  opened it again, it named the commit at which the clone had ended for every older line, and `Compare with Previous Change` compared such a
+  line with an empty file.
+- `Commit Details` says when a shallow clone ends at the commit of the line you are in, so that the line can be older, and names no pull request
+  beside the author then. In Plumbline Review, `Base not found` says that the clone may end before the base and what brings the rest, and
+  `Open File` says when a shallow clone hides whether the commits are checked out. It said that they are not.
+
 ## 1.0.2
 
 ### Patch Changes

@@ -1,7 +1,8 @@
-import type { Distance, GraphChanges } from '#features/graph/data';
+import type { GraphChanges } from '#features/graph/data';
 import type { Sha } from '@plumbline/tools/git';
 import type {
   CommonFacts,
+  CountedFacts,
   PullSettings,
   RemoteBranchFacts,
   RewrittenFacts,
@@ -142,6 +143,8 @@ export interface Operations {
     Commit & {
       /** Whether the branch it follows, or else `HEAD`, has all its commits, as git asks. */
       readonly isMerged: boolean;
+      /** Set when it is not, as far as git can tell in a shallow clone that ends before that. */
+      readonly mayBeMerged?: true;
       readonly upstream?: RemoteBranchFacts & StayingFacts;
     },
     {
@@ -171,7 +174,7 @@ export interface Operations {
       readonly remote?: string;
     },
     Commit &
-      Distance & {
+      CountedFacts & {
         /** Without a commit when it is new there or was never fetched. */
         readonly to: Pick<RemoteBranchFacts, 'name' | 'remote'> &
           Partial<Pick<RemoteBranchFacts, 'commit' | 'ref'>>;
@@ -204,7 +207,7 @@ export interface Operations {
   >;
   pull: Operation<
     None,
-    Distance & {
+    CountedFacts & {
       readonly from: RemoteBranchFacts;
       /** The address it comes from, without user information, for the title of a merge. */
       readonly address: string;
@@ -231,14 +234,14 @@ export interface Operations {
       /** The whole name of a branch or a tag. */
       readonly ref: string;
     },
-    Commit & Distance,
+    Commit & CountedFacts,
     { readonly alwaysMakesCommit?: boolean },
     Moved
   >;
   rebase: Operation<
     { readonly ref: string },
     Commit &
-      Distance &
+      CountedFacts &
       RewrittenFacts & {
         /** The merges among the moved commits; git leaves them out unless a setting keeps them. */
         readonly merges: number;

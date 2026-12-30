@@ -92,6 +92,7 @@ export const pullBranch: OperationSpec<'pull'> = {
     if (way.kind === 'rebase') {
       const { keepsMerges } = way;
       const after = forkPoint ?? commit;
+      await steps.requireRange(after, before);
       const call = {
         form: 'rebase',
         onto: commit,

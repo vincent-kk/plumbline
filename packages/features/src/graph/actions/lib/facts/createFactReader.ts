@@ -11,10 +11,17 @@ import {
   GIT_SUBCOMMAND,
   isNo,
   type GitRunner,
+  type Sha,
 } from '@plumbline/tools/git';
 import { listRemotes } from '@plumbline/tools/github';
-import type { RepoWorktree } from '@plumbline/tools/repo';
+import {
+  isRangeInDoubt,
+  listBehindEnd,
+  readCutCommits,
+  type RepoWorktree,
+} from '@plumbline/tools/repo';
 import type { FactReader } from '../../types/operationSpec';
+import { refuse } from '../engine/refuse';
 import { readRawCommits } from '../rewrite/readRawCommits';
 import { readChain } from './readChain';
 import { readConflicted } from './readConflicted';
@@ -50,6 +57,8 @@ export function createFactReader(
     valueOf(await readGraphRefs(runner, wt, signal)),
   );
   const setting = (key: string) => readSetting(runner, wt, key, signal);
+  const isInDoubt = async (base: Sha, head: Sha) =>
+    valueOf(await isRangeInDoubt(runner, wt, { base, head }, signal));
   return {
     commonDir: wt.commonDir,
     refs,
@@ -143,7 +152,27 @@ export function createFactReader(
       const sides = `${ours}...${theirs}`;
       const args = [GIT_SUBCOMMAND.revList, ...COUNT_SIDES, sides];
       const [[ahead, behind] = []] = await readRows(runner, wt, args, signal);
-      return { ahead: Number(ahead), behind: Number(behind) };
+      const isDoubtful =
+        (await isInDoubt(theirs, ours)) || (await isInDoubt(ours, theirs));
+      return {
+        ...{ ahead: Number(ahead), behind: Number(behind) },
+        ...(isDoubtful && { isInDoubt: true }),
+      };
+    },
+    canBeAncestor: async (commit, of) => {
+      const asked = { commits: [commit], base: [of] };
+      const behind = await listBehindEnd(runner, wt, asked, signal);
+      return valueOf(behind).length > 0;
+    },
+    requireParent: async (commit) => {
+      if ((await readCutCommits(wt)).has(commit)) {
+        refuse('history-cut', { commit });
+      }
+    },
+    requireRange: async (base, head) => {
+      if (await isInDoubt(base, head)) {
+        refuse('history-cut');
+      }
     },
   };
 }

@@ -48,7 +48,7 @@ interface Sought {
 
 /** Why a commit that no branch shows is not in the graph. */
 const ENDS: Readonly<Record<Exclude<CommitPlace, 'on-branch'>, SeekEnd>> = {
-  ...{ apart: 'apart', missing: 'missing' },
+  ...{ apart: 'apart', 'cut-off': 'cut-off', missing: 'missing' },
 };
 
 /**

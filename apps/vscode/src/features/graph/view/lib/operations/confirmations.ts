@@ -39,6 +39,9 @@ export interface Given<N extends OperationName> {
   readonly asked: AskedInputs[N];
 }
 
+/** Said of counts that the end of a shallow clone can make wrong. */
+const COUNTS_IN_DOUBT = 'This clone is shallow, so the numbers can be wrong';
+
 /** What a reset does with the changes since its commit. */
 const RESET_WAYS = [
   ['soft', 'Keep all, staged'],
@@ -91,7 +94,7 @@ export const CONFIRMATIONS: {
     action: 'Rename',
   }),
   'delete-branch': ({ nameOf, facts, input }) => {
-    const { commit, isMerged, upstream } = facts;
+    const { commit, isMerged, mayBeMerged, upstream } = facts;
     // Another name, or the default branch, may be the work of others: a branch follows the one it was made from.
     const along = upstream?.stays === undefined ? upstream : undefined;
     const there = along?.commit;
@@ -105,7 +108,10 @@ export const CONFIRMATIONS: {
     return {
       title: `Delete ${named(input.branch)}?`,
       changes: oneLine(
-        !isMerged && 'It is not merged',
+        !isMerged &&
+          (mayBeMerged
+            ? 'This clone is shallow, so nothing here tells whether it is merged'
+            : 'It is not merged'),
         upstream?.stays !== undefined &&
           `${remoteName(upstream)} stays: ${STAYS[upstream.stays]}`,
         isOther && `${remoteName(along)} is at ${at}, not at ${nameOf(commit)}`,
@@ -144,7 +150,7 @@ export const CONFIRMATIONS: {
     action: 'Remove Here',
   }),
   'push-branch': ({ facts, input, isGoneThere }) => {
-    const { ahead, behind, followsIt, to } = facts;
+    const { ahead, behind, followsIt, isInDoubt, to } = facts;
     const isForced = behind > 0 && !isGoneThere;
     const sent = isGoneThere
       ? 'The remote has the branch no more. This makes it there again'
@@ -159,6 +165,7 @@ export const CONFIRMATIONS: {
           : sent,
         isForced &&
           `The remote has ${counted(behind, 'commit')} that this branch lacks`,
+        isInDoubt && COUNTS_IN_DOUBT,
       ),
       options: [
         ...(followsIt
@@ -193,7 +200,7 @@ export const CONFIRMATIONS: {
     action: 'Fetch',
   }),
   pull: ({ facts }) => {
-    const { ahead, behind, from, head } = facts;
+    const { ahead, behind, from, head, isInDoubt } = facts;
     const { changes, options } = pullWays(facts);
     const there = named(`${from.remote}/${from.name}`);
     const own = ahead > 0 ? `, and it has ${ahead} of its own` : '';
@@ -203,6 +210,7 @@ export const CONFIRMATIONS: {
         behind > 0
           ? `${there} has ${counted(behind, 'commit')} that ${headName(head)} lacks${own}`
           : 'What is new there is known after the fetch',
+        isInDoubt && COUNTS_IN_DOUBT,
         ...changes,
       ),
       options,
@@ -226,6 +234,7 @@ export const CONFIRMATIONS: {
     changes: oneLine(
       `${named(input.ref)} has ${counted(facts.behind, 'commit')} that ${headName(facts.head)} lacks`,
       facts.ahead === 0 && `${headName(facts.head)} has none of its own`,
+      facts.isInDoubt && COUNTS_IN_DOUBT,
     ),
     options:
       facts.ahead === 0

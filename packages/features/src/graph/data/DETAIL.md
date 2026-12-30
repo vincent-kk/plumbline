@@ -103,8 +103,13 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-graph-data-where — why a graph may lack a commit
 
 - It is on a branch when a branch here or of a remote, a tag or `HEAD` leads to it, and not when only a stash or a tool's
-  reference does; it is missing beyond the cut of a shallow clone; and nothing is said when git fails. Dates that are wrong
+  reference does; it is missing beyond the cut of a shallow clone, and cut off when a
+  branch can have it behind that; and nothing is said when git fails. Dates that are wrong
   change nothing, and only a commit that seems to be on no branch costs another walk.
+
+### AC-graph-data-distance — how far a branch is from the one it follows
+
+- Counted also in a shallow clone, and not told while the end of the clone can make a count wrong, nor without something to count to.
 
 ### AC-graph-data-unreadable — references that cannot be read
 

@@ -115,6 +115,13 @@ describe('the question before an operation', () => {
   });
 
   it('deletes by force only what is not merged, and says so without a box to tick', () => {
+    const hidden = { isMerged: false, mayBeMerged: true } as const;
+    expect(question('delete-branch', hidden)).toMatchObject({
+      changes: [
+        'This clone is shallow, so nothing here tells whether it is merged',
+      ],
+      ...{ chooses: { force: true }, isHard: true },
+    });
     const lost = question('delete-branch', { isMerged: false });
     expect(lost).toMatchObject({
       ...{ changes: ['It is not merged'], options: [], isHard: true },

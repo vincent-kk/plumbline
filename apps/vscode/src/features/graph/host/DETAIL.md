@@ -112,6 +112,8 @@
 - However a fetch, a pull or a push ends, the page is told afterwards how the branch stands: whoever pressed looks at the dots
   for it. A run that did something is heard of by the watch. One that was refused before its first step is not, nor is a
   preview that was refused, so the references are read once more for these.
+- No distance is told either while the end of a shallow clone can make it wrong, since git counts what it cannot see as missing. It is counted
+  again when the clone is deepened, which moves no reference.
 - What a pull or a fetch found out of a branch that its remote has no more is remembered for the repository while the window
   is open, by its whole name and the commit where that leads. As long as the present branch follows it, no distance is told but
   its name (`goneUpstream`), since the commits that count as new cannot be pulled. It is forgotten once the name leads
@@ -200,7 +202,7 @@ Each group is bound by one test file through its `filid:contract` marker.
   change of the watch, and not for one that is none. The names come before the rows and wait for nothing.
   Of quick choices only the last is read to its end. A page made anew gets everything without a call of
   git, a failed read is told and done again when the user comes back, and nothing is left when it is over. A repository that is back after its git folder was
-  gone is followed again. A git that is missing or too old is asked for nothing and told as that.
+  gone is followed again. A git that is missing or too old is asked for nothing and told as that. The distance is counted again when a shallow clone is deepened.
 
 ### AC-graph-host-branches — all branches to choose from
 

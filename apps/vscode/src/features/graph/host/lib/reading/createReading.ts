@@ -182,7 +182,10 @@ export function createReading(
       due = undefined;
     }
     const all = change === 'all' ? undefined : change;
-    isBesideDue ||= all === undefined || all.refs || all.head;
+    // Where a shallow clone ends decides what the counts are, too.
+    isBesideDue ||=
+      all === undefined ||
+      [all.refs, all.head, all.shallow, all.grafts].some(Boolean);
     rows.onForm(request.firstParentOnly);
     const [end, isIndexed] = await Promise.all([
       git.ok ? reader.read(request, all) : git,

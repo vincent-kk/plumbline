@@ -103,6 +103,7 @@ export const FACT_CASES: { readonly [N in OperationName]: FactCase<N> } = {
     facts: { head: MAIN, commit: A, isMerged: false },
     others: {
       ...{ ...REFS, commit: isGiven, isMerged: true },
+      mayBeMerged: { silent: 'it is not told of a merged one' },
       upstream: kept('o', 'side', B),
     },
   },
@@ -138,7 +139,7 @@ export const FACT_CASES: { readonly [N in OperationName]: FactCase<N> } = {
     },
     others: {
       ...{ ...REFS, commit: isPicked },
-      ...{ ahead: 2, behind: 1, followsIt: false },
+      ...{ ahead: 2, behind: 1, followsIt: false, isInDoubt: true },
       isGitsPlace: { silent: 'the title names the place' },
       to: { remote: 'o', name: 'side' },
     },
@@ -157,7 +158,7 @@ export const FACT_CASES: { readonly [N in OperationName]: FactCase<N> } = {
       needsWay: true,
     },
     others: {
-      ...{ ...JOINS, ahead: 2, behind: 2 },
+      ...{ ...JOINS, ahead: 2, behind: 2, isInDoubt: true },
       address: { silent: 'the remote is named' },
       from: kept('p', 'main', A),
       settings: { fastForward: 'only' },
@@ -177,7 +178,10 @@ export const FACT_CASES: { readonly [N in OperationName]: FactCase<N> } = {
   merge: {
     ...{ asked: REF, input: REF },
     facts: { head: MAIN, commit: A, ahead: 1, behind: 1 },
-    others: { ...JOINS, commit: isPicked, ahead: 0, behind: 2 },
+    others: {
+      ...{ ...JOINS, commit: isPicked, ahead: 0, behind: 2 },
+      isInDoubt: true,
+    },
   },
   rebase: {
     ...{ asked: REF, input: REF },
@@ -188,6 +192,7 @@ export const FACT_CASES: { readonly [N in OperationName]: FactCase<N> } = {
     others: {
       ...{ ...JOINS, ...REMADE_OTHERS, commit: isPicked, ahead: 2, merges: 1 },
       behind: { silent: 'the graph shows them' },
+      isInDoubt: { silent: 'its own commits are known, or it is refused' },
     },
   },
   reset: {

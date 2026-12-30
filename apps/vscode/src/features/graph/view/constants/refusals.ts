@@ -38,7 +38,7 @@ export const REFUSALS: Readonly<Record<Refusal['reason'], string>> = {
   'merge-in-range':
     'There is a merge commit among them. Only commits after it can be changed here',
   'history-cut':
-    'The history of this clone ends among them. git fetch --unshallow in a terminal brings the rest',
+    'The history of this clone ends there. git fetch --unshallow in a terminal brings the rest',
   'plan-not-whole': 'The new order lacks a commit',
   'would-conflict':
     'The commits would conflict, so nothing was changed. Choose others, or another order',

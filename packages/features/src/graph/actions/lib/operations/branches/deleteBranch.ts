@@ -25,16 +25,24 @@ export const deleteBranch: OperationSpec<'delete-branch'> = {
       followed?.commit ?? (head.kind === 'unborn' ? undefined : head.commit);
     const isMerged =
       target !== undefined && (await read.isAncestor(found.commit, target));
+    const mayBeMerged =
+      !isMerged &&
+      target !== undefined &&
+      (await read.canBeAncestor(found.commit, target));
+    const own = {
+      ...{ commit: found.commit, isMerged },
+      ...(mayBeMerged && ({ mayBeMerged } as const)),
+    };
     if (upstream === undefined) {
-      return { commit: found.commit, isMerged };
+      return own;
     }
     const known = await read.defaultBranchOf(upstream.remote);
     const isDefault = isDefaultThere(known, upstream);
     const doubt = isDefault === undefined ? 'default-unknown' : undefined;
-    const own = isDefault ? 'default-branch' : doubt;
-    const stays = upstream.name === branch ? own : 'other-name';
+    const why = isDefault ? 'default-branch' : doubt;
+    const stays = upstream.name === branch ? why : 'other-name';
     return {
-      ...{ commit: found.commit, isMerged },
+      ...own,
       upstream: {
         ...upstream,
         ...(stays && { stays }),

@@ -8,6 +8,7 @@ export const dropCommit: OperationSpec<'drop-commit'> = {
   canConflict: true,
   facts: async (read, { commit }) => {
     const chain = await read.chainTo(commit);
+    await read.requireParent(commit);
     const parent = chain.at(-1)?.parent ?? refuse('root-commit', { commit });
     const commits = chain.map((one) => one.commit);
     const pushed = await read.onRemotes(commits);

@@ -122,6 +122,12 @@ The cards `gv-6` to `gv-8` and `gv-11` to `gv-14`.
   `remoteMoved`. When the remote does not answer, the first failure is the answer.
   - The question goes to the address of a fetch. Where a push goes to another one, or to several, nothing is asked, since
     the answer would be about another repository.
+- In a shallow clone git takes the commit at the end for the first of all, whose change is every file: a revert of it would delete files
+  that it never touched. So nothing picks, takes back or takes out that commit, and nothing makes commits again that the other side, or a
+  remote, can have behind the end (`history-cut`). git does all of that without a word.
+  - A merge and a pull that joins are done all the same. There only the counts can be wrong, which the facts say (`isInDoubt`), and git
+    itself refuses to join histories that have nothing in common here. To refuse more would stop the usual pull of a shallow clone whose
+    remote merged an older branch.
 - `undo-rewrite` knows the last rewrite of a repository while the window is open. Whoever asks for it
   without a question to the user names the commit that this rewrite made, so that no later one goes back.
 - What git does to files is left to git, and no copies are made. A switch and a fast-forward run with `--no-overwrite-ignore`, so
@@ -216,6 +222,12 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 - Taken out, picked, taken back and reset to, with the end before and after;
   conflicts that are solved; every refusal.
+
+### AC-graph-actions-shallow — where a shallow clone ends
+
+- With real git: the commit at the end is not picked, taken back or taken out, and the one after it is; commits that another branch or a
+  remote can have behind the end are not made again, by a rebase, a pull or a drop; a pull that git can join is done; counts, and that a
+  branch is not merged, are told as doubtful, and as sure once the clone is whole.
 
 ### AC-graph-actions-tags-stashes — tags and stashes
 

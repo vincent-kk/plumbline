@@ -1,4 +1,4 @@
-import type { GraphHead, GraphOperation } from '#features/graph/data';
+import type { Distance, GraphHead, GraphOperation } from '#features/graph/data';
 import type { Sha } from '@plumbline/tools/git';
 
 /** What every preview knows of the worktree. */
@@ -6,6 +6,12 @@ export interface CommonFacts {
   readonly head: GraphHead;
   /** What git is in the middle of. */
   readonly operation?: GraphOperation;
+}
+
+/** How far two histories are from each other. */
+export interface CountedFacts extends Distance {
+  /** Set when the end of a shallow clone can make a count wrong. */
+  readonly isInDoubt?: true;
 }
 
 /** A reference of a remote that is kept here: the names here and there can have nothing in common. */

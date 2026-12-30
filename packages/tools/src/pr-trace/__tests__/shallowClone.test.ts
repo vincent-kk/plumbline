@@ -173,6 +173,18 @@ describe('a commit in a shallow clone', () => {
     },
   );
 
+  it('leaves its search open also when git answers before GitHub', async () => {
+    const { old } = builtOnLater('Merge pull request #3 from o/first');
+    fixture = tracerFixture();
+    fixture.hold();
+    await show(old);
+    fixture.release();
+    const asked = [fixture.store, UPSTREAM, old, NOW, ['search']] as const;
+    await expect
+      .poll(() => readEntry(...asked))
+      .toEqual({ kind: 'search', isOpen: true });
+  });
+
   it('is not said to have no pull request while a better remote can have it before the end', async () => {
     const fork = history.repository.head();
     history.commit('End');

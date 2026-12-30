@@ -110,6 +110,9 @@ describe('a range in a shallow clone', () => {
     expect(await behind(shallow, `${base}~1`, base)).toEqual(both);
     expect(await behind(shallow, '--remotes')).toEqual(both);
     expect(await behind(repository, base)).toEqual({ ok: true, value: [] });
+    // Without a beginning git would take that of `HEAD`.
+    shallow.run(['checkout', '-q', '--detach', base]);
+    expect(await behind(shallow)).toEqual({ ok: true, value: [] });
     expect(await behind(shallow, 'none')).toMatchObject({ ok: false });
   });
 

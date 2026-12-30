@@ -128,8 +128,8 @@ groups the tests bind.
   - The same holds for a better base that git did not find the commit in: its number is that of the way into this one, and not the one that a
     whole clone would tell. The search is stored as an open one, so that a whole clone goes on with it.
   - A commit that a better remote can have before the end is asked of the one that has it here, and a "none" of that one is not sure.
-  - Such a commit is not said to be on no remote. It goes to the remote that the addresses alone name, for GitHub knows whether it was
-    pushed.
+  - A commit that git finds on no remote, although one can have it before the end, is not said to be on none. It goes to the remote that the
+    addresses alone name, for GitHub knows whether it was pushed.
 - `refsChanged` compares the names and commits of the remote-tracking references, and the files that say where the history ends, with those
   read before the first commit was placed, and does nothing when they are the same: a commit
   or a checkout must not ask GitHub again about an open pull request. After a change, or when

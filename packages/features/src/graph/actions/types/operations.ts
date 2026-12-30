@@ -216,6 +216,8 @@ export interface Operations {
       readonly settings: PullSettings;
       /** Whether `way` has to be chosen when both sides have new commits. */
       readonly needsWay: boolean;
+      /** Whether it can end by a merge, by the settings or by what the user chooses. */
+      readonly mayMerge: boolean;
       readonly changes: GraphChanges;
     },
     {

@@ -50,6 +50,8 @@ const plainly = (lines: readonly string[]) =>
   lines.join('|').replace(/[\p{Pi}\p{Pf}]/gu, '');
 const needed = (options: readonly { readonly isNeeded?: boolean }[]) =>
   options.filter(({ isNeeded }) => isNeeded).length;
+/** A pull with commits on both sides, whose numbers a shallow clone can make wrong. */
+const JOINED = { ahead: 1, behind: 1, isInDoubt: true } as const;
 const ORDER = {
   groups: [{ commits: [idAt(4), idAt(2)] }, { commits: [idAt(3)] }],
   between: [idAt(3)],
@@ -79,6 +81,8 @@ describe('the question before an operation', () => {
       line('merge', { ahead: 0, behind: 2, isInDoubt: true }),
       line('merge', { ahead: 3, behind: 1, isInDoubt: true }),
       line('push-branch', { ahead: 3, isInDoubt: true }),
+      line('pull', { ...JOINED, mayMerge: true }),
+      line('pull', { ...JOINED, mayMerge: false }),
       line('rebase', { ahead: 3, merges: 1, pushed: [idAt(2)] }),
       line('rebase', { ahead: 1 }),
       line('drop-commit'),
@@ -93,6 +97,8 @@ describe('the question before an operation', () => {
       'side has 2 commits that main lacks. main has none of its own. This clone is shallow, so the numbers can be wrong',
       'side has 1 commit that main lacks. This clone is shallow, so the numbers can be wrong, and what was taken back before can come again',
       'Sends 3 commits. This clone is shallow, so the numbers can be wrong',
+      'o/main has 1 commit that main lacks, and it has 1 of its own. This clone is shallow, so the numbers can be wrong, and what was taken back before can come again',
+      'o/main has 1 commit that main lacks, and it has 1 of its own. This clone is shallow, so the numbers can be wrong',
       'main has 3 commits that side lacks, 1 of them a merge. 1 of them is on the remote already',
       'main has 1 commit that side lacks',
       '1 commit after it is made again',

@@ -156,6 +156,7 @@ export const FACT_CASES: { readonly [N in OperationName]: FactCase<N> } = {
       from: kept('o', 'main', A),
       ...{ address: 'a.example', settings: {}, changes: NO_CHANGES },
       needsWay: true,
+      mayMerge: true,
     },
     others: {
       ...{ ...JOINS, ahead: 2, behind: 2, isInDoubt: true },
@@ -163,6 +164,7 @@ export const FACT_CASES: { readonly [N in OperationName]: FactCase<N> } = {
       from: kept('p', 'main', A),
       settings: { fastForward: 'only' },
       needsWay: false,
+      mayMerge: { silent: 'it is told only of a shallow clone' },
       forkPoint: { silent: 'git needs it; the user knows the branch' },
       changes: { silent: 'git keeps them or refuses the pull' },
     },

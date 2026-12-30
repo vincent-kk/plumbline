@@ -47,10 +47,12 @@ export const pullBranch: OperationSpec<'pull'> = {
       ...(followed.length > 1 && { followsSeveral: true as const }),
     };
     const distance = await read.distance(commit, from.commit);
+    const isAsked = needsWay(settings);
     return {
       ...distance,
       ...{ from, address: publicAddress(address), settings },
-      needsWay: needsWay(settings),
+      needsWay: isAsked,
+      mayMerge: isAsked || pullWay(settings, undefined).kind === 'merge',
       ...(forkPoint !== undefined && { forkPoint }),
       changes: await read.changes(),
     };

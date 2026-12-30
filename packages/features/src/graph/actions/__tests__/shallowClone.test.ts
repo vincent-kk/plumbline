@@ -91,6 +91,32 @@ describe('in a shallow clone', () => {
     expect(clone.head()).toBe(repository.head());
   });
 
+  it('a pull puts nothing again on a remote that has it in sight, also when a newer end came with it', async () => {
+    repository.write('a.txt', '1');
+    repository.commit('One');
+    const clone = cloned(1);
+    clone.write('mine.txt', '1');
+    clone.commit('Mine');
+    repository.run(['checkout', '-q', '-b', 'long']);
+    repository.run(['fetch', '-q', clone.root, 'main:main']);
+    for (let at = 0; at < 5; at += 1) {
+      repository.write('long.txt', `${at}`);
+      repository.commit(`Long ${at}`);
+    }
+    // The clone has the end of the other branch, and learns of the merge by the pull alone.
+    clone.run([
+      ...['fetch', '-q', '--depth=1', 'origin'],
+      'long:refs/remotes/origin/long',
+    ]);
+    repository.run(['checkout', '-q', 'main']);
+    repository.tick();
+    repository.run(['merge', '-q', '--no-ff', '--no-edit', 'long']);
+    clone.run(['config', 'pull.rebase', 'true']);
+    const { run } = actionsFixture(clone);
+    expect(await run('pull', {})).toMatchObject({ kind: 'done' });
+    expect(clone.head()).toBe(repository.head());
+  });
+
   it('counts are told as doubtful when only one side can be wrong, whichever it is', async () => {
     const commit = (at: TestRepository, file: string, text: string) => {
       at.write(file, text);

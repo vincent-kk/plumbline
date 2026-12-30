@@ -202,7 +202,8 @@ export const CONFIRMATIONS: {
     action: 'Fetch',
   }),
   pull: ({ facts }) => {
-    const { ahead, behind, from, head, isInDoubt } = facts;
+    const { ahead, behind, from, head, isInDoubt, mayMerge } = facts;
+    const doubt = ahead > 0 && mayMerge ? JOIN_IN_DOUBT : COUNTS_IN_DOUBT;
     const { changes, options } = pullWays(facts);
     const there = named(`${from.remote}/${from.name}`);
     const own = ahead > 0 ? `, and it has ${ahead} of its own` : '';
@@ -212,7 +213,7 @@ export const CONFIRMATIONS: {
         behind > 0
           ? `${there} has ${counted(behind, 'commit')} that ${headName(head)} lacks${own}`
           : 'What is new there is known after the fetch',
-        isInDoubt && (ahead > 0 ? JOIN_IN_DOUBT : COUNTS_IN_DOUBT),
+        isInDoubt && doubt,
         ...changes,
       ),
       options,

@@ -17,6 +17,7 @@ export { remoteBranch } from './lib/head/remoteBranch';
 export { createRepoLocator } from './lib/locate/createRepoLocator';
 export { hasCommitGraph } from './lib/commitGraph/hasCommitGraph';
 export { optimizeRepository } from './lib/optimize/optimizeRepository';
+export { isRangeInDoubt } from './lib/shallow/isRangeInDoubt';
 export { readCutCommits } from './lib/shallow/readCutCommits';
 export { readUser } from './lib/user/readUser';
 export {

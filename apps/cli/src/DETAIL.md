@@ -19,9 +19,8 @@
   `trace` tells such a commit as `unknown` with `history-cut` and asks nothing about it: its pull request would be told as `confirmed` for
   lines that somebody else wrote. `pulls` and `landed` say in `isShallow` that commits can be missing, or `absent` although the branch has
   them, or told with a merge that came later than they did. `isShallow` is not true for every answer in such a clone, or nobody would heed
-  it: a range has to meet the end on one of its sides, a commit has to be `absent`, or the branch has to be cut off before the merge that is
-  told. A range can still list a commit of a side branch that is older than an end which both of its sides reach; to tell of that would be
-  to warn about almost every range. A commit that is named itself has its own pull request in a shallow clone as well. The program names the
+  it: a range has to be in doubt by `isRangeInDoubt`, a commit has to be `absent`, or the branch has to be cut off before the merge that is
+  told. A commit that is named itself has its own pull request in a shallow clone as well. The program names the
   command that fetches the rest and does not run it.
 - Besides github.com, the GitHub Enterprise servers are asked that `gh` is signed in to. The settings of the extension, which name them
   there, are not read here. Any other remote is told as `unsupported-host`, or as `host-undecided` when its address is one of SSH. When
@@ -72,7 +71,7 @@
 
 - Ranges and names of all kinds, each commit once, asked in one request; a commit on no remote apart from one without a pull request, and
   from one that git failed for; an open pull request, which is not stored and so asked about again; no more commits than the limit; a reason
-  for a word that names no commit, or that git would take for an option; a range that meets the end of a shallow clone on either side, and
+  for a word that names no commit, or that git would take for an option; a range that the end of a shallow clone makes wrong, and
   what is not in doubt there; a repository without a remote apart from one on another server.
 
 ### AC-cli-landed — the merges of a commit

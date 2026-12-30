@@ -1,6 +1,7 @@
 // filid:contract AC-cli-pulls
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { addCommits } from '@plumbline/tools/src/__tests__/helpers/addCommits';
+import { branchMergedTwice } from '@plumbline/tools/src/repo/__tests__/helpers/branchMergedTwice';
 import { pullAnswer } from '../lib/pulls/pullAnswer';
 import { programSetup } from './helpers/programSetup';
 
@@ -153,6 +154,20 @@ describe('pulls', () => {
       ]);
       const { isShallow } = await readIn(clone.root, 'v1..HEAD');
       expect(isShallow).toBe(true);
+    });
+
+    it('says so too when it has commits that its beginning has behind the end of both', async () => {
+      const { repository } = program;
+      const { base, depth, head, old } = branchMergedTwice(repository);
+      const clone = program.shallowClone();
+      const from = `file://${repository.root}`;
+      clone.run(['fetch', '-q', `--depth=${depth}`, from, 'main']);
+      const { ids, isShallow, told } = await readIn(
+        ...([clone.root, `${base}..${head}`] as const),
+      );
+      expect(ids).toEqual(expect.arrayContaining([...old]));
+      expect(isShallow).toBe(true);
+      expect(told).toContain('git fetch --unshallow');
     });
 
     it('has no doubt about a commit that is named, nor about a range above the end', async () => {

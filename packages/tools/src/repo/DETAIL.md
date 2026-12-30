@@ -36,6 +36,11 @@ groups the tests bind.
   chain of a commit, the commit included.
 - `listCommits` gives the commits between two, with the names that `.mailmap` gives, the oldest first and none before one that it is
   built on. Those of a pull request are the same that GitHub has, so that no request is needed for them.
+- In a shallow clone such a list can be wrong without a word, and `isRangeInDoubt` tells when. Commits are missing where the list meets an
+  end of the clone. It has too many where `base` has them behind an end: that end is met on the side of `base`, or both sides reach it and
+  a commit of the list is neither newer than the end nor built on it. The time of the commit decides that, as it does in the walks of git:
+  without it every branch that was merged into the range would be in doubt. So a commit that is told as newer than the end it lies
+  behind, by a clock that was wrong, is not found.
 - `readHead` resolves `HEAD`: no commit means an unborn
   branch, which has nothing to blame.
 - `readCheckedOut` gives the branch of a worktree with the one that it follows, or the commit when it is on none. Each
@@ -169,6 +174,11 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-repo-cut-commits — where a shallow clone ends
 
 - `readCutCommits` gives the commits whose parents were left out, and none for a whole one.
+
+### AC-repo-range-in-doubt — a range in a shallow clone
+
+- With real git: an end that the list meets, one that only `base` meets, and one that both reach with an older commit beside it are in
+  doubt; what is built on the end is not, also in the same second and by a wrong clock, nor a newer branch beside it, nor a whole repository.
 
 ### AC-repo-file-mark — whether a file was written since
 

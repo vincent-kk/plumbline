@@ -18,7 +18,7 @@ import { readTrace } from './trace/readTrace';
 const SIGN_IN =
   'GitHub gave no answer for some commits: gh is missing or not signed in, or its account may not see the repository. Run gh auth login, for a GitHub Enterprise server with --hostname, or use --offline.';
 const IS_SHALLOW =
-  'This clone is shallow: lines can be older than its history, and commits can be missing or told as absent, and a merge can be a wrong one. git fetch --unshallow gets the rest.';
+  'This clone is shallow: lines can be older than its history, a range can lack commits or have too many, others can be told as absent, and a merge can be a wrong one. git fetch --unshallow gets the rest.';
 const IS_CUT = `There are more commits; these are the first ${COMMITS_MAX}, in the order asked and the newest of a range first.`;
 
 /** Answers one command: as a value, as a text for a reader, and with what is known of each pull request in it. */

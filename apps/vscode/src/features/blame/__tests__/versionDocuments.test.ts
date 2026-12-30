@@ -73,6 +73,52 @@ describe('a document that shows a version of a file', () => {
     expect(record(theirs)?.head).toBe(M);
   });
 
+  it('of a commit keeps the end that a shallow clone had with its table, and one of the index gets the new one', async () => {
+    const { calls, change, deps, record, show, store } = setup();
+    const cut = { now: [M] };
+    Object.assign(deps, { readCutCommits: async () => new Set(cut.now) });
+    const [ours, staged] = [atCommit(), inIndex()];
+    await show(ours, staged);
+    void store.enter(ours);
+    void store.enter(staged);
+    await flush();
+    calls.forEach((call) => call.answer(answerOf(M, 2)));
+    await flush();
+    const ends = () =>
+      [ours, staged].map((document) => [...(record(document)?.cut ?? [])]);
+    expect(ends()).toEqual([[M], [M]]);
+    cut.now = [];
+    change({ shallow: true });
+    await flush();
+    calls.at(-1)?.answer(answerOf(M, 2));
+    await flush();
+    expect(ends()).toEqual([[M], []]);
+  });
+
+  it('of a commit has the end of the clone with the lines that arrive, and that of its marks run after it', async () => {
+    const { calls, deps, of, record, show, store } = setup();
+    const cut = { now: [M] };
+    Object.assign(deps, { readCutCommits: async () => new Set(cut.now) });
+    const document = atCommit();
+    await show(document);
+    void store.enter(document);
+    await flush();
+    const group = { commit: M, origLine: 1, finalLine: 1, count: 1 };
+    calls[0]?.progress?.([group], 2);
+    const end = () => [...(record(document)?.cut ?? [])];
+    expect(record(document)?.answer).toBeUndefined();
+    expect(end()).toEqual([M]);
+    // It is deepened before the marks run, which reads the history once more.
+    cut.now = [];
+    calls[0]?.answer({ ...answerOf(M, 2), pendingStore: true });
+    await flush();
+    expect(end()).toEqual([M]);
+    of('marks')[0]?.answer(answerOf(X, 2));
+    await flush();
+    expect(record(document)?.answer?.blame.groups[0]?.commit).toBe(X);
+    expect(end()).toEqual([]);
+  });
+
   it('of the index is blamed by its text, and again when HEAD moves or the text changes', async () => {
     const { change, of, record, show, state, store } = setup();
     const document = inIndex();

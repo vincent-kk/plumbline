@@ -51,7 +51,7 @@ A declaration says above itself when it changed last and who wrote it, without a
   because the hover and the side bar tell it. It opens the page of the pull request, asks GitHub again
   while the page is not known, and is no button where asking could change nothing. VS Code draws a separator
   beside a lens without a title too, so this lens is not given at all without a number, nor for the commit at which a shallow clone ends:
-  git names that one for every older line, and a lens has no room to say so. That commit is not looked up for a lens either. What is given is
+  git names that one for every older line, and a lens has no room to say so. The blame tells such a commit with its table. It is not looked up for a lens either. What is given is
   decided from the names an earlier lens of the document read, and it joins `CODE_LENS_POLICY.redrawMs` after the time. Only the latest commits of lenses VS Code resolved
   are looked up, while the line of their lens is visible: VS Code does not tell when a lens
   leaves the screen, and else every reference change would ask about all it ever drew. The lenses are drawn again `CODE_LENS_POLICY.redrawMs` (100 ms, not measured) after the
@@ -67,7 +67,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 
 - Each lens does what it names and says so: the pull request, the latest commit on its own line, the
   whole-file blame; the pull request joins once its number is known, without a redraw after that;
-  it does not for the commit at which a shallow clone ends; there are no lenses without an answer, but those of before stay while a new text is blamed, also when it changes again meanwhile, and an icon in an author's name stays text. A file that was closed is asked for
+  it does not for the commit at which a shallow clone ends, nor is the one looked up that stood at its line before; there are no lenses without an answer, but those of before stay while a new text is blamed, also when it changes again meanwhile, and an icon in an author's name stays text. A file that was closed is asked for
   its symbols anew.
 
 ### AC-code-lens-targets — which declarations have lenses

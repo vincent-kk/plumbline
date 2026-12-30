@@ -15,6 +15,7 @@ export type StoreDependencies = Pick<
   | 'log'
   | 'maskEra'
   | 'nowSeconds'
+  | 'readCutCommits'
   | 'readFileMark'
   | 'readHead'
   | 'readWriteTime'

@@ -37,11 +37,14 @@ export async function blameText(
   }
   const file = record.file;
   const version = document.version;
-  const answer = await scheduler
-    .run(schedulerKeys.contents(key), priorityFor(document), (signal) =>
-      deps.engine.blameContents(file.worktree, file.path, bytes, signal),
-    )
-    .catch(() => ({ ok: false }) as const);
+  const [answer, cut] = await Promise.all([
+    scheduler
+      .run(schedulerKeys.contents(key), priorityFor(document), (signal) =>
+        deps.engine.blameContents(file.worktree, file.path, bytes, signal),
+      )
+      .catch(() => ({ ok: false }) as const),
+    deps.readCutCommits(file.worktree),
+  ]);
   const isOfNow =
     records.get(key) === record &&
     document.version === version &&
@@ -52,6 +55,7 @@ export async function blameText(
   }
   if (answer.ok && fitsDocument(answer.value.blame.lineCount, document)) {
     record.answer = answer.value;
+    record.cut = cut;
     record.status = undefined;
     record.unsavedText = undefined;
     onChange(document);

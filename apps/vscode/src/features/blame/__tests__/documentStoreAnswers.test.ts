@@ -25,6 +25,52 @@ describe('the answer the document store shows', () => {
     resetHost();
   });
 
+  it('keeps the end that a shallow clone had with the table that stays', async () => {
+    const { change, deps, of, record, show } = setup();
+    const cut = { now: [M] };
+    Object.assign(deps, { readCutCommits: async () => new Set(cut.now) });
+    const document = file('a.txt');
+    await show(document);
+    of('file')[0]?.answer(answerOf(M, 2));
+    await flush();
+    await document.type('x', [0, 0]);
+    const ends = () => [...(record(document)?.cut ?? [])];
+    expect(ends()).toEqual([M]);
+    cut.now = [];
+    change({ shallow: true });
+    await flush();
+    of('file').at(-1)?.answer(answerOf(M, 2));
+    await flush();
+    expect(record(document)?.answer).toBeDefined();
+    expect(ends()).toEqual([M]);
+    of('contents')
+      .at(-1)
+      ?.answer(answerOf(M, 2, 'unsaved'));
+    await flush();
+    expect(ends()).toEqual([]);
+  });
+
+  it('keeps the end that a shallow clone had with the lines that arrived, until the next blame begins', async () => {
+    const { change, deps, of, record, show } = setup();
+    const cut = { now: [M] };
+    let release = () => undefined as void;
+    Object.assign(deps, { readCutCommits: async () => new Set(cut.now) });
+    const document = file('a.txt');
+    await show(document);
+    of('file')[0]?.progress?.([GROUP], 2);
+    const held = new Promise<void>((resolve) => (release = resolve));
+    Object.assign(deps, { readFileMark: () => held });
+    cut.now = [];
+    change({ shallow: true });
+    await flush();
+    expect(record(document)?.arrived).toEqual([GROUP]);
+    expect([...(record(document)?.cut ?? [])]).toEqual([M]);
+    release();
+    await flush();
+    expect(record(document)?.arrived).toEqual([]);
+    expect(record(document)?.cut?.size).toBe(0);
+  });
+
   it('forgets that a file was new once a commit has it', async () => {
     const { deps, of, record, store, show } = setup();
     Object.assign(deps, { isToBeCommitted: async () => true });

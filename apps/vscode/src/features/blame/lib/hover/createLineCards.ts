@@ -58,7 +58,6 @@ export function createLineCards(
     | 'ownCommits'
     | 'pullRequests'
     | 'pullCommands'
-    | 'readCutCommits'
     | 'userName'
     | 'usualLineRatio'
   >,
@@ -75,6 +74,8 @@ export function createLineCards(
       return undefined;
     }
     const { commit } = group;
+    // Of the table that has the group: another one can come while the rest is read.
+    const isCloneEnd = record.cut?.has(commit) === true;
     const letters = readLetters(document, deps.usualLineRatio);
     const width = frameWidth(letters);
     const frame = {
@@ -110,12 +111,11 @@ export function createLineCards(
     onCommit?.(worktree, commit);
     const hasPrevious = group.boundary !== true;
     const started = reads.of(worktree, origin, hasPrevious);
-    const [info, message, commits, change, cut] = await Promise.all([
+    const [info, message, commits, change] = await Promise.all([
       within(started.info, POLICY.hoverAnswerMs),
       within(started.message, POLICY.hoverLocalReadMs),
       within(started.commits, POLICY.hoverLocalReadMs),
       within(started.change, POLICY.hoverLocalReadMs),
-      within(deps.readCutCommits(worktree), POLICY.hoverLocalReadMs),
     ]);
     if (info === undefined) {
       return undefined;
@@ -139,7 +139,7 @@ export function createLineCards(
           ...known,
           ...(trace && { trace }),
           hasPrevious,
-          isCloneEnd: cut?.has(commit) === true,
+          isCloneEnd,
           isIgnored: group.ignored === true,
         },
         frame,

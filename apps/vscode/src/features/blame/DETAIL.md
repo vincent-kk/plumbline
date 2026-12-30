@@ -102,8 +102,11 @@ decision wherever it is used.
 - At the end of a shallow clone git gives every older line to the commit at which the clone ends, so that who, when and which pull
   request can be wrong for the line. The card tells of that commit as of any other, and has a row below its pull requests that says so.
   The number beside the author and in the status bar stands for what brought the line and has no room for that doubt, so it is left out
-  there. `readCutCommits` alone tells such a commit: `git blame` marks the first commit of a whole repository alike. The line end and
-  the column of commits say what `git blame` says, without a pull request but for a number in a title.
+  there. `readCutCommits` alone tells such a commit: `git blame` marks the first commit of a whole repository alike. It is read with
+  every blame and kept with the table (`DocumentRecord.cut`), and everything that shows the table asks that one: when the clone is
+  deepened, the table of before is shown until the new blame ends, and an end that was read by itself would already be gone. Compare with Previous Change alone reads the list when it is pressed, so on
+  such a table it opens the commit beside nothing. The line
+  end and the column of commits say what `git blame` says, without a pull request but for a number in a title.
 - A closed card leaves the empty lines of a message out, since it has room for two lines. An open one keeps the paragraphs
   apart, or a long message is one block that nobody reads.
 - An open hover cannot be changed, so `Show all` and the button of the other pull requests hide it and
@@ -386,7 +389,8 @@ committed yet`. The name of the product, `Plumbline`, stands there only while th
   - It is read when its editor becomes the active one or a hover asks for it, never for being in sight: one tab can hold 1,000 files
     with 2,000 such documents. The first hover waits `hoverAnswerMs` for that and as long again for its card, so that VS Code can show
     `Loading...` once.
-  - One of a commit never changes, so nothing watches or rechecks it. Its record has that commit as `head`, where File History
+  - One of a commit never changes, so nothing watches or rechecks it. Only a shallow clone that is deepened would give its lines other
+    commits: until it is opened again it keeps the table and the end that the clone had. Its record has that commit as `head`, where File History
     begins. `HEAD` in an address is the `HEAD` of the moment at which the document is read.
   - One of the index is blamed as an unsaved text is, and again when git moved something or the text changes. A line that no
     commit has gets no time there: git keeps none that is meant to be read, and that of the file on the disk can be later than the true one.
@@ -516,7 +520,7 @@ Each group is bound by one test file through its `filid:contract` marker.
 ### AC-blame-view-versions — documents that show a version of a file
 
 - Two hundred of them in sight start nothing until one is entered, and then what one file costs. One of a commit is left alone by
-  moves, references and rechecks; one of the index is blamed again; one that is closed leaves nothing, also while it is read; a
+  moves, references and rechecks, also when a shallow clone is deepened, whose end stays with its table; one of the index is blamed again; one that is closed leaves nothing, also while it is read; a
   table with another number of lines is not shown; a partial clone fetches it at its commit.
 
 ### AC-blame-view-both-sides — both sides of a comparison
@@ -591,8 +595,8 @@ Each group is bound by one test file through its `filid:contract` marker.
 - A table of the saved text is never drawn over edited text, whether the blame, the
   marks run, an edit the table cannot follow or an answer that comes before the document is told to be dirty brought
   them together, and also when that is told late; it is moved along what was typed since its blame began, unless it began with
-  unsaved text or the file was written meanwhile; the moved table stays beside an answer that is not used, unless
-  `HEAD` moved; the marked answer
+  unsaved text or the file was written meanwhile; the moved table stays beside an answer that is not used, with the end that a shallow
+  clone had, unless `HEAD` moved; the marked answer
   replaces the streamed one it belongs to; lines of a replaced blame are not mixed in; a table with another number of lines than the document is not shown.
 
 ### AC-blame-view-store-moved — open documents when git moved something
@@ -634,8 +638,8 @@ Each group is bound by one test file through its `filid:contract` marker.
 - It answers on arrived lines while a blame streams, not on the others nor over unsaved edits,
   with actions that find the same line, and only at a line that shows blame, or over the column of commits, at a blank line too. It asks for the change
   of its own line, not on a boundary commit; it links an id only when its commit is here; it trusts
-  the commands it links to; its author has a place for a picture unless the setting is off. It says where a shallow clone ends, and
-  nothing of that at the first commit of a whole repository.
+  the commands it links to; its author has a place for a picture unless the setting is off. It says where a shallow clone ends, for
+  as long as the table of that clone is shown, and nothing of that at the first commit of a whole repository.
 
 ### AC-blame-view-hover-view — a hover that is shown again
 

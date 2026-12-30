@@ -187,6 +187,43 @@ describe('the code lenses of a function', () => {
     lenses.dispose();
   });
 
+  it('name that of a commit after the end of a shallow clone, until its line has the end', async () => {
+    const { fake, lenses, provider, provide, pulls } = await setup(
+      'Ann',
+      'recentChangeAndAuthors',
+      [HEAD],
+    );
+    /** Reads the names with the first lenses, and gives the titles of the next ones. */
+    const titles = async () => {
+      for (const lens of await provide()) {
+        await provider.resolveCodeLens?.(lens, token);
+      }
+      const shown = await provide();
+      for (const lens of shown) {
+        await provider.resolveCodeLens?.(lens, token);
+      }
+      await vi.advanceTimersByTimeAsync(1000);
+      return shown.map(({ command }) => command?.title);
+    };
+    const watched = () =>
+      pulls.calls.filter(([call, view]) => call === 'watch' && view === URI);
+    fake.calls[0]?.answer(THREE);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(await titles()).toEqual([
+      'Ann',
+      'just now',
+      '$(git-merge)\xa0PR #12',
+    ]);
+    expect(watched().at(-1)).toContain(LATE);
+    fake.change({ shallow: true });
+    await vi.advanceTimersByTimeAsync(0);
+    fake.calls.at(-1)?.answer(answerOf(HEAD, 3));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(await titles()).toHaveLength(2);
+    expect(watched().at(-1)).not.toContain(LATE);
+    lenses.dispose();
+  });
+
   it('are only that of the latest change where the user wants no authors', async () => {
     const { fake, lenses, provide } = await setup('Ann', 'recentChange');
     fake.calls[0]?.answer(THREE);

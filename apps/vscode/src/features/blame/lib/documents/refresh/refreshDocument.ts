@@ -53,9 +53,10 @@ export async function refreshDocument(
     const file = located.value;
     found = { file };
     watches.ensure(file.worktree);
-    const [head, writtenAt] = await Promise.all([
+    const [head, writtenAt, cut] = await Promise.all([
       readHead(file.worktree, abort.signal),
       deps.readWriteTime(document.uri.fsPath),
+      deps.readCutCommits(file.worktree),
     ]);
     if (abort.signal.aborted) {
       return;
@@ -82,6 +83,10 @@ export async function refreshDocument(
     const fileMark = await deps.readFileMark(document.uri.fsPath);
     if (abort.signal.aborted) {
       return;
+    }
+    if (record.answer === undefined) {
+      // Of the lines that arrive from now on; those of a blame that this one replaced stood there until here.
+      record.cut = cut;
     }
     const blaming: NonNullable<DocumentRecord['blaming']> = {
       ...{ worktree: file.worktree, head: at },
@@ -116,7 +121,7 @@ export async function refreshDocument(
     const isOutdated = blaming.isOvertaken === true && (isWritten || !hasKey);
     settle(
       answer.ok
-        ? { file, head: head.value, answer: answer.value, fileMark }
+        ? { file, head: head.value, answer: answer.value, cut, fileMark }
         : { file, head: head.value, status: statusFor(answer.error), isNew },
       isWritten,
     );

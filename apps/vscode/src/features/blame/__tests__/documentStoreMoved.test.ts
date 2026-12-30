@@ -18,6 +18,7 @@ import { createMemoryCacheStore } from '@plumbline/tools/src/cache-store/lib/mem
 import { createKeyMemory } from '@plumbline/tools/key-memory';
 import {
   createRepoLocator,
+  readCutCommits,
   readFileMark,
   readHead,
   type RepoChange,
@@ -86,6 +87,7 @@ describe('open documents when git moved something', () => {
         ...{ nowSeconds: () => 0, readWriteTime },
         isToBeCommitted: (...asked) => isToBeCommitted(runner, ...asked),
         readHead: (wt, signal) => readHead(runner, wt, signal),
+        readCutCommits,
         watch: (_, on) => {
           hear = on;
           return { check: async () => undefined, dispose: () => undefined };

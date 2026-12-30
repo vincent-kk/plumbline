@@ -1,5 +1,4 @@
 import * as vscode from 'vscode';
-import type { Sha } from '@plumbline/tools/git';
 import { CODE_LENS_POLICY } from '../constants/codeLens';
 import { type Blamed, FILE_SELECTOR } from '#vscode/features/blame';
 import type { CodeLensDependencies } from '../types/codeLensDependencies';
@@ -54,10 +53,9 @@ export function createCodeLensProvider(
     | 'actionCommands'
     | 'authorsCommand'
     | 'pullCommands'
-    | 'readCutCommits'
   >,
   { documentOf }: Pick<Blamed, 'documentOf'>,
-  slots: Pick<PullSlots, 'of' | 'show'>,
+  slots: Pick<PullSlots, 'hide' | 'of' | 'show'>,
 ): vscode.Disposable & {
   refresh(uri?: string): void;
   close(uri: string): void;
@@ -117,12 +115,9 @@ export function createCodeLensProvider(
           symbols.map((symbol) => toNode(symbol, document)),
           document.languageId,
         );
-        const cut = record.file
-          ? await deps.readCutCommits(record.file.worktree)
-          : new Set<Sha>();
         listed.add(uri);
         return placeLenses(
-          { uri, record, blame, targets, form, cut },
+          { uri, record, blame, targets, form },
           ...([slots, names, deps.pullCommands] as const),
         );
       },

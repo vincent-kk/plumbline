@@ -17,6 +17,8 @@ export type ShownLine = { readonly place: string } &
         readonly kind: 'commit';
         readonly worktree: RepoWorktree;
         readonly commit: Sha;
+        /** Whether a shallow clone ends at the commit, so that the line can be older. */
+        readonly isCloneEnd: boolean;
       }
   );
 
@@ -38,7 +40,11 @@ export function shownLine(
     const { commit } = group;
     return isUncommitted(commit)
       ? { kind: 'uncommitted', place }
-      : { kind: 'commit', place, commit, worktree: record.file.worktree };
+      : {
+          ...{ kind: 'commit', place, commit },
+          isCloneEnd: record.cut?.has(commit) === true,
+          worktree: record.file.worktree,
+        };
   }
   const isToCome =
     state.kind === 'unknown' ||

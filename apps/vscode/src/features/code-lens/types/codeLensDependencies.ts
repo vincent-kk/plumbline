@@ -1,8 +1,6 @@
 import type { CommitInfoReader } from '@plumbline/tools/blame-engine';
 import type { CodeLensForm } from '../constants/codeLens';
 import type { PullRequests } from '#vscode/tools/pull-words';
-import type { Sha } from '@plumbline/tools/git';
-import type { RepoWorktree } from '@plumbline/tools/repo';
 
 /** What the code lenses use. */
 export interface CodeLensDependencies {
@@ -18,8 +16,6 @@ export interface CodeLensDependencies {
   readonly nowSeconds: () => number;
   /** What is known about the pull requests of commits, looked up in the background. */
   readonly pullRequests: PullRequests;
-  /** Reads at which commits a shallow clone is cut off; none of a whole repository. */
-  readonly readCutCommits: (wt: RepoWorktree) => Promise<ReadonlySet<Sha>>;
   /** The command that opens the commit of a `LineLink`. */
   readonly actionCommands: { readonly openCommit: string };
   /** The commands about the pull request of a `LineLink`. */

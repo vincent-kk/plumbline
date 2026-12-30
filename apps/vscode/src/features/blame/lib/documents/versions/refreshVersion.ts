@@ -58,10 +58,12 @@ export async function refreshVersion(
     const readIsNew = async () =>
       isOfIndex &&
       (await deps.isToBeCommitted(file.worktree, file.path, abort.signal));
-    const head =
+    const [head, cut] = await Promise.all([
       !isOfIndex && source.commit !== undefined
         ? ({ ok: true, value: source.commit } as const)
-        : await readHead(file.worktree, abort.signal);
+        : readHead(file.worktree, abort.signal),
+      deps.readCutCommits(file.worktree),
+    ]);
     if (abort.signal.aborted) {
       return;
     }
@@ -78,6 +80,7 @@ export async function refreshVersion(
     if (record.answer === undefined) {
       // Lines that arrive are told of before it settles.
       record.file = file;
+      record.cut = cut;
     }
     const blaming = { worktree: file.worktree, head: at };
     record.blaming = blaming;
@@ -105,7 +108,7 @@ export async function refreshVersion(
       !answer.ok && hasNoHistory(answer.error) && (await readIsNew());
     settle(
       answer.ok
-        ? { ...found, answer: answer.value }
+        ? { ...found, answer: answer.value, cut }
         : { ...found, status: statusFor(answer.error), isNew },
     );
     if (answer.ok && answer.value.pendingStore && current()) {

@@ -109,6 +109,19 @@ describe('the slots of the lenses', () => {
     expect(heard.shown).toBe(3);
   });
 
+  it('leave out the line of a lens that has none any more, which is announced once', () => {
+    const { slots, heard, learn } = setup();
+    slots.show(URI, 0, WORKTREE, A, undefined);
+    slots.hide(URI, 0);
+    expect(slots.commitsOf(URI, [{ start: 0, end: 0 }])).toEqual([]);
+    expect(heard.shown).toBe(2);
+    slots.hide(URI, 0);
+    slots.hide('file:///repo/b.txt', 0);
+    expect(heard.shown).toBe(2);
+    learn(A, GRADE_TRACES.confirmed);
+    expect(heard.stale).toBe(0);
+  });
+
   it('are drawn again once for answers that come together', () => {
     const { slots, heard, learn } = setup();
     slots.show(URI, 0, WORKTREE, A, undefined);

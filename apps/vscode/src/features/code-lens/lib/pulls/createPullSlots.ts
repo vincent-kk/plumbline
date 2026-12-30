@@ -23,6 +23,8 @@ export interface PullSlots {
     commit: Sha,
     drawn: PullSlot | undefined,
   ): void;
+  /** Forgets the slot of a line whose lens has none now, whatever is found out. */
+  hide(uri: string, line: number): void;
   /** The commits of the lenses of a document that stand on the given lines. */
   commitsOf(uri: string, ranges: readonly LineSpan[]): readonly Sha[];
   /** Forgets a closed document. */
@@ -40,7 +42,7 @@ interface DrawnSlot {
 
 /**
  * Creates the slots.
- * @param onShown - Called when a line of a document got another commit than before.
+ * @param onShown - Called when a line of a document got another commit than before, or none.
  * @param onStale - Called when a drawn slot differs from what is known now.
  */
 export function createPullSlots(
@@ -88,6 +90,11 @@ export function createPullSlots(
       }
       if (text !== textOf(wt, commit)) {
         compareSoon();
+      }
+    },
+    hide: (uri, line) => {
+      if (documents.get(uri)?.delete(line)) {
+        onShown();
       }
     },
     commitsOf: (uri, ranges) =>

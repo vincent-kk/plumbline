@@ -16,16 +16,22 @@ export function storeMarks(
   run: RefreshRun,
   streamed: BlameAnswer,
 ): void {
-  const { scheduler, onChange } = context;
+  const { deps, scheduler, onChange } = context;
   const { document, key, record, file, at, current, blamed, engine } = run;
   void scheduler
     .run(schedulerKeys.marks(key), BLAME_PRIORITY.background, (signal) =>
-      engine.blameWithMarks(file.worktree, file.path, at, signal),
+      // It reads the history once more, which can go further back by now.
+      Promise.all([
+        engine.blameWithMarks(file.worktree, file.path, at, signal),
+        deps.readCutCommits(file.worktree),
+      ]),
     )
     .catch(() => undefined)
-    .then((marked) => {
+    .then((ran) => {
+      const [marked, cut] = ran ?? [];
       if (marked?.ok && current() && record.answer === streamed) {
         record.answer = marked.value;
+        record.cut = cut;
         onChange(document);
       }
     })

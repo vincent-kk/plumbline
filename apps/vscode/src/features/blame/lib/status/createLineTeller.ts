@@ -27,10 +27,7 @@ export interface ToldLine extends LineText {
  * @returns `follow`, to be called after anything it depends on may have changed, and `current`.
  */
 export function createLineTeller(
-  deps: Pick<
-    BlameDependencies,
-    'commits' | 'nowSeconds' | 'pullRequests' | 'readCutCommits'
-  >,
+  deps: Pick<BlameDependencies, 'commits' | 'nowSeconds' | 'pullRequests'>,
   records: ReadonlyMap<string, DocumentRecord>,
   onText: () => void,
 ): vscode.Disposable & { follow(): void; current(): ToldLine | undefined } {
@@ -59,17 +56,14 @@ export function createLineTeller(
   };
   const tellCommit = async (at: ShownLine & { readonly kind: 'commit' }) => {
     const { commit, worktree } = at;
-    const [infos, cut] = await Promise.all([
-      deps.commits.read(worktree, [commit]),
-      deps.readCutCommits(worktree),
-    ]);
+    const infos = await deps.commits.read(worktree, [commit]);
     const info = infos.ok ? infos.value.get(commit) : undefined;
     const now = shownLine(records);
     const isSame =
       timer === undefined && now.kind === 'commit' && now.commit === commit;
     if (isSame) {
-      // At the end of a shallow clone the line can be older than its commit, which there is no room to say.
-      const trace = cut.has(commit)
+      // There is no room to say that the line can be older.
+      const trace = now.isCloneEnd
         ? undefined
         : deps.pullRequests.get(worktree, commit);
       const text = info && commitText(info, trace, deps.nowSeconds());

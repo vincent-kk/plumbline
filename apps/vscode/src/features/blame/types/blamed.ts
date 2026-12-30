@@ -6,7 +6,7 @@ import type { DocumentRecord } from './documentRecord';
  * document can go with it.
  */
 export type BlamedDocument = Readonly<
-  Pick<DocumentRecord, 'answer' | 'file' | 'head' | 'shownAt'>
+  Pick<DocumentRecord, 'answer' | 'cut' | 'file' | 'head' | 'shownAt'>
 >;
 
 /** What the blame answers to whoever shows something beside it. */

@@ -19,14 +19,10 @@ import { timeTitle } from './timeTitle';
 /** What a lens is filled with, and what is told of it. */
 type ResolvingLens = Pick<
   CodeLensDependencies,
-  | 'actionCommands'
-  | 'authorsCommand'
-  | 'commits'
-  | 'nowSeconds'
-  | 'readCutCommits'
+  'actionCommands' | 'authorsCommand' | 'commits' | 'nowSeconds'
 > & {
   readonly names: Pick<ReadNames, 'keep'>;
-  readonly slots: Pick<PullSlots, 'show'>;
+  readonly slots: Pick<PullSlots, 'hide' | 'show'>;
   readonly timings: Pick<LensTimings, 'resolved'>;
 };
 
@@ -46,12 +42,11 @@ export async function resolveLens(
   if (blame === undefined || record?.file === undefined) {
     return plain('');
   }
+  // Of the same table: another one can come while the names are read.
+  const { cut } = record;
   const { worktree } = record.file;
   const commits = symbolCommits(blame, startLine, endLine);
-  const [infos, cut] = await Promise.all([
-    deps.commits.read(worktree, [...commits]),
-    deps.readCutCommits(worktree),
-  ]);
+  const infos = await deps.commits.read(worktree, [...commits]);
   if (infos.ok) {
     names.keep(record, commits, infos.value);
   }
@@ -84,7 +79,9 @@ export async function resolveLens(
     return plain(title);
   }
   const { commit, line } = latest;
-  if (!cut.has(commit)) {
+  if (cut?.has(commit)) {
+    slots.hide(uri, startLine);
+  } else {
     slots.show(uri, startLine, worktree, commit, slot);
   }
   const { actions } = COMMIT_ACTS;

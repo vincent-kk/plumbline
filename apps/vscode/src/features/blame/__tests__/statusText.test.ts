@@ -61,7 +61,7 @@ describe('what the item of the status bar says', () => {
   });
 
   /** Lenses whose blame takes so long, over files that a test opens. */
-  const setup = async (blameMs = 0, cut: readonly string[] = []) => {
+  const setup = async (blameMs = 0, end: readonly string[] = []) => {
     const texts: string[] = [];
     const item: Partial<vscode.StatusBarItem> = {
       ...{ show: () => undefined, dispose: () => undefined },
@@ -74,7 +74,9 @@ describe('what the item of the status bar says', () => {
     vi.spyOn(vscode.window, 'createStatusBarItem').mockReturnValue(
       item as vscode.StatusBarItem,
     );
-    const { deps } = fakeDependencies(HEAD);
+    const { change, deps } = fakeDependencies(HEAD);
+    /** The commits at which the clone ends. */
+    const cut = { now: end };
     const pulls = fakePullRequests();
     /** What git takes, and whether it fails. */
     const times = { blame: blameMs, message: 0, names: 0 };
@@ -85,7 +87,7 @@ describe('what the item of the status bar says', () => {
     const read: string[] = [];
     const blame = createBlameAlone({
       ...{ ...deps, pullRequests: pulls.pullRequests },
-      readCutCommits: async () => new Set(cut),
+      readCutCommits: async () => new Set(cut.now),
       engine: {
         ...deps.engine,
         blameFile: async () => {
@@ -131,6 +133,7 @@ describe('what the item of the status bar says', () => {
     await vi.advanceTimersByTimeAsync(blameMs + 200);
     return {
       ...{ editor, item, blame, open, pulls, read, state, texts, times },
+      ...{ change, cut },
       move: (line: number) => {
         editor.selection = new vscode.Selection(line, 0, line, 0);
         fire('selection', { textEditor: editor });
@@ -239,6 +242,22 @@ describe('what the item of the status bar says', () => {
     move(10);
     await vi.advanceTimersByTimeAsync(200);
     expect(texts.at(-1)).toBe('$(git-commit) Ann 5, 3 days ago · #12');
+    blame.dispose();
+  });
+
+  it('has the number of a line at the end of a clone once the deepened one was blamed', async () => {
+    const { blame, change, cut, pulls, texts, times } = await setup(0, [
+      idOf(0),
+    ]);
+    pulls.traces.set(idOf(0), PULL);
+    times.blame = 2000;
+    cut.now = [];
+    change({ shallow: true });
+    pulls.changed(WORKTREE);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(texts.at(-1)).toBe('$(git-commit) Ann 0, 3 days ago');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(texts.at(-1)).toBe('$(git-commit) Ann 0, 3 days ago · #12');
     blame.dispose();
   });
 
